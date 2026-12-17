@@ -1,0 +1,35 @@
+{
+  "platform_reproducibility": {
+    "passed": true,
+    "metrics": {
+      "max_temperature_difference_K": 5.245929060038179e-07,
+      "relative_heat_transfer_difference": 1.2811342314624416e-10,
+      "hot_relative_max_velocity_difference": 2.2032847442581856e-08,
+      "cold_relative_max_velocity_difference": 4.562271681856231e-09
+    },
+    "tolerances": {
+      "max_temperature_difference_K": 0.001,
+      "relative_heat_transfer_difference": 0.0001,
+      "hot_relative_max_velocity_difference": 0.0001,
+      "cold_relative_max_velocity_difference": 0.0001
+    },
+    "scope": "Windows/GCC14/eight threads vs Linux/GCC7/sixteen threads; implementation reproducibility, not physical accuracy"
+  },
+  "cases": [
+    {
+      "case": "base24",
+      "cells": 56448,
+      "spacing_mm": 0.3333333333333333,
+      "mass_flow_each_kg_h": 0.08999999999999997,
+      "hot_outlet_C": 28.278641169099615,
+      "cold_outlet_C": 30.021391143949813,
+      "heat_W": 2.217883996427065,
+      "effectiveness": 0.5214101018169465,
+      "heat_balance": 9.611089717560838e-15,
+      "heat_change_vs_base_fraction": 0.0,
+      "native_residual_max": 4.4573239182943425e-08,
+      "elapsed_s": 175.2394327847287
+    }
+  ],
+  "scope": "Two grid levels establish sensitivity only; no observed order, GCI or mesh-independent validation. Flow-rate changes are a separate physical comparison."
+}

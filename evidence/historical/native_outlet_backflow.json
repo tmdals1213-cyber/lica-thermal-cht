@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "tests": [
+    {
+      "test": "native_outlet_backflow_without_external_scales_rejected",
+      "passed": true,
+      "diagnostic_lines": [
+        "k transport rejection:          -7  dt limit:   1.7976931348623157E+308  flux:   0.0000000000000000       linear:   0.0000000000000000",
+        "Outlet velocity min/max, reverse faces:  -9.5048581982718719E-002   7.6478352051004368                         8"
+      ]
+    },
+    {
+      "test": "nonpositive_outlet_scales_rejected",
+      "passed": true
+    },
+    {
+      "test": "explicit_incoming_scales_used_without_velocity_clipping",
+      "passed": true,
+      "min_outlet_velocity_m_s": -0.09504858198271872,
+      "steps_with_backflow": 2,
+      "max_reverse_flux_fraction": 8.606778583418574e-06,
+      "max_divergence_1_s": 4.802265563118131e-10,
+      "maximum_k_omega_change_when_boundary_doubled": 132.0969410110265
+    },
+    {
+      "test": "backflow_values_do_not_change_pure_outflow_solution",
+      "passed": true,
+      "max_field_difference": 0.0
+    }
+  ],
+  "elapsed_s": 75.47373080000034,
+  "compiled_source_sha256": {
+    "mod_common": "42270ff2b0aaa02a59cd04055b74d777350be172c8b3ca62fedce39d0d882509",
+    "mod_flowarray": "774367fd70ee9aaf8319fa5c9f0e10269b188ba41bcddc48e355ceb56583a5e2",
+    "pressure_field": "1843e025eb7c80f36806b653ad5c9bee1c22e62eb8f62da5020147d1cc54bd7c",
+    "thermal_core": "27b5b3702cc443c19f817f1904aca8d1e6703ad855b4db57d0ab402dff99901c",
+    "pressure_projection": "d8e33dceeb03470439295281788af0aa08c59b9164c81411ef8b8426e3293d53",
+    "scalar_transport": "f8191b833bc9a6221b63f59d479c6a37ba1fcfd9ccd5f79d31d5ae6ca8e43a1d",
+    "sst2003m_core": "729bb4305a189bbf4398ca90f9cf33a80354e3a8453e3bb6064953efd43b7d76",
+    "lica_open_channel": "e7ac09c396c7c2b00fb61271a582cc38ccf826bffa17f6c362af244015c92446",
+    "lica_rans_channel": "6db173b22fb53292e9550c9fd3439ba76fb76f0bf8eff554e7bd0517c1531495",
+    "lica_operators": "2e9d92cc6594197d72b550c72b68dd53b731dc0860831bf38237be773da3908f",
+    "lica_stress_operators": "2d46e7711122008ced8af226d1f9393a7436d3cd0e4fe976c1331f7d084d444c",
+    "open_sst_native": "8a8393c3762ef230efeac3429598ed7350999cf30b7415e44fcd3dc0ba6a0cae"
+  },
+  "scope": "Native planar SST boundary integration: explicit external profiles only for incoming outlet advection and closure gradients; zero diffusive outlet flux. No universal backflow stability or experimental validation claim."
+}

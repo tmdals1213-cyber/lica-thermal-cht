@@ -1,0 +1,6 @@
+{
+  "url": "https://torroja.dmt.upm.es/turbdata/agard/chapter5/PCH10/chan395/profiles/chan395.means",
+  "sha256": "ec9ef3d7ea3277ddc72d0533fdacb8a1575321ec9d28f8bee4de15d1608a0415",
+  "reference": "Moser, Kim & Mansour (1999), Physics of Fluids 11, 943-945; data header retains pre-publication 1998 citation",
+  "scope": "Public university mirror of DNS statistics, nominal 395, actual Re_tau 392.24"
+}

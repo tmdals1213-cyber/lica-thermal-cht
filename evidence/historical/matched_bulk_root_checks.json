@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "target": 1.1,
+      "error": 0.0
+    },
+    {
+      "target": 0.95,
+      "error": 0.0
+    },
+    {
+      "target": 1.0001,
+      "error": 0.0
+    },
+    {
+      "unsafe_extrapolation_rejected": true
+    }
+  ],
+  "scope": "Scalar operating-point root update only; native integration is separately required."
+}

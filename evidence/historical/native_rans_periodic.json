@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "checks": {
+    "native_run_complete": true,
+    "all_stationary_equations_and_shear_balances": true,
+    "spatial_refinement": true,
+    "same_refinement_case_folders": true,
+    "restart_same_executable": true,
+    "transient_timestep_same_executable": true
+  },
+  "native_run": "[local/server path omitted]",
+  "restart_run": "[local/server path omitted]",
+  "timestep_run": "[local/server path omitted]",
+  "executable_sha256": "f5c5fb900d5383a855420ac96c86c0cb67c7fd89b6d88067f094023990405684",
+  "fine_pair_bulk_relative_change": 0.007788949232699571,
+  "fine_pair_Cf_relative_change": 0.015761810383779995,
+  "scope": "Native SST-2003m fully-developed periodic plane channel: grid, transient timestep, stationary equation/force balance and same-build restart verification.",
+  "remaining": [
+    "Inlet/outlet pressure and RANS transport",
+    "General 3D/immersed geometry",
+    "EARSM",
+    "Native turbulent heat transfer",
+    "Sharp-interface CHT"
+  ]
+}

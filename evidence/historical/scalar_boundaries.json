@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "tests": [
+    {
+      "test": "all_six_spatial_sides_vs_independent_dense_assembly",
+      "passed": true,
+      "max_error": 2.8821389719269064e-13,
+      "global_normalized_balance_defect": 1.2582660833689833e-15
+    },
+    {
+      "test": "legacy_constant_ABI_equals_profile_API",
+      "passed": true,
+      "max_difference": 0.0
+    },
+    {
+      "test": "spatial_advective_inlet_front_all_axes_and_reverse_flow",
+      "passed": true,
+      "max_errors_by_axis_and_direction": [
+        6.938893903907228e-18,
+        2.7755575615628914e-17,
+        6.938893903907228e-18,
+        1.3877787807814457e-17,
+        6.938893903907228e-18,
+        6.938893903907228e-18
+      ]
+    },
+    {
+      "test": "reverse_flow_without_inlet_boundary_rejected",
+      "passed": true
+    },
+    {
+      "test": "transposed_boundary_plane_rejected",
+      "passed": true
+    },
+    {
+      "test": "negative_local_boundary_diffusivity_rejected",
+      "passed": true
+    },
+    {
+      "test": "nonfinite_local_boundary_value_rejected",
+      "passed": true
+    },
+    {
+      "test": "nonfinite_time_step_rejected",
+      "passed": true
+    }
+  ],
+  "elapsed_s": 0.005665000000590226,
+  "scope": "Native scalar boundary transport only. Velocity fields here are prescribed; coupled inlet/outlet momentum and pressure validation remains pending."
+}

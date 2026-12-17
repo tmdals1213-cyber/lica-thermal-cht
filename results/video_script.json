@@ -1,0 +1,10 @@
+[
+  {"kind":"hook","start":0,"end":3,"title":"Computing makes heat.","voice":"Every server turns electrical power into heat."},
+  {"kind":"intro","start":3,"end":7,"title":"Cool the coolant.","voice":"Cold plates carry chip heat to a separate coolant loop."},
+  {"kind":"geometry","start":7,"end":12,"title":"Two cores. Same envelope.","voice":"We compare an eight millimeter gyroid with a finer, four millimeter core."},
+  {"kind":"method","start":12,"end":18,"title":"Solve flow and heat.","voice":"Embedded surfaces define the flow boundaries. Fluid heat transport couples to conduction through the solid."},
+  {"kind":"flow","start":18,"end":29,"title":"Watch the water change temperature.","voice":"Colors show temperature along the computed flow paths. Hot water cools while cold water warms. Both designs use the same temperature scale."},
+  {"kind":"heat","start":29,"end":38,"title":"Follow heat across the wall.","voice":"Sparse curves follow reconstructed conductive heat flow through the section. They connect hotter and colder regions across the separating solid."},
+  {"kind":"results","start":38,"end":48,"title":"More heat. Higher cost.","voice":"The finer core transfers eighty nine percent more heat, with about twice the pressure loss. Heat transfer changes little on refinement; pressure remains grid sensitive."},
+  {"kind":"system","start":48,"end":59,"title":"From chips to outdoor air.","voice":"Warm server coolant transfers heat to separate facility chilled water in the C D U. An air cooled chiller then rejects the heat outdoors. Both water loops recirculate."}
+]

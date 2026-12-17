@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "max_local_rigid_mass_volume_defect_before_m3": 2.76261768720141e-14,
+  "max_after_m3": 1.4398920330818084e-23,
+  "audit": {
+    "max_closed_face_roundoff_velocity_m_s": 1.3749445524265766e-16,
+    "scope": "Known rigid spatial first moment maps native point velocities to moving cut-face transport; no imposed fluid velocity"
+  },
+  "scope": "Independent rigid velocity first-moment/GCL oracle on native rotating cut cells; this is not a prescribed fan-flow solution"
+}

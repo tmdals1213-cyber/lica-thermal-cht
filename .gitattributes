@@ -1,0 +1,7 @@
+* text=auto
+*.py text eol=lf
+*.f90 text eol=lf
+*.md text eol=lf
+*.json -text
+*.png -text
+*.means -text -diff

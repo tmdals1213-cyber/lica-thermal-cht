@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "units": "SI",
+  "name": "Longitudinal plate fin: computed SST cross-section and spatial CHT",
+  "geometry": {"length_m": 0.16, "height_m": 0.02, "width_m": 0.02, "base_thickness_m": 0.002, "fin_height_m": 0.01, "fin_thickness_m": 0.002},
+  "mesh": {"nx": 24, "base_cells": 4, "y_segment_cells": 12, "z_fluid_segment_cells": 12, "fin_thickness_cells": 4, "stretch": 2.0},
+  "materials": {
+    "fluid": {"phase": "fluid", "rho_kg_m3": 1.2, "cp_J_kgK": 1005.0, "k_W_mK": 0.026, "initial_K": 300.0},
+    "base": {"phase": "solid", "rho_kg_m3": 2700.0, "cp_J_kgK": 900.0, "k_W_mK": 150.0, "initial_K": 300.0},
+    "fin": {"phase": "solid", "rho_kg_m3": 2700.0, "cp_J_kgK": 900.0, "k_W_mK": 150.0, "initial_K": 300.0}
+  },
+  "contact_resistance_m2K_W": 0.0,
+  "flow": {"model": "SST-2003m", "rho_kg_m3": 1.2, "nu_m2_s": 0.000015, "pressure_gradient_magnitude_Pa_m": 40.0, "Pr_t": 0.9, "under_relaxation": 0.25, "relative_update_tolerance": 0.0000001, "max_iterations": 5000, "wall_seconds": 600},
+  "thermal": {"inlet_K": 300.0, "backflow_K": 300.0, "base_outer_K": 330.0},
+  "scope": "Illustrative long-fin CHT. Fully developed U(y,z), k and omega are calculated by FV cross-section transport with the native SST closure; temperatures vary in x/y/z. Constant properties, frozen solved flow, aligned solid cells, explicit base-fin contact. Not original LICA 3D momentum/IBM, not finite-fin entrance/separation or validated device performance."
+}

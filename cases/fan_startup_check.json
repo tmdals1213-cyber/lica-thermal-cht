@@ -1,0 +1,114 @@
+{
+  "name": "Fan pressure-opening and restart commissioning",
+  "model": "laminar_commissioning",
+  "density_model": "constant",
+  "mesh": {
+    "lower_mm": [
+      -86,
+      -12,
+      -12
+    ],
+    "upper_mm": [
+      -2,
+      12,
+      12
+    ],
+    "cells": [
+      56,
+      32,
+      32
+    ]
+  },
+  "rotor": {
+    "reference_diameter_m": 0.02149,
+    "rpm": -500.0,
+    "ramp_s": 0.024,
+    "hub_radius_mm": 2.5,
+    "tip_radius_mm": 9.0,
+    "chord_mm": 7.0,
+    "thickness_mm": 1.5,
+    "pitch_deg": 30.0,
+    "blades": 4,
+    "hub_half_length_mm": 2.8
+  },
+  "fluid": {
+    "rho_kg_m3": 1.18,
+    "nu_m2_s": 1.5e-05,
+    "cp_J_kgK": 1005.0,
+    "k_W_mK": 0.026,
+    "inlet_temperature_K": 300.0
+  },
+  "geometry": {
+    "casing_radius_mm": 10.745,
+    "heatsink_boxes_mm": [
+      {
+        "name": "base",
+        "lower_mm": [
+          -44,
+          -9,
+          -5.25
+        ],
+        "upper_mm": [
+          -11,
+          -7.5,
+          5.25
+        ]
+      },
+      {
+        "name": "fin_1",
+        "lower_mm": [
+          -44,
+          -7.5,
+          -3.75
+        ],
+        "upper_mm": [
+          -11,
+          -1.5,
+          -2.25
+        ]
+      },
+      {
+        "name": "fin_2",
+        "lower_mm": [
+          -44,
+          -7.5,
+          -0.75
+        ],
+        "upper_mm": [
+          -11,
+          -1.5,
+          0.75
+        ]
+      },
+      {
+        "name": "fin_3",
+        "lower_mm": [
+          -44,
+          -7.5,
+          2.25
+        ],
+        "upper_mm": [
+          -11,
+          -1.5,
+          3.75
+        ]
+      }
+    ]
+  },
+  "thermal": {
+    "base_power_W": 0.02,
+    "solid_k_W_mK": 150.0,
+    "solid_rho_kg_m3": 2700.0,
+    "solid_cp_J_kgK": 900.0,
+    "fan_adiabatic": true
+  },
+  "solve": {
+    "max_steps": 60,
+    "dt_cap_s": 0.0003,
+    "CFL": 0.3,
+    "end_time_s": 0.2,
+    "sample_start_s": 0.0,
+    "output_every_steps": 20,
+    "wall_seconds": 7200
+  }
+}

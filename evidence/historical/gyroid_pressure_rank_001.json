@@ -1,0 +1,16 @@
+{
+  "matches": [
+    {
+      "row": 2344,
+      "other": 2343,
+      "cols": 1,
+      "defect": 0.0,
+      "volume_fraction": 2.882199308078519e-07
+    }
+  ],
+  "factor": {
+    "passed": false,
+    "error": "RuntimeError: IBM/mass projection failed: 1.462478700071871e+39, 0.0, 3.7077861596404705e+23",
+    "seconds": 12.718663200037554
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "passed": true,
+  "tests": [
+    {
+      "test": "same_source_preservation_replay",
+      "passed": true,
+      "checkpoint_binary_identical": true
+    },
+    {
+      "test": "matched_transient_times_positive_turbulence_conservative_flow",
+      "passed": true,
+      "cases": [
+        {
+          "dt_s": 0.0002,
+          "steps": 10,
+          "time_s": 0.0020000000000000005,
+          "still_transient": true,
+          "max_divergence_1_s": 1.9299147309597385e-11,
+          "max_relative_flux_defect": 1.2810654661857488e-16,
+          "minimum_k": 2.0965340210154346e-05,
+          "minimum_omega": 289.87763161902404
+        },
+        {
+          "dt_s": 0.0001,
+          "steps": 20,
+          "time_s": 0.0020000000000000013,
+          "still_transient": true,
+          "max_divergence_1_s": 5.352255822713314e-12,
+          "max_relative_flux_defect": 1.2164556287052155e-17,
+          "minimum_k": 1.843659371325858e-05,
+          "minimum_omega": 290.1311229960042
+        },
+        {
+          "dt_s": 5e-05,
+          "steps": 40,
+          "time_s": 0.0020000000000000013,
+          "still_transient": true,
+          "max_divergence_1_s": 4.760671412655743e-13,
+          "max_relative_flux_defect": 1.5412095014500292e-17,
+          "minimum_k": 1.8293967656949275e-05,
+          "minimum_omega": 290.26617499021603
+        }
+      ]
+    },
+    {
+      "test": "coupled_native_open_sst_timestep_refinement",
+      "passed": true,
+      "metrics": {
+        "u": {
+          "coarse_pair_scaled_L2": 4.938453410656518e-05,
+          "fine_pair_scaled_L2": 2.5663012883796726e-05,
+          "observed_order": 0.9443687443202119,
+          "roundoff_floor": false,
+          "passed": true
+        },
+        "v": {
+          "coarse_pair_scaled_L2": 4.599811388098643e-06,
+          "fine_pair_scaled_L2": 2.2134973153557307e-06,
+          "observed_order": 1.0552470820660682,
+          "roundoff_floor": false,
+          "passed": true
+        },
+        "modified_pressure": {
+          "coarse_pair_scaled_L2": 0.001285472741236186,
+          "fine_pair_scaled_L2": 0.0005471586988265052,
+          "observed_order": 1.2322677772810051,
+          "roundoff_floor": false,
+          "passed": true
+        },
+        "k": {
+          "coarse_pair_scaled_L2": 0.005348439955412085,
+          "fine_pair_scaled_L2": 0.002557800364140211,
+          "observed_order": 1.064214477924275,
+          "roundoff_floor": false,
+          "passed": true
+        },
+        "omega": {
+          "coarse_pair_scaled_L2": 0.024652573772601213,
+          "fine_pair_scaled_L2": 0.00301417858204843,
+          "observed_order": 3.0319014739804517,
+          "roundoff_floor": false,
+          "passed": true
+        },
+        "eddy_viscosity": {
+          "coarse_pair_scaled_L2": 0.004299619509276878,
+          "fine_pair_scaled_L2": 0.001926548223601779,
+          "observed_order": 1.1581906968645836,
+          "roundoff_floor": false,
+          "passed": true
+        }
+      }
+    },
+    {
+      "test": "native_velocity_modified_pressure_k_omega_restart",
+      "passed": true,
+      "checkpoint_binary_identical": true,
+      "max_field_difference": 0.0
+    },
+    {
+      "test": "wrong_restart_signature_rejected",
+      "passed": true
+    }
+  ],
+  "elapsed_s": 15.003202899999451,
+  "executable_sha256": "c240c8cd9b6782a46ec5a71e60c2fc0c155db32437df14e83e354b21ed003982",
+  "scope": "Native planar open SST transient self-convergence and same-build U/V/W/modified-pressure/k/omega restart. Not an exact unsteady solution, developing entrance or arbitrary geometry validation."
+}

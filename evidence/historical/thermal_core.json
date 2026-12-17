@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "elapsed_s": 0.3444210999987263,
+  "tests": [
+    {
+      "test": "composite_wall_contact_analytic",
+      "passed": true,
+      "max_temperature_error_K": 3.183231456205249e-12,
+      "heat_W": 121.95121951229521,
+      "analytic_heat_W": 121.95121951219512,
+      "analytic_contact_jump_K": 24.390243902439025
+    },
+    {
+      "test": "fortran_vs_independent_sparse_direct",
+      "passed": true,
+      "max_temperature_error_K": 6.909317562531214e-10,
+      "energy_defect_J": -1.1544543099262228e-11
+    },
+    {
+      "test": "transient_3d_diffusion_refinement",
+      "passed": true,
+      "grids": [
+        8,
+        16,
+        24
+      ],
+      "rms_errors_K": [
+        0.06829437290579558,
+        0.01974021882015731,
+        0.00888692464831219
+      ],
+      "observed_order_first_pair": 1.7906287308454218
+    },
+    {
+      "test": "closed_two_material_energy",
+      "passed": true,
+      "energy_defect_J": 1.5916157281026244e-12,
+      "min_K": 306.51118588226757,
+      "max_K": 345.1413438789992
+    },
+    {
+      "test": "uniform_temperature_throughflow",
+      "passed": true,
+      "max_temperature_change_K": 0.0,
+      "volume_flux_defect": 1.1895246692412389e-16
+    },
+    {
+      "test": "inconsistent_mass_flux_rejected",
+      "passed": true
+    },
+    {
+      "test": "unspecified_inflow_temperature_rejected",
+      "passed": true
+    },
+    {
+      "test": "contact_transient_time_refinement",
+      "passed": true,
+      "errors_K": [
+        0.8434459606267524,
+        0.42616844455255887,
+        0.21421401146687913
+      ]
+    }
+  ],
+  "scope": "Thermal core verification; no claim of sharp-interface IBM, coupled momentum validation or experimental validation"
+}

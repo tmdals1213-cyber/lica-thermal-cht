@@ -1,0 +1,159 @@
+{
+  "connection": "live",
+  "remote_age_s": 3.2678637504577637,
+  "sample_client_epoch": 1797331257.2408068,
+  "nodes": [
+    {
+      "cpu_percent": 66.77107605332519,
+      "allocated_cpus": 16,
+      "memory_available": 57169022976
+    },
+    {
+      "cpu_percent": 99.00691341048852,
+      "allocated_cpus": 16,
+      "memory_available": 59033968640
+    },
+    {
+      "cpu_percent": 0.7977099236641222,
+      "allocated_cpus": 0,
+      "memory_available": 61288120320
+    },
+    {
+      "cpu_percent": 0.7758159443552702,
+      "allocated_cpus": 0,
+      "memory_available": 61287563264
+    },
+    {
+      "cpu_percent": 0.3973105134474328,
+      "allocated_cpus": 0,
+      "memory_available": 61194313728
+    },
+    {
+      "cpu_percent": 0.8110269200015231,
+      "allocated_cpus": 0,
+      "memory_available": 61334437888
+    }
+  ],
+  "jobs": [
+    {
+      "id": "A1",
+      "scheduler_state": "R",
+      "node": "n001",
+      "status": {
+        "state": "solving_hot_steady",
+        "active_solvers": 1,
+        "elapsed_s": 133.9329911833629,
+        "iteration": 1,
+        "native_residual_evaluations": 65,
+        "nonlinear_residual": 0.000595810648381212,
+        "max_free_velocity_m_s": 8.204079986486566e-05,
+        "flow_fraction": 0.01
+      },
+      "runtime": {
+        "pid": 21689,
+        "create_time": 1797337620.74,
+        "rss_GiB": 3.6685218811035156,
+        "peak_rss_GiB": 3.7141036987304688,
+        "cpu_percent_of_one_core": 1071.8,
+        "cpu_equivalent": 10.718,
+        "elapsed_s": 175.86674237251282,
+        "observed_epoch": 1797337796.2270775,
+        "stop_reason": null,
+        "age_s": 2.384185791015625e-07
+      }
+    },
+    {
+      "id": "A2",
+      "scheduler_state": "H",
+      "node": "",
+      "status": {
+        "state": "queued"
+      },
+      "runtime": {
+        "age_s": 147.0026216506958
+      }
+    },
+    {
+      "id": "A3",
+      "scheduler_state": "H",
+      "node": "",
+      "status": {
+        "state": "queued"
+      },
+      "runtime": {
+        "age_s": 147.00262188911438
+      }
+    },
+    {
+      "id": "A4",
+      "scheduler_state": "H",
+      "node": "",
+      "status": {
+        "state": "queued"
+      },
+      "runtime": {
+        "age_s": 147.00262117385864
+      }
+    },
+    {
+      "id": "B1",
+      "scheduler_state": "R",
+      "node": "n002",
+      "status": {
+        "state": "solving_hot_steady",
+        "active_solvers": 1,
+        "elapsed_s": 416.209860063158,
+        "iteration": 9,
+        "native_residual_evaluations": 721,
+        "nonlinear_residual": 1.8278119309303475e-07,
+        "max_free_velocity_m_s": 0.00340112387274801,
+        "flow_fraction": 0.4
+      },
+      "runtime": {
+        "pid": 17945,
+        "create_time": 1797341344.77,
+        "rss_GiB": 2.1091232299804688,
+        "peak_rss_GiB": 2.1091232299804688,
+        "cpu_percent_of_one_core": 1599.8,
+        "cpu_equivalent": 15.998,
+        "elapsed_s": 421.6478385925293,
+        "observed_epoch": 1797341766.7507503,
+        "stop_reason": null,
+        "age_s": 0.0
+      }
+    },
+    {
+      "id": "B2",
+      "scheduler_state": "H",
+      "node": "",
+      "status": {
+        "state": "queued"
+      },
+      "runtime": {
+        "age_s": 147.00259709358215
+      }
+    },
+    {
+      "id": "B3",
+      "scheduler_state": "H",
+      "node": "",
+      "status": {
+        "state": "queued"
+      },
+      "runtime": {
+        "age_s": 147.0025978088379
+      }
+    },
+    {
+      "id": "B4",
+      "scheduler_state": "H",
+      "node": "",
+      "status": {
+        "state": "queued"
+      },
+      "runtime": {
+        "age_s": 147.00259804725647
+      }
+    }
+  ]
+}

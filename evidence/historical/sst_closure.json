@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "tests": [
+    {
+      "test": "rigid_rotation_has_no_production",
+      "passed": true
+    },
+    {
+      "test": "simple_shear_analytic",
+      "passed": true,
+      "viscosity_m2_s": 0.01,
+      "production_k_m2_s3": 0.01
+    },
+    {
+      "test": "same_limited_production_in_both_equations",
+      "passed": true,
+      "production_k": 0.8999999999999999,
+      "production_omega": 16129.032258064517
+    },
+    {
+      "test": "orthogonal_coordinate_invariance",
+      "passed": true,
+      "max_absolute_difference": 1.4210854715202004e-14
+    },
+    {
+      "test": "inner_outer_coefficient_limits",
+      "passed": true
+    },
+    {
+      "test": "zero_k_finite_limit",
+      "passed": true
+    },
+    {
+      "test": "turbulent_prandtl_diffusivity",
+      "passed": true
+    },
+    {
+      "test": "homogeneous_decay_analytic_refinement",
+      "passed": true,
+      "relative_errors": [
+        3.5680827526274827e-06,
+        2.4688795373216167e-07,
+        1.5950199344448785e-08
+      ],
+      "observed_time_orders": [
+        3.853220724610997,
+        3.9522100856593294
+      ]
+    },
+    {
+      "test": "invalid_inputs_rejected",
+      "passed": true,
+      "rejected_cases": 7
+    },
+    {
+      "test": "stress_tensor_sign_trace_and_production",
+      "passed": true
+    },
+    {
+      "test": "unimplemented_earsm_cannot_silently_use_sst",
+      "passed": true
+    }
+  ],
+  "elapsed_s": 0.03398340000057942,
+  "variant": "SST-2003m",
+  "reference": "[local/server path omitted]",
+  "scope": "Local native closure/source verification only; RANS spatial transport and LICA momentum/thermal feedback are not implemented."
+}

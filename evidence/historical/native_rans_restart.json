@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "maximum_profile_difference": 0.0,
+  "checkpoint_binary_identical": true,
+  "mismatched_case_rejected": true,
+  "executable_sha256": "f5c5fb900d5383a855420ac96c86c0cb67c7fd89b6d88067f094023990405684",
+  "scope": "240 native momentum/pressure/k/omega steps vs 120+120 from checkpoint, same executable/grid/configuration. Cross-version migration and interrupted-write recovery are not established."
+}

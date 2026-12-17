@@ -1,0 +1,13 @@
+{
+  "execution_passed": true,
+  "scientific_convergence_accepted": false,
+  "background_cells": 7056,
+  "linear_solver": "Jacobi-scaled LGMRES + bounded-fill ILU",
+  "thermal_true_residual": 1.201254628372445e-12,
+  "relative_heat_balance": 1.7454987158737883e-12,
+  "relative_interface_balance": 3.0320232195051465e-13,
+  "max_mass_defect": 8.466288730616152e-15,
+  "max_wall_residual": 0.0,
+  "steps_per_stream": 2,
+  "scope": "Clean package compilation and native-flow/CHT integration only; intentionally unconverged coarse smoke"
+}

@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "closed_STL_matches_analytic_box": true,
+  "STL_operator_matches": true,
+  "unspecified_solid_contact_rejected": true,
+  "restart_max_difference_K": 0.0,
+  "scope": "Synthetic closed STL and fixed geometry; no guarantee for arbitrary CAD quality or unresolved features"
+}

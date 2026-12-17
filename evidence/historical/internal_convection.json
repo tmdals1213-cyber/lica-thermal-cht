@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "laminar_analytic_Nu": 8.235294117647058,
+  "laminar": [
+    {
+      "Nu_Dh": 8.235293982806752,
+      "bulk_velocity_m_s": 0.06666666666666668,
+      "bulk_temperature_gradient_K_m": 124.37810945273628,
+      "wall_to_bulk_temperature_difference_K": 28.595120108096978,
+      "native_vs_direct_max_error_K": 1.7621459846850485e-12,
+      "wall_heat_balance_relative_error": 6.707523425575345e-14,
+      "Pr_t": 0.9,
+      "passed": true,
+      "temperature_profile_max_error_K": 0.003592841708233152,
+      "cells": 32,
+      "Nu_relative_error": 1.6373465694385914e-08
+    },
+    {
+      "Nu_Dh": 8.235294109224268,
+      "bulk_velocity_m_s": 0.06666666666666668,
+      "bulk_temperature_gradient_K_m": 124.37810945273628,
+      "wall_to_bulk_temperature_difference_K": 28.595119669141912,
+      "native_vs_direct_max_error_K": 3.979039320256561e-13,
+      "wall_heat_balance_relative_error": 5.258016244624741e-15,
+      "Pr_t": 0.9,
+      "passed": true,
+      "temperature_profile_max_error_K": 0.00089829266941166,
+      "cells": 64,
+      "Nu_relative_error": 1.0227673152840566e-09
+    },
+    {
+      "Nu_Dh": 8.23529411712185,
+      "bulk_velocity_m_s": 0.06666666666666667,
+      "bulk_temperature_gradient_K_m": 124.37810945273631,
+      "wall_to_bulk_temperature_difference_K": 28.595119641719425,
+      "native_vs_direct_max_error_K": 1.1368683772161603e-12,
+      "wall_heat_balance_relative_error": 5.258016244624741e-15,
+      "Pr_t": 0.9,
+      "passed": true,
+      "temperature_profile_max_error_K": 0.00022457830387168087,
+      "cells": 128,
+      "Nu_relative_error": 6.37753183596601e-11
+    }
+  ],
+  "laminar_temperature_profile_order": 1.999867909344908,
+  "Nu_error_note": "Integral Nu superconverges for this polynomial fixture; this is not a fourth-order field discretization.",
+  "rans_heat_flux_sensitivity": [
+    {
+      "Nu_Dh": 85.79270957577639,
+      "bulk_velocity_m_s": 6.792988064995514,
+      "bulk_temperature_gradient_K_m": 1.220651925806266,
+      "wall_to_bulk_temperature_difference_K": 2.744862841240043,
+      "native_vs_direct_max_error_K": 5.229594535194337e-12,
+      "wall_heat_balance_relative_error": 1.0018652574217413e-12,
+      "Pr_t": 0.7,
+      "passed": true
+    },
+    {
+      "Nu_Dh": 75.19537395956357,
+      "bulk_velocity_m_s": 6.792988064995514,
+      "bulk_temperature_gradient_K_m": 1.220651925806266,
+      "wall_to_bulk_temperature_difference_K": 3.1316982437042222,
+      "native_vs_direct_max_error_K": 2.3874235921539366e-12,
+      "wall_heat_balance_relative_error": 1.0018652574217413e-12,
+      "Pr_t": 0.9,
+      "passed": true
+    },
+    {
+      "Nu_Dh": 67.58872419582184,
+      "bulk_velocity_m_s": 6.792988064995514,
+      "bulk_temperature_gradient_K_m": 1.220651925806266,
+      "wall_to_bulk_temperature_difference_K": 3.484149514075378,
+      "native_vs_direct_max_error_K": 1.0231815394945443e-12,
+      "wall_heat_balance_relative_error": 1.0018652574217413e-12,
+      "Pr_t": 1.1,
+      "passed": true
+    }
+  ],
+  "flow_input_sha256": "349d54e59905b5cb793773234bcee67f3065363ef86d55d6018bc0d85a0c71bb",
+  "scope": "Fluid-only thermally fully-developed channel reference. Actual Fortran heat operator; RANS U/nu_t imported from wall-normal transport benchmark. Constant isotropic Pr_t closure; not CHT, not native 3D coupled RANS, not heat-transfer model validation."
+}

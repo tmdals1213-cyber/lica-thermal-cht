@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "new_RHS_sha256": "dab68431b86e0a1372f9122831f37fe88237a481892009227d3de38130a7bf6f",
+  "archived_RHS_sha256": "dab68431b86e0a1372f9122831f37fe88237a481892009227d3de38130a7bf6f",
+  "scope": "Extracting the shared density momentum hook preserves the complete previously compiled native RHS source exactly."
+}

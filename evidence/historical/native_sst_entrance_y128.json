@@ -1,0 +1,169 @@
+{
+  "passed": false,
+  "pair_sensitivity_passed": false,
+  "wall_resolution_passed": false,
+  "coarse": "[local/server path omitted]",
+  "fine": "[local/server path omitted]",
+  "metrics": {
+    "U": {
+      "relative_RMS": 0.001020027027737611,
+      "limit": 0.01,
+      "passed": true
+    },
+    "k": {
+      "relative_RMS": 0.025724057733877398,
+      "limit": 0.05,
+      "passed": true
+    },
+    "nu_t": {
+      "relative_RMS": 0.01573175707688972,
+      "limit": 0.05,
+      "passed": true
+    },
+    "omega_central_80_percent": {
+      "relative_RMS": 0.008024860550736337,
+      "limit": 0.05,
+      "passed": true
+    },
+    "pressure_gradient": {
+      "relative_change": 0.02360415308894126,
+      "limit": 0.02,
+      "passed": false
+    },
+    "wall_Cf": {
+      "relative_change": 0.023263887695681995,
+      "limit": 0.02,
+      "passed": false
+    }
+  },
+  "diagnostics": {
+    "V_RMS_over_bulk": 1.0106793348559411e-05,
+    "W_RMS_over_bulk": 3.751619366295689e-17,
+    "aligned_modified_pressure_RMS_Pa": 0.17799974704979746
+  },
+  "cases": [
+    {
+      "pressure_gradient_Pa_m": 18.41977146298148,
+      "farfield_wall_Cf": [
+        0.006338502816436203,
+        0.0063385028164370276
+      ],
+      "maximum_first_cell_yplus": 2.1330094319080257,
+      "original_case_passed": false
+    },
+    {
+      "pressure_gradient_Pa_m": 18.865065353621237,
+      "farfield_wall_Cf": [
+        0.006489473191973866,
+        0.006489473191979375
+      ],
+      "maximum_first_cell_yplus": 1.4854544574471238,
+      "original_case_passed": false
+    }
+  ],
+  "reference_checks": [
+    {
+      "inlet_bulk_source": "explicit fixed operating point",
+      "periodic_bulk_velocity_m_s": 6.968808527494496,
+      "reference_bulk_relative_mismatch": 0.0,
+      "reference_bulk_mismatch_limit": 1e-06,
+      "reference_profile_scaled": false,
+      "periodic_stationary_balance": {
+        "scaled_equation_residuals": {
+          "momentum": 5.908916300263739e-11,
+          "k": 1.5210658835234797e-10,
+          "omega": 1.173889244135121e-10
+        },
+        "wall_shear_relative_errors": [
+          2.561171348336444e-07,
+          2.561171431603171e-07
+        ],
+        "total_shear_profile_relative_error": 2.5608706815349213e-07,
+        "homogeneity_relative_defect": 2.536099913481899e-14,
+        "transverse_velocity_over_friction_velocity": 9.781675961600932e-16,
+        "normalization": "max cell |A f-b|/(|diag(A)f|+|offdiag(A)f|+|b|), final stationary spatial equations",
+        "passed": true
+      },
+      "periodic_evidence_sha256": {
+        "case.json": "6b4de07c1373e76a0a53ad5843285540e3c4ffca9c5d30439653cd9a0d84dfdb",
+        "result.json": "2fbfb1fe0bc895a6521ee531fe97609fd5cfd5586f4d3a235b627e3d02c7a9e7",
+        "grid.dat": "9abf9759aa951eb388013f2a53e0de426be0d6e5f7a592c40c98b78769cd1d2f",
+        "rans_profile.csv": "5020c020afcd2c96507510ae141ddc82b6121987337c94ca28edad5af6ccf01e",
+        "rans_closure.csv": "0a60da36e9fba5cd3c8eb9dc0d2607a21e0d861dae3b5f030e71ad7dc09d4616",
+        "profile_symmetry.dat": "821a122bdc7de2794596f878cfa9cf0244a1bffbb7ea4da856e91af8f8b67cd6"
+      }
+    },
+    {
+      "inlet_bulk_source": "explicit fixed operating point",
+      "periodic_bulk_velocity_m_s": 6.96880845758992,
+      "reference_bulk_relative_mismatch": 1.0031065755811142e-08,
+      "reference_bulk_mismatch_limit": 1e-06,
+      "reference_profile_scaled": false,
+      "periodic_stationary_balance": {
+        "scaled_equation_residuals": {
+          "momentum": 1.439571117611965e-11,
+          "k": 3.7681217248747354e-11,
+          "omega": 2.9162236440278084e-11
+        },
+        "wall_shear_relative_errors": [
+          2.402355155917135e-07,
+          2.402355060437955e-07
+        ],
+        "total_shear_profile_relative_error": 2.4022914687598914e-07,
+        "homogeneity_relative_defect": 7.161129002565506e-14,
+        "transverse_velocity_over_friction_velocity": 2.3730193678309736e-14,
+        "normalization": "max cell |A f-b|/(|diag(A)f|+|offdiag(A)f|+|b|), final stationary spatial equations",
+        "passed": true
+      },
+      "periodic_evidence_sha256": {
+        "case.json": "f545c98990f2dc0d50d99cb6b7213f375eed2bf17a7a462d175cfa48e91c940c",
+        "result.json": "971bc53bc9a9cacb4938c025c538c35f6e649ec771db9295e71766994d6b34d6",
+        "grid.dat": "41d50344a24817fea941b5f8cb6794c0cb16af4fbe79ba3aabf2d2a11920fb07",
+        "rans_profile.csv": "3a2079e101717ec22053c6b5394fda6d528a9add84f3a8d921b4975d62d5c13b",
+        "rans_closure.csv": "134e1bb4446512702037b46fa770247ca6aff3f4defa14a6895bd67049a91efc",
+        "profile_symmetry.dat": "a9be4c60142aae0bd020ad64d18ff2d30ae7b7a6460d67d58ff5dc3027748c14"
+      }
+    }
+  ],
+  "contract": {
+    "original_case_limits_unchanged": true,
+    "maximum_first_cell_yplus": 1.0,
+    "comparison_window_x_over_H": [
+      0.0,
+      72.0
+    ],
+    "cross_mesh_mapping": "Conservative fine-to-coarse wall-normal cell-volume restriction; meshes must be nested.",
+    "U_RMS_over_bulk_limit": 0.01,
+    "k_relative_RMS_limit": 0.05,
+    "eddy_viscosity_relative_RMS_limit": 0.05,
+    "central_band_omega_relative_RMS_limit": 0.05,
+    "pressure_gradient_window_x_over_H": [
+      48.0,
+      72.0
+    ],
+    "pressure_gradient_relative_change_limit": 0.02,
+    "farfield_wall_Cf_relative_change_limit": 0.02,
+    "require_all_case_integrity": true,
+    "require_steady_convergence": true
+  },
+  "plan_sha256": "ebaed94b3f35cc55686a09988e4489a6f86d5b3b660566859345f34e903ff2ff",
+  "tool_sha256": "8d242a2c1e6f62cb2f592fce65d99a8210d91064ac3e4e740d7482992b24f1be",
+  "complete_entrance_gate": false,
+  "evidence_sha256": {
+    "C:\\Users\\MFL\\Documents\\Codex\\2026-11-30\\ekfm\\outputs\\lica_thermal\\runs\\native_sst_entrance_domain_002\\nx64_halfny64": {
+      "case.json": "6e442850f7daf72965198f48b075d74f28fa511e9a7407fe9ba49dc16e9ade38",
+      "result.json": "4114c5dfc99218f07a717c5b56382f8b47133c767ababbf8f4fa3e0ed382e1b7",
+      "open_sst_fields.csv": "02ba2fe33f0934e0876248ad2c2b6d72d5f9954b7f7c76e205911d83136c76a0",
+      "grid.dat": "5e11ef9a71065ac8c28cf67318768673dd90c0e7a12a8718e5ce6540a5e21ade",
+      "completion.dat": "064312e87bea7c49c4ba3dac5f923d42e349cf52accb2f688051c34465e22d1a"
+    },
+    "C:\\Users\\MFL\\Documents\\Codex\\2026-11-30\\ekfm\\outputs\\lica_thermal\\runs\\native_sst_entrance_y128_001\\nx64_halfny128": {
+      "case.json": "7b2745ed0bd079c5f50c2be5bad047289d15316a893bc71b8b171c03bda6e252",
+      "result.json": "ed975927ce1650b7296968d59b889f80abcb7623a1a41b5eb6774691bc8395ef",
+      "open_sst_fields.csv": "7a7d42e5a3d0988d295c6ea20504dbc60ee8c7c25b303265aa2326c8caf33caa",
+      "grid.dat": "e9550bce7fb1c55df0a2487b40d2611d4eac744af28f1a7c23bdf1c41f6c29bb",
+      "completion.dat": "3f150b568b58269903d6e04e375897e99ce532ad58c5d2abdc57fecab6fa0acc"
+    }
+  },
+  "scope": "Fixed-Re wall-normal pair with conservative restriction; case failures remain. No observed asymptotic order, x/time or full entrance gate is inferred."
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "test": "isolated_roundoff_fragment",
+    "passed": true
+  },
+  {
+    "test": "nonzero_source",
+    "passed": true
+  },
+  {
+    "test": "significant_volume",
+    "passed": true
+  },
+  {
+    "test": "nonzero_column",
+    "passed": true
+  },
+  {
+    "test": "negative_diagonal",
+    "passed": true
+  }
+]

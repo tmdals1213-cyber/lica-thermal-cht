@@ -1,0 +1,14 @@
+{
+  "updated_KST": "2026-12-14T12:32:59.076225+09:00",
+  "passed": true,
+  "run": "runs/cht_sst_channel_002",
+  "result": "runs/cht_sst_channel_002/result.json",
+  "runtime_checks": "verification/cht_runtime.json",
+  "scope": "Illustrative constant-property forced-flow CHT. Native solved SST flow is frozen; fluid-solid temperatures exchange heat bidirectionally. No density, buoyancy or thermal feedback to momentum. 3D operators with spanwise-uniform planar setup; no arbitrary IBM claim.",
+  "heat_into_solid_W": 4.120445170278268,
+  "steady_energy_balance_relative": 9.99736313362821e-05,
+  "same_discretization_temperature_difference_max_K": 2.5914651700986724e-05,
+  "physical_accuracy_validated": false,
+  "figure": "runs/cht_sst_channel_002/cht_overview.png",
+  "reproduction": "REPRODUCE_CHT.md"
+}

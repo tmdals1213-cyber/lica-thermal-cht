@@ -1,0 +1,16 @@
+{
+  "updated_KST": "2026-12-14T12:47:26.318275+09:00",
+  "passed": true,
+  "run": "runs/longitudinal_fin_001",
+  "result": "runs/longitudinal_fin_001/result.json",
+  "operational_checks": "verification/fin_operational.json",
+  "scope": "Illustrative long-fin CHT. Fully developed U(y,z), k and omega are calculated by FV cross-section transport with the native SST closure; temperatures vary in x/y/z. Constant properties, frozen solved flow, aligned solid cells, explicit base-fin contact. Not original LICA 3D momentum/IBM, not finite-fin entrance/separation or validated device performance.",
+  "original_lica_3d_momentum_driver_used": false,
+  "heat_transfer_fin_W": 6.081743149428407,
+  "heat_transfer_no_fin_W": 3.9096364193956132,
+  "volume_flow_ratio": 0.7614456160824131,
+  "comparison_condition": "Same pressure gradient, length, inlet temperature and base temperature",
+  "physical_accuracy_validated": false,
+  "figure": "runs/longitudinal_fin_001/fin_cht_overview.png",
+  "reproduction": "REPRODUCE_FIN_CHT.md"
+}

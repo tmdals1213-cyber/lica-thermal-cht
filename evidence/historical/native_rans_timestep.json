@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "dt_s": 0.0005,
+      "steps": 200,
+      "physical_time_s": 0.1000000000000001,
+      "still_transient": true,
+      "max_divergence_1_s": 9.128000249158748e-12
+    },
+    {
+      "dt_s": 0.00025,
+      "steps": 400,
+      "physical_time_s": 0.09999999999999898,
+      "still_transient": true,
+      "max_divergence_1_s": 6.43837471625223e-13
+    },
+    {
+      "dt_s": 0.000125,
+      "steps": 800,
+      "physical_time_s": 0.09999999999999842,
+      "still_transient": true,
+      "max_divergence_1_s": 6.267663173595333e-13
+    }
+  ],
+  "metrics": {
+    "velocity": {
+      "coarse_pair_relative_L2": 0.0004245369520886693,
+      "fine_pair_relative_L2": 0.00012116012416876645,
+      "observed_order": 1.8089751709867,
+      "below_roundoff_comparison_floor": false,
+      "passed": true
+    },
+    "k": {
+      "coarse_pair_relative_L2": 0.0010248973392455796,
+      "fine_pair_relative_L2": 0.0003097793840275603,
+      "observed_order": 1.726166366366388,
+      "below_roundoff_comparison_floor": false,
+      "passed": true
+    },
+    "omega": {
+      "coarse_pair_relative_L2": 5.01129217977734e-06,
+      "fine_pair_relative_L2": 1.487031647449682e-06,
+      "observed_order": 1.7527473039319867,
+      "below_roundoff_comparison_floor": false,
+      "passed": true
+    },
+    "eddy_viscosity": {
+      "coarse_pair_relative_L2": 0.0006791824014911067,
+      "fine_pair_relative_L2": 0.00027166858798675567,
+      "observed_order": 1.3219513154282092,
+      "below_roundoff_comparison_floor": false,
+      "passed": true
+    }
+  },
+  "elapsed_s": 9.409155999999712,
+  "executable_sha256": "f5c5fb900d5383a855420ac96c86c0cb67c7fd89b6d88067f094023990405684",
+  "initial_field_sha256": "2ab0e8c2bdab24d70bb0a58828a3853dc2e6214e8e09b5ff3dc2e1011201e8e3",
+  "acceptance": {
+    "minimum_observed_order": 0.7,
+    "fine_pair_relative_L2_max": 0.005,
+    "same_physical_time_s": 0.1
+  },
+  "scope": "Transient native periodic-channel timestep self-convergence on one mesh; not an exact unsteady SST solution or general-flow validation."
+}

@@ -1,0 +1,10 @@
+{
+  "state": "failed",
+  "accepted": false,
+  "active_solvers": 0,
+  "elapsed_s": 803.0723187923431,
+  "completed_epoch": 1407261894.1357892,
+  "peak_rss_GiB": 2.3706817626953125,
+  "returncode": -15,
+  "checkpoint_available": false
+}

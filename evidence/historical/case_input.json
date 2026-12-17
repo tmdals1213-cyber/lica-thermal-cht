@@ -1,0 +1,103 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "cylindrical_geometry_and_EOS_compilation",
+      "passed": true
+    },
+    {
+      "name": "unknown_physics",
+      "passed": true,
+      "error": "physics: missing [], unsupported ['radiation']"
+    },
+    {
+      "name": "physical_transient",
+      "passed": true,
+      "error": "Supported physics: steady SST-2003m, ideal_gas_low_mach, stationary_whole_cell"
+    },
+    {
+      "name": "gravity",
+      "passed": true,
+      "error": "Gravity/buoyancy is not implemented"
+    },
+    {
+      "name": "unsupported_Prt",
+      "passed": true,
+      "error": "This low-Mach driver currently fixes Pr_t = 0.9"
+    },
+    {
+      "name": "odd_Ny",
+      "passed": true,
+      "error": "Native grid requires even Ny"
+    },
+    {
+      "name": "fractional_cells",
+      "passed": true,
+      "error": "mesh cells: invalid sign or integer value"
+    },
+    {
+      "name": "nonfinite_material",
+      "passed": true,
+      "error": "air.k_W_mK: finite numeric value required"
+    },
+    {
+      "name": "anisotropic_material",
+      "passed": true,
+      "error": "material pin: missing [], unsupported ['k_tensor']"
+    },
+    {
+      "name": "missing_contact",
+      "passed": true,
+      "error": "Explicit contact resistance required for base / pin (use 0 for perfect contact)"
+    },
+    {
+      "name": "unsupported_wall_flow",
+      "passed": true,
+      "error": "ymax flow requires no_slip"
+    },
+    {
+      "name": "periodic_heat_conflict",
+      "passed": true,
+      "error": "z thermal boundaries must be periodic"
+    },
+    {
+      "name": "inlet_temperature_sign",
+      "passed": true,
+      "error": "inlet temperature: invalid sign or integer value"
+    },
+    {
+      "name": "outlet_pressure_silently_ignored",
+      "passed": true,
+      "error": "xmax flow: missing [], unsupported ['pressure_Pa']"
+    },
+    {
+      "name": "stretched_grid",
+      "passed": true,
+      "error": "Uniform spacing within each axis required"
+    },
+    {
+      "name": "disconnected_throughflow",
+      "passed": true,
+      "error": "Every fluid component must connect to both inlet and outlet"
+    },
+    {
+      "name": "periodic_material_seam",
+      "passed": true,
+      "error": "Periodic z seam requires identical body IDs on both sides"
+    },
+    {
+      "name": "nonextruded_opening",
+      "passed": true,
+      "error": "Inlet/outlet fluid masks must be unchanged across two adjacent x planes"
+    },
+    {
+      "name": "existing_fin_operator_preserved_exactly",
+      "passed": true
+    },
+    {
+      "name": "STL_snapshot_and_tamper_rejection",
+      "passed": true
+    }
+  ],
+  "scope": "Input translation, topology/material/boundary rejection and immutable package checks; no physics accuracy claim"
+}

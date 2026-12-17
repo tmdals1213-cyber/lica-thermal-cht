@@ -1,0 +1,62 @@
+{
+  "checked_KST": "2026-12-14T07:43:07.798854+09:00",
+  "passed": true,
+  "scope": "Accepted Ny=1024 same-grid periodic seed at prior G; not yet matched to original inlet bulk, not entrance or general 3D RANS acceptance.",
+  "run": "runs\\native_sst_y512_periodic_seed_001",
+  "steps": 5863,
+  "acceleration_m_s2": 15.968137111163607,
+  "bulk_velocity_m_s": 6.939923223205371,
+  "target_bulk_m_s": 6.968808527494496,
+  "relative_original_bulk_mismatch": 0.004144941588675066,
+  "unmatched_target_rejected": true,
+  "stationary_balance": {
+    "scaled_equation_residuals": {
+      "momentum": 8.819540042211525e-13,
+      "k": 2.3378177451975127e-12,
+      "omega": 1.8110891621669043e-12
+    },
+    "wall_shear_relative_errors": [
+      2.281854262209393e-07,
+      2.2818515343914214e-07
+    ],
+    "total_shear_profile_relative_error": 2.2818618006526415e-07,
+    "homogeneity_relative_defect": 3.0029681780101525e-13,
+    "transverse_velocity_over_friction_velocity": 8.14042962114532e-16,
+    "normalization": "max cell |A f-b|/(|diag(A)f|+|offdiag(A)f|+|b|), final stationary spatial equations",
+    "passed": true
+  },
+  "relative_profile_L2_vs_independent_FV": {
+    "u_m_s": 8.257152985975526e-06,
+    "k_m2_s2": 1.0396426150829736e-05,
+    "omega_1_s": 1.672305660856474e-08,
+    "nu_t_m2_s": 4.571658140773209e-06
+  },
+  "checkpoint": {
+    "step": 5863,
+    "time_s": 2.9314999999998452,
+    "bytes": 1148720,
+    "sha256": "eb10c8f86584c35c2e1f6781fda0e7af4ee35b581ccd3a07ca3d8614431b8cf4",
+    "archive_identical": true,
+    "scope": "Validated saved generation; restoration not exercised"
+  },
+  "evidence_sha256": {
+    "case.json": "9c14f8c553e6d3ade79d9e31a02ede82ecdba76c65716f4e0e8739fdea45a61a",
+    "result.json": "8ce7bea5fe0589a0e0760806c42ee7ce1bdc767e000d4594492d5be6f641b4d0",
+    "grid.dat": "2b9be0f2c8d435fd75da080fe242185f28a82d9c5efdfb403002ed6f98358479",
+    "rans_profile.csv": "e6dd273e29c25340c3156cc00ecf3688d9967dc198cce7341a66e09cb018d5ea",
+    "rans_closure.csv": "b847f09c969df63631d831992b1ebc28bb37d6e3c174d34ef7be26692249b44b",
+    "profile_symmetry.dat": "04336603d68f7a9f3147cfcc7d03ccdd15a5f2ba40e80e297ba259321651a06a",
+    "reference_fields.npz": "cb5f016b9d3239f2cb7bdbb5ee9f15030e6196748f4a2ddf497f38c069253389",
+    "reference_result.json": "5ea7d79317badb94e6fd0c18378f19ff3916db4cbe252a9203a76d033ded68d8",
+    "completion.dat": "6513328083ab243b2906e834b3dbe305b8faf36a405a8cf9715b7651e01118ef"
+  },
+  "frozen_sources_verified": true,
+  "resource_check": {
+    "cpu_percent": 15.7,
+    "available_memory_GiB": 108.2724723815918,
+    "other_solver_pid": 31960,
+    "other_solver_create_time": 1796982321.3584056,
+    "other_solver_unchanged": true
+  },
+  "complete_entrance_gate": false
+}

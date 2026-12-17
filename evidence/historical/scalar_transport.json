@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "tests": [
+    {
+      "test": "nonuniform_variable_diffusion_reaction_independent_matrix",
+      "passed": true,
+      "max_error": 1.2814194150223557e-12
+    },
+    {
+      "test": "large_nearly_balanced_field_true_residual",
+      "passed": true,
+      "max_error": 6.984919309616089e-10,
+      "true_relative_linear_residual": 8.818296723031358e-12
+    },
+    {
+      "test": "periodic_3d_advection_diffusion_refinement",
+      "passed": true,
+      "grids": [
+        8,
+        16,
+        32
+      ],
+      "rms_errors": [
+        0.0065860901252407945,
+        0.003619965336829395,
+        0.0018903071343769143
+      ],
+      "observed_order": 0.8634463713950008,
+      "mean_defects": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "test": "uniform_throughflow",
+      "passed": true,
+      "max_change": 0.0
+    },
+    {
+      "test": "implicit_destruction_analytic_refinement",
+      "passed": true,
+      "errors": [
+        0.03532769652359791,
+        0.01802008342845962,
+        0.009102365057802597
+      ]
+    },
+    {
+      "test": "cfl_violation_rejected",
+      "passed": true
+    },
+    {
+      "test": "inconsistent_mass_flux_rejected",
+      "passed": true
+    },
+    {
+      "test": "missing_inlet_value_rejected",
+      "passed": true
+    },
+    {
+      "test": "inconsistent_periodic_seam_rejected",
+      "passed": true
+    },
+    {
+      "test": "negative_destruction_rejected",
+      "passed": true
+    }
+  ],
+  "elapsed_s": 0.11722700000973418,
+  "scope": "Native 3D conservative scalar transport on fluid-only rectilinear cells. RANS coupling, pressure projection and immersed-wall transport remain separate gates."
+}

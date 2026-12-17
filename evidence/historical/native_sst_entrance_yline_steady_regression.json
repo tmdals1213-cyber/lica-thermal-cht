@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "baseline": "[local/server path omitted]",
+  "candidate": "[local/server path omitted]",
+  "steps": 7409,
+  "time_s": 0.37045000000004047,
+  "changed_compiled_sources": [
+    "pressure_projection",
+    "lica_open_channel"
+  ],
+  "metrics": {
+    "U": {
+      "scaled_weighted_RMS": 7.01503318710089e-16,
+      "absolute_max": 2.398081733190338e-14,
+      "limit": 1e-07,
+      "passed": true
+    },
+    "V": {
+      "scaled_weighted_RMS": 1.1796839973350466e-16,
+      "absolute_max": 4.440892098500626e-15,
+      "limit": 1e-07,
+      "passed": true
+    },
+    "W": {
+      "scaled_weighted_RMS": 3.789272437455953e-17,
+      "absolute_max": 1.0022589369982263e-15,
+      "limit": 1e-07,
+      "passed": true
+    },
+    "modified_pressure": {
+      "scaled_weighted_RMS": 6.413582666455609e-14,
+      "absolute_max": 1.5401013797600172e-12,
+      "limit": 1e-07,
+      "passed": true
+    },
+    "static_pressure": {
+      "scaled_weighted_RMS": 6.500066827524997e-14,
+      "absolute_max": 1.5401013797600172e-12,
+      "limit": 1e-07,
+      "passed": true
+    },
+    "k": {
+      "scaled_weighted_RMS": 2.523142118198142e-15,
+      "absolute_max": 2.55351295663786e-15,
+      "limit": 1e-07,
+      "passed": true
+    },
+    "omega": {
+      "scaled_weighted_RMS": 4.4053177449713954e-17,
+      "absolute_max": 1.862645149230957e-09,
+      "limit": 1e-07,
+      "passed": true
+    },
+    "nu_t": {
+      "scaled_weighted_RMS": 1.2062088093586601e-14,
+      "absolute_max": 3.881443777498106e-17,
+      "limit": 1e-07,
+      "passed": true
+    }
+  },
+  "baseline_physical_acceptance": false,
+  "candidate_physical_acceptance": false,
+  "complete_entrance_gate": false,
+  "evidence_sha256": {
+    "C:\\Users\\MFL\\Documents\\Codex\\2026-11-30\\ekfm\\outputs\\lica_thermal\\runs\\native_sst_entrance_001\\nx32_halfny64": {
+      "case.json": "794a29378ac766c614b8bb51652b73db78b87e09a67d732892f39d93bb5ff526",
+      "result.json": "47c7767f79ba6112b1757a3abc67822985b14d5b922d4a9391a69cd553655fba",
+      "open_sst_fields.csv": "e102c5564985b4f40736b8c0f60d6a92ab5d7e675d4d2f7c3dc5d5029e6511c1",
+      "grid.dat": "92f84765b5c3bbdc6e65c2e97bb871893769dcea06214af9356bfcf80727cf08",
+      "completion.dat": "8f0afe8fd0b6213254a49d2f34e7cdc235ce0bea6f958b149950ae4357e4858c"
+    },
+    "C:\\Users\\MFL\\Documents\\Codex\\2026-11-30\\ekfm\\outputs\\lica_thermal\\runs\\native_sst_entrance_yline_001\\nx32_halfny64": {
+      "case.json": "e5c073f5d8026f5502a7c7697562f2a9f9e282ab35cbfb5ae4a0a957d6f83350",
+      "result.json": "c063ca249b76e58d71d7395e7cd54c9a4c6d883320cc2a577071a268e53600dc",
+      "open_sst_fields.csv": "cfd040c8186a51f886ef0d56a5b8256a456e9ed7fe934a38697f1f8ef10b0618",
+      "grid.dat": "92f84765b5c3bbdc6e65c2e97bb871893769dcea06214af9356bfcf80727cf08",
+      "completion.dat": "2086fc023d841e9af8f045fe1a3a64a1e031947a2b2815a884ceb5e48ef2c96d"
+    }
+  },
+  "scope": "Matched input/time field agreement after declared implementation changes; no physical acceptance, grid convergence or full entrance validation is inferred."
+}

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "flow_run": "runs\\native_finite_fin_low_re_001",
+  "thermal_run": "runs/native_finite_fin_cht_001",
+  "steady_steps": 892,
+  "flow_time_s": 2.2299999999999804,
+  "blocked_normal_velocity_max_m_s": 0.0,
+  "temperature_range_K": [
+    300.00095657412083,
+    329.9997639231294
+  ],
+  "same_body_map": true,
+  "original_lica_sources_unchanged": true,
+  "heat_solid_to_fluid_W": 0.3211611731523496,
+  "relative_energy_imbalance": 7.911364510619412e-11,
+  "outlet_bulk_temperature_K": 313.86993734246937,
+  "max_transverse_velocity_m_s": 0.06464894109433722,
+  "scalar_abi_regression": "runs/masked_native_abi_003",
+  "restart_receipt": "verification/native_solid_runtime.json",
+  "scope": "Operational native whole-cell finite-fin CHT implementation; low-Re assumed inputs, no mesh/model accuracy or variable-density coupling claim"
+}

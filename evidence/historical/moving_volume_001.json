@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "checks": {
+    "volume_preserved": true,
+    "bounded_fractions": true,
+    "instantaneous_GCL": true
+  },
+  "relative_volume_errors": [
+    1.378634354255046e-16,
+    2.757268708510092e-16,
+    1.378634354255046e-16
+  ],
+  "local_instantaneous_GCL_relative_error": 4.642421705180537e-09,
+  "elapsed_s": 0.11310780001804233,
+  "scope": "Exact convex-box intersections and integrated linear rigid velocity on faces. Central derivative check away from topology changes. Not a time-integrated swept-volume/GCL implementation, not thermal or momentum coupling."
+}

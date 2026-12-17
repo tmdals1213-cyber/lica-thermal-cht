@@ -1,0 +1,14 @@
+{
+  "status": "compared",
+  "reference_Re_tau": 392.24,
+  "native_LICA_RANS_validation": false,
+  "weighted_velocity_relative_L2": 0.020195531906138063,
+  "maximum_absolute_u_plus_difference": 0.7390280120394781,
+  "dns_bulk_u_plus": 17.54475114359453,
+  "rans_bulk_u_plus": 17.318448054750956,
+  "bulk_velocity_relative_difference": -0.012898620618292278,
+  "interpretation": "RANS model discrepancy plus discretization error. DNS is not an exact SST solution; no universal model accuracy claim.",
+  "reference_source": "[local/server path omitted]",
+  "reference_sha256": "ec9ef3d7ea3277ddc72d0533fdacb8a1575321ec9d28f8bee4de15d1608a0415",
+  "rans_profile_sha256": "349d54e59905b5cb793773234bcee67f3065363ef86d55d6018bc0d85a0c71bb"
+}

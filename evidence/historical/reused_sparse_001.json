@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "max_solution_difference": 1.1157741397482823e-14,
+  "statistics": {
+    "calls": 4,
+    "factorizations": 1,
+    "krylov_iterations": 28
+  },
+  "scope": "Checked factor reuse for changed sparse matrices; actual current matrix is still solved"
+}

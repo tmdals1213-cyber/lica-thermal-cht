@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/tmdals1213-cyber/hairdryer-ibm-cfd",
+  "commit": "ef1749a5c3f98bff7456885677b95a90f5b8ab7d",
+  "package": "IBM_CFD-incomp_CPU-OpenMP_Fortran_Hairdryer-500rpm",
+  "source_sha256": {
+    "lica.f90": "76dbb83b26fa0ad34e417422655c657c7c589d1cb74f1fd7a1a1f02e1e72ee18",
+    "mod_common.f90": "dbf009afe59879d7cd6cdf6c213e176470d92f6927cdac985fef55df514fbdea",
+    "mod_flowarray.f90": "774367fd70ee9aaf8319fa5c9f0e10269b188ba41bcddc48e355ceb56583a5e2"
+  }
+}

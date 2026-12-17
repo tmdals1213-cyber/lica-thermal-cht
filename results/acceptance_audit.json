@@ -1,0 +1,188 @@
+{
+  "rows": [
+    {
+      "id": "base24",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "base36",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "A1",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "A2",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "A3",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "A4",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "B1",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "R_A1",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "R_B2",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "R_B3",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "R_B4",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "D1",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "D2",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "D3",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "D4",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "V36",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "V48",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "M1L",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "M1H",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "M2L",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "M2H",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "M3L",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "M3H",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "TR_M2H",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "R_MS72",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    },
+    {
+      "id": "R_MB72",
+      "passed": true,
+      "analysis_result_hash_matches": true,
+      "hot_converged": true,
+      "cold_converged": true
+    }
+  ],
+  "accepted_result_count": 26,
+  "all_result_hashes_match": true
+}

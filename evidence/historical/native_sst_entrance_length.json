@@ -1,0 +1,142 @@
+{
+  "passed": true,
+  "short": "[local/server path omitted]",
+  "long": "[local/server path omitted]",
+  "contract": {
+    "declared_KST": "2026-12-13T10:29:37.743142+09:00",
+    "scope": "Predeclared diagnostic sensitivity budget, not complete physical acceptance.",
+    "overlap_window_x_over_H": [
+      0.0,
+      36.0
+    ],
+    "pressure_datum": "Subtract the volume-weighted mean of each pressure field over the shared comparison window.",
+    "field_RMS_limits": {
+      "velocity_scaled_by_inlet_bulk": 0.01,
+      "k_relative": 0.01,
+      "omega_relative": 0.01,
+      "eddy_viscosity_relative": 0.01
+    },
+    "pressure_gradient_window_x_over_H": [
+      24.0,
+      36.0
+    ],
+    "pressure_gradient_relative_change_limit": 0.01,
+    "report_central_band_omega_separately": true,
+    "central_band_y_over_H": [
+      0.1,
+      0.9
+    ],
+    "extended_farfield": "Retain original per-case x/L=0.8..0.9 profile and 0.6..0.9 pressure-gradient windows and all original pilot limits.",
+    "wall_resolution": "Keep maximum y+ < 1 as an independent requirement; domain sensitivity success does not override it."
+  },
+  "matched_physics_and_upstream_cells": true,
+  "overlap_stations": 29,
+  "fields": {
+    "U": {
+      "weighted_RMS_difference": 8.171118396346831e-06,
+      "limit": 0.01,
+      "passed": true,
+      "scale": "inlet bulk speed"
+    },
+    "V": {
+      "weighted_RMS_difference": 2.5856556616563206e-05,
+      "limit": 0.01,
+      "passed": true,
+      "scale": "inlet bulk speed"
+    },
+    "W": {
+      "weighted_RMS_difference": 3.85836287443103e-17,
+      "limit": 0.01,
+      "passed": true,
+      "scale": "inlet bulk speed"
+    },
+    "k": {
+      "weighted_RMS_difference": 7.388571112864898e-05,
+      "limit": 0.01,
+      "passed": true,
+      "scale": "long-case weighted RMS"
+    },
+    "omega": {
+      "weighted_RMS_difference": 5.28281750923447e-07,
+      "limit": 0.01,
+      "passed": true,
+      "scale": "long-case weighted RMS"
+    },
+    "nu_t": {
+      "weighted_RMS_difference": 3.1001917821652715e-05,
+      "limit": 0.01,
+      "passed": true,
+      "scale": "long-case weighted RMS"
+    }
+  },
+  "pressure": {
+    "modified": {
+      "short_datum_Pa": 7.920588452332581,
+      "long_datum_Pa": 22.58032240013416,
+      "aligned_RMS_difference_Pa": 0.0001514105938376275,
+      "aligned_max_difference_Pa": 0.0005531026081699864
+    },
+    "static": {
+      "short_datum_Pa": 7.769162649931775,
+      "long_datum_Pa": 22.428894955230234,
+      "aligned_RMS_difference_Pa": 0.0001543099307960213,
+      "aligned_max_difference_Pa": 0.0005514486352167225
+    }
+  },
+  "central_band_omega_relative_RMS": 0.0001123458144281624,
+  "pressure_gradient": {
+    "short_Pa_m": 17.424273938845744,
+    "long_Pa_m": 17.424942824326433,
+    "relative_change": 3.83866671720412e-05,
+    "limit": 0.01,
+    "passed": true
+  },
+  "farfield": {
+    "short": {
+      "farfield_profile_relative_L2": {
+        "velocity": 0.012012687383356955,
+        "k": 0.05464949287055633,
+        "omega": 0.00036204268564896287,
+        "eddy_viscosity": 0.2079093156405098
+      },
+      "farfield_pressure_gradient_relative_error": 0.05622236007526682,
+      "maximum_first_cell_yplus": 2.13300979393194,
+      "converged": true,
+      "integrity_passed": true,
+      "passed": false
+    },
+    "long": {
+      "farfield_profile_relative_L2": {
+        "velocity": 0.0001394372087722855,
+        "k": 0.002949211829190254,
+        "omega": 1.1487305717148681e-05,
+        "eddy_viscosity": 0.0037853094161539396
+      },
+      "farfield_pressure_gradient_relative_error": 0.0023017027682693536,
+      "maximum_first_cell_yplus": 2.1330094319080257,
+      "converged": true,
+      "integrity_passed": true,
+      "passed": false
+    }
+  },
+  "complete_entrance_gate": false,
+  "evidence_sha256": {
+    "C:\\Users\\MFL\\Documents\\Codex\\2026-11-30\\ekfm\\outputs\\lica_thermal\\runs\\native_sst_entrance_yline_001\\nx32_halfny64": {
+      "case.json": "e5c073f5d8026f5502a7c7697562f2a9f9e282ab35cbfb5ae4a0a957d6f83350",
+      "result.json": "c063ca249b76e58d71d7395e7cd54c9a4c6d883320cc2a577071a268e53600dc",
+      "open_sst_fields.csv": "cfd040c8186a51f886ef0d56a5b8256a456e9ed7fe934a38697f1f8ef10b0618",
+      "grid.dat": "92f84765b5c3bbdc6e65c2e97bb871893769dcea06214af9356bfcf80727cf08",
+      "completion.dat": "2086fc023d841e9af8f045fe1a3a64a1e031947a2b2815a884ceb5e48ef2c96d"
+    },
+    "C:\\Users\\MFL\\Documents\\Codex\\2026-11-30\\ekfm\\outputs\\lica_thermal\\runs\\native_sst_entrance_domain_002\\nx64_halfny64": {
+      "case.json": "6e442850f7daf72965198f48b075d74f28fa511e9a7407fe9ba49dc16e9ade38",
+      "result.json": "4114c5dfc99218f07a717c5b56382f8b47133c767ababbf8f4fa3e0ed382e1b7",
+      "open_sst_fields.csv": "02ba2fe33f0934e0876248ad2c2b6d72d5f9954b7f7c76e205911d83136c76a0",
+      "grid.dat": "5e11ef9a71065ac8c28cf67318768673dd90c0e7a12a8718e5ce6540a5e21ade",
+      "completion.dat": "064312e87bea7c49c4ba3dac5f923d42e349cf52accb2f688051c34465e22d1a"
+    }
+  },
+  "plan_sha256": "c1ad2e75ad651948bcc51db496b54de7504abde89fc84d93d4c6236e6390217b",
+  "tool_sha256": "f44cae8a020cd711e49f6da02463f07b1ce2246ebb1d983cc5fc45d54e45462d",
+  "scope": "Controlled length sensitivity only. Original per-case acceptance is unchanged; small time updates are not independent stationary-equation balance or grid convergence."
+}

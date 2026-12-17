@@ -1,0 +1,263 @@
+{
+  "streams": {
+    "hot": {
+      "inlet_kg_s": 2.5002788884382077e-05,
+      "outlet_kg_s": 2.5002788884382067e-05,
+      "inlet_K": 322.65,
+      "outlet_K": 300.5705757669367,
+      "heat_gained_W": -2.3075572240537987,
+      "prescribed_port_net_kg_s": 2.499999999999996e-05,
+      "total_boundary_reverse_inflow_kg_s": 2.7888843821161655e-09,
+      "bulk_scope": "All outgoing mass weighted; any local boundary backflow is supplied at the stream inlet temperature and reported explicitly"
+    },
+    "cold": {
+      "inlet_kg_s": 2.500146648265118e-05,
+      "outlet_kg_s": 2.5001466482651108e-05,
+      "inlet_K": 281.95,
+      "outlet_K": 304.0305920792371,
+      "heat_gained_W": 2.307557224046064,
+      "prescribed_port_net_kg_s": 2.49999999999999e-05,
+      "total_boundary_reverse_inflow_kg_s": 1.4664826512794736e-09,
+      "bulk_scope": "All outgoing mass weighted; any local boundary backflow is supplied at the stream inlet temperature and reported explicitly"
+    }
+  },
+  "heat_transfer_W": 2.3075572240499316,
+  "relative_heat_balance": 3.3519003071007753e-12,
+  "relative_interface_balance": 2.330568566285261e-13,
+  "linear_solver": "Jacobi-scaled LGMRES + bounded-fill ILU",
+  "ilu_fill_factor": 8.0,
+  "ilu_drop_tol": 0.0001,
+  "ilu_factor_nnz": 11434116,
+  "ilu_setup_seconds": 19.83728987071663,
+  "thermal_matrix_storage_bytes": 19584676,
+  "linear_iterations": 21,
+  "linear_true_residual": 1.9023031425025035e-12,
+  "linear_history": [
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 0,
+      "thermal_residual": 1.0,
+      "linear_elapsed_s": 19.90219760686159
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 1,
+      "thermal_residual": 0.08161601057742876,
+      "linear_elapsed_s": 22.302165654487908
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 2,
+      "thermal_residual": 0.008351417397422956,
+      "linear_elapsed_s": 24.708053627051413
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 3,
+      "thermal_residual": 0.003229153852175299,
+      "linear_elapsed_s": 27.157239369116724
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 4,
+      "thermal_residual": 0.0008063852343546277,
+      "linear_elapsed_s": 29.640663084574044
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 5,
+      "thermal_residual": 0.0006313389661376126,
+      "linear_elapsed_s": 32.09485849644989
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 6,
+      "thermal_residual": 0.00040559584187569114,
+      "linear_elapsed_s": 34.55467162653804
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 7,
+      "thermal_residual": 2.0730146622561595e-05,
+      "linear_elapsed_s": 37.027026638388634
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 8,
+      "thermal_residual": 7.766193659836727e-06,
+      "linear_elapsed_s": 39.5015590172261
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 9,
+      "thermal_residual": 1.7310008161198865e-06,
+      "linear_elapsed_s": 41.95649592205882
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 10,
+      "thermal_residual": 3.2761145699620137e-07,
+      "linear_elapsed_s": 44.415719729848206
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 11,
+      "thermal_residual": 2.63544234413814e-07,
+      "linear_elapsed_s": 46.875189245678484
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 12,
+      "thermal_residual": 1.6804491728854898e-07,
+      "linear_elapsed_s": 49.34208690840751
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 13,
+      "thermal_residual": 3.077054842626986e-08,
+      "linear_elapsed_s": 51.810199218802154
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 14,
+      "thermal_residual": 7.797336182626831e-09,
+      "linear_elapsed_s": 54.26897617802024
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 15,
+      "thermal_residual": 1.6098969732233249e-09,
+      "linear_elapsed_s": 56.73130281083286
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 16,
+      "thermal_residual": 2.9079845618710195e-10,
+      "linear_elapsed_s": 59.1970520792529
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 17,
+      "thermal_residual": 2.1774719884220004e-10,
+      "linear_elapsed_s": 61.653192814439535
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 18,
+      "thermal_residual": 1.5237952137149927e-10,
+      "linear_elapsed_s": 64.1114201946184
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 19,
+      "thermal_residual": 5.31538297985396e-11,
+      "linear_elapsed_s": 66.5665462911129
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 20,
+      "thermal_residual": 8.26026126846597e-12,
+      "linear_elapsed_s": 69.0701697031036
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 21,
+      "thermal_residual": 1.9023031425025035e-12,
+      "linear_elapsed_s": 71.48449086770415
+    }
+  ],
+  "linear_ordering": "platform default",
+  "linear_solve_seconds": 71.50431940704584,
+  "thermal_unknowns": 225168,
+  "thermal_matrix_nnz": 1557000,
+  "scaled_thermal_residual": 1.9113200665400834e-12,
+  "interface_fluid_to_solid_W": {
+    "hot": 2.307557224053261,
+    "cold": -2.307557224045977
+  },
+  "temperature_min_K": 281.9513506822073,
+  "temperature_max_K": 322.64866898032545,
+  "effectiveness": 0.5425206899084551,
+  "thermal_geometry": "Separate temperature per occupied phase per Cartesian cell; actual cut areas and centroids; existing fan CHT phase-volume normal-distance closure at embedded patches",
+  "model": "Laminar constant-property water/water CHT; no prescribed convection coefficient",
+  "state": "complete",
+  "passed": true,
+  "flows": [
+    {
+      "name": "hot",
+      "steps": 14,
+      "steady_converged": true,
+      "iteration": 14,
+      "native_residual_evaluations": 1137,
+      "nonlinear_residual": 3.03007354762741e-08,
+      "max_free_velocity_m_s": 0.010686937143658167,
+      "flow_fraction": 1.0,
+      "relative_local_mass_defect": 7.135477660624265e-15,
+      "relative_prescribed_flow_defect": 1.4907779871675688e-15,
+      "max_wall_interpolation_residual_m_s": 0.0,
+      "inlet_constraint_pressure_Pa": 0.8647325977681259,
+      "outlet_reference_pressure_Pa": 0.0,
+      "constraint_pressure_work_W": 2.1711675147336694e-08,
+      "pressure_scope": "Projection multiplier in Pa with zero exterior outlet reference; requires adapter-specific pressure/energy verification",
+      "method": "Newton-Krylov on actual native surface-projected fixed point",
+      "time_scope": "Steady solve; dt is the native residual-map increment, not elapsed physical time"
+    },
+    {
+      "name": "cold",
+      "steps": 14,
+      "steady_converged": true,
+      "iteration": 14,
+      "native_residual_evaluations": 1137,
+      "nonlinear_residual": 2.576698232559238e-08,
+      "max_free_velocity_m_s": 0.010787523019028068,
+      "flow_fraction": 1.0,
+      "relative_local_mass_defect": 7.066265175232526e-15,
+      "relative_prescribed_flow_defect": 3.9302328752599536e-15,
+      "max_wall_interpolation_residual_m_s": 0.0,
+      "inlet_constraint_pressure_Pa": 0.8645376280208192,
+      "outlet_reference_pressure_Pa": 0.0,
+      "constraint_pressure_work_W": 2.1706779853892213e-08,
+      "pressure_scope": "Projection multiplier in Pa with zero exterior outlet reference; requires adapter-specific pressure/energy verification",
+      "method": "Newton-Krylov on actual native surface-projected fixed point",
+      "time_scope": "Steady solve; dt is the native residual-map increment, not elapsed physical time"
+    }
+  ],
+  "geometry": {
+    "cells": 190512,
+    "shape": [
+      108,
+      42,
+      42
+    ],
+    "spacing_m": 0.00022222222222222223,
+    "cut_cells": 34656,
+    "core_periods": 2,
+    "core_length_m": 0.016,
+    "domain_length_m": 0.024,
+    "design": {
+      "harmonic": 0.0,
+      "width_mod": -0.009862010785750823,
+      "axial_ratio": 1.5
+    },
+    "separator_distance_lower_bound_m": 0.0007630477732054298,
+    "separator_lower_bound_cells": 3.4337149794244337,
+    "phase_volume_m3": [
+      1.1763405536914246e-06,
+      4.5716305648762053e-07,
+      4.5716305648762053e-07
+    ],
+    "partition_error_m3": 8.885729236409477e-26,
+    "negative_roundoff_removed_m3": 8.748194303701197e-22,
+    "interface_area_m2": [
+      0.0008117458818319584,
+      0.0008117458818319584
+    ],
+    "exact_pure_face_repairs": 0,
+    "exact_pure_volume_repairs": 0,
+    "scope": "Conforming piecewise-linear tetrahedral level-set cuts; exact measures of represented polyhedra, no centre-mask substitution"
+  },
+  "elapsed_s": 801.7949403654784,
+  "active_solvers": 0,
+  "turbulence": "Laminar first actual-surface commissioning; SST/EARSM remain available only in the older branches",
+  "limitations": "First-order ghost interpolation/face-centroid quadrature and phase-volume thermal layer closure; no mesh-independent accuracy claim"
+}

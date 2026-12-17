@@ -1,0 +1,2 @@
+# Experimental backend only; production pressure remains direct LU.
+pyamg>=5.0

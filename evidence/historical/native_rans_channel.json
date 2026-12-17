@@ -1,0 +1,118 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "half_channel_cells": 64,
+      "converged": true,
+      "steps": 1197,
+      "max_step_change": 9.262047306836978e-10,
+      "max_divergence_1_s": 9.999123345761359e-12,
+      "bulk_velocity_m_s": 6.968808527494496,
+      "relative_bulk_difference": 0.0005185201809831952,
+      "wall_shear_relative_error": 2.561171354997782e-07,
+      "relative_profile_L2_vs_reference": {
+        "u_m_s": 0.0005182814424000606,
+        "k_m2_s2": 0.0006964752796439444,
+        "omega_1_s": 2.438286658998023e-05,
+        "nu_t_m2_s": 0.00035406179895156666
+      },
+      "stationary_balance_audit": {
+        "scaled_equation_residuals": {
+          "momentum": 5.908916300263739e-11,
+          "k": 1.5210658835234797e-10,
+          "omega": 1.1738900988794854e-10
+        },
+        "wall_shear_relative_errors": [
+          2.561171348336444e-07,
+          2.561171431603171e-07
+        ],
+        "total_shear_profile_relative_error": 2.5608706815349213e-07,
+        "homogeneity_relative_defect": 2.536099913481899e-14,
+        "transverse_velocity_over_friction_velocity": 9.781675961600932e-16,
+        "normalization": "max cell |A f-b|/(|diag(A)f|+|offdiag(A)f|+|b|), final stationary spatial equations",
+        "passed": true
+      },
+      "native_momentum_and_3d_scalar_transport_executed": true,
+      "projection_manufactured_velocity_error": 1.759154280578379e-11,
+      "projection_manufactured_pressure_error": 2.975286683692957e-12,
+      "discretization_note": "Original LICA arithmetic viscosity interpolation differs from harmonic FV reference; compare refinement, not bit equality.",
+      "passed": true
+    },
+    {
+      "half_channel_cells": 128,
+      "converged": true,
+      "steps": 1171,
+      "max_step_change": 9.25540646708097e-10,
+      "max_divergence_1_s": 9.996733122018345e-12,
+      "bulk_velocity_m_s": 6.874245504325728,
+      "relative_bulk_difference": 0.00012579085032826676,
+      "wall_shear_relative_error": 2.413474177176411e-07,
+      "relative_profile_L2_vs_reference": {
+        "u_m_s": 0.00012567945564350257,
+        "k_m2_s2": 0.00016915568924062046,
+        "omega_1_s": 2.055848198524897e-06,
+        "nu_t_m2_s": 8.07865579962395e-05
+      },
+      "stationary_balance_audit": {
+        "scaled_equation_residuals": {
+          "momentum": 1.4498911549789817e-11,
+          "k": 3.795137058229366e-11,
+          "omega": 2.934252791140605e-11
+        },
+        "wall_shear_relative_errors": [
+          2.413474176066188e-07,
+          2.4134740461700943e-07
+        ],
+        "total_shear_profile_relative_error": 2.41341073342174e-07,
+        "homogeneity_relative_defect": 2.536099913481899e-14,
+        "transverse_velocity_over_friction_velocity": 4.303136812116424e-15,
+        "normalization": "max cell |A f-b|/(|diag(A)f|+|offdiag(A)f|+|b|), final stationary spatial equations",
+        "passed": true
+      },
+      "native_momentum_and_3d_scalar_transport_executed": true,
+      "projection_manufactured_velocity_error": 1.601892229974311e-11,
+      "projection_manufactured_pressure_error": 1.0610512468645084e-11,
+      "discretization_note": "Original LICA arithmetic viscosity interpolation differs from harmonic FV reference; compare refinement, not bit equality.",
+      "passed": true
+    },
+    {
+      "half_channel_cells": 256,
+      "converged": true,
+      "steps": 1156,
+      "max_step_change": 9.247242108360504e-10,
+      "max_divergence_1_s": 9.999790546609989e-12,
+      "bulk_velocity_m_s": 6.820702355079422,
+      "relative_bulk_difference": 3.184498844954753e-05,
+      "wall_shear_relative_error": 2.388340315517823e-07,
+      "relative_profile_L2_vs_reference": {
+        "u_m_s": 3.180545121005105e-05,
+        "k_m2_s2": 4.142625223471166e-05,
+        "omega_1_s": 1.8022139868018683e-07,
+        "nu_t_m2_s": 1.9178972951887333e-05
+      },
+      "stationary_balance_audit": {
+        "scaled_equation_residuals": {
+          "momentum": 3.665394878226764e-12,
+          "k": 9.664821661533407e-12,
+          "omega": 7.475049199143802e-12
+        },
+        "wall_shear_relative_errors": [
+          2.388340315517823e-07,
+          2.3883407473945795e-07
+        ],
+        "total_shear_profile_relative_error": 2.3883229592297574e-07,
+        "homogeneity_relative_defect": 3.535804351896194e-14,
+        "transverse_velocity_over_friction_velocity": 1.7721595057696992e-15,
+        "normalization": "max cell |A f-b|/(|diag(A)f|+|offdiag(A)f|+|b|), final stationary spatial equations",
+        "passed": true
+      },
+      "native_momentum_and_3d_scalar_transport_executed": true,
+      "projection_manufactured_velocity_error": 1.8037980831220324e-11,
+      "projection_manufactured_pressure_error": 9.862888283862503e-12,
+      "discretization_note": "Original LICA arithmetic viscosity interpolation differs from harmonic FV reference; compare refinement, not bit equality.",
+      "passed": true
+    }
+  ],
+  "elapsed_s": 379.82910599999923,
+  "scope": "Native LICA momentum/stress operators, periodic-channel pressure projection and native 3D SST scalar transport. Fully-developed channel benchmark only; inlet/outlet, IBM, EARSM and thermal coupling remain pending."
+}

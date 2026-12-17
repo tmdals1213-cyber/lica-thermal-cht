@@ -1,0 +1,10 @@
+{
+  "state": "memory_limit",
+  "accepted": false,
+  "active_solvers": 0,
+  "elapsed_s": 9770.825531721115,
+  "completed_epoch": 1797345173.8886652,
+  "peak_rss_GiB": 49.379940032958984,
+  "returncode": -15,
+  "checkpoint_available": true
+}

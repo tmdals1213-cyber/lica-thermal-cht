@@ -1,0 +1,19 @@
+{
+  "paths_per_phase": 16,
+  "range_C": {
+    "hot": [
+      19.329597884340842,
+      49.3162570273588
+    ],
+    "cold": [
+      9.017073433033147,
+      38.98366370775585
+    ]
+  },
+  "mapping": "Saved finite temperature of containing phase-cell at each streamline vertex; point colors linearly interpolated by renderer. No cross-phase temperature blending. White dots indicate motion only.",
+  "legend_C": [
+    8.8,
+    49.5
+  ],
+  "motion_scale": 0.18
+}

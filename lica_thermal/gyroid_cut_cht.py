@@ -1,0 +1,106 @@
+"""One conservative hot-water / solid / cold-water embedded energy system.
+
+Shared true-surface areas and phase centroids replace whole-cell interfaces.
+Normal distances use the existing fan CHT phase-layer closure,
+alpha_phase * cell_support(normal) / 2. This stays positive when a nonconvex
+phase centroid lies behind one of its wall facets. It is not a higher-order
+sharp thermal gradient reconstruction.
+"""
+import numpy as np
+import time
+from scipy.sparse import coo_matrix,diags
+from scipy.sparse.linalg import spsolve
+from .gyroid_exchanger import WATER,STEEL
+
+
+def interface_distances(g):
+    p=g.patches;fraction=g.volume.reshape(3,-1)/g.h**3
+    support=g.h*np.sum(abs(p['normal']),axis=1)
+    df=.5*fraction[p['phase'],p['fluid']]*support
+    ds=.5*fraction[0,p['solid']]*support
+    if np.any(df<=0)|np.any(ds<=0):raise ValueError('Interface connects an absent material phase')
+    return df,ds
+
+
+def solve(g,hot_flux,cold_local_flux,hot_K=322.65,cold_K=281.95,ordering=None,solver='direct',callback=None,assembly_hook=None):
+    if ordering not in (None,'COLAMD','MMD_AT_PLUS_A'):raise ValueError('Unsupported thermal matrix ordering')
+    if solver not in ('direct','ilu_lgmres'):raise ValueError('Unsupported thermal linear solver')
+    cold=[-cold_local_flux[0][::-1],cold_local_flux[1][::-1],cold_local_flux[2][::-1]]
+    count=int(np.prod(g.shape));size=3*count;ids=np.arange(size).reshape((3,*g.shape));volume=g.volume.ravel()
+    centres=g.phase_centroids.reshape(size,3);conductivity=np.array([STEEL['k_W_mK'],WATER['k_W_mK'],WATER['k_W_mK']])
+    rows=[];cols=[];vals=[];rhs=np.zeros(size);reference=(hot_K+cold_K)/2
+    def pair(i,j,coef):
+        rows.extend([i,j,i,j]);cols.extend([i,j,j,i]);vals.extend([coef,coef,-coef,-coef])
+    for axis,area in enumerate(g.faces):
+        lo=[slice(None)]*4;hi=lo.copy();face=lo.copy();lo[axis+1]=slice(None,-1);hi[axis+1]=slice(1,None);face[axis+1]=slice(1,-1)
+        i=ids[tuple(lo)];j=ids[tuple(hi)];a=area[tuple(face)]
+        keep=(a>0)&(g.volume[tuple(lo)]>0)&(g.volume[tuple(hi)]>0)
+        ii=i[keep];jj=j[keep];distance=centres[jj,axis]-centres[ii,axis]
+        if np.any(distance<=0):raise ValueError('Invalid same-material centroid ordering')
+        kval=np.broadcast_to(conductivity[:,None,None,None],a.shape)[keep]
+        pair(ii,jj,a[keep]*kval/distance)
+    p=g.patches;i=p['solid'];j=p['phase']*count+p['fluid'];area=p['area'];normal=p['normal'];point=p['point']
+    df,ds=interface_distances(g)
+    interface_G=area/(ds/conductivity[0]+df/conductivity[1]);pair(i,j,interface_G)
+    boundary=[];cp=WATER['cp_J_kgK'];rho=WATER['rho_kg_m3'];div=np.zeros((3,*g.shape))
+    for phase,flux,Tin in [(1,hot_flux,hot_K),(2,cold,cold_K)]:
+        for axis,qvol in enumerate(flux):
+            q=qvol*rho;div[phase]+=np.diff(q,axis=axis)
+            lo=[slice(None)]*3;hi=lo.copy();face=lo.copy();lo[axis]=slice(None,-1);hi[axis]=slice(1,None);face[axis]=slice(1,-1)
+            a=ids[phase][tuple(lo)].ravel();b=ids[phase][tuple(hi)].ravel();f=q[tuple(face)].ravel()
+            keep=f!=0;a=a[keep];b=b[keep];f=f[keep]
+            donor=np.where(f>=0,a,b);receiver=np.where(f>=0,b,a);rate=abs(f)*cp
+            rows.extend([donor,receiver]);cols.extend([donor,donor]);vals.extend([rate,-rate])
+            for side,ind in [(0,0),(1,-1)]:
+                select=[slice(None)]*3;select[axis]=ind;select=tuple(select)
+                index=ids[phase][select].ravel();out=q[select].ravel()*(-1 if side==0 else 1)
+                positive=out>0;incoming=out<0
+                rows.append(index[positive]);cols.append(index[positive]);vals.append(out[positive]*cp)
+                np.add.at(rhs,index[incoming],-out[incoming]*cp*(Tin-reference))
+                if axis==0:boundary.append((phase,side,index,out,Tin))
+                elif np.max(abs(out),initial=0)>1e-14:raise ValueError('Flux leaked through the insulated enclosure')
+    active=volume>0
+    full=coo_matrix((np.concatenate(vals),(np.concatenate(rows),np.concatenate(cols))),shape=(size,size)).tocsr()
+    matrix=full[active][:,active];del full,rows,cols,vals
+    if assembly_hook is not None:assembly_hook(matrix,rhs[active],np.flatnonzero(active))
+    from .thermal_linear import isolated_null_equations
+    active_ids=np.flatnonzero(active)
+    keep,null_report=isolated_null_equations(matrix,rhs[active],volume[active],active_ids//count)
+    if not np.all(keep):
+        active[active_ids[~keep]]=False;matrix=matrix[keep][:,keep]
+    started=time.perf_counter();linear_report=dict(linear_solver='Sparse direct LU')
+    if solver=='ilu_lgmres':
+        from .thermal_linear import solve_iterative
+        correction,linear_report=solve_iterative(matrix,rhs[active],callback=callback)
+    else:correction=spsolve(matrix,rhs[active]) if ordering is None else spsolve(matrix,rhs[active],permc_spec=ordering,use_umfpack=False)
+    solution=correction+reference;linear_seconds=time.perf_counter()-started
+    T=np.full(size,np.nan);T[active]=solution
+    residual=float(np.max(abs(matrix@(solution-reference)-rhs[active]))/max(np.max(abs(rhs)),1e-30))
+    if not np.isfinite(solution).all() or residual>1e-8 or solution.min()<cold_K-1e-7 or solution.max()>hot_K+1e-7:
+        raise RuntimeError('Thermal finite-value, balance or maximum-principle check failed')
+    streams={}
+    for phase,name,Tin in [(1,'hot',hot_K),(2,'cold',cold_K)]:
+        inlet=0.;outlet=0.;energy=0.;Tout_weight=0.
+        for ph,side,index,q,tin in boundary:
+            if ph!=phase:continue
+            incoming=q<0;positive=q>0
+            inlet-=q[incoming].sum();outlet+=q[positive].sum();Tout_weight+=np.sum(q[positive]*T[index[positive]])
+            energy+=cp*(np.sum(q[positive]*(T[index[positive]]-reference))+np.sum(q[incoming]*(Tin-reference)))
+        port=hot_flux[0][0] if phase==1 else -cold[0][-1]
+        net=float(port.sum()*rho)
+        streams[name]=dict(inlet_kg_s=float(inlet),outlet_kg_s=float(outlet),inlet_K=Tin,outlet_K=float(Tout_weight/outlet),heat_gained_W=float(energy),
+            prescribed_port_net_kg_s=net,total_boundary_reverse_inflow_kg_s=float(inlet-net),
+            bulk_scope='All outgoing mass weighted; any local boundary backflow is supplied at the stream inlet temperature and reported explicitly')
+    Qh=-streams['hot']['heat_gained_W'];Qc=streams['cold']['heat_gained_W'];balance=abs(Qh-Qc)/max(Qh,Qc)
+    wall_flux=interface_G*(T[j]-T[i]);interface={name:float(wall_flux[p['phase']==phase].sum()) for phase,name in [(1,'hot'),(2,'cold')]}
+    interface_error=max(abs(interface[name]+streams[name]['heat_gained_W']) for name in streams)/max(Qh,Qc)
+    if min(Qh,Qc)<=0 or balance>1e-7 or interface_error>1e-7:raise RuntimeError('CHT global/interface energy balance failed')
+    for v in streams.values():
+        if abs(v['inlet_kg_s']-v['outlet_kg_s'])/v['inlet_kg_s']>1e-8:raise RuntimeError('Stream mass balance failed')
+    result=dict(streams=streams,heat_transfer_W=.5*(Qh+Qc),relative_heat_balance=balance,relative_interface_balance=interface_error,**linear_report,**null_report,
+        linear_ordering=ordering or 'platform default',linear_solve_seconds=linear_seconds,thermal_unknowns=int(active.sum()),thermal_matrix_nnz=int(matrix.nnz),
+        scaled_thermal_residual=residual,interface_fluid_to_solid_W=interface,temperature_min_K=float(solution.min()),temperature_max_K=float(solution.max()),
+        effectiveness=.5*(Qh+Qc)/(min(v['inlet_kg_s'] for v in streams.values())*cp*(hot_K-cold_K)),
+        thermal_geometry='Separate temperature per occupied phase per Cartesian cell; actual cut areas and centroids; existing fan CHT phase-volume normal-distance closure at embedded patches',
+        model='Laminar constant-property water/water CHT; no prescribed convection coefficient')
+    return T.reshape((3,*g.shape)),result

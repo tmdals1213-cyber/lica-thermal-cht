@@ -1,0 +1,1060 @@
+{
+  "date_KST": "2026-12-17",
+  "source_files": [
+    {
+      "file": "lica_thermal/anderson.py",
+      "source_sha256": "d2a7ebe32a24f13081322b812be391081ac24c3bdec0a471f490b3132f3304f3"
+    },
+    {
+      "file": "lica_thermal/case_input.py",
+      "source_sha256": "e0c94f75e5c5fd21cf4687360555275ada601e6ff266d8e21e56b9a59e05499e"
+    },
+    {
+      "file": "lica_thermal/channel_rans.py",
+      "source_sha256": "29fbe1ce158d8c1dad1661b6f5c1cedd3f89ca144fc3427099f3c35ef9ba31e6"
+    },
+    {
+      "file": "lica_thermal/cht.py",
+      "source_sha256": "d38a0cd4fe257b70f385e3b3e59a82e59b04a92df588b1b215446ae24621d585"
+    },
+    {
+      "file": "lica_thermal/cli.py",
+      "source_sha256": "b86d0fa72586250f575352169bfcf07347bdf592a31455f94cff9526b4716bd1"
+    },
+    {
+      "file": "lica_thermal/constraint_projection.py",
+      "source_sha256": "a2422aa2a9a85edcc153c264c510d603016098663d61159a32a8a110fa207b42"
+    },
+    {
+      "file": "lica_thermal/earsm.py",
+      "source_sha256": "2b6ebc243061f73a12b3e9f720d224ed9bb47e166c625aa70a58ce63113f6bae"
+    },
+    {
+      "file": "lica_thermal/fan_checkpoint.py",
+      "source_sha256": "43b127e095b30e242dcd544f6802b4cd37189b44064513f92bc4ca530ba589c9"
+    },
+    {
+      "file": "lica_thermal/fan_cut_geometry.py",
+      "source_sha256": "d80f4755e7d2eb39cce532c9bb3650658ec0672264a2d6b9ff83e7445d3b1c13"
+    },
+    {
+      "file": "lica_thermal/fan_phase_geometry.py",
+      "source_sha256": "6440d918a4f947386611f978d17e1919691949dad12df6c0476a6d6f61e3bbc9"
+    },
+    {
+      "file": "lica_thermal/fan_system.py",
+      "source_sha256": "45a48f18858f4dfcc67e87fcfcb39ee45008853c4d8a91c3568c7b3f291930c6"
+    },
+    {
+      "file": "lica_thermal/fan_thermal_graph.py",
+      "source_sha256": "8dcb147dfe8bc7bcaf5bd39693b2a1639f96aa8fd6df0c9955025d94fb6abbdc"
+    },
+    {
+      "file": "lica_thermal/gyroid_cut.py",
+      "source_sha256": "a3d088e1757668e620b7f80d57a1cd9c2372a7c844707ae5f32ce93c63e26500"
+    },
+    {
+      "file": "lica_thermal/gyroid_cut_cht.py",
+      "source_sha256": "33471eaabfaf2b0f9d577fc79b9b4aeaf03ec71110073089d9323eda2b1ad401"
+    },
+    {
+      "file": "lica_thermal/gyroid_exchanger.py",
+      "source_sha256": "861847300ae2532a403d7133c97c08298260618b8c5af66d04d0a7f9b6f50d50"
+    },
+    {
+      "file": "lica_thermal/gyroid_ibm.py",
+      "source_sha256": "744cdef7e06febbe6181175f79a7d4b053fd297640ccbb2fafd62211989e0791"
+    },
+    {
+      "file": "lica_thermal/gyroid_native.py",
+      "source_sha256": "a6afb6e6f85b6a9360040716dcc5f3dca9b1e962981a99034087ded90a676cfd"
+    },
+    {
+      "file": "lica_thermal/gyroid_performance.py",
+      "source_sha256": "e1c2f1d7db8a91910f8612da3ac43c4cbd089ca4e8c9b5aef658740aaa62cc10"
+    },
+    {
+      "file": "lica_thermal/gyroid_steady.py",
+      "source_sha256": "5128a19b87f0f33338ec27dbb3932223bf61e96d5ad62e23374d536ca82a3c5c"
+    },
+    {
+      "file": "lica_thermal/live_fan.py",
+      "source_sha256": "b2eb8821e1efc3fcb6985f3e0b2c91e5c04beffc1efe259027d955c9fd432d83"
+    },
+    {
+      "file": "lica_thermal/longitudinal.py",
+      "source_sha256": "a14fc666e2f25a8edd090cced607902dd3b57835f63b76c682c93a02745c9bc7"
+    },
+    {
+      "file": "lica_thermal/lowmach.py",
+      "source_sha256": "962c3d19939f75fb36204b8fb9db13d6e77d0d729a7ed40d8d9e2130024b6a06"
+    },
+    {
+      "file": "lica_thermal/material_scalar.py",
+      "source_sha256": "e7e4019b6da974a59011ca87eaab5cc5bdf3624594f18bca8da88a1f77b85dcb"
+    },
+    {
+      "file": "lica_thermal/model.py",
+      "source_sha256": "3bf9132a357926730d99bfdb8346f93798d3d1079fc0220cf1a224e16b99c219"
+    },
+    {
+      "file": "lica_thermal/moving_checkpoint.py",
+      "source_sha256": "97f7ac55a4869a523f9fad1f3943b62ee60ef0ea3004153823209867ca7fdd63"
+    },
+    {
+      "file": "lica_thermal/moving_energy.py",
+      "source_sha256": "45c2f94de4fdab9057b6b98cd48ab79f636b862c0f5d76906ef03a8ff38829cc"
+    },
+    {
+      "file": "lica_thermal/moving_mass.py",
+      "source_sha256": "94297b363e4241273c884c4a1b461fd4ecc5d83bbe08be23cc23a17a6dbbfa1c"
+    },
+    {
+      "file": "lica_thermal/moving_sst.py",
+      "source_sha256": "0c04975bb8458c70f04d418eb01a107598bcfc4c66e0f66582e21411cb8ffbf2"
+    },
+    {
+      "file": "lica_thermal/moving_volume.py",
+      "source_sha256": "d0c9678c9818bb96de7708ebec6e4d9afbfe7f3fa7b232a78c0c9ad33d85dadb"
+    },
+    {
+      "file": "lica_thermal/native.py",
+      "source_sha256": "2579355032ba0421ccaae127f9329cad17bd5b4a0bcd69d2b89b6b240495b7d3"
+    },
+    {
+      "file": "lica_thermal/native_channel_audit.py",
+      "source_sha256": "d43ff427f5fd3547577a265140526a1d0e63e38cad90d4ec70e5ae50fda1ae2c"
+    },
+    {
+      "file": "lica_thermal/native_cut_system.py",
+      "source_sha256": "d03b722b7deaa6984a43e881b271df8a25bf2a8a24cf15f2c3b039e3fbefd006"
+    },
+    {
+      "file": "lica_thermal/physical_cht.py",
+      "source_sha256": "2449bf2b09a3ded80cdc53ae914a2430dabdec63261f2220cfa423722094ab95"
+    },
+    {
+      "file": "lica_thermal/physical_momentum.py",
+      "source_sha256": "9918562f0635ee6e68ae8f7d125b8272c43b59b6e46496868fba63dde0fc7ffd"
+    },
+    {
+      "file": "lica_thermal/pressure_linear.py",
+      "source_sha256": "e1c91eb72441692b9d2174bdabc472b2bee444e757dc4dd10bb7db8a3471dff3"
+    },
+    {
+      "file": "lica_thermal/projection.py",
+      "source_sha256": "b0775b89500256f55caf4e0b7bc697c4d9d7b1defcb39d593e9a1850a529ba2e"
+    },
+    {
+      "file": "lica_thermal/rans.py",
+      "source_sha256": "f03dc250d99ae2eb54e54405b874b82649578d3cd8bf64c310ef353fc1e502f3"
+    },
+    {
+      "file": "lica_thermal/resources.py",
+      "source_sha256": "25f8223066d3d39b5a3187d1f00255c1431175c6f0ccaad8f0acfee428dcec22"
+    },
+    {
+      "file": "lica_thermal/reused_sparse.py",
+      "source_sha256": "424d48f37e2e32fe2c18dabf8b16e78874d0a69f152a5a11da2f8faabbf0f9bf"
+    },
+    {
+      "file": "lica_thermal/runner.py",
+      "source_sha256": "d41a0afb5fef74df346ff20e401fad651cbeb654c6e29fc253cd498542e04a29"
+    },
+    {
+      "file": "lica_thermal/shared_geometry.py",
+      "source_sha256": "9876769dad09d100b29e38c467ea9287c0028adc2032f91c152be47b2c0be6f8"
+    },
+    {
+      "file": "lica_thermal/thermal_linear.py",
+      "source_sha256": "09787b1ca0d486f2f376322cf101bab1185f2c34432e84e34e214ffce7f9c911"
+    },
+    {
+      "file": "lica_thermal/transient_energy.py",
+      "source_sha256": "e5d0064ff8f5107196612dcbb0740efe07c9e30e6708a9a2b3590a7dc03b6e30"
+    },
+    {
+      "file": "lica_thermal/transient_mass.py",
+      "source_sha256": "4b65fe1f1a4b434a246ef42f7c592fd7df6ee58cd34fa85836c090ef6d47acda"
+    },
+    {
+      "file": "lica_thermal/transport.py",
+      "source_sha256": "9c98910b3e37c9772e034a90d40a4f493bcf28415ebffdd65bda8e173c5c9851"
+    },
+    {
+      "file": "lica_thermal/turbulence.py",
+      "source_sha256": "1530754be78c472f87c1df73aa25d75a6a695b11c9bc3b4a5b3d4e2729d4f01c"
+    },
+    {
+      "file": "lica_thermal/__init__.py",
+      "source_sha256": "bb3dfd3b8d72ad110059b0b31fc4c20ad509091f6afc7795c3812cbcf09df67f"
+    },
+    {
+      "file": "src/channel_pressure.f90",
+      "source_sha256": "052ec11a4d338f86e5d8a2fc2d943cd866a77993e5faf0441e0cf93f6e9c0d64"
+    },
+    {
+      "file": "src/fan_lowmach_state.f90",
+      "source_sha256": "4c5f99669278e77b60627430425b5b540ac22a9b0950c9a0dc11b70e6028f182"
+    },
+    {
+      "file": "src/fan_observer.f90",
+      "source_sha256": "9fa38c47c669a9ac3b0a0a4e9c3103691c26ac524290f6391b46c09e0d80bbb9"
+    },
+    {
+      "file": "src/fan_pressure_predictor.f90",
+      "source_sha256": "b4a6b3c6f8097fd06e8e361280ea265b7759c5312e809608d608b9fe2637eb5a"
+    },
+    {
+      "file": "src/fan_rotor_motion.f90",
+      "source_sha256": "194367e8cf94ebac6bdd2fe6baa2c1d1ba61960a9988914bce5e31a8a2128c24"
+    },
+    {
+      "file": "src/gyroid_native_api.f90",
+      "source_sha256": "ac9ad4f6d591bb5c61d6f2437053d5d2f13470c92ba0c8063d14e4281098585b"
+    },
+    {
+      "file": "src/lica_lowmach_state.f90",
+      "source_sha256": "47ec3a03003c9655c33c152d3348be5c011e164d258a4d3b5ccce7b72961ec31"
+    },
+    {
+      "file": "src/lica_open_channel.f90",
+      "source_sha256": "8081e7855e7cb215859140518b7c86c86947510e59caa14958291d0d1e9c1b1d"
+    },
+    {
+      "file": "src/lica_physical_momentum.f90",
+      "source_sha256": "a789645fcc28eaa005d8e4113901e0206066f470c57ff897917bbaf37e45b967"
+    },
+    {
+      "file": "src/lica_rans_channel.f90",
+      "source_sha256": "6db173b22fb53292e9550c9fd3439ba76fb76f0bf8eff554e7bd0517c1531495"
+    },
+    {
+      "file": "src/lica_solid_geometry.f90",
+      "source_sha256": "bfd89573c29fccd98a422738201a98bd2d7855c9a24cae399252776966d8e6ab"
+    },
+    {
+      "file": "src/lica_thermal_bridge.f90",
+      "source_sha256": "238ebcf67bd5b329e2112c07c647deb796b0038927d2244b414008e9c1337f68"
+    },
+    {
+      "file": "src/pressure_projection.f90",
+      "source_sha256": "109f8ba817f010c0b151943eb84a79346c518e7155299e46757f1c833455a4ab"
+    },
+    {
+      "file": "src/scalar_transport.f90",
+      "source_sha256": "bb3f8c9087de31b6073b009e2a7e6e04dbb211c3bf953825684e75e17bf814de"
+    },
+    {
+      "file": "src/sst2003m_core.f90",
+      "source_sha256": "729bb4305a189bbf4398ca90f9cf33a80354e3a8453e3bb6064953efd43b7d76"
+    },
+    {
+      "file": "src/thermal_core.f90",
+      "source_sha256": "27b5b3702cc443c19f817f1904aca8d1e6703ad855b4db57d0ab402dff99901c"
+    },
+    {
+      "file": "src/transient_mass_bridge.f90",
+      "source_sha256": "8aa82cb7980fb2a5e947016159c62bd0ef76dca64ffc27e478ec8384b2ada9a2"
+    },
+    {
+      "file": "cases/channel_heating.json",
+      "source_sha256": "3c4752db5129cb1da3e0f10d780f507fe595abb457f8c4b41af2358748c0462d"
+    },
+    {
+      "file": "cases/cht_cylindrical_pin.json",
+      "source_sha256": "0d59ed9a5894144cd03cba3750d09d82571857ba232ca3306923923e531c692c"
+    },
+    {
+      "file": "cases/cht_sst_channel.json",
+      "source_sha256": "c3c8c7308cb2b14a849a9bfcdf3e9a9a8ef5db7f7803e76ad64863f1e3419c2c"
+    },
+    {
+      "file": "cases/cht_three_fin_contact_001.json",
+      "source_sha256": "16d1b5974e5b2b37510faab786ebc9f14c78b5ddc5eabc5e5972e89d25dbe829"
+    },
+    {
+      "file": "cases/cht_three_fin_contact_segregated_001.json",
+      "source_sha256": "fe688140310857afc628284d91e75587d0a5ee41c402a8f4ee88dc6fe4db12cd"
+    },
+    {
+      "file": "cases/cht_three_fin_ideal_001.json",
+      "source_sha256": "3eb617b878df602bfb26c8ecbc46218abd590ac0b6ea8a04e7a66754099d0d96"
+    },
+    {
+      "file": "cases/cht_three_fin_ideal_segregated_001.json",
+      "source_sha256": "aaa7ffdbda4fbb594491d6981e6753531739983a2b69914da7be9efbab757982"
+    },
+    {
+      "file": "cases/contact_cooling.json",
+      "source_sha256": "5302ba2af5328c6b32c3cbf891446bc3c7b41e91ccfb0ce98df8fd1fd240ca6d"
+    },
+    {
+      "file": "cases/fan_heatsink.json",
+      "source_sha256": "fd65243f28a954fbf87f218767ef2624831cb4063ac08ce588c86efe120a91a1"
+    },
+    {
+      "file": "cases/fan_startup_check.json",
+      "source_sha256": "690624572d29528cbb912bcc8631593c132fab6adc434400dfdabe55e95b6ba2"
+    },
+    {
+      "file": "cases/longitudinal_fin_cht.json",
+      "source_sha256": "d2ce783d5d6100e7acd148a693564ec76297f3477f27ae796beffe930cd78a5d"
+    },
+    {
+      "file": "cases/lowmach_finite_fin.json",
+      "source_sha256": "6e9cae273e5083bacb0a2c2b341634610d45a971a3d75a268658c95f7ae75b4e"
+    },
+    {
+      "file": "cases/native_finite_fin.json",
+      "source_sha256": "a531a5b72671f1413fb140630d5a8cf001625d17cfbff40e4068808f57c2077e"
+    },
+    {
+      "file": "cases/native_finite_fin_low_re.json",
+      "source_sha256": "2ebd8af4df7c601032b4ce9e51e74938a81429997e23d95f7549a98805d99218"
+    },
+    {
+      "file": "cases/native_flow_channel.json",
+      "source_sha256": "2d46e6e8aacd3a7d9f828e086ee87ea6d4e20ea40dbe4f713b4d75f8ec51a59a"
+    },
+    {
+      "file": "cases/rans_channel.json",
+      "source_sha256": "9aeaacc676315ba488eeb4d0922f436f4d3f3ac8f4996d6db267c97f102960ea"
+    },
+    {
+      "file": "tools/analyze_cut_constraints.py",
+      "source_sha256": "ddca7ab15e77ffe153205a77f6e1cf7a9b80c35e90c5f017c8334d43b4626942"
+    },
+    {
+      "file": "tools/analyze_gyroid_run.py",
+      "source_sha256": "ab79f0ea215ad203663e17580aa9eaada5aef712039bc8226a7b8dcc9c74bcb3"
+    },
+    {
+      "file": "tools/audit_native_sst_smoke.py",
+      "source_sha256": "615146702537a1b38413d3930b08d9e31f7243db2bf376255e352129237ec122"
+    },
+    {
+      "file": "tools/benchmark_gyroid_thermal_ordering.py",
+      "source_sha256": "8b252e2da90851115bf974eabbf9154cd3b3784d8e8a6c4805930ac0b449c70a"
+    },
+    {
+      "file": "tools/build_fan_cht.py",
+      "source_sha256": "3ae8a002623edb2e57d0d34109d75e7f2470ed9f646515494dadcd60423678ea"
+    },
+    {
+      "file": "tools/build_fan_lowmach.py",
+      "source_sha256": "f6c49055b55631d804818db93e9f0738ba5384d252e6224dc071978ea3c6a94c"
+    },
+    {
+      "file": "tools/build_gyroid_native.py",
+      "source_sha256": "cef489e7d24420641b0ac58c747fd521667608972c1874a7f818ef6a234d5ae7"
+    },
+    {
+      "file": "tools/build_lica.py",
+      "source_sha256": "240af833c14a9cf2842bff3f2f2f0bfa28b70c29bdbf46b39518dd8bd8e312df"
+    },
+    {
+      "file": "tools/build_live_fan.py",
+      "source_sha256": "d5341d19609d730e446099b2d2abb77e99241c049a8aa6df45c30833db78c934"
+    },
+    {
+      "file": "tools/build_moving_earsm.py",
+      "source_sha256": "4b61bb2a630d968f43343c53dc62f2183b774f66a7ab8daa92620cd89133d904"
+    },
+    {
+      "file": "tools/build_moving_fan.py",
+      "source_sha256": "202e664ecfe1837839c7c6b5bf6268749e20b86ea447bc49ab77cb1d9fa2a6fd"
+    },
+    {
+      "file": "tools/build_moving_mass.py",
+      "source_sha256": "8b43266dc3a2a05a0a481d2f69558f33511a1edf0a768d2e5a889272378cfc6b"
+    },
+    {
+      "file": "tools/build_moving_sst.py",
+      "source_sha256": "03e965223364544768acb346e0bcce95f8488e6bc14a31a6a0ac1aa89ca6feb9"
+    },
+    {
+      "file": "tools/build_native.py",
+      "source_sha256": "9403ca6d281b2671af0c0bca601010165aa4a1cb11356cadf9d158e9c47bf49b"
+    },
+    {
+      "file": "tools/build_native_lowmach.py",
+      "source_sha256": "996d50ccc1672f005acbbdc4e92e3545efcb16ef6db3a20ec57f364aa1fb6e43"
+    },
+    {
+      "file": "tools/build_native_solid.py",
+      "source_sha256": "4f9f16345cf40f07e06f34a1f70b75094bfc5f99c0bdd676ef8e227f2e31fa8d"
+    },
+    {
+      "file": "tools/build_physical_momentum.py",
+      "source_sha256": "df50c031dc9935390566e7c66eb6f9c3bca499b5e31ae44493a46f2125c68dd0"
+    },
+    {
+      "file": "tools/build_transient_mass.py",
+      "source_sha256": "b6b725291a5cb5fa8ad3c0d728413e30de91cda521ce6dc20c368fdef618321f"
+    },
+    {
+      "file": "tools/check_segregated_coupling.py",
+      "source_sha256": "0d2c59b9f3dd8bad82560b73ea27039fa82673512c09dd64f98f39e48a399da5"
+    },
+    {
+      "file": "tools/compare_channel_dns.py",
+      "source_sha256": "7224dd92c753f682f035e89d187c39139e3cfc5b5d1894e74bbe7c128365eac5"
+    },
+    {
+      "file": "tools/compare_gyroid_hpc.py",
+      "source_sha256": "cffdd6b2f33fd47d2d5eadfaf48dfa5aff2200ebfc14db87eca4ba4e2fde2e58"
+    },
+    {
+      "file": "tools/compare_native_entrance.py",
+      "source_sha256": "4465eae179bbeb5ea2c148aa999151f0e2c82ba4b1486c5f109f9263a21bc82d"
+    },
+    {
+      "file": "tools/compare_native_entrance_reference.py",
+      "source_sha256": "8e5bc369167a781e55e02affa17d7ff555bc6e6fb31326d4de22ca7cd65400fd"
+    },
+    {
+      "file": "tools/compare_native_sst_implementation.py",
+      "source_sha256": "11ee10ea342daf71fde1879b022aff5b610a139765b14cce28db0032a2a2567f"
+    },
+    {
+      "file": "tools/compare_native_sst_length.py",
+      "source_sha256": "f44cae8a020cd711e49f6da02463f07b1ce2246ebb1d983cc5fc45d54e45462d"
+    },
+    {
+      "file": "tools/compare_native_sst_yrefine.py",
+      "source_sha256": "8d242a2c1e6f62cb2f592fce65d99a8210d91064ac3e4e740d7482992b24f1be"
+    },
+    {
+      "file": "tools/configure_local.py",
+      "source_sha256": "1a15f9e10f5632f443ea210122f3a9591d91e0a7037fc872ec1d7b50e0b9a091"
+    },
+    {
+      "file": "tools/density_momentum_hooks.py",
+      "source_sha256": "e33982d2a74e240866317c9461309a7780b79c56ca766e2884a403c233e8dee5"
+    },
+    {
+      "file": "tools/diagnose_gyroid_pressure_rank.py",
+      "source_sha256": "72dc8a39d1452d97e429c709b0a62a65cf3bbefa0fbdf29cb211b7a2953bbbda"
+    },
+    {
+      "file": "tools/diagnose_gyroid_thermal.py",
+      "source_sha256": "75918b61acc1d5065f52180bcb5cdbd47ade6c8e12f2116b5a13308c2848022a"
+    },
+    {
+      "file": "tools/diagnose_native_sst_entrance.py",
+      "source_sha256": "e64955a76a0c4318d19d830f9fa28697301e3a850ab00fc956b9067eff354444"
+    },
+    {
+      "file": "tools/fan_boundary_source.py",
+      "source_sha256": "d80d0041fc43d4200b87113d3dd39816bda50929bf0dd6a67c8f19a86767e740"
+    },
+    {
+      "file": "tools/finish_coupled_fan_checks.py",
+      "source_sha256": "78143f35740dc464fe813d13d083a4b21b204a9538ccc97a2bdebadadfd026f9"
+    },
+    {
+      "file": "tools/finish_gyroid_surface.py",
+      "source_sha256": "72ece27eb9c01257ff97425c9f8f0f8e7037d8e35882bf5ba09e40cbd4092a8d"
+    },
+    {
+      "file": "tools/finish_heatsink_application.py",
+      "source_sha256": "5335aa08810d17012d9385201dd8caa6c186237f06f9e006141f733cb7b7dfec"
+    },
+    {
+      "file": "tools/finish_moving_earsm_checks.py",
+      "source_sha256": "02356b8cd84c2f6fdd9f49617b791ba5e641e1c540f1476647dc2c176cf0fcdd"
+    },
+    {
+      "file": "tools/finish_moving_fan_checks.py",
+      "source_sha256": "c0e570387dd7aa374063a8db25aa1f8c5f5e267ce880ae8b845f7f542cf12fbf"
+    },
+    {
+      "file": "tools/finish_moving_sst_checks.py",
+      "source_sha256": "b37716c7c7c0c72ca2994bdf1828d20465a897d804331909c45556fd84ad95d9"
+    },
+    {
+      "file": "tools/guard_gyroid_job.py",
+      "source_sha256": "42e2d067bb7b490390938fd578a27c0c39e342513ae272d78948f345c5ac9e23"
+    },
+    {
+      "file": "tools/guard_local_pressure_check.py",
+      "source_sha256": "64392d031ca98a365644b64d4ba292e00ee24b3b343c812525966d51d0a63468"
+    },
+    {
+      "file": "tools/gyroid_hpc_client.py",
+      "source_sha256": "8664dfc13b5ae739ff44291aeaeaf40a7093c3475195d21abe958807ab8a3fff"
+    },
+    {
+      "file": "tools/joint_fan_hooks.py",
+      "source_sha256": "1f28f3f5d8c6319a77632f17596ab6e6605f297c6f603112fc7e5645ad7bba26"
+    },
+    {
+      "file": "tools/launch_moving_fan.py",
+      "source_sha256": "1aba543a52d97fe3423730c59ddec27237181f58acc06cce938f12c5f30cb536"
+    },
+    {
+      "file": "tools/moving_fan_hooks.py",
+      "source_sha256": "a08f7b980e22f602a74bfc5b2fb579403bd39436aa36b93ab696902b9ed9f365"
+    },
+    {
+      "file": "tools/native_build_cache.py",
+      "source_sha256": "01407962749dff5513cf468af729546a569fe88d40255ff7fc16198bc94af076"
+    },
+    {
+      "file": "tools/plot_cht.py",
+      "source_sha256": "a127e5d98028c95a43520c9bd808b4d9c77adfa8dd2c1b4b2e64b0a32bbdac37"
+    },
+    {
+      "file": "tools/plot_fan_cht.py",
+      "source_sha256": "8c593d00b3cc293fa5db0a0ea6f4ea81f5d3c879219a5dc6d0ec0dc4330bf87b"
+    },
+    {
+      "file": "tools/plot_fan_setup.py",
+      "source_sha256": "d8d4dd49d4708e721d4dcd89dbfc8a18beecccddb00a8db368f4c6bf2013163e"
+    },
+    {
+      "file": "tools/plot_fan_snapshot.py",
+      "source_sha256": "bc27ed64a82f462e63f277356b982a2f67d802f55c738ceacf2162fbaa1b9fa7"
+    },
+    {
+      "file": "tools/plot_gyroid_boundary_comparison.py",
+      "source_sha256": "7d239c4d89b3d944ad8185f8d2d5b39d62f49f8e62f12ce26615eb3902987c04"
+    },
+    {
+      "file": "tools/plot_gyroid_flow_comparison.py",
+      "source_sha256": "2d61c93e16339458746a1112aa8d5eba4f9e9ab4a9f168e170611ba3e792e37a"
+    },
+    {
+      "file": "tools/plot_gyroid_microstructure.py",
+      "source_sha256": "45489969775bc8f7feb5c62355b5e00d20f7589eeaf6d88fcdd8e9bbe7c4b83b"
+    },
+    {
+      "file": "tools/plot_gyroid_performance.py",
+      "source_sha256": "e2dc53772799525612dfbed0b71ebe3fed7b23ff127bdc43b0714ac05e262cc5"
+    },
+    {
+      "file": "tools/plot_gyroid_separated.py",
+      "source_sha256": "509dc1b5b5d1fe7b1f1624d5cb9c84114ecfa663c636ecb45cefa6f55b2a721f"
+    },
+    {
+      "file": "tools/plot_gyroid_surface.py",
+      "source_sha256": "78ec9a0fc5a58964c32784b723e9e41f1b3f396456f974abaca3650c2a95fcf8"
+    },
+    {
+      "file": "tools/plot_longitudinal_fin.py",
+      "source_sha256": "86ed8e2a9571975e54b12f932a4597c960bf3fbbe5b143be38ffd7d0407f1db5"
+    },
+    {
+      "file": "tools/plot_lowmach_cht.py",
+      "source_sha256": "131a0ff9fd089f4023cffea2140118f7884defadb8239b77123986fa327fd30b"
+    },
+    {
+      "file": "tools/plot_native_entrance.py",
+      "source_sha256": "8c1f9a6dbeed77624fd0dc5613b2185e743f0abcc1b71daa57ea074f4b6c6876"
+    },
+    {
+      "file": "tools/plot_native_finite_fin.py",
+      "source_sha256": "c1f4f98f718383cb89a9b26f1f2181ba532dbff0fe409b7353b0434ab293a67b"
+    },
+    {
+      "file": "tools/plot_native_open_sst_transient.py",
+      "source_sha256": "f86e4e5989f044ebd96e23066e009fed8971b38e576ad85eb7ae886714df5624"
+    },
+    {
+      "file": "tools/plot_native_rans_verification.py",
+      "source_sha256": "e9ca6829328fe1b2f082040548033b7d98485857a0acc3a03fbccf34cbf98e2d"
+    },
+    {
+      "file": "tools/plot_verification.py",
+      "source_sha256": "9d077ce887d49b9e3ec0da25d9ed28df4eb8635729762ff75dd95609b490972e"
+    },
+    {
+      "file": "tools/plot_water_gyroid.py",
+      "source_sha256": "5d65b8fdf7f3a7be13ec69f9f79c0c95495293dfeca6f9a6135897805f7ae130"
+    },
+    {
+      "file": "tools/prepare_gyroid_designs.py",
+      "source_sha256": "1e3b4cc308a4c581990c37095ae2e8320b781ff7b3395c709a8b12949dc85beb"
+    },
+    {
+      "file": "tools/prepare_gyroid_hpc.py",
+      "source_sha256": "1bfc8b5a40099486d9c0cb3d2b75dff108a7b28f25fb0579884c3ca84955db93"
+    },
+    {
+      "file": "tools/prepare_gyroid_microstructure.py",
+      "source_sha256": "0f59d304b45148791e80518b614ed08d7be3a4243b77f63ebd8d4da6c705c231"
+    },
+    {
+      "file": "tools/probe_fan_initialization.py",
+      "source_sha256": "68247e73633ba6c7041a2d23afe1e0a4ba0c3796dcacb9b28e288609ed3918b7"
+    },
+    {
+      "file": "tools/profile_gyroid_thermal_memory.py",
+      "source_sha256": "bed8e0d4e8b67ddd1d723f48d0091845243b63c396dd324b51450d6bac44a8dd"
+    },
+    {
+      "file": "tools/recover_gyroid_thermal.py",
+      "source_sha256": "177fed5adf78e1143ac5d64f385c300cf1af3e7ea0e3201f01640ce28d1fc89a"
+    },
+    {
+      "file": "tools/report_gyroid.py",
+      "source_sha256": "45416328ba81908671caa7f516841f910d9b4106204b8ead596fe4090af91ed1"
+    },
+    {
+      "file": "tools/report_heatsink_application.py",
+      "source_sha256": "1a5274acf82630df25ae8bd44645a1906e9e5d9798ecd454ae0292a1bdf15da3"
+    },
+    {
+      "file": "tools/run_cht_case.py",
+      "source_sha256": "a96b27ad4f34e2c3481852f9c91c539663c5ddfc819b92d8b45189a03fc131ab"
+    },
+    {
+      "file": "tools/run_coupled_fan_thermal.py",
+      "source_sha256": "4c04760def399adb211d5e6829c3abf97b2c222304949b91b19eb13390488a72"
+    },
+    {
+      "file": "tools/run_earsm_3d_checks.py",
+      "source_sha256": "8b492e7e0a804b3ae9bf2c6e757da90c29a5876741edcdda170315b9aa68ccbe"
+    },
+    {
+      "file": "tools/run_fan_system.py",
+      "source_sha256": "a47d6672797660b96bb1ea5638ccb4823f60e6f6816d053cf33b437038dd327d"
+    },
+    {
+      "file": "tools/run_fan_thermal.py",
+      "source_sha256": "2410fc93a738d2c0d335a00a4f3d47c268672775c55879d025b52203f099735c"
+    },
+    {
+      "file": "tools/run_fan_workflow.py",
+      "source_sha256": "1cc5cbe56d389301b6c568472f52c0f119c2b42dbac1c988c8db23cbe37416a0"
+    },
+    {
+      "file": "tools/run_gyroid_surface.py",
+      "source_sha256": "44c3f31ab6ffd48f1b3d1acbf9981d2f7e05ae00d99030de3216349ad8e7a607"
+    },
+    {
+      "file": "tools/run_heatsink_application.py",
+      "source_sha256": "96a3964f24bb324bd4b12804a8904dc4eac4d99cafde44a2191d48b5e0b4b730"
+    },
+    {
+      "file": "tools/run_live_fan_thermal.py",
+      "source_sha256": "2a4b84996057b4463640617b1f8ee793f3b4fa8fac008427bdfc6159065cb2b8"
+    },
+    {
+      "file": "tools/run_longitudinal_fin.py",
+      "source_sha256": "86b25685c2d6578f002225ab823683821d0cf50119399b7609e490d69891c5a6"
+    },
+    {
+      "file": "tools/run_lowmach_cht.py",
+      "source_sha256": "52a28d584007d12af0dffe84e275dba5dbc9f749236e8c7dedee3b9759d60384"
+    },
+    {
+      "file": "tools/run_moving_fan_cht.py",
+      "source_sha256": "69dabd9fc0b5b077f65f8ddd5ba7ebf81992b69c832d94184afc88560f216aea"
+    },
+    {
+      "file": "tools/run_native_channel.py",
+      "source_sha256": "e74cfbdccdeb43961ee1081faf691801b5ebb440ccb11c0d08a57767a52c7f46"
+    },
+    {
+      "file": "tools/run_native_cht.py",
+      "source_sha256": "b4b3ae0f5a8a1a09a0100cb37024fb7b4504bdab4df85bc7bc0b0b77635fc4b8"
+    },
+    {
+      "file": "tools/run_native_entrance_channel.py",
+      "source_sha256": "d30ca8733d52bd867cdbe2c410d6342cdd0602ce01712bc9c8b9220abe0f5e98"
+    },
+    {
+      "file": "tools/run_native_entrance_verification.py",
+      "source_sha256": "e46ca5e9092121b1942e0372e3d3129ac69b6cd49237ca27570d4f64225eda37"
+    },
+    {
+      "file": "tools/run_native_flow.py",
+      "source_sha256": "7c39b3f92ebcd4d61cb05f34b734ab5b64a1728d465a26c2bc64f626b1e9e90d"
+    },
+    {
+      "file": "tools/run_native_lowmach_flow.py",
+      "source_sha256": "e2897648e9140f4168f7b58c032aedc8f98b235996f60e3af941e1c9d4c5b1b7"
+    },
+    {
+      "file": "tools/run_native_matched_bulk.py",
+      "source_sha256": "e1c3ccb9c4b6f46d52f7225e5761ab5f1b010dfa4abbc3be336a39f99eb114d3"
+    },
+    {
+      "file": "tools/run_native_open_channel.py",
+      "source_sha256": "be3b2fb871dace5892b13b783d063c42658a9a0a6ca9f55368ab965ccd9b2c33"
+    },
+    {
+      "file": "tools/run_native_open_sst.py",
+      "source_sha256": "8c8a165c255d932b883b03b849261f7bb4e8f4e582ff0dcdf8173b47d7f6cf3c"
+    },
+    {
+      "file": "tools/run_native_rans_channel.py",
+      "source_sha256": "8683a23107ef5e5b4d01acebecbe81032180932a361709ab6bd5782cc77e9326"
+    },
+    {
+      "file": "tools/run_native_solid.py",
+      "source_sha256": "ebabbb716c2eda16b9d60800d6f838bb28e3d79c78d9c68a73dff7e31fa4251a"
+    },
+    {
+      "file": "tools/run_native_solid_cht.py",
+      "source_sha256": "7116e2b134340c91766fddc7d5244f76c3945fc92b2333be52aebd68f87a3ad8"
+    },
+    {
+      "file": "tools/run_native_sst_entrance.py",
+      "source_sha256": "a8d4c5eaabd618b010ad2d749837206b2a595eab25bfed2192591c98cc1352df"
+    },
+    {
+      "file": "tools/run_rans_channel.py",
+      "source_sha256": "c8ff6741b7143a1699b72e88f44572101d5d8a66dca0aa43b9e7bf1c064318ab"
+    },
+    {
+      "file": "tools/run_verification_suite.py",
+      "source_sha256": "ac1188693a16da5f55676630eb7d2dbcd5229a9af6aaf7f2495a697cfad9e414"
+    },
+    {
+      "file": "tools/run_water_gyroid.py",
+      "source_sha256": "cf95c8905161f3a138b3fcca7ef5a9ca1a061d72b660575ae97db66d3f09f10a"
+    },
+    {
+      "file": "tools/setup_gyroid.py",
+      "source_sha256": "558444938c43bd2c4ec3f37baafe17bf99128c258c47e31f536b704118b04c03"
+    },
+    {
+      "file": "tools/setup_heatsink_application.py",
+      "source_sha256": "bc99d60474f7855d83792148cd51bc213cd872a68e6266df1986f8bc6fb78958"
+    },
+    {
+      "file": "tools/summarize_native_entrance.py",
+      "source_sha256": "4750fd105e3d8d4457804e6f6bc9f600efb60621ced72907c64485bc0c1f2b46"
+    },
+    {
+      "file": "tools/summarize_native_open_channel.py",
+      "source_sha256": "13d05412689b356b5cf684a9b1d623c395de2de1e6cd624440ca8bcbdd66ba10"
+    },
+    {
+      "file": "tools/summarize_native_open_sst.py",
+      "source_sha256": "b6531d787ab678c86e00813022870ba7cd8325dfc96be44520d5d86573ade7c2"
+    },
+    {
+      "file": "tools/summarize_native_rans_campaign.py",
+      "source_sha256": "c7fff93f5dded3a032223fc8494073ab9640623fef675f097664857e08b1c4ea"
+    },
+    {
+      "file": "tools/verify_case_input.py",
+      "source_sha256": "9773e5c8dba656e3b487fa2dd457ab28be5e3c2805beda52123448756d399d6b"
+    },
+    {
+      "file": "tools/verify_common_cht.py",
+      "source_sha256": "9a0f8fa818346b349d5d8544d763b7fc4f384c0c505070488443a48666a564c3"
+    },
+    {
+      "file": "tools/verify_constraint_projection.py",
+      "source_sha256": "5ad46ab5d2788d778ec3d172c41ba46fc81c560b4429ef4b734c4e3a0cdcd9fd"
+    },
+    {
+      "file": "tools/verify_coupled_fan_restart.py",
+      "source_sha256": "390bbe63b77596955e729f205287d45bbc2a9e15659b4c3b4efd0a56cf06cd88"
+    },
+    {
+      "file": "tools/verify_earsm.py",
+      "source_sha256": "a1b07dab363737c9558a675f4baf08d9d394d4297bea0e034317e2e8a339c799"
+    },
+    {
+      "file": "tools/verify_earsm_3d.py",
+      "source_sha256": "5e18ee7d55baa469f3d7b546097d09e3475357488262fcc4fdabb643c7182364"
+    },
+    {
+      "file": "tools/verify_earsm_native.py",
+      "source_sha256": "9395a067e512bb809f716cfe537882b4ed45679f1775f2bffe7d2ccd7cb56794"
+    },
+    {
+      "file": "tools/verify_fan_cut_geometry.py",
+      "source_sha256": "105bbb75c505a01410d6f3b032a3e063d9acced5870158f4e523d33772923693"
+    },
+    {
+      "file": "tools/verify_fan_opening.py",
+      "source_sha256": "ac68f9bd697cd4e5ce4eddea774e1f3864952af69cc26c7c0e2cb464e104d472"
+    },
+    {
+      "file": "tools/verify_fan_thermal_graph.py",
+      "source_sha256": "e6719920a05003090cce33176db82bc26c3bb0a04f48cf72c92fa715a3768bea"
+    },
+    {
+      "file": "tools/verify_fan_thermal_mapping.py",
+      "source_sha256": "bd2d1cb53970a5fccb2d8f2e069ef544b0c95486de352bed60ede71631b8c649"
+    },
+    {
+      "file": "tools/verify_full_fan_phase_geometry.py",
+      "source_sha256": "00e44baf9e763685208afc1b2df0b31b32051917d5df8badc88802c0368626cf"
+    },
+    {
+      "file": "tools/verify_geometry_restart.py",
+      "source_sha256": "038a58a782fc5664886330846319318b7e3fe5d5b26209bda6835cce94514957"
+    },
+    {
+      "file": "tools/verify_gyroid_design_constraints.py",
+      "source_sha256": "d6544e29444406b894586a27516512ef328e772ca3f513f19bc442f849b79de5"
+    },
+    {
+      "file": "tools/verify_gyroid_guard.py",
+      "source_sha256": "431eff116ed4339084529028fd6ff2b4b54f5a484e71be25cde6ac0ffde19699"
+    },
+    {
+      "file": "tools/verify_gyroid_iterative.py",
+      "source_sha256": "5a672fbf7e71f711b98a6526472b76d95b41db7649714497fa2619b51aea756f"
+    },
+    {
+      "file": "tools/verify_gyroid_pressure_duct.py",
+      "source_sha256": "a4e7facc255b6ed4409701a49f03699e49a4704392d98a03ad621f77f2216586"
+    },
+    {
+      "file": "tools/verify_gyroid_pressure_iterative.py",
+      "source_sha256": "93dbd78d0dfe085f576f87a1a45a64de3809ef28e7be35e463086da38f4dc7d8"
+    },
+    {
+      "file": "tools/verify_gyroid_restart.py",
+      "source_sha256": "5e49b454b8877fecdaebc4526f5f8205114e1a16a5c78da97bfe020c892e90b6"
+    },
+    {
+      "file": "tools/verify_gyroid_stencils.py",
+      "source_sha256": "0fd99d7df3d75102db5d8beaaf40993bd06fef7f14b68598a451ce3a19f9810a"
+    },
+    {
+      "file": "tools/verify_gyroid_surface.py",
+      "source_sha256": "ef5804697e7575621e5e2d3ebf488cc4c45b5e727dc1216da35edcbe01db3f5d"
+    },
+    {
+      "file": "tools/verify_internal_convection.py",
+      "source_sha256": "58516572104fd15c7f91e34631110584e862e88e6f7aae325d26b72df05a025a"
+    },
+    {
+      "file": "tools/verify_lica_bridge.py",
+      "source_sha256": "4d0d287490d4bdf24fa91f120587f1397a4c133bf4d2ec4ed9b8ddf2d8e5956b"
+    },
+    {
+      "file": "tools/verify_live_fan.py",
+      "source_sha256": "29100f99918ac87253a20aab527b5c0ee4028270b6ef7666244209a674ade3f2"
+    },
+    {
+      "file": "tools/verify_lowmach_restart.py",
+      "source_sha256": "c85fe59f229d0dd499fbede1abb2921a34da985ef3487af0a57a4a33e86e46ab"
+    },
+    {
+      "file": "tools/verify_lowmach_scalar.py",
+      "source_sha256": "368c3e071cd7cda231a4195e733e7e717f965595fc1cba4c6c31f68ca06efa97"
+    },
+    {
+      "file": "tools/verify_masked_native_abi.py",
+      "source_sha256": "25825ae523364ed6796c150b38467e34529efc93a45cfb18b11a5ba91fdac30a"
+    },
+    {
+      "file": "tools/verify_masked_projection.py",
+      "source_sha256": "2996d3a1aa5b452398112d1828fbbfb25383cf70b3a7873676873ee03eeec852"
+    },
+    {
+      "file": "tools/verify_material_scalar.py",
+      "source_sha256": "b08a505a86b15fefd8810e7b162c54f1008be8b020e4cb99191d8ad83672918d"
+    },
+    {
+      "file": "tools/verify_moving_earsm.py",
+      "source_sha256": "b7fb793637cd2776c70db7f54aee2173206a8c30477810eabe773eee9aa6b0c7"
+    },
+    {
+      "file": "tools/verify_moving_earsm_3d.py",
+      "source_sha256": "540f7a776e27a67860ca0eb5ed420cb006937eb6fa0bc9970bd8501f8c14974d"
+    },
+    {
+      "file": "tools/verify_moving_energy.py",
+      "source_sha256": "55533a6d56435bced98ec92d2390f8dbfbc67f4488e727a9cbb130a8a7e6922b"
+    },
+    {
+      "file": "tools/verify_moving_fan_checks.py",
+      "source_sha256": "a18bf3ca3c3c5369dec47de6f13df58ad40f6ebd8126538945f677d144755a00"
+    },
+    {
+      "file": "tools/verify_moving_mass.py",
+      "source_sha256": "e05319685f3830d3f2c97291b2f69d012ff6570c110bf926d3eb918d4a6b68b7"
+    },
+    {
+      "file": "tools/verify_moving_sst.py",
+      "source_sha256": "6ab9608fea61031ae60b3a0087300fff63138899787ab8739b12661338e6bff3"
+    },
+    {
+      "file": "tools/verify_moving_sst_api.py",
+      "source_sha256": "633c9df9d7a1fd89156edfb0a116a4c67ef69bf3adf22c094d034a6da804170e"
+    },
+    {
+      "file": "tools/verify_moving_sst_effect.py",
+      "source_sha256": "a1926e45e157a7a55e42a2830c237680a7cab09d9f129c4125418ee7f73aebcd"
+    },
+    {
+      "file": "tools/verify_moving_volume.py",
+      "source_sha256": "373b55992ebbad02a613b109d641abd6f02120788a1e5f3d6c665e11d0e95dec"
+    },
+    {
+      "file": "tools/verify_native_open_dynamics.py",
+      "source_sha256": "b5b7865858dd42c38a93574ed1245d358443a89a094b497fd99b141282dff2fe"
+    },
+    {
+      "file": "tools/verify_native_open_sst_dynamics.py",
+      "source_sha256": "06284dd4d1c27d5e89d3aad8ed7314098c33b17685f61526f9947d44b786dc0f"
+    },
+    {
+      "file": "tools/verify_native_outlet_backflow.py",
+      "source_sha256": "49713da424b29b818813724c8c10f5946c9cdeae2624b749e6d2c455292e329f"
+    },
+    {
+      "file": "tools/verify_native_periodic_acceptance.py",
+      "source_sha256": "6d15cfe53dd4663720a430fb9b9a3dc4f718ebc06ee6e350c47ec2def2c304db"
+    },
+    {
+      "file": "tools/verify_native_rans_regression.py",
+      "source_sha256": "1f1c16a92630862368c0c0180a550d6d38b74b05984b613ce47a04dbc32bdc1d"
+    },
+    {
+      "file": "tools/verify_native_rans_restart.py",
+      "source_sha256": "7396aa8bfcf2aab0da57f9b239e506b8b733690ec7dcc9de3958612b533a6f4c"
+    },
+    {
+      "file": "tools/verify_native_rans_timestep.py",
+      "source_sha256": "4293735bfd859f4fa2ad45e377536eef9aced821188825bd40967c03043fe0de"
+    },
+    {
+      "file": "tools/verify_native_rotor_heat_storage.py",
+      "source_sha256": "705fdfc64bc739740075a524c67e8690e6c831dbba583dc2ccc613ce7ea902f2"
+    },
+    {
+      "file": "tools/verify_physical_cht.py",
+      "source_sha256": "09b6f460ebb67b479b27c56742b6504e4fb65b2222e3d92552eabfaf2a6b9f35"
+    },
+    {
+      "file": "tools/verify_pressure_failure_replay.py",
+      "source_sha256": "0313e5a47bc0fe5c68ff707a0e8bb08e955a75b9be3d4e7e096c095176d499fa"
+    },
+    {
+      "file": "tools/verify_pressure_projection.py",
+      "source_sha256": "7c5b663be3c8647c3c87395872dae8125067aa08d2f31adc1d2ff0889f875f11"
+    },
+    {
+      "file": "tools/verify_publication_components.py",
+      "source_sha256": "68920931022dc0ae338f035cc57534742d18bab979bec5e5df5ca7cfffea1f7b"
+    },
+    {
+      "file": "tools/verify_saved_native_pressure.py",
+      "source_sha256": "24fa5b6c4bd69002cd036da03442d6289666085128f51140af7d83b27a569b02"
+    },
+    {
+      "file": "tools/verify_scalar_boundaries.py",
+      "source_sha256": "403dd96e93a1bdffc393812ab8b00a2b6a3e06081af22e8e58522eece5bac8fe"
+    },
+    {
+      "file": "tools/verify_scalar_transport.py",
+      "source_sha256": "4a1c1737e6293d7b7c873e7a95b5479147f713e45cfa544fb6bc463906b3f6df"
+    },
+    {
+      "file": "tools/verify_sst.py",
+      "source_sha256": "40a5c6b67183d32dacf2bc08038c3b04106ada6e3d7fe75c6d79c4385283f8a2"
+    },
+    {
+      "file": "tools/verify_sst_restriction.py",
+      "source_sha256": "ee7011be8b84724cebeb0cfa344a4a7d5f6b8130c171872c8301310553c07b38"
+    },
+    {
+      "file": "tools/verify_thermal.py",
+      "source_sha256": "1be49281b9ee175a1cb9da5a3f91bd480ec31a9aec6de414f9da4ce16cbf562e"
+    },
+    {
+      "file": "tools/verify_transient_coupling.py",
+      "source_sha256": "9fec34ea3a488aefb95c9ce5b79c11f8e8af863626b5c7d8d033584a341d489b"
+    },
+    {
+      "file": "tools/verify_water_gyroid.py",
+      "source_sha256": "98f0c2907150061d0b13deed1e59ea20cc18f79bfb6f2e99da4de254b4f2bf39"
+    },
+    {
+      "file": "tools/visualize_fan_status.py",
+      "source_sha256": "7046059246835a3107f8ec17b8261018b25a9613114ec2b8aa604dd08ed6c6cb"
+    },
+    {
+      "file": "docs/POST_HANDOFF_KO.md",
+      "source_sha256": "641a0e1edc09751e3f058299bc5852cacc079cfacde95f382f8cd1a2039e86c4"
+    },
+    {
+      "file": "docs/CODE_CHANGES.md",
+      "source_sha256": "2ce61679c3468d1b13a45203e5c2eb8c5ac249ac185193d7f331f99c82659f5f"
+    },
+    {
+      "file": "docs/NEXT_WORK.md",
+      "source_sha256": "37b2121e4a670259bbeaeb9601ddcfb87e755f8ba62651407a3b04d8c4ae221d"
+    },
+    {
+      "file": "docs/GYROID_METHOD_ANALYSIS.md",
+      "source_sha256": "91df7b3c46f8e6531391e91cbddb36e18add6fc1a379ef2b925e63ffa9aaa058"
+    },
+    {
+      "file": "results/performance_comparison.png",
+      "source_sha256": "6f188feb0c2e5b780cdad86dbb91451d1b704069d9f5edaf7b8c89db8dfefa50"
+    },
+    {
+      "file": "results/temperature_streamlines.png",
+      "source_sha256": "1cfaa4ce8b55e09bcb255f7478c3cb6f43df719d8ef567ba840797e4072c662e"
+    },
+    {
+      "file": "results/conductive_paths.png",
+      "source_sha256": "1081779e2ea5d5bc2d51c7d7957c92d04095dcfa15171d1cc1c07a74b3efe361"
+    },
+    {
+      "file": "results/geometry_and_metrics.png",
+      "source_sha256": "bc4e96dfeb19e2e9ac1b952cd09f7feb52150bd74841f59c17790b71ee97ed52"
+    },
+    {
+      "file": "results/R_MB72_temperature_path_audit.json",
+      "source_sha256": "de3c4266b93c4f375537224f368856d2d273e329b1a49755a2b03ca1d2fe9204"
+    },
+    {
+      "file": "results/R_MS72_temperature_path_audit.json",
+      "source_sha256": "486ecfa165f1cb1b07997945219f1562b1474b732797cdb9a056a2c9674fc992"
+    },
+    {
+      "file": "results/visualization_checks.json",
+      "source_sha256": "4360a5a2743eb0d0a787e75c58cc6c55bba99f66a00971afe0f9b086c8ba728f"
+    },
+    {
+      "file": "results/video_script.json",
+      "source_sha256": "1e5b08206087172dd93c7376b8d73fc2e0928ccaebeca2723974e29f7e1a4efd"
+    }
+  ],
+  "excluded_workstation_tools": [
+    "analyze_gyroid_campaign.py",
+    "check_flow_film_assets.py",
+    "check_temperature_film.py",
+    "collect_completed_review.py",
+    "deploy_gyroid_analysis.py",
+    "deploy_gyroid_campaign.py",
+    "deploy_gyroid_microstructure.py",
+    "fetch_completed_film_fields.py",
+    "fetch_film_fields.py",
+    "fetch_film_velocity.py",
+    "finalize_datacenter_flow_60s.py",
+    "finalize_datacenter_gyroid.py",
+    "finalize_datacenter_results.py",
+    "finalize_earsm_3d.py",
+    "finalize_gyroid_final.py",
+    "finalize_moving_earsm.py",
+    "prepare_flow_heat_film.py",
+    "prepare_temperature_paths.py",
+    "probe_fan_runtime.py",
+    "recover_gyroid_micro_schedule.py",
+    "refresh_gyroid_analysis.py",
+    "render_datacenter_flow_60s.py",
+    "render_datacenter_gyroid.py",
+    "render_datacenter_results.py",
+    "render_gyroid_final.py",
+    "report_completed_review.py",
+    "submit_gyroid_extension.py"
+  ],
+  "evidence_note": "Historical receipts retain failures. Local/server paths and process identifiers omitted; numerical values not changed. Original raw evidence retained privately.",
+  "raw_data_in_git": false
+}

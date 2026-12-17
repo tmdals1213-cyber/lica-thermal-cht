@@ -1,0 +1,125 @@
+{
+  "passed": true,
+  "checked_KST": "2026-12-13T20:30:01.609266+09:00",
+  "run": "[local/server path omitted]",
+  "accepted_reference_run": "[local/server path omitted]",
+  "fixed_inlet_bulk_m_s": 6.968808527494496,
+  "reference_bulk_m_s": 6.9688082650347285,
+  "relative_bulk_error": 3.766207190558646e-08,
+  "pressure_acceleration_m_s2": 15.968137111163607,
+  "all_trials_reaudited": [
+    {
+      "trial": 1,
+      "actual_bulk_m_s": 6.992078281464567,
+      "target_relative_error": 0.003339129476475522,
+      "stationary_balance": {
+        "scaled_equation_residuals": {
+          "momentum": 3.513351306531495e-12,
+          "k": 9.264439376268551e-12,
+          "omega": 7.179674021491709e-12
+        },
+        "wall_shear_relative_errors": [
+          2.299446538733818e-07,
+          2.2994468229509124e-07
+        ],
+        "total_shear_profile_relative_error": 2.2994295943287856e-07,
+        "homogeneity_relative_defect": 7.092002511458567e-14,
+        "transverse_velocity_over_friction_velocity": 2.9466188064545916e-14,
+        "normalization": "max cell |A f-b|/(|diag(A)f|+|offdiag(A)f|+|b|), final stationary spatial equations",
+        "passed": true
+      },
+      "profile_errors": {
+        "u_m_s": 3.333760189122185e-05,
+        "k_m2_s2": 4.240899235510058e-05,
+        "omega_1_s": 1.939478343036468e-07,
+        "nu_t_m2_s": 1.9222008226882862e-05
+      },
+      "evidence": {
+        "case.json": "4eeb7b1816fc51652c06d7684a7e9da3d880c6ace21e453eed166beb5ba8e2cc",
+        "result.json": "02d4288e4f42162c3edb78adea2ffa6b92ec03dea417f2f66db7f3505c733d3c",
+        "grid.dat": "ff23b71fc52803a3a823a2a679e1c5b7daf33904b4153f22e8a9c776e63b9f5f",
+        "rans_profile.csv": "0e69e9ca9eba94bed55bee527c9fddf4d541ef104c5b8e4c9409e56481e6514d",
+        "rans_closure.csv": "5a7bf640ce269f1971a7bca9cdacca7664040732ac6d1f40a9176926bd75b391",
+        "profile_symmetry.dat": "ced16a4976c859d1b8834877c28a16a0274b3751026f8efce15524642ca2d8e4"
+      }
+    },
+    {
+      "trial": 2,
+      "actual_bulk_m_s": 6.969006346094611,
+      "target_relative_error": 2.838628717305447e-05,
+      "stationary_balance": {
+        "scaled_equation_residuals": {
+          "momentum": 3.5221303424657723e-12,
+          "k": 9.287553640117758e-12,
+          "omega": 7.195734548230467e-12
+        },
+        "wall_shear_relative_errors": [
+          2.3038309893141928e-07,
+          2.3038313812229205e-07
+        ],
+        "total_shear_profile_relative_error": 2.303814025972675e-07,
+        "homogeneity_relative_defect": 6.401104031630304e-14,
+        "transverse_velocity_over_friction_velocity": 2.7344458772826114e-14,
+        "normalization": "max cell |A f-b|/(|diag(A)f|+|offdiag(A)f|+|b|), final stationary spatial equations",
+        "passed": true
+      },
+      "profile_errors": {
+        "u_m_s": 3.312930368490555e-05,
+        "k_m2_s2": 4.2274416963707894e-05,
+        "omega_1_s": 1.9205704192163352e-07,
+        "nu_t_m2_s": 1.92181013768585e-05
+      },
+      "evidence": {
+        "case.json": "6051f23fe46cf33291dbaf5f92f7d2e4d77902a1c7c43d5f5ac86fd9e01b851a",
+        "result.json": "102cf01bfefdd8cf058f0b541f7fc9c2cb1f716dfb74945dc3669baf5e38749c",
+        "grid.dat": "ff23b71fc52803a3a823a2a679e1c5b7daf33904b4153f22e8a9c776e63b9f5f",
+        "rans_profile.csv": "38bc6232f34c8246d7c6eccb6063ecee89deec7d51af3f64a45b4797facdef8c",
+        "rans_closure.csv": "7007b49db31fed5eb8c12b19150444e8bfe7cfee2b4088f40fa0d88e30146ea6",
+        "profile_symmetry.dat": "ef57b3999966ac4110a8de2587689df13248ebc33c88b0505e26120757bc8121"
+      }
+    },
+    {
+      "trial": 3,
+      "actual_bulk_m_s": 6.9688082650347285,
+      "target_relative_error": 3.766207190558646e-08,
+      "stationary_balance": {
+        "scaled_equation_residuals": {
+          "momentum": 3.5163301980355466e-12,
+          "k": 9.271446418938596e-12,
+          "omega": 7.183305216012242e-12
+        },
+        "wall_shear_relative_errors": [
+          2.2998487969605463e-07,
+          2.2998494375592315e-07
+        ],
+        "total_shear_profile_relative_error": 2.29983207269534e-07,
+        "homogeneity_relative_defect": 5.3343846935501954e-14,
+        "transverse_velocity_over_friction_velocity": 2.264148953264637e-14,
+        "normalization": "max cell |A f-b|/(|diag(A)f|+|offdiag(A)f|+|b|), final stationary spatial equations",
+        "passed": true
+      },
+      "profile_errors": {
+        "u_m_s": 3.312729360572947e-05,
+        "k_m2_s2": 4.227348163796706e-05,
+        "omega_1_s": 1.920405445487634e-07,
+        "nu_t_m2_s": 1.921833133825203e-05
+      },
+      "evidence": {
+        "case.json": "4cc130f01a126a585de9d34c77feb388a63bae095771323208d6ef35a1b4c6b4",
+        "result.json": "f3db7c18b5b2bdac34cc4de9888928ea32215005f01958d14f3b510ca81e35c9",
+        "grid.dat": "ff23b71fc52803a3a823a2a679e1c5b7daf33904b4153f22e8a9c776e63b9f5f",
+        "rans_profile.csv": "625afbf2ffac6a9c4b4abe59524c140649d7d322d63ea062f5bb2e009dcbef76",
+        "rans_closure.csv": "de9b397401e55a2095f595915fa352f6ad4c2f1fcc7bc424bf5753e510b925c2",
+        "profile_symmetry.dat": "49d3ca2829c0d22265675f7884d08ffa15d9bf352b602798b3c02c8ea7ccfc79"
+      }
+    }
+  ],
+  "source_freeze_verified": true,
+  "elapsed_s": 3029.6919101999956,
+  "complete_entrance_gate": false,
+  "evidence_sha256": {
+    "result.json": "cf9bbe9bbb126c9c0ae920270e8841763f553ddbef7fe80df46e5dd7d269389f",
+    "manifest.json": "fc7e765c2dbeace464be4a78b50ef79b58b080ccc87d411afdb3981d66cdd120"
+  },
+  "scope": "Accepted fixed-bulk Ny=512 periodic reference only; developing entrance and general 3D RANS remain separate."
+}

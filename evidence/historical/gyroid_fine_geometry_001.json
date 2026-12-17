@@ -1,0 +1,114 @@
+{
+  "passed": true,
+  "baseline_bitwise_equal_including_face_areas": true,
+  "geometry": [
+    {
+      "cells": 56448,
+      "shape": [
+        72,
+        28,
+        28
+      ],
+      "spacing_m": 0.0003333333333333333,
+      "cut_cells": 13696,
+      "core_periods": 2,
+      "core_length_m": 0.016,
+      "domain_length_m": 0.024,
+      "phase_volume_m3": [
+        1.1813308440918138e-06,
+        4.546679112874271e-07,
+        4.5466791128742673e-07
+      ],
+      "partition_error_m3": 2.972680326362443e-25,
+      "negative_roundoff_removed_m3": 1.5621822855946773e-21,
+      "interface_area_m2": [
+        0.0007441335811832176,
+        0.0007441335811832174
+      ],
+      "exact_pure_face_repairs": 0,
+      "exact_pure_volume_repairs": 0,
+      "scope": "Conforming piecewise-linear tetrahedral level-set cuts; exact measures of represented polyhedra, no centre-mask substitution"
+    },
+    {
+      "cells": 317520,
+      "shape": [
+        180,
+        42,
+        42
+      ],
+      "spacing_m": 0.00022222222222222223,
+      "cut_cells": 53984,
+      "core_periods": 4,
+      "core_length_m": 0.032,
+      "domain_length_m": 0.04,
+      "phase_volume_m3": [
+        1.9820782768303866e-06,
+        7.511830838070276e-07,
+        7.511830838070274e-07
+      ],
+      "partition_error_m3": 8.885729236409477e-26,
+      "negative_roundoff_removed_m3": 9.271111391328225e-22,
+      "interface_area_m2": [
+        0.0012695804510986619,
+        0.0012695804510986617
+      ],
+      "exact_pure_face_repairs": 0,
+      "exact_pure_volume_repairs": 0,
+      "scope": "Conforming piecewise-linear tetrahedral level-set cuts; exact measures of represented polyhedra, no centre-mask substitution"
+    },
+    {
+      "cells": 451584,
+      "shape": [
+        144,
+        56,
+        56
+      ],
+      "spacing_m": 0.00016666666666666666,
+      "cut_cells": 54400,
+      "core_periods": 2,
+      "core_length_m": 0.016,
+      "domain_length_m": 0.024,
+      "phase_volume_m3": [
+        1.1763842034257413e-06,
+        4.5714123162046243e-07,
+        4.571412316204622e-07
+      ],
+      "partition_error_m3": 5.977672395402739e-26,
+      "negative_roundoff_removed_m3": 1.1970854427290847e-21,
+      "interface_area_m2": [
+        0.000744228248807307,
+        0.000744228248807307
+      ],
+      "exact_pure_face_repairs": 68030,
+      "exact_pure_volume_repairs": 0,
+      "scope": "Conforming piecewise-linear tetrahedral level-set cuts; exact measures of represented polyhedra, no centre-mask substitution"
+    },
+    {
+      "cells": 752640,
+      "shape": [
+        240,
+        56,
+        56
+      ],
+      "spacing_m": 0.00016666666666666666,
+      "cut_cells": 94976,
+      "core_periods": 4,
+      "core_length_m": 0.032,
+      "domain_length_m": 0.04,
+      "phase_volume_m3": [
+        1.979880108297602e-06,
+        7.522821680734203e-07,
+        7.522821680734202e-07
+      ],
+      "partition_error_m3": 5.977672395402739e-26,
+      "negative_roundoff_removed_m3": 1.2025566285580121e-21,
+      "interface_area_m2": [
+        0.0012693519291986151,
+        0.001269351929198614
+      ],
+      "exact_pure_face_repairs": 118872,
+      "exact_pure_volume_repairs": 62940,
+      "scope": "Conforming piecewise-linear tetrahedral level-set cuts; exact measures of represented polyhedra, no centre-mask substitution"
+    }
+  ]
+}

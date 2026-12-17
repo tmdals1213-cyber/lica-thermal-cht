@@ -1,0 +1,32 @@
+{
+  "audit": {
+    "free_velocity_dofs": 35844,
+    "ghost_constraints": 25124,
+    "max_ghost_ratio": 6.113178865570337,
+    "neighbour_order": "Integer lattice squared distance, then global index; complete KD distance shell before truncation",
+    "ghost_topology_sha256": "f6cb66262ee8cf1b41d12149bae27493725707e11beb2719af1a25dafc6862a6",
+    "active_pressure_cells": 16128,
+    "null_mass_rows": 0,
+    "null_flux_volume_fraction": 0.0,
+    "null_constraint_scope": "Exact 0=0 rows only; all occupied-cell mass defects still checked; pressure undefined in null cells",
+    "factor_nnz": 0,
+    "factor_seconds": 0.0808557000127621,
+    "factor_nnz_scope": "SuperLU internal nnz; explicit L/U CSC copies are never materialized for diagnostics",
+    "actual_surface_interpolation": true,
+    "partial_face_centroid_flux": true,
+    "original_LICA_momentum_predictor": true,
+    "inlet_boundary": "Prescribed total mass flow; velocity profile solved with native momentum, actual-surface wall constraints and mass projection",
+    "interpolation": "Linear directional ghost interpolation at true represented-surface intercepts; not the original rotor-specific RHS_IBM routine",
+    "pressure_solver": "PCG + symmetric smoothed-aggregation AMG",
+    "pyamg_version": "5.3.0",
+    "pressure_matrix_nnz": 335551,
+    "amg_levels": 3,
+    "amg_operator_complexity": 1.083567028558997,
+    "amg_sparse_storage_bytes": 6270168,
+    "pressure_setup_seconds": 0.037659999972674996,
+    "pressure_regularization": 0.0,
+    "amg_coarse_size": 12
+  },
+  "iterations": 1139,
+  "last_residual": 8.415816509056072e-13
+}

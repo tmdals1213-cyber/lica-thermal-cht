@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "reversed_candidate_order_same_operator": true,
+  "projection": [
+    {
+      "n": 24,
+      "relative_idempotence": 6.893738611945576e-11,
+      "relative_local_mass_defect": 3.3230949423001e-12,
+      "relative_prescribed_flow_defect": 4.0196795544900077e-13,
+      "max_wall_interpolation_residual_m_s": 0.0
+    },
+    {
+      "n": 36,
+      "relative_idempotence": 1.105328998209726e-10,
+      "relative_local_mass_defect": 4.8766820582080164e-12,
+      "relative_prescribed_flow_defect": 7.551468131361538e-13,
+      "max_wall_interpolation_residual_m_s": 0.0
+    }
+  ]
+}

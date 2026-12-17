@@ -1,0 +1,6 @@
+{
+  "state": "failed",
+  "active_solvers": 0,
+  "error": "Cut volume has no independently resolved mass-flux row",
+  "elapsed_s": 10.41860001720488
+}

@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "baseline": "[local/server path omitted]",
+  "candidate": "[local/server path omitted]",
+  "steps": 20,
+  "time_s": 0.0010000000000000007,
+  "changed_compiled_sources": [],
+  "metrics": {
+    "U": {
+      "scaled_weighted_RMS": 0.0,
+      "absolute_max": 0.0,
+      "limit": 1e-07,
+      "passed": true
+    },
+    "V": {
+      "scaled_weighted_RMS": 0.0,
+      "absolute_max": 0.0,
+      "limit": 1e-07,
+      "passed": true
+    },
+    "W": {
+      "scaled_weighted_RMS": 0.0,
+      "absolute_max": 0.0,
+      "limit": 1e-07,
+      "passed": true
+    },
+    "modified_pressure": {
+      "scaled_weighted_RMS": 0.0,
+      "absolute_max": 0.0,
+      "limit": 1e-07,
+      "passed": true
+    },
+    "static_pressure": {
+      "scaled_weighted_RMS": 0.0,
+      "absolute_max": 0.0,
+      "limit": 1e-07,
+      "passed": true
+    },
+    "k": {
+      "scaled_weighted_RMS": 0.0,
+      "absolute_max": 0.0,
+      "limit": 1e-07,
+      "passed": true
+    },
+    "omega": {
+      "scaled_weighted_RMS": 0.0,
+      "absolute_max": 0.0,
+      "limit": 1e-07,
+      "passed": true
+    },
+    "nu_t": {
+      "scaled_weighted_RMS": 0.0,
+      "absolute_max": 0.0,
+      "limit": 1e-07,
+      "passed": true
+    }
+  },
+  "baseline_physical_acceptance": true,
+  "candidate_physical_acceptance": true,
+  "complete_entrance_gate": false,
+  "evidence_sha256": {
+    "C:\\Users\\MFL\\Documents\\Codex\\2026-11-30\\ekfm\\outputs\\lica_thermal\\runs\\native_sst_entrance_yline_smoke_002\\nx32_halfny64": {
+      "case.json": "64d8fb1659ed26b008110ede7fe1da7fde47fc1970c470aef0aad5c415af3d8f",
+      "result.json": "8f633e3e19a08bb7da6bc7b927b1ed7febdf1044a1d4d660a7d289c88992ceaf",
+      "open_sst_fields.csv": "5300637d65e441c87698eb44b89c6293d50f3e9e6c7b45076c197eccadd4e7ed",
+      "grid.dat": "92f84765b5c3bbdc6e65c2e97bb871893769dcea06214af9356bfcf80727cf08",
+      "completion.dat": "1f6a21a9a633031e6e3a0925566af937624e9327d7ddfa4cf4f7192642e5cdb0"
+    },
+    "C:\\Users\\MFL\\Documents\\Codex\\2026-11-30\\ekfm\\outputs\\lica_thermal\\runs\\native_sst_fixed_bulk_regression_001\\nx32_halfny64": {
+      "case.json": "d55153eefee66acd2ae38948a4bd249dea2151a2f56ca65f533e51127a153594",
+      "result.json": "8f633e3e19a08bb7da6bc7b927b1ed7febdf1044a1d4d660a7d289c88992ceaf",
+      "open_sst_fields.csv": "5300637d65e441c87698eb44b89c6293d50f3e9e6c7b45076c197eccadd4e7ed",
+      "grid.dat": "92f84765b5c3bbdc6e65c2e97bb871893769dcea06214af9356bfcf80727cf08",
+      "completion.dat": "1f6a21a9a633031e6e3a0925566af937624e9327d7ddfa4cf4f7192642e5cdb0"
+    }
+  },
+  "scope": "Default-path twenty-step field regression after Python preparation/checkpoint-monitor changes only; compiled Fortran sources identical. Not a steady acceptance."
+}

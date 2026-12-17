@@ -1,0 +1,12 @@
+{
+  "original_LICA_sources_unchanged": true,
+  "active_solver_PID": 38824,
+  "CPU_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "solver_RSS_MiB": 97.85546875,
+  "updated_KST": "2026-12-14T16:30:16.606952+09:00"
+}

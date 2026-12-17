@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "units": "SI",
+  "name": "Input-driven SST channel implementation example",
+  "model": "SST-2003m",
+  "density_coupling": "constant",
+  "geometry": {"type": "rectangular_channel", "length_m": 0.16, "height_m": 0.02, "span_m": 0.02},
+  "mesh": {"cells": [16, 32, 4], "y_stretch": 2.0},
+  "fluid": {"nu_m2_s": 0.00001, "rho_kg_m3": 1.2},
+  "inlet": {"velocity_m_s": 6.968808527494496, "k_m2_s2": 0.15, "omega_1_s": 400.0},
+  "outlet": {"type": "modified_pressure_zero", "backflow": {"k_m2_s2": 0.15, "omega_1_s": 400.0}},
+  "walls": "no_slip_y",
+  "span_boundary": "periodic",
+  "solve": {"mode": "steady", "dt_s": 0.00005, "max_steps": 6000, "change_tolerance": 0.000001, "stable_steps": 20, "minimum_steps": 100, "wall_seconds": 1800},
+  "scope": "Coarse implementation example with assumed conditions. No turbulence-model accuracy or grid-independence claim."
+}

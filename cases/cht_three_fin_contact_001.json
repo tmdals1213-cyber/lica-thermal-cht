@@ -1,0 +1,227 @@
+{
+  "case_version": 1,
+  "units": "SI",
+  "name": "0.5 W three-fin forced-air CHT: contact base-fin contact",
+  "physics": {
+    "mode": "steady",
+    "turbulence": "SST-2003m",
+    "density": "ideal_gas_low_mach",
+    "geometry": "stationary_whole_cell",
+    "gravity_m_s2": [
+      0,
+      0,
+      0
+    ],
+    "thermodynamic_pressure_Pa": 101325.0,
+    "Pr_t": 0.9
+  },
+  "mesh": {
+    "lower_m": [
+      0,
+      -0.002,
+      0
+    ],
+    "upper_m": [
+      0.096,
+      0.012,
+      0.016
+    ],
+    "cells": [
+      24,
+      14,
+      16
+    ]
+  },
+  "materials": {
+    "air": {
+      "phase": "fluid",
+      "cp_J_kgK": 1005,
+      "k_W_mK": 0.026,
+      "initial_K": 300,
+      "gas_constant_J_kgK": 287.05,
+      "dynamic_viscosity_Pa_s": 1.8e-05
+    },
+    "base": {
+      "phase": "solid",
+      "rho_kg_m3": 2700,
+      "cp_J_kgK": 900,
+      "k_W_mK": 150,
+      "initial_K": 300
+    },
+    "fin": {
+      "phase": "solid",
+      "rho_kg_m3": 2700,
+      "cp_J_kgK": 900,
+      "k_W_mK": 150,
+      "initial_K": 300
+    }
+  },
+  "geometry": {
+    "background": {
+      "name": "fluid",
+      "material": "air"
+    },
+    "bodies": [
+      {
+        "name": "base",
+        "material": "base",
+        "geometry": {
+          "type": "box",
+          "lower_m": [
+            0,
+            -0.002,
+            0
+          ],
+          "upper_m": [
+            0.096,
+            0,
+            0.016
+          ]
+        }
+      },
+      {
+        "name": "fin_1",
+        "material": "fin",
+        "geometry": {
+          "type": "box",
+          "lower_m": [
+            0.032,
+            0.0,
+            0.002
+          ],
+          "upper_m": [
+            0.064,
+            0.006,
+            0.004
+          ]
+        }
+      },
+      {
+        "name": "fin_2",
+        "material": "fin",
+        "geometry": {
+          "type": "box",
+          "lower_m": [
+            0.032,
+            0.0,
+            0.007
+          ],
+          "upper_m": [
+            0.064,
+            0.006,
+            0.009000000000000001
+          ]
+        }
+      },
+      {
+        "name": "fin_3",
+        "material": "fin",
+        "geometry": {
+          "type": "box",
+          "lower_m": [
+            0.032,
+            0.0,
+            0.012
+          ],
+          "upper_m": [
+            0.064,
+            0.006,
+            0.014
+          ]
+        }
+      }
+    ],
+    "contacts": [
+      {
+        "bodies": [
+          "base",
+          "fin_1"
+        ],
+        "resistance_m2K_W": 0.002
+      },
+      {
+        "bodies": [
+          "base",
+          "fin_2"
+        ],
+        "resistance_m2K_W": 0.002
+      },
+      {
+        "bodies": [
+          "base",
+          "fin_3"
+        ],
+        "resistance_m2K_W": 0.002
+      }
+    ]
+  },
+  "boundaries": {
+    "xmin": {
+      "flow": {
+        "type": "velocity_inlet",
+        "velocity_m_s": 0.2,
+        "k_m2_s2": 0.00015,
+        "omega_1_s": 50.0
+      },
+      "thermal": {
+        "type": "advective",
+        "inflow_K": 300
+      }
+    },
+    "xmax": {
+      "flow": {
+        "type": "convective_outlet"
+      },
+      "thermal": {
+        "type": "advective"
+      }
+    },
+    "ymin": {
+      "flow": {
+        "type": "no_slip"
+      },
+      "thermal": {
+        "type": "heat_flux",
+        "inward_W_m2": 325.5208333333333
+      }
+    },
+    "ymax": {
+      "flow": {
+        "type": "no_slip"
+      },
+      "thermal": {
+        "type": "adiabatic"
+      }
+    },
+    "zmin": {
+      "flow": {
+        "type": "periodic"
+      },
+      "thermal": {
+        "type": "periodic"
+      }
+    },
+    "zmax": {
+      "flow": {
+        "type": "periodic"
+      },
+      "thermal": {
+        "type": "periodic"
+      }
+    }
+  },
+  "solve": {
+    "dt_s": 0.00125,
+    "max_steps": 10000,
+    "change_tolerance": 1e-07,
+    "stable_steps": 15,
+    "minimum_steps": 30,
+    "wall_seconds": 1200
+  },
+  "coupling": {
+    "max_outer_iterations": 24,
+    "density_relaxation": 0.7,
+    "density_relative_tolerance": 1e-07,
+    "temperature_tolerance_K": 1e-05
+  }
+}

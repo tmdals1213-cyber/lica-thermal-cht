@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "axis": "dt",
+  "cases": [
+    {
+      "folder": "[local/server path omitted]",
+      "level": 0.0001,
+      "shape": [
+        64,
+        64,
+        4
+      ]
+    },
+    {
+      "folder": "[local/server path omitted]",
+      "level": 5e-05,
+      "shape": [
+        64,
+        64,
+        4
+      ]
+    },
+    {
+      "folder": "[local/server path omitted]",
+      "level": 2.5e-05,
+      "shape": [
+        64,
+        64,
+        4
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "coarser": "[local/server path omitted]",
+      "finer": "[local/server path omitted]",
+      "scaled_RMS_or_relative_change": {
+        "u": 1.646611509143091e-07,
+        "v": 6.412528210957293e-08,
+        "pressure": 9.84108489948288e-06
+      }
+    },
+    {
+      "coarser": "[local/server path omitted]",
+      "finer": "[local/server path omitted]",
+      "scaled_RMS_or_relative_change": {
+        "u": 4.606432612789532e-08,
+        "v": 3.185440121474814e-08,
+        "pressure": 4.874822368751845e-06
+      }
+    }
+  ],
+  "timestep_orders": {
+    "u": {
+      "observed_order": 1.8377784018779324,
+      "roundoff_floor": false
+    },
+    "v": {
+      "observed_order": 1.0094005491125573,
+      "roundoff_floor": false
+    },
+    "pressure": {
+      "observed_order": 1.0134677195466406,
+      "roundoff_floor": false
+    }
+  },
+  "complete_entrance_gate": false,
+  "scope": "One isolated entrance sensitivity axis. Other spatial/time/domain and independent-reference checks are not implied."
+}

@@ -1,0 +1,10 @@
+{
+  "state": "complete",
+  "accepted": true,
+  "active_solvers": 0,
+  "elapsed_s": 230.63320231437683,
+  "completed_epoch": 1797478338.0168116,
+  "peak_rss_GiB": 1.3709373474121094,
+  "returncode": 0,
+  "checkpoint_available": false
+}

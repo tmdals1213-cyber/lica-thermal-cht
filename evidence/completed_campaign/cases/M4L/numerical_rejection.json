@@ -1,0 +1,40 @@
+{
+  "state": "numerically_inadmissible",
+  "accepted": false,
+  "reason": "Singular M4 pressure constraint system; no accepted flow or CHT result. Exact duplicate-row removal failed original occupied-cell mass guard. No numerical relaxation applied.",
+  "diagnostic": {
+    "matches": [
+      {
+        "row": 2344,
+        "other": 2343,
+        "cols": 1,
+        "defect": 0.0,
+        "volume_fraction": 2.882199308078519e-07
+      }
+    ],
+    "factor": {
+      "passed": false,
+      "error": "RuntimeError: IBM/mass projection failed: 1.462478700071871e+39, 0.0, 3.7077861596404705e+23",
+      "seconds": 12.718663200037554
+    }
+  },
+  "operator": {
+    "free_velocity_dofs": 293133,
+    "ghost_constraints": 126174,
+    "max_ghost_ratio": 2.7473740273322376,
+    "neighbour_order": "Integer lattice squared distance, then global index; complete KD distance shell before truncation",
+    "ghost_topology_sha256": "a8809fce4ea7c24fa235ced0101f7d65e15c2e53fb658c2064622bc232bbcf2c",
+    "active_pressure_cells": 118509,
+    "null_mass_rows": 3,
+    "null_flux_volume_fraction": 3.099215488015624e-07,
+    "null_constraint_scope": "Exact 0=0 rows only; all occupied-cell mass defects still checked; pressure undefined in null cells",
+    "factor_nnz": 0,
+    "factor_seconds": 38.57376278936863,
+    "actual_surface_interpolation": true,
+    "partial_face_centroid_flux": true,
+    "original_LICA_momentum_predictor": true,
+    "inlet_boundary": "Prescribed total mass flow; velocity profile solved with native momentum, actual-surface wall constraints and mass projection",
+    "interpolation": "Linear directional ghost interpolation at true represented-surface intercepts; not the original rotor-specific RHS_IBM routine"
+  },
+  "scope": "M4 geometry only; not evidence of poor thermal performance"
+}

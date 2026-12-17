@@ -1,0 +1,285 @@
+{
+  "passed": true,
+  "Re_H": 100,
+  "matched_reference_validation_complete": true,
+  "complete_entrance_gate": false,
+  "scope": "Planar laminar Re_H=100 uniform-entry L99/gap, with independently recomputed x/y/time/domain checks and a 2% project comparison limit. SST entrance and arbitrary 3D/IBM validation are not included.",
+  "independent_axes": {
+    "x": {
+      "passed": true,
+      "axis": "x",
+      "cases": [
+        {
+          "folder": "[local/server path omitted]",
+          "level": 128,
+          "shape": [
+            128,
+            64,
+            4
+          ]
+        },
+        {
+          "folder": "[local/server path omitted]",
+          "level": 256,
+          "shape": [
+            256,
+            64,
+            4
+          ]
+        }
+      ],
+      "differences": [
+        {
+          "coarser": "[local/server path omitted]",
+          "finer": "[local/server path omitted]",
+          "scaled_RMS_or_relative_change": {
+            "u": 0.005052667086876751,
+            "v": 0.001616875070738634,
+            "pressure": 0.0007078831413492226,
+            "L98_m_relative": 0.014300719999338286,
+            "L99_m_relative": 0.011153756390552445
+          }
+        }
+      ],
+      "timestep_orders": {},
+      "complete_entrance_gate": false,
+      "scope": "One isolated entrance sensitivity axis. Other spatial/time/domain and independent-reference checks are not implied."
+    },
+    "y": {
+      "passed": true,
+      "axis": "y",
+      "cases": [
+        {
+          "folder": "[local/server path omitted]",
+          "level": 64,
+          "shape": [
+            256,
+            64,
+            4
+          ]
+        },
+        {
+          "folder": "[local/server path omitted]",
+          "level": 128,
+          "shape": [
+            256,
+            128,
+            4
+          ]
+        }
+      ],
+      "differences": [
+        {
+          "coarser": "[local/server path omitted]",
+          "finer": "[local/server path omitted]",
+          "scaled_RMS_or_relative_change": {
+            "u": 0.00041952821722714107,
+            "v": 0.0002975629025727613,
+            "pressure": 0.0002370085362421978,
+            "L98_m_relative": 0.003649982860607098,
+            "L99_m_relative": 0.0059617204793471395
+          }
+        }
+      ],
+      "timestep_orders": {},
+      "complete_entrance_gate": false,
+      "scope": "One isolated entrance sensitivity axis. Other spatial/time/domain and independent-reference checks are not implied."
+    },
+    "dt": {
+      "passed": true,
+      "axis": "dt",
+      "cases": [
+        {
+          "folder": "[local/server path omitted]",
+          "level": 0.0001,
+          "shape": [
+            64,
+            64,
+            4
+          ]
+        },
+        {
+          "folder": "[local/server path omitted]",
+          "level": 5e-05,
+          "shape": [
+            64,
+            64,
+            4
+          ]
+        },
+        {
+          "folder": "[local/server path omitted]",
+          "level": 2.5e-05,
+          "shape": [
+            64,
+            64,
+            4
+          ]
+        }
+      ],
+      "differences": [
+        {
+          "coarser": "[local/server path omitted]",
+          "finer": "[local/server path omitted]",
+          "scaled_RMS_or_relative_change": {
+            "u": 1.646611509143091e-07,
+            "v": 6.412528210957293e-08,
+            "pressure": 9.84108489948288e-06
+          }
+        },
+        {
+          "coarser": "[local/server path omitted]",
+          "finer": "[local/server path omitted]",
+          "scaled_RMS_or_relative_change": {
+            "u": 4.606432612789532e-08,
+            "v": 3.185440121474814e-08,
+            "pressure": 4.874822368751845e-06
+          }
+        }
+      ],
+      "timestep_orders": {
+        "u": {
+          "observed_order": 1.8377784018779324,
+          "roundoff_floor": false
+        },
+        "v": {
+          "observed_order": 1.0094005491125573,
+          "roundoff_floor": false
+        },
+        "pressure": {
+          "observed_order": 1.0134677195466406,
+          "roundoff_floor": false
+        }
+      },
+      "complete_entrance_gate": false,
+      "scope": "One isolated entrance sensitivity axis. Other spatial/time/domain and independent-reference checks are not implied."
+    },
+    "length": {
+      "passed": true,
+      "axis": "length",
+      "cases": [
+        {
+          "folder": "[local/server path omitted]",
+          "level": 0.04,
+          "shape": [
+            256,
+            64,
+            4
+          ]
+        },
+        {
+          "folder": "[local/server path omitted]",
+          "level": 0.08,
+          "shape": [
+            512,
+            64,
+            4
+          ]
+        }
+      ],
+      "differences": [
+        {
+          "coarser": "[local/server path omitted]",
+          "finer": "[local/server path omitted]",
+          "scaled_RMS_or_relative_change": {
+            "u": 7.675338947221579e-14,
+            "v": 2.5269342407624733e-14,
+            "pressure": 2.1346235030352914e-14,
+            "L98_m_relative": 0.0,
+            "L99_m_relative": 1.601762192196482e-14
+          }
+        }
+      ],
+      "timestep_orders": {},
+      "complete_entrance_gate": false,
+      "scope": "One isolated entrance sensitivity axis. Other spatial/time/domain and independent-reference checks are not implied."
+    }
+  },
+  "case_sha256": {
+    "C:\\Users\\MFL\\Documents\\Codex\\2026-11-30\\ekfm\\outputs\\lica_thermal\\runs\\native_entrance_re100_001\\nx128_ny64": {
+      "case.json": "97b838fe2062e9a400f5623c7aafeec16362bbeaa559ddced265489e409b57f2",
+      "result.json": "fdb54e02f134265d8863743ef1ef6c9b0e900677bc602207562b049cf2c8bfaa",
+      "flow.csv": "0732e3a5c73cd425f48fb8f9a99dad8743ca4685a775453331bf8b0f9ab1bbd2",
+      "grid.dat": "470a995f5e245b36d2615aa1328b9dc93b2287ad040c2c93271a4454c7b9cacd",
+      "inlet.dat": "61d83930963955bcfcd663d151ab3fb134a706fcfaa4747bde0f626cdddb25ff"
+    },
+    "C:\\Users\\MFL\\Documents\\Codex\\2026-11-30\\ekfm\\outputs\\lica_thermal\\runs\\native_entrance_re100_001\\nx256_ny64": {
+      "case.json": "dbe6fe91833004ccbef1282b31ec715373aaa08aaf309fb9a248f4a4a0b725d3",
+      "result.json": "fe61f9f1f504ea6388826df18ef9e26afff2f2b7fd588104f5552a9c9f071c27",
+      "flow.csv": "2e43695b365801f4f6806e91b87dc73ece94c117264bf682048dd5b697ca6f5d",
+      "grid.dat": "6d9ad461207bf05fff76cc30366bfc9bed4966f70d9763ecd13a0686cd68f51e",
+      "inlet.dat": "61d83930963955bcfcd663d151ab3fb134a706fcfaa4747bde0f626cdddb25ff"
+    },
+    "C:\\Users\\MFL\\Documents\\Codex\\2026-11-30\\ekfm\\outputs\\lica_thermal\\runs\\native_entrance_re100_verification_001\\long_domain\\nx512_ny64": {
+      "case.json": "67603b35e512db576cc1ccb2374a474a43ccb8cb8e62715bb0367bc34a74d8c3",
+      "result.json": "a125f698660d6a33b4b835673b9f2f31282e3f25bb03be9a83d4f3bbe94a1157",
+      "flow.csv": "a16e212abf5c09569991ab87b5449517aa40a703f1dc2af15ddb6dd94b3981df",
+      "grid.dat": "d7facd00520d35641774485bcb78d3d9c4d5f943c9c0a4765aeff518da6d1c74",
+      "inlet.dat": "61d83930963955bcfcd663d151ab3fb134a706fcfaa4747bde0f626cdddb25ff"
+    },
+    "C:\\Users\\MFL\\Documents\\Codex\\2026-11-30\\ekfm\\outputs\\lica_thermal\\runs\\native_entrance_re100_verification_001\\time_level_0\\nx64_ny64": {
+      "case.json": "ee96046704e20a4d352713cbf8261044a6fcaaf70c0314d7a93cb321326355fe",
+      "result.json": "bf6520e037104092e394caed09e6bcd123e2cb6ae4160722b751e3f4578dce9d",
+      "flow.csv": "e4b509fbc15bf05228081d659c794f7cb31c79e0765bab7e3a12c5e57139200a",
+      "grid.dat": "decf3666ea7bc823a744a0215e9eda71a582a0930d1b478d5bb15114df1d5b7d",
+      "inlet.dat": "61d83930963955bcfcd663d151ab3fb134a706fcfaa4747bde0f626cdddb25ff"
+    },
+    "C:\\Users\\MFL\\Documents\\Codex\\2026-11-30\\ekfm\\outputs\\lica_thermal\\runs\\native_entrance_re100_verification_001\\time_level_1\\nx64_ny64": {
+      "case.json": "ba630a5938fd25b2fbce4916e8f58414c6880e83fb80b472005c94e08611a943",
+      "result.json": "18feee368255fbab2817e3445212950d1a047ae105417e76d30788020784b2a6",
+      "flow.csv": "6560f612a23df3b1d81aad1e7cbba6787ae911295dfccea225d5d163ddeedd64",
+      "grid.dat": "decf3666ea7bc823a744a0215e9eda71a582a0930d1b478d5bb15114df1d5b7d",
+      "inlet.dat": "61d83930963955bcfcd663d151ab3fb134a706fcfaa4747bde0f626cdddb25ff"
+    },
+    "C:\\Users\\MFL\\Documents\\Codex\\2026-11-30\\ekfm\\outputs\\lica_thermal\\runs\\native_entrance_re100_verification_001\\time_level_2\\nx64_ny64": {
+      "case.json": "21c2d5c95368761915b73482cd5cbb477cfe1d5be815514b9eb93f02cade7974",
+      "result.json": "87babe1c0bfb36ad9c15f9ea12ae4cc7b1f40d7f3937c11453fe9a69563743e3",
+      "flow.csv": "274af5e1ba435eebc2a103a52c11850cc9ccddea122fefe1e105e07074a8dca8",
+      "grid.dat": "decf3666ea7bc823a744a0215e9eda71a582a0930d1b478d5bb15114df1d5b7d",
+      "inlet.dat": "61d83930963955bcfcd663d151ab3fb134a706fcfaa4747bde0f626cdddb25ff"
+    },
+    "C:\\Users\\MFL\\Documents\\Codex\\2026-11-30\\ekfm\\outputs\\lica_thermal\\runs\\native_entrance_re100_verification_001\\y_refinement\\nx256_ny128": {
+      "case.json": "e1be24ddf286453b099a2dfa3a20e52633f6b3b2ffb190323b4c06351a3c298a",
+      "result.json": "3730332fc18dfc6fb7cc238c3b8971ab3b51da64e2a3134ae29dc92f75befae0",
+      "flow.csv": "013a57431e2e744a5063492663e1c342a01beb2e94d298a4239ebdf1ca9e72f0",
+      "grid.dat": "d6257c9978cfd8b150dd8e2c2f19c4fe9a3a0f542af0c309cf91fa0b381b4eb9",
+      "inlet.dat": "8e2dd0822b727bc9768b38f28a896f141461fccb467c61c3249a43babc038e6f"
+    }
+  },
+  "reference_cases": [
+    {
+      "case": "[local/server path omitted]",
+      "shape": [
+        256,
+        64,
+        4
+      ],
+      "L99_over_gap": 4.711090795663872,
+      "relative_discrepancy": 0.002573057174690918
+    },
+    {
+      "case": "[local/server path omitted]",
+      "shape": [
+        256,
+        128,
+        4
+      ],
+      "L99_over_gap": 4.683171038972544,
+      "relative_discrepancy": 0.0033685807677070745
+    }
+  ],
+  "reference_L99_over_gap": 4.699,
+  "reference_url": "[local/server path omitted]",
+  "reference_descriptor_sha256": "ff64d76a3328de358719dd00b068b007fdd4e98ccaeac198f9e36762207e40ec",
+  "project_relative_discrepancy_limit": 0.02,
+  "reference_is_exact_solution": false,
+  "limit_is_published_uncertainty": false,
+  "outlet_conditions_identical": false,
+  "outlet_difference": "Reference zero axial gradients versus fixed modified/physical pressure and velocity extrapolation/projection; separate domain extension has negligible influence on this laminar development metric.",
+  "campaign": "[local/server path omitted]",
+  "campaign_result_sha256": "5d7ae7f7fd6cf24847cc3ef6ade1d7f316c7e97eb814107d1e956a941a8d56de",
+  "audit_tool_sha256": "4750fd105e3d8d4457804e6f6bc9f600efb60621ced72907c64485bc0c1f2b46",
+  "remaining": [
+    "Native SST entrance development"
+  ]
+}

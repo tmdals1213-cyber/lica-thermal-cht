@@ -1,0 +1,83 @@
+{
+  "velocity_max_abs_difference": 7.424922222193375e-13,
+  "pressure_max_abs_LU": 589304.0393931943,
+  "pressure_max_abs_PCG": 207170.28804980815,
+  "pressure_max_difference": 550110.2695113543,
+  "largest_difference_cell": [
+    10,
+    9,
+    24
+  ],
+  "largest_difference_volume_fraction": 0.008981730036305363,
+  "different_cells": 208,
+  "different_volume_fraction": 0.004634193897166079,
+  "direct_metrics": {
+    "stations": [
+      {
+        "local_x_m": 0.002,
+        "volume_flow_m3_s": 1.0043185698500113e-07,
+        "static_pressure_flux_average_Pa": 858.3858776583498,
+        "kinetic_pressure_flux_average_Pa": 0.028962886289039213,
+        "total_pressure_flux_average_Pa": 858.4148405446388,
+        "reverse_flow_fraction": 0.0003143053477992329
+      },
+      {
+        "local_x_m": 0.022,
+        "volume_flow_m3_s": 1.0043185698500698e-07,
+        "static_pressure_flux_average_Pa": 28.918533557350838,
+        "kinetic_pressure_flux_average_Pa": 0.0203617647625129,
+        "total_pressure_flux_average_Pa": 28.938895322113353,
+        "reverse_flow_fraction": 0.00021037264514897456
+      }
+    ],
+    "total_pressure_drop_Pa": 829.4759452225254,
+    "static_pressure_drop_Pa": 829.467344100999,
+    "hydraulic_power_W": 8.33058095030873e-05,
+    "positive_loss": true,
+    "scope": "Signed flux-weighted p+rho|u|^2/2 between internal stations 2 mm from each port; excludes remaining extensions, external manifolds and pump efficiency"
+  },
+  "amg_metrics": {
+    "stations": [
+      {
+        "local_x_m": 0.002,
+        "volume_flow_m3_s": 1.0043185698505022e-07,
+        "static_pressure_flux_average_Pa": 858.3858776587577,
+        "kinetic_pressure_flux_average_Pa": 0.028962886289099297,
+        "total_pressure_flux_average_Pa": 858.4148405450468,
+        "reverse_flow_fraction": 0.00031430534778734414
+      },
+      {
+        "local_x_m": 0.022,
+        "volume_flow_m3_s": 1.0043185698504012e-07,
+        "static_pressure_flux_average_Pa": 28.918533557360796,
+        "kinetic_pressure_flux_average_Pa": 0.020361764762528285,
+        "total_pressure_flux_average_Pa": 28.938895322123326,
+        "reverse_flow_fraction": 0.0002103726451484475
+      }
+    ],
+    "total_pressure_drop_Pa": 829.4759452229234,
+    "static_pressure_drop_Pa": 829.467344101397,
+    "hydraulic_power_W": 8.330580950316799e-05,
+    "positive_loss": true,
+    "scope": "Signed flux-weighted p+rho|u|^2/2 between internal stations 2 mm from each port; excludes remaining extensions, external manifolds and pump efficiency"
+  },
+  "direct_audit": {
+    "relative_local_mass_defect": 3.3230949423001e-12,
+    "relative_prescribed_flow_defect": 4.0196795544900077e-13,
+    "max_wall_interpolation_residual_m_s": 0.0,
+    "inlet_constraint_pressure_Pa": 891.3923176552213,
+    "outlet_reference_pressure_Pa": 0.0,
+    "constraint_pressure_work_W": 8.952418576430866e-05,
+    "pressure_scope": "Projection multiplier in Pa with zero exterior outlet reference; requires adapter-specific pressure/energy verification"
+  },
+  "amg_audit": {
+    "relative_local_mass_defect": 1.1781834691897266e-11,
+    "relative_prescribed_flow_defect": 2.812149384884277e-13,
+    "max_wall_interpolation_residual_m_s": 0.0,
+    "inlet_constraint_pressure_Pa": 891.3923176556405,
+    "outlet_reference_pressure_Pa": 0.0,
+    "constraint_pressure_work_W": 8.952418576435077e-05,
+    "pressure_scope": "Projection multiplier in Pa with zero exterior outlet reference; requires adapter-specific pressure/energy verification"
+  },
+  "iterations": 1090
+}

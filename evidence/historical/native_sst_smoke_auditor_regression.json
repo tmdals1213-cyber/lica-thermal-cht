@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "case": "[local/server path omitted]",
+  "baseline": "[local/server path omitted]",
+  "steps": 20,
+  "time_s": 0.0010000000000000007,
+  "max_divergence_1_s": 9.377592571841172e-10,
+  "max_scalar_flux_defect": 4.985553669981535e-14,
+  "exact_inlet_bulk_preserved": true,
+  "reference_profile_unscaled": true,
+  "reference_bulk_relative_mismatch": 1.0031065755811142e-08,
+  "algorithm_matches_coarse_except_allocation": true,
+  "changed_compiled_sources": [
+    "mod_common"
+  ],
+  "archived_checkpoint_binary_identical": true,
+  "checkpoint_bytes": 4025032,
+  "plan_sha256": "ebaed94b3f35cc55686a09988e4489a6f86d5b3b660566859345f34e903ff2ff",
+  "tool_sha256": "615146702537a1b38413d3930b08d9e31f7243db2bf376255e352129237ec122",
+  "runner_sha256": "cfb3bd757bd950dbd4b270990776f4f142ce3b5cb94a86cb37629775145e0c5b",
+  "evidence_sha256": {
+    "case.json": "b0075da28d3cc05179840947c978432fc06ee07cf48686152529110da18e376c",
+    "result.json": "d938a1671d0074c9828c6b95ea1b394fdc08adb1a38360eba371ae3210facb3d",
+    "open_sst_fields.csv": "0ef3929d489e6b66b0165d28606f12d966e299878875c03488e6de8198ada916",
+    "grid.dat": "e9550bce7fb1c55df0a2487b40d2611d4eac744af28f1a7c23bdf1c41f6c29bb",
+    "completion.dat": "b728d595cd7cf2a54343fe26b7859a84053fa4cbe3cf8675343553885c2b1ab7",
+    "open_sst_checkpoint.bin": "aa108e62f256a4bde95b0d831ed8a1b9735915dd8a115b6b915552a5eb3f64dd"
+  },
+  "complete_entrance_gate": false,
+  "scope": "Actual twenty-step native integration, input/source identity and checkpoint-copy integrity only; no steady/grid acceptance or interrupted-write recovery is inferred."
+}

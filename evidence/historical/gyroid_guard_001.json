@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "checks": {
+    "complete": {
+      "state": "complete",
+      "returncode": 0,
+      "accepted": true
+    },
+    "failed": {
+      "state": "failed",
+      "returncode": 4,
+      "accepted": false
+    },
+    "blocked": {
+      "state": "blocked_by_predecessor",
+      "returncode": 3,
+      "accepted": false
+    },
+    "expired": {
+      "state": "campaign_window_expired",
+      "returncode": 2,
+      "accepted": false
+    },
+    "memory": {
+      "state": "memory_limit",
+      "returncode": 4,
+      "accepted": false
+    }
+  },
+  "unrelated_process_preserved": true,
+  "scope": "Resource supervisor integration with lightweight stand-in child; not a physics test"
+}

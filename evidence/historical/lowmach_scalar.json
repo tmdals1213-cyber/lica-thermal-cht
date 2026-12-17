@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "tests": [
+    {
+      "test": "uniform_scalar_with_spatial_density_and_conserved_mass",
+      "passed": true,
+      "max_error": 0.0,
+      "mass_defect": 0.0
+    },
+    {
+      "test": "density_storage_and_mass_flux_preserve_uniform_scalar",
+      "passed": true,
+      "max_error": 0.0,
+      "mass_defect": 7.240584943207542e-17
+    },
+    {
+      "test": "inconsistent_density_storage_and_mass_flux_rejected",
+      "passed": true,
+      "rejection_code": -8
+    },
+    {
+      "test": "constant_density_reduces_to_original_scalar",
+      "passed": true,
+      "max_error": 1.1102230246251565e-16
+    }
+  ],
+  "source_sha256": "bb3f8c9087de31b6073b009e2a7e6e04dbb211c3bf953825684e75e17bf814de",
+  "scope": "Density-weighted scalar API only; storage test does not implement a physical-time low-Mach momentum/energy driver"
+}

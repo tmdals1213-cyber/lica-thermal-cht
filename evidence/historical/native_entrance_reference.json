@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "comparison": "Finest accepted x mesh versus reference L99/full gap",
+  "cases": [
+    {
+      "case": "[local/server path omitted]",
+      "shape": [
+        128,
+        64,
+        4
+      ],
+      "Re_H": 100.0,
+      "L99_over_gap": 4.658544436595263,
+      "relative_difference_from_reference": 0.008609398468767182,
+      "case_sha256": "97b838fe2062e9a400f5623c7aafeec16362bbeaa559ddced265489e409b57f2",
+      "result_sha256": "fdb54e02f134265d8863743ef1ef6c9b0e900677bc602207562b049cf2c8bfaa"
+    },
+    {
+      "case": "[local/server path omitted]",
+      "shape": [
+        256,
+        64,
+        4
+      ],
+      "Re_H": 100.0,
+      "L99_over_gap": 4.711090795663872,
+      "relative_difference_from_reference": 0.002573057174690918,
+      "case_sha256": "dbe6fe91833004ccbef1282b31ec715373aaa08aaf309fb9a248f4a4a0b725d3",
+      "result_sha256": "fe61f9f1f504ea6388826df18ef9e26afff2f2b7fd588104f5552a9c9f071c27"
+    }
+  ],
+  "reference_L99_over_gap": 4.699,
+  "reference_finest_mesh_L99_over_gap": 4.705,
+  "reference_url": "[local/server path omitted]",
+  "reference_table": "Table 1, r=0, Re=100",
+  "reference_descriptor_sha256": "92920ec1dccb4d6f20e7fe6d67bc842ed67ade8e3c320aeea5dde597db2202c2",
+  "project_relative_discrepancy_limit": 0.02,
+  "limit_is_published_uncertainty": false,
+  "reference_is_exact_solution": false,
+  "x_sensitivity_receipt": "[local/server path omitted]",
+  "complete_entrance_gate": false,
+  "matched_reference_validation_complete": false,
+  "remaining": [
+    "Re_H=100 independent y/time/domain checks",
+    "SST entrance development"
+  ],
+  "scope": "Scalar literature agreement plus x sensitivity only. The reference uses zero axial outlet gradients; this solver uses fixed pressure with velocity extrapolation/projection. Do not call the outlet conditions identical."
+}

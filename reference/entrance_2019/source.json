@@ -1,0 +1,41 @@
+{
+  "title": "Entry Length Requirements for 2D and 3D Laminar Couette-Poiseuille Flows",
+  "authors": [
+    "Bayode E. Owolabi",
+    "David J. C. Dennis",
+    "Robert J. Poole"
+  ],
+  "year": 2019,
+  "url": "https://livrepository.liverpool.ac.uk/3050057/1/DRAFT-FE-19-1157-1.pdf",
+  "sha256": "91c99339d4eca0e74f719d7557de3de63d5bb822ecb4481244f762ad469ad512",
+  "private_copy": "private/reference/EntryLength2019.pdf",
+  "inspected_pages": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    22,
+    33,
+    34
+  ],
+  "selected_case": "2D channel, uniform inlet, stationary no-slip walls (r=0)",
+  "Re_definition": "bulk velocity times full channel gap divided by kinematic viscosity",
+  "development_definition": "Centerline velocity reaches 99% of developed analytic value monotonically",
+  "outlet": "Zero axial gradients; domain-length independence checked in source",
+  "table_1_Re100": {
+    "L_over_gap_M3": 4.705,
+    "L_over_gap_Richardson": 4.699
+  },
+  "reference_is_exact_solution": false,
+  "source_method": "ANSYS Fluent, second-order upwind momentum, SIMPLE",
+  "our_boundary_difference": "Fixed pressure outlet with velocity extrapolation/projection; require domain sensitivity before full reference acceptance",
+  "our_Re100_case_executed": true,
+  "matched_reference_accepted": true,
+  "accepted_scope": "Planar laminar Re_H=100 development length only; see verification/native_entrance_laminar_acceptance.json",
+  "copyright": "Author manuscript retained privately; no redistribution in source release"
+}

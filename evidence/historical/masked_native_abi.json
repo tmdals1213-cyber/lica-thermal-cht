@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "steps": 12,
+  "fields_bit_identical": true,
+  "max_field_difference": 0.0,
+  "max_divergence_1_s": 2.5127771686793714e-11,
+  "reference": "[local/server path omitted]",
+  "elapsed_s": 5.289529000001494,
+  "build_provenance_sha256": "06da23bf7592f247bd4ffb94a634bb4e5e08c372f9eb9944425dd6f2daaad3c3",
+  "scope": "12-step original LICA/SST all-fluid ABI regression only; does not enable finite-fin momentum or SST wall integration"
+}

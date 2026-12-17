@@ -1,0 +1,59 @@
+{
+  "passed": false,
+  "case": "[local/server path omitted]",
+  "case_sha256": "794a29378ac766c614b8bb51652b73db78b87e09a67d732892f39d93bb5ff526",
+  "result_sha256": "47c7767f79ba6112b1757a3abc67822985b14d5b922d4a9391a69cd553655fba",
+  "result": {
+    "converged": true,
+    "steps": 7409,
+    "time_s": 0.37045000000004047,
+    "max_step_change": 9.176063991949464e-09,
+    "max_divergence_1_s": 9.66312511715938e-10,
+    "max_relative_flux_defect": 7.093614773935175e-17,
+    "max_scalar_flux_defect": 1.0375492247758084e-13,
+    "minimum_k_m2_s2": 1.583317740626499e-05,
+    "minimum_omega_1_s": 209.99040139513437,
+    "extra_pressure_defect_corrections": 3,
+    "minimum_outlet_velocity_during_run_m_s": 0.1801091241408932,
+    "steps_with_outlet_backflow": 0,
+    "maximum_reverse_outlet_flux_over_inlet_flux": 0.0,
+    "final_minimum_outlet_velocity_m_s": 0.1906306768112754,
+    "bulk_relative_error_max": 1.3322676295501878e-15,
+    "farfield_profile_relative_L2": {
+      "velocity": 0.01201268738335677,
+      "k": 0.05464949287055578,
+      "omega": 0.0003620426856489546,
+      "eddy_viscosity": 0.20790931564050816
+    },
+    "farfield_modified_pressure_gradient_Pa_m": 17.424273938842614,
+    "reference_modified_pressure_gradient_Pa_m": 18.462266112000005,
+    "farfield_pressure_gradient_relative_error": 0.05622236007543635,
+    "maximum_first_cell_yplus": 2.13300979393194,
+    "farfield_wall_Cf": [
+      0.006181484946198663,
+      0.006181484946199468
+    ],
+    "wall_metric_method": "First-cell velocity divided by wall distance; molecular wall stress",
+    "pressure_static_modified_identity_error_Pa": 1.1560197243909442e-14,
+    "max_transverse_velocity_m_s": 0.08029365961199028,
+    "streamwise_velocity_variation_over_bulk": 0.12898005924394904,
+    "velocity_symmetry_error_over_bulk": 2.979156405084172e-15,
+    "spanwise_velocity_variation_over_bulk": 2.0392086623036045e-15,
+    "shape": [
+      32,
+      128,
+      4
+    ],
+    "Re_H": 13937.617054988992,
+    "analysis_mode": "steady",
+    "native_momentum_pressure_k_omega_executed": true,
+    "complete_entrance_gate": false,
+    "integrity_passed": true,
+    "spatial_development_detected": true,
+    "steady_farfield_passed": false,
+    "scope": "Single native SST developing entrance case; x/y/time/domain and inlet-turbulence sensitivity remain separate. Three-dimensional storage is a planar verification fixture.",
+    "passed": false
+  },
+  "diagnosis": "runs/native_sst_entrance_diagnosis_001/diagnosis.json",
+  "complete_entrance_gate": false
+}

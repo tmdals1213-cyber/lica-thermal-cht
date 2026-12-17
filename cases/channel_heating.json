@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "units": "SI",
+  "name": "Conjugate channel heating with prescribed verification velocity",
+  "motion": "stationary",
+  "coupling": "constant_property_forced",
+  "mesh": {"lower_m": [0,0,0], "upper_m": [0.02,0.004,0.002], "cells": [40,16,4]},
+  "background": {"name": "water", "material": "water"},
+  "bodies": [{"name": "heated_wall", "material": "copper", "geometry": {"type": "box", "lower_m": [0,0,0], "upper_m": [0.02,0.001,0.002]}}],
+  "materials": {
+    "water": {"phase": "fluid", "rho_kg_m3": 1000, "cp_J_kgK": 4180, "k_W_mK": 0.6, "initial_K": 300},
+    "copper": {"phase": "solid", "rho_kg_m3": 8960, "cp_J_kgK": 385, "k_W_mK": 400, "initial_K": 300}
+  },
+  "contacts": [],
+  "boundaries": {"xmin": {"type": "advective", "inflow_K": 300}, "xmax": {"type": "advective", "inflow_K": 300}, "ymin": {"type": "heat_flux", "inward_W_m2": 10000}, "ymax": {"type": "adiabatic"}, "zmin": {"type": "adiabatic"}, "zmax": {"type": "adiabatic"}},
+  "flow": {"mode": "verification_plug", "speed_m_s": 0.02},
+  "time": {"step_s": 0.01, "end_s": 1.0, "write_every": 25}
+}

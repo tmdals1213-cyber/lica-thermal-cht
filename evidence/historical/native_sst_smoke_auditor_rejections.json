@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checks": {
+    "steady_is_not_smoke": {
+      "passed": true,
+      "rejection": "Requires the predeclared t=0.001 s integration snapshot"
+    },
+    "wrong_reference_pair": {
+      "passed": true,
+      "rejection": "Baseline differs from predeclared refinement pair"
+    },
+    "changed_inlet_operating_point": {
+      "passed": true,
+      "rejection": "Operating point differs: bulk_velocity_m_s"
+    }
+  },
+  "tool_sha256": "615146702537a1b38413d3930b08d9e31f7243db2bf376255e352129237ec122",
+  "scope": "Reject inappropriate/mismatched saved cases; no numerical solver acceptance inferred."
+}

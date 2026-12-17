@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "units": "SI",
+  "name": "Low-Mach ideal-gas finite-fin steady coupled CHT",
+  "model": "SST-2003m",
+  "density_coupling": "steady_low_mach",
+  "thermal_model": {
+    "schema_version": 1,
+    "units": "SI",
+    "name": "Finite fin and conducting base",
+    "mesh": {
+      "edges_m": [
+        [
+          0.0,
+          0.004,
+          0.008,
+          0.012000000000000002,
+          0.016,
+          0.02,
+          0.024000000000000004,
+          0.028,
+          0.032,
+          0.036,
+          0.04,
+          0.044000000000000004,
+          0.04800000000000001,
+          0.052,
+          0.056,
+          0.06,
+          0.064,
+          0.068,
+          0.072,
+          0.076,
+          0.08,
+          0.084,
+          0.08800000000000001,
+          0.09200000000000001,
+          0.09600000000000002
+        ],
+        [
+          -0.002,
+          -0.001,
+          0.0,
+          0.001,
+          0.002,
+          0.003,
+          0.004,
+          0.005,
+          0.006,
+          0.007,
+          0.008,
+          0.009000000000000001,
+          0.01,
+          0.011,
+          0.012
+        ],
+        [
+          0.0,
+          0.002,
+          0.004,
+          0.006,
+          0.008,
+          0.01,
+          0.012,
+          0.014,
+          0.016
+        ]
+      ]
+    },
+    "background": {
+      "name": "fluid",
+      "material": "fluid"
+    },
+    "bodies": [
+      {
+        "name": "base",
+        "material": "base",
+        "geometry": {
+          "type": "box",
+          "lower_m": [
+            0,
+            -0.002,
+            0
+          ],
+          "upper_m": [
+            0.096,
+            0,
+            0.016
+          ]
+        }
+      },
+      {
+        "name": "fin",
+        "material": "fin",
+        "geometry": {
+          "type": "box",
+          "lower_m": [
+            0.024,
+            0,
+            0.006
+          ],
+          "upper_m": [
+            0.048,
+            0.006,
+            0.01
+          ]
+        }
+      }
+    ],
+    "materials": {
+      "fluid": {
+        "phase": "fluid",
+        "rho_kg_m3": 1.176624281484062,
+        "cp_J_kgK": 1005,
+        "k_W_mK": 0.026,
+        "initial_K": 300
+      },
+      "base": {
+        "phase": "solid",
+        "rho_kg_m3": 2700,
+        "cp_J_kgK": 900,
+        "k_W_mK": 150,
+        "initial_K": 300
+      },
+      "fin": {
+        "phase": "solid",
+        "rho_kg_m3": 2700,
+        "cp_J_kgK": 900,
+        "k_W_mK": 150,
+        "initial_K": 300
+      }
+    },
+    "contacts": [
+      {
+        "bodies": [
+          "base",
+          "fin"
+        ],
+        "resistance_m2K_W": 0.0
+      }
+    ],
+    "boundaries": {
+      "xmin": {
+        "type": "advective",
+        "inflow_K": 300
+      },
+      "xmax": {
+        "type": "advective",
+        "inflow_K": 300
+      },
+      "ymin": {
+        "type": "temperature",
+        "temperature_K": 330
+      },
+      "ymax": {
+        "type": "adiabatic"
+      },
+      "zmin": {
+        "type": "adiabatic"
+      },
+      "zmax": {
+        "type": "adiabatic"
+      }
+    }
+  },
+  "fluid": {
+    "rho_kg_m3": 1.176624281484062,
+    "nu_m2_s": 1.52980014803849e-05
+  },
+  "inlet": {
+    "velocity_m_s": 0.1,
+    "k_m2_s2": 5e-05,
+    "omega_1_s": 50.0
+  },
+  "solve": {
+    "mode": "steady",
+    "dt_s": 0.0025,
+    "max_steps": 6000,
+    "change_tolerance": 1e-07,
+    "stable_steps": 15,
+    "minimum_steps": 30,
+    "wall_seconds": 600
+  },
+  "scope": "Steady low-Mach single ideal gas at fixed thermodynamic pressure. Constant dynamic viscosity, cp and conductivity; density changes with temperature. No gravity, physical heating transient, acoustic/compressible pressure waves or cut-cell IBM. Uniform spacing per axis; existing SST retained.",
+  "thermodynamics": {
+    "equation_of_state": "ideal_gas",
+    "thermodynamic_pressure_Pa": 101325.0,
+    "gas_constant_J_kgK": 287.05,
+    "dynamic_viscosity_Pa_s": 1.8e-05,
+    "inlet_temperature_K": 300.0,
+    "gravity_m_s2": [
+      0,
+      0,
+      0
+    ]
+  },
+  "coupling": {
+    "max_outer_iterations": 24,
+    "density_relaxation": 0.7,
+    "density_relative_tolerance": 1e-07,
+    "temperature_tolerance_K": 1e-05
+  }
+}

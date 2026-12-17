@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "checks": {
+    "kernel": {
+      "path": "verification/pressure_projection.json",
+      "sha256": "30b441063b2bdab8c077eda1a0381f75a4491af5592d8093602299222e57f0f3",
+      "passed": true
+    },
+    "failed_rhs": {
+      "path": "verification/pressure_failure_replay.json",
+      "sha256": "2167c47e512f164f580fb32e744620a84bc410366b18a23fc7a1f4c8ecad2cc4",
+      "passed": true
+    },
+    "preserve": {
+      "path": "runs/native_open_sst_yline_003/half_ny64_preserve/result.json",
+      "sha256": "32d6bcd6071515ccd9c2c5888a19e9cbab7bf0bbbc050f52e98e2e1cf312ab7a",
+      "passed": true
+    },
+    "dynamics": {
+      "path": "runs/native_open_sst_yline_dynamics_002/status.json",
+      "sha256": "15b7d061c5a540e8d7b26437a9656d8f0e8aeafc0e222578015d1c3ce4f7e879",
+      "passed": true
+    },
+    "short_smoke": {
+      "path": "runs/native_sst_entrance_yline_smoke_002/nx32_halfny64/result.json",
+      "sha256": "8f633e3e19a08bb7da6bc7b927b1ed7febdf1044a1d4d660a7d289c88992ceaf",
+      "passed": true
+    },
+    "long_smoke": {
+      "path": "runs/native_sst_entrance_domain_yline_smoke_004/nx64_halfny64/result.json",
+      "sha256": "1e346ce7ac721e53d437ec06ca59aeed6c88b1104f36bb769433d9c4f3ffb2a2",
+      "passed": true
+    },
+    "short_trajectory": {
+      "path": "runs/pressure_yline_verification_003/short_trajectory_comparison.json",
+      "sha256": "e90ae82a5da77227ec1943d0ba4e5c1ee4712dfbc1e053da9ec77bf764eb492a",
+      "passed": true
+    }
+  },
+  "source_sha256": {
+    "src/pressure_projection.f90": "785b738ce929f93e91bcad1ab3bee78266585ec31ec697859a52d35384fa5997",
+    "src/lica_open_channel.f90": "8081e7855e7cb215859140518b7c86c86947510e59caa14958291d0d1e9c1b1d",
+    "tools/verify_pressure_projection.py": "7c5b663be3c8647c3c87395872dae8125067aa08d2f31adc1d2ff0889f875f11",
+    "tools/verify_pressure_failure_replay.py": "0313e5a47bc0fe5c68ff707a0e8bb08e955a75b9be3d4e7e096c095176d499fa"
+  },
+  "algorithm": "Nonperiodic-y line preconditioning, double search directions, software-quad accumulated pressure/true residual/velocity-correction gradients; exactly shared face coefficients. Cyclic y retains diagonal CG.",
+  "tolerances_relaxed": false,
+  "complete_entrance_gate": false,
+  "scope": "Pressure-kernel and half-grid-64 native integration regression only. Old three-grid acceptance remains historical. Matched-current-source steady 40H/80H comparison and wall refinement still pending."
+}

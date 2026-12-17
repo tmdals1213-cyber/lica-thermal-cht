@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "test": "eight_core_windows_fallback",
+      "passed": true
+    },
+    {
+      "test": "existing_windows_reserved_core_preference",
+      "passed": true
+    },
+    {
+      "test": "scheduler_affinity_respected",
+      "passed": true
+    },
+    {
+      "test": "explicit_cpu_ids",
+      "passed": true
+    },
+    {
+      "test": "reject_outside_allocation",
+      "passed": true
+    },
+    {
+      "test": "reject_duplicate_cpu_ids",
+      "passed": true
+    },
+    {
+      "test": "negligible_isolated_null",
+      "passed": true
+    },
+    {
+      "test": "reject_nonzero_null_source",
+      "passed": true
+    },
+    {
+      "test": "reject_significant_null_volume",
+      "passed": true
+    },
+    {
+      "test": "reject_coupled_zero_diagonal",
+      "passed": true
+    },
+    {
+      "test": "reject_negative_thermal_diagonal",
+      "passed": true
+    },
+    {
+      "test": "iterative_direct_linear_equivalence",
+      "passed": true
+    }
+  ],
+  "direct_max_difference": 4.440892098500626e-16,
+  "scope": "Publication portability and algebra regression; not turbulence or full CFD validation"
+}

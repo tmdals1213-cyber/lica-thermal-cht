@@ -1,0 +1,103 @@
+{
+  "passed": true,
+  "tests": [
+    {
+      "test": "finite_fin_shared_body_mask_manufactured_3d_pressure",
+      "passed": true,
+      "pressure_error_Pa": 7.220890552162018e-13,
+      "velocity_error_m_s": 1.0530776405006003e-13,
+      "blocked_velocity_m_s": 0.0,
+      "linear_residual": 9.197717879049318e-13,
+      "max_divergence_before_1_s": 84.05599397774978,
+      "max_divergence_after_1_s": 8.644670266080845e-11,
+      "net_volume_flux_before_m3_s": -2.3822801641527197e-20,
+      "net_volume_flux_after_m3_s": -1.1215127923838378e-17,
+      "iterations": 164,
+      "fluid_cells": 1540,
+      "solid_cells": 380,
+      "geometry_scope": "Whole-cell mask; normal impermeability, not tangential no-slip or momentum solve"
+    },
+    {
+      "test": "finite_fin_predictor_mass_balance_and_fixed_inlet",
+      "passed": true,
+      "blocked_velocity_m_s": 0.0,
+      "inlet_unchanged": true,
+      "linear_residual": 9.360054347434852e-13,
+      "max_divergence_before_1_s": 235.21783714983803,
+      "max_divergence_after_1_s": 2.3361934609056334e-10,
+      "net_volume_flux_before_m3_s": -2.541098841762901e-21,
+      "net_volume_flux_after_m3_s": 3.3528607668031082e-18,
+      "iterations": 170,
+      "fluid_cells": 1540,
+      "solid_cells": 380,
+      "geometry_scope": "Whole-cell mask; normal impermeability, not tangential no-slip or momentum solve"
+    },
+    {
+      "test": "all_fluid_mask_preserves_legacy_abi_exactly",
+      "passed": true,
+      "independent_manufactured_pressure_error_Pa": 3.735900477863652e-13
+    },
+    {
+      "test": "masked_pressure_vs_independent_fluid_only_matrix",
+      "passed": true,
+      "pressure_error_Pa": 1.3073986337985843e-11,
+      "linear_residual": 4.647078384474823e-13,
+      "max_divergence_before_1_s": 4.398235848386248,
+      "max_divergence_after_1_s": 3.666400516522117e-12,
+      "net_volume_flux_before_m3_s": 0.09716347844542339,
+      "net_volume_flux_after_m3_s": 5.873788624932709e-14,
+      "iterations": 20,
+      "fluid_cells": 56,
+      "solid_cells": 8,
+      "geometry_scope": "Whole-cell mask; normal impermeability, not tangential no-slip or momentum solve"
+    },
+    {
+      "test": "disconnected_closed_fluid_components_each_get_gauge",
+      "passed": true,
+      "pressure_error_Pa": 3.372302437298913e-14,
+      "components": 2,
+      "linear_residual": 2.8826778585970617e-13,
+      "max_divergence_before_1_s": 0.012237928708021446,
+      "max_divergence_after_1_s": 3.5022982777799254e-15,
+      "net_volume_flux_before_m3_s": -2.710505431213761e-19,
+      "net_volume_flux_after_m3_s": 7.2222372914521344e-34,
+      "iterations": 40,
+      "fluid_cells": 120,
+      "solid_cells": 20,
+      "geometry_scope": "Whole-cell mask; normal impermeability, not tangential no-slip or momentum solve"
+    },
+    {
+      "test": "periodic_y_mask_uses_diagonal_fallback",
+      "passed": true,
+      "pressure_error_Pa": 6.488143355909415e-13,
+      "linear_residual": 8.544498373502807e-13,
+      "max_divergence_before_1_s": 0.05233189411355397,
+      "max_divergence_after_1_s": 7.07892294056618e-14,
+      "net_volume_flux_before_m3_s": 2.710505431213761e-19,
+      "net_volume_flux_after_m3_s": 7.087422195345028e-31,
+      "iterations": 41,
+      "fluid_cells": 116,
+      "solid_cells": 4,
+      "geometry_scope": "Whole-cell mask; normal impermeability, not tangential no-slip or momentum solve"
+    },
+    {
+      "test": "incompatible_sealed_component_rejected_without_mutating_caller",
+      "passed": true
+    },
+    {
+      "test": "nonbinary_fluid_mask_rejected",
+      "passed": true
+    },
+    {
+      "test": "empty_fluid_mask_rejected",
+      "passed": true
+    }
+  ],
+  "elapsed_s": 0.041998500004410744,
+  "scope": "Native masked pressure-correction component; shared finite-fin geometry. Provisional velocities are manufactured, not solved momentum. Tangential no-slip, SST wall transport and full native CHT integration remain pending.",
+  "source_sha256": {
+    "src/pressure_projection.f90": "109f8ba817f010c0b151943eb84a79346c518e7155299e46757f1c833455a4ab",
+    "lica_thermal/projection.py": "b0775b89500256f55caf4e0b7bc697c4d9d7b1defcb39d593e9a1850a529ba2e",
+    "tools/verify_masked_projection.py": "2996d3a1aa5b452398112d1828fbbfb25383cf70b3a7873676873ee03eeec852"
+  }
+}

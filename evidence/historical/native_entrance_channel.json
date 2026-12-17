@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "converged": true,
+      "steps": 845,
+      "max_step_change": 4.544949305795853e-10,
+      "max_divergence_1_s": 1.4191483741241326e-08,
+      "max_relative_flux_defect": 3.558574450383933e-14,
+      "bulk_relative_error_max": 7.771561172376096e-16,
+      "farfield_velocity_relative_L2": 0.00022818870750146604,
+      "farfield_pressure_gradient_Pa_m": 17.991215711641896,
+      "analytic_pressure_gradient_Pa_m": 18.0,
+      "pressure_gradient_relative_error": 0.000488016019894677,
+      "farfield_centerline_over_bulk": 1.4996339454204781,
+      "max_transverse_velocity_m_s": 0.107394656919819,
+      "streamwise_profile_variation_over_bulk": 0.4280354109940244,
+      "velocity_symmetry_error_over_bulk": 1.1934897514720433e-15,
+      "spanwise_velocity_variation_over_bulk": 1.1102230246251565e-15,
+      "L98_m": 0.007556129988272929,
+      "L99_m": 0.009422181591327593,
+      "entry_lengths_over_H_Re": {
+        "L98_m": 0.03778064994136464,
+        "L99_m": 0.047110907956637964
+      },
+      "shape": [
+        512,
+        64,
+        4
+      ],
+      "Re_H": 100.0,
+      "Re_Dh": 200.0,
+      "native_momentum_pressure_executed": true,
+      "complete_entrance_gate": false,
+      "scope": "Single planar laminar entrance case and far-field checks. Independent x/y/time/domain refinement and literature boundary matching remain separate.",
+      "passed": true
+    }
+  ],
+  "elapsed_s": 16133.235481700001,
+  "complete_entrance_gate": false,
+  "scope": "Executed planar laminar entrance cases with explicit steady/transient audit mode; mesh/time/domain sensitivity and independent entrance reference remain separate gates."
+}

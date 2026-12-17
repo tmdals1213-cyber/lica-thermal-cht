@@ -1,0 +1,10 @@
+{
+  "time_s": 0.012000000000000007,
+  "repeat_same_initial_condition_max_abs_UVW_P": [
+    4.1147640850169864e-14,
+    4.388156504830931e-14,
+    3.877453913503359e-14,
+    6.5452060004494994e-12
+  ],
+  "scope": "Same-build OpenMP repeat, no restart; quantifies floating-point repeatability floor"
+}

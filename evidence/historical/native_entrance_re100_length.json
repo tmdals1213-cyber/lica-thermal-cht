@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "axis": "length",
+  "cases": [
+    {
+      "folder": "[local/server path omitted]",
+      "level": 0.04,
+      "shape": [
+        256,
+        64,
+        4
+      ]
+    },
+    {
+      "folder": "[local/server path omitted]",
+      "level": 0.08,
+      "shape": [
+        512,
+        64,
+        4
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "coarser": "[local/server path omitted]",
+      "finer": "[local/server path omitted]",
+      "scaled_RMS_or_relative_change": {
+        "u": 7.675338947221579e-14,
+        "v": 2.5269342407624733e-14,
+        "pressure": 2.1346235030352914e-14,
+        "L98_m_relative": 0.0,
+        "L99_m_relative": 1.601762192196482e-14
+      }
+    }
+  ],
+  "timestep_orders": {},
+  "complete_entrance_gate": false,
+  "scope": "One isolated entrance sensitivity axis. Other spatial/time/domain and independent-reference checks are not implied."
+}

@@ -1,0 +1,714 @@
+{
+  "review_date_KST": "2026-12-17",
+  "scheduler_running_or_queued_jobs": 0,
+  "registered_terminal_states": {
+    "complete": 24,
+    "memory_limit": 2,
+    "blocked_by_predecessor": 6,
+    "failed": 3
+  },
+  "accepted_analysis_records": 26,
+  "unique_design_count_claimed": false,
+  "n72_comparison_percent": {
+    "heat_W": 89.30369645552108,
+    "sum_total_pressure_drop_Pa": 113.11987228617038,
+    "hydraulic_power_W": 113.11987228616856,
+    "heat_per_hydraulic_power": -11.175014124758908
+  },
+  "grid_refinement": [
+    {
+      "coarse_id": "A3",
+      "fine_id": "R_MB72",
+      "coarse_n": 48,
+      "fine_n": 72,
+      "heat_change_percent": 0.3450946454033543,
+      "pressure_change_percent": -7.874008607786253
+    },
+    {
+      "coarse_id": "M2H",
+      "fine_id": "R_MS72",
+      "coarse_n": 48,
+      "fine_n": 72,
+      "heat_change_percent": 0.4078602509458129,
+      "pressure_change_percent": -16.633583280204867
+    }
+  ],
+  "accepted_results": [
+    {
+      "id": "base24",
+      "n": 24,
+      "core_mm": 16,
+      "mass_flow_kg_h": 0.09,
+      "heat_W": 2.217883996427065,
+      "effectiveness": 0.5214101018169465,
+      "sum_total_pressure_drop_Pa": 1.0410061595118947,
+      "hydraulic_power_W": 2.6137545433159927e-08,
+      "heat_per_hydraulic_power": 84854333.47590862,
+      "hot_outlet_C": 28.278641169099615,
+      "cold_outlet_C": 30.021391143949813,
+      "area_m2": [
+        0.0007441335811832176,
+        0.0007441335811832176
+      ],
+      "material_volume_m3": 1.1813308440918136e-06,
+      "design": {
+        "harmonic": 0.0,
+        "width_mod": 0.0,
+        "axial_ratio": 1.0
+      }
+    },
+    {
+      "id": "base36",
+      "n": 36,
+      "core_mm": 16,
+      "mass_flow_kg_h": 0.09,
+      "heat_W": 2.2280506481374043,
+      "effectiveness": 0.5238338106600654,
+      "sum_total_pressure_drop_Pa": 0.8734852135033113,
+      "hydraulic_power_W": 2.1931435510276916e-08,
+      "heat_per_hydraulic_power": 101591646.70699988,
+      "hot_outlet_C": 28.180757524186447,
+      "cold_outlet_C": 30.120036093864655,
+      "area_m2": [
+        0.0007443884277848748,
+        0.0007443884277848746
+      ],
+      "material_volume_m3": 1.1776005947517305e-06,
+      "design": {
+        "harmonic": 0.0,
+        "width_mod": 0.0,
+        "axial_ratio": 1.0
+      }
+    },
+    {
+      "id": "A1",
+      "n": 48,
+      "core_mm": 16,
+      "mass_flow_kg_h": 0.09,
+      "heat_W": 2.23194121071007,
+      "effectiveness": 0.5247687420524074,
+      "sum_total_pressure_drop_Pa": 0.8098605995111672,
+      "hydraulic_power_W": 2.0333950976980145e-08,
+      "heat_per_hydraulic_power": 109764266.33647476,
+      "hot_outlet_C": 28.142065936363224,
+      "cold_outlet_C": 30.158087801533725,
+      "area_m2": [
+        0.000744228248807307,
+        0.0007442282488073068
+      ],
+      "material_volume_m3": 1.176384203425741e-06,
+      "design": {
+        "harmonic": 0.0,
+        "width_mod": 0.0,
+        "axial_ratio": 1.0
+      }
+    },
+    {
+      "id": "A2",
+      "n": 48,
+      "core_mm": 16,
+      "mass_flow_kg_h": 0.18,
+      "heat_W": 3.6356920299897233,
+      "effectiveness": 0.4274072556446414,
+      "sum_total_pressure_drop_Pa": 1.848065315792783,
+      "hydraulic_power_W": 9.280231574735258e-08,
+      "heat_per_hydraulic_power": 39176738.21726201,
+      "hot_outlet_C": 32.10466144153821,
+      "cold_outlet_C": 26.195475304737215,
+      "area_m2": [
+        0.000744228248807307,
+        0.0007442282488073068
+      ],
+      "material_volume_m3": 1.176384203425741e-06,
+      "design": {
+        "harmonic": 0.0,
+        "width_mod": 0.0,
+        "axial_ratio": 1.0
+      }
+    },
+    {
+      "id": "A3",
+      "n": 48,
+      "core_mm": 16,
+      "mass_flow_kg_h": 0.36,
+      "heat_W": 5.946617469720826,
+      "effectiveness": 0.3495374419973766,
+      "sum_total_pressure_drop_Pa": 4.779930846957445,
+      "hydraulic_power_W": 4.800573312199896e-07,
+      "heat_per_hydraulic_power": 12387306.854805114,
+      "hot_outlet_C": 35.27396128817554,
+      "cold_outlet_C": 23.026173889293318,
+      "area_m2": [
+        0.000744228248807307,
+        0.0007442282488073068
+      ],
+      "material_volume_m3": 1.176384203425741e-06,
+      "design": {
+        "harmonic": 0.0,
+        "width_mod": 0.0,
+        "axial_ratio": 1.0
+      }
+    },
+    {
+      "id": "A4",
+      "n": 48,
+      "core_mm": 16,
+      "mass_flow_kg_h": 0.72,
+      "heat_W": 10.133932471074047,
+      "effectiveness": 0.29782816233814624,
+      "sum_total_pressure_drop_Pa": 13.388300567299545,
+      "hydraulic_power_W": 2.689223775695398e-06,
+      "heat_per_hydraulic_power": 3768348.53338062,
+      "hot_outlet_C": 37.37853169774502,
+      "cold_outlet_C": 20.921606207162483,
+      "area_m2": [
+        0.000744228248807307,
+        0.0007442282488073068
+      ],
+      "material_volume_m3": 1.176384203425741e-06,
+      "design": {
+        "harmonic": 0.0,
+        "width_mod": 0.0,
+        "axial_ratio": 1.0
+      }
+    },
+    {
+      "id": "B1",
+      "n": 36,
+      "core_mm": 32,
+      "mass_flow_kg_h": 0.09,
+      "heat_W": 2.7017070993387335,
+      "effectiveness": 0.6351945030851892,
+      "sum_total_pressure_drop_Pa": 1.729542257633975,
+      "hydraulic_power_W": 4.342528516706773e-08,
+      "heat_per_hydraulic_power": 62215068.68508988,
+      "hot_outlet_C": 23.648546068351152,
+      "cold_outlet_C": 34.652416275567305,
+      "area_m2": [
+        0.0012695804510986619,
+        0.001269580451098662
+      ],
+      "material_volume_m3": 1.982078276830387e-06,
+      "design": {
+        "harmonic": 0.0,
+        "width_mod": 0.0,
+        "axial_ratio": 1.0
+      }
+    },
+    {
+      "id": "R_A1",
+      "n": 48,
+      "core_mm": 16,
+      "mass_flow_kg_h": 0.09,
+      "heat_W": 2.231941210689434,
+      "effectiveness": 0.5247687420475555,
+      "sum_total_pressure_drop_Pa": 0.8098605995111672,
+      "hydraulic_power_W": 2.0333950976980145e-08,
+      "heat_per_hydraulic_power": 109764266.3354599,
+      "hot_outlet_C": 28.14206593700743,
+      "cold_outlet_C": 30.15808780178304,
+      "area_m2": [
+        0.000744228248807307,
+        0.0007442282488073068
+      ],
+      "material_volume_m3": 1.176384203425741e-06,
+      "design": {
+        "harmonic": 0.0,
+        "width_mod": 0.0,
+        "axial_ratio": 1.0
+      }
+    },
+    {
+      "id": "R_B2",
+      "n": 48,
+      "core_mm": 32,
+      "mass_flow_kg_h": 0.09,
+      "heat_W": 2.7033996721343505,
+      "effectiveness": 0.6356169410998608,
+      "sum_total_pressure_drop_Pa": 1.604509089739591,
+      "hydraulic_power_W": 4.0285956857979134e-08,
+      "heat_per_hydraulic_power": 67105261.559622325,
+      "hot_outlet_C": 23.630576712386585,
+      "cold_outlet_C": 34.66960950323289,
+      "area_m2": [
+        0.0012693519291986153,
+        0.001269351929198614
+      ],
+      "material_volume_m3": 1.9798801082976018e-06,
+      "design": {
+        "harmonic": 0.0,
+        "width_mod": 0.0,
+        "axial_ratio": 1.0
+      }
+    },
+    {
+      "id": "R_B3",
+      "n": 48,
+      "core_mm": 32,
+      "mass_flow_kg_h": 0.18,
+      "heat_W": 4.6697959528201896,
+      "effectiveness": 0.5489751762012969,
+      "sum_total_pressure_drop_Pa": 3.685120396342624,
+      "hydraulic_power_W": 1.8505174230906043e-07,
+      "heat_per_hydraulic_power": 25235082.331843298,
+      "hot_outlet_C": 27.156885973610088,
+      "cold_outlet_C": 31.14328967145559,
+      "area_m2": [
+        0.0012693519291986153,
+        0.001269351929198614
+      ],
+      "material_volume_m3": 1.9798801082976018e-06,
+      "design": {
+        "harmonic": 0.0,
+        "width_mod": 0.0,
+        "axial_ratio": 1.0
+      }
+    },
+    {
+      "id": "R_B4",
+      "n": 48,
+      "core_mm": 32,
+      "mass_flow_kg_h": 0.36,
+      "heat_W": 8.121055075553056,
+      "effectiveness": 0.47734916010765727,
+      "sum_total_pressure_drop_Pa": 9.594271280547211,
+      "hydraulic_power_W": 9.63570481123554e-07,
+      "heat_per_hydraulic_power": 8428086.200901095,
+      "hot_outlet_C": 30.072073804565036,
+      "cold_outlet_C": 28.22811081637218,
+      "area_m2": [
+        0.0012693519291986153,
+        0.001269351929198614
+      ],
+      "material_volume_m3": 1.9798801082976018e-06,
+      "design": {
+        "harmonic": 0.0,
+        "width_mod": 0.0,
+        "axial_ratio": 1.0
+      }
+    },
+    {
+      "id": "D1",
+      "n": 24,
+      "core_mm": 16,
+      "mass_flow_kg_h": 0.09,
+      "heat_W": 2.217029506068979,
+      "effectiveness": 0.5212093412678636,
+      "sum_total_pressure_drop_Pa": 1.0503268244529422,
+      "hydraulic_power_W": 2.637156835525111e-08,
+      "heat_per_hydraulic_power": 84068928.93905279,
+      "hot_outlet_C": 28.286794402217993,
+      "cold_outlet_C": 30.013220189529477,
+      "area_m2": [
+        0.0007465607820780335,
+        0.0007465607820780335
+      ],
+      "material_volume_m3": 1.1813308440219406e-06,
+      "design": {
+        "harmonic": 0.15,
+        "width_mod": 0.0005666282906962293,
+        "axial_ratio": 1.0
+      }
+    },
+    {
+      "id": "D2",
+      "n": 24,
+      "core_mm": 16,
+      "mass_flow_kg_h": 0.09,
+      "heat_W": 2.2156626109153112,
+      "effectiveness": 0.52088774838782,
+      "sum_total_pressure_drop_Pa": 1.0486333770814071,
+      "hydraulic_power_W": 2.6329049339193678e-08,
+      "heat_per_hydraulic_power": 84152776.74371077,
+      "hot_outlet_C": 28.299901292906213,
+      "cold_outlet_C": 30.000131359255136,
+      "area_m2": [
+        0.0007467672578176603,
+        0.0007467672578176603
+      ],
+      "material_volume_m3": 1.1813308440028777e-06,
+      "design": {
+        "harmonic": -0.15,
+        "width_mod": -0.0012597978786890536,
+        "axial_ratio": 1.0
+      }
+    },
+    {
+      "id": "D3",
+      "n": 24,
+      "core_mm": 16,
+      "mass_flow_kg_h": 0.09,
+      "heat_W": 2.2966545762321484,
+      "effectiveness": 0.5399156467236178,
+      "sum_total_pressure_drop_Pa": 2.0259769036877238,
+      "hydraulic_power_W": 5.086815566153766e-08,
+      "heat_per_hydraulic_power": 45149161.52088232,
+      "hot_outlet_C": 27.525433178598405,
+      "cold_outlet_C": 30.774291119729696,
+      "area_m2": [
+        0.000811464658462043,
+        0.000811464658462043
+      ],
+      "material_volume_m3": 1.181330844045851e-06,
+      "design": {
+        "harmonic": 0.0,
+        "width_mod": -0.009862010785750823,
+        "axial_ratio": 1.5
+      }
+    },
+    {
+      "id": "D4",
+      "n": 24,
+      "core_mm": 16,
+      "mass_flow_kg_h": 0.09,
+      "heat_W": 2.29587288854425,
+      "effectiveness": 0.5397318945878282,
+      "sum_total_pressure_drop_Pa": 2.0561146790420675,
+      "hydraulic_power_W": 5.16248538475963e-08,
+      "heat_per_hydraulic_power": 44472239.9664701,
+      "hot_outlet_C": 27.532911890142543,
+      "cold_outlet_C": 30.76679460979841,
+      "area_m2": [
+        0.000812729559333225,
+        0.0008127295593332252
+      ],
+      "material_volume_m3": 1.1813308440902589e-06,
+      "design": {
+        "harmonic": 0.1,
+        "width_mod": -0.00909007904176769,
+        "axial_ratio": 1.5
+      }
+    },
+    {
+      "id": "V36",
+      "n": 36,
+      "core_mm": 16,
+      "mass_flow_kg_h": 0.09,
+      "heat_W": 2.3075572240499316,
+      "effectiveness": 0.5425206899084551,
+      "sum_total_pressure_drop_Pa": 1.6936280921413167,
+      "hydraulic_power_W": 4.2523553583943743e-08,
+      "heat_per_hydraulic_power": 54265390.10891203,
+      "hot_outlet_C": 27.420575766936736,
+      "cold_outlet_C": 30.880592079237147,
+      "area_m2": [
+        0.0008117458818319584,
+        0.0008117458818319584
+      ],
+      "material_volume_m3": 1.1763405536914246e-06,
+      "design": {
+        "harmonic": 0.0,
+        "width_mod": -0.009862010785750823,
+        "axial_ratio": 1.5
+      }
+    },
+    {
+      "id": "V48",
+      "n": 48,
+      "core_mm": 16,
+      "mass_flow_kg_h": 0.09,
+      "heat_W": 2.3110982745163415,
+      "effectiveness": 0.5433791419653059,
+      "sum_total_pressure_drop_Pa": 1.6079858217689371,
+      "hydraulic_power_W": 4.037325052146561e-08,
+      "heat_per_hydraulic_power": 57243304.53124103,
+      "hot_outlet_C": 27.384626920669007,
+      "cold_outlet_C": 30.915531077703235,
+      "area_m2": [
+        0.0008115959023381211,
+        0.0008115959023381208
+      ],
+      "material_volume_m3": 1.1747402268873466e-06,
+      "design": {
+        "harmonic": 0.0,
+        "width_mod": -0.009862010785750823,
+        "axial_ratio": 1.5
+      }
+    },
+    {
+      "id": "M1L",
+      "n": 48,
+      "core_mm": 16,
+      "mass_flow_kg_h": 0.09,
+      "heat_W": 2.9281856514659923,
+      "effectiveness": 0.6884745780106517,
+      "sum_total_pressure_drop_Pa": 1.455787523229573,
+      "hydraulic_power_W": 3.655186108339786e-08,
+      "heat_per_hydraulic_power": 80110439.37776391,
+      "hot_outlet_C": 21.479084675422882,
+      "cold_outlet_C": 36.82091532548981,
+      "area_m2": [
+        0.001039881967303091,
+        0.0010398819673030902
+      ],
+      "material_volume_m3": 1.1763842033928234e-06,
+      "design": {
+        "harmonic": 0.0,
+        "width_mod": -0.010407790861749647,
+        "axial_ratio": 1.5,
+        "transverse_ratio": 1.5,
+        "grade": 0.0
+      }
+    },
+    {
+      "id": "M1H",
+      "n": 48,
+      "core_mm": 16,
+      "mass_flow_kg_h": 0.36,
+      "heat_W": 9.443940553776613,
+      "effectiveness": 0.5551144771390975,
+      "sum_total_pressure_drop_Pa": 6.902878617754835,
+      "hydraulic_power_W": 6.932689181234126e-07,
+      "heat_per_hydraulic_power": 13622333.710474303,
+      "hot_outlet_C": 26.906840780298353,
+      "cold_outlet_C": 31.393159217639948,
+      "area_m2": [
+        0.001039881967303091,
+        0.0010398819673030902
+      ],
+      "material_volume_m3": 1.1763842033928234e-06,
+      "design": {
+        "harmonic": 0.0,
+        "width_mod": -0.010407790861749647,
+        "axial_ratio": 1.5,
+        "transverse_ratio": 1.5,
+        "grade": 0.0
+      }
+    },
+    {
+      "id": "M2L",
+      "n": 48,
+      "core_mm": 16,
+      "mass_flow_kg_h": 0.09,
+      "heat_W": 3.142757861869975,
+      "effectiveness": 0.7389033421028403,
+      "sum_total_pressure_drop_Pa": 2.5757982053222888,
+      "hydraulic_power_W": 6.467304924480973e-08,
+      "heat_per_hydraulic_power": 48594552.11356365,
+      "hot_outlet_C": 19.4266339768767,
+      "cold_outlet_C": 38.87336594062913,
+      "area_m2": [
+        0.001259744100908201,
+        0.0012597441009082008
+      ],
+      "material_volume_m3": 1.1763842032993131e-06,
+      "design": {
+        "harmonic": 0.0,
+        "width_mod": -0.022230488883929186,
+        "axial_ratio": 2.0,
+        "transverse_ratio": 2.0,
+        "grade": 0.0
+      }
+    },
+    {
+      "id": "M2H",
+      "n": 48,
+      "core_mm": 16,
+      "mass_flow_kg_h": 0.36,
+      "heat_W": 11.250129756247222,
+      "effectiveness": 0.6612621554280671,
+      "sum_total_pressure_drop_Pa": 11.257361183858233,
+      "hydraulic_power_W": 1.1305976884461379e-06,
+      "heat_per_hydraulic_power": 9950603.889619736,
+      "hot_outlet_C": 22.586630274118022,
+      "cold_outlet_C": 35.71336909521921,
+      "area_m2": [
+        0.001259744100908201,
+        0.0012597441009082008
+      ],
+      "material_volume_m3": 1.1763842032993131e-06,
+      "design": {
+        "harmonic": 0.0,
+        "width_mod": -0.022230488883929186,
+        "axial_ratio": 2.0,
+        "transverse_ratio": 2.0,
+        "grade": 0.0
+      }
+    },
+    {
+      "id": "M3L",
+      "n": 48,
+      "core_mm": 16,
+      "mass_flow_kg_h": 0.09,
+      "heat_W": 3.088510020690945,
+      "effectiveness": 0.7261525984741378,
+      "sum_total_pressure_drop_Pa": 1.1957286048109443,
+      "hydraulic_power_W": 3.002231105782221e-08,
+      "heat_per_hydraulic_power": 102873826.55993915,
+      "hot_outlet_C": 19.94571990567954,
+      "cold_outlet_C": 38.3544107570782,
+      "area_m2": [
+        0.0011552656065063351,
+        0.0011552656065063351
+      ],
+      "material_volume_m3": 1.1763842033384954e-06,
+      "design": {
+        "harmonic": 0.0,
+        "width_mod": -0.01659099089212244,
+        "axial_ratio": 1.0,
+        "transverse_ratio": 2.0,
+        "grade": 0.0
+      }
+    },
+    {
+      "id": "M3H",
+      "n": 48,
+      "core_mm": 16,
+      "mass_flow_kg_h": 0.36,
+      "heat_W": 10.656529464041583,
+      "effectiveness": 0.626375140143215,
+      "sum_total_pressure_drop_Pa": 4.947092518967585,
+      "hydraulic_power_W": 4.968456883566911e-07,
+      "heat_per_hydraulic_power": 21448368.605729233,
+      "hot_outlet_C": 24.00665549366863,
+      "cold_outlet_C": 34.29346820404436,
+      "area_m2": [
+        0.0011552656065063351,
+        0.0011552656065063351
+      ],
+      "material_volume_m3": 1.1763842033384954e-06,
+      "design": {
+        "harmonic": 0.0,
+        "width_mod": -0.01659099089212244,
+        "axial_ratio": 1.0,
+        "transverse_ratio": 2.0,
+        "grade": 0.0
+      }
+    },
+    {
+      "id": "TR_M2H",
+      "n": 48,
+      "core_mm": 16,
+      "mass_flow_kg_h": 0.36,
+      "heat_W": 11.25012975624722,
+      "effectiveness": 0.661262155428067,
+      "sum_total_pressure_drop_Pa": 11.257361183858233,
+      "hydraulic_power_W": 1.1305976884461379e-06,
+      "heat_per_hydraulic_power": 9950603.889619734,
+      "hot_outlet_C": 22.586630274118022,
+      "cold_outlet_C": 35.71336909521921,
+      "area_m2": [
+        0.001259744100908201,
+        0.0012597441009082008
+      ],
+      "material_volume_m3": 1.1763842032993131e-06,
+      "design": {
+        "harmonic": 0.0,
+        "width_mod": -0.022230488883929186,
+        "axial_ratio": 2.0,
+        "transverse_ratio": 2.0,
+        "grade": 0.0
+      }
+    },
+    {
+      "id": "R_MS72",
+      "n": 72,
+      "core_mm": 16,
+      "mass_flow_kg_h": 0.36,
+      "heat_W": 11.296014563702782,
+      "effectiveness": 0.6639717041338387,
+      "sum_total_pressure_drop_Pa": 9.384858636187717,
+      "hydraulic_power_W": 9.425387803743739e-07,
+      "heat_per_hydraulic_power": 11984668.216214972,
+      "hot_outlet_C": 22.47635164097278,
+      "cold_outlet_C": 35.82344342226787,
+      "area_m2": [
+        0.0012593733769747624,
+        0.0012593733769747637
+      ],
+      "material_volume_m3": 1.1726703365107126e-06,
+      "design": {
+        "harmonic": 0.0,
+        "width_mod": -0.022230488883929186,
+        "axial_ratio": 2.0,
+        "transverse_ratio": 2.0,
+        "grade": 0.0
+      }
+    },
+    {
+      "id": "R_MB72",
+      "n": 72,
+      "core_mm": 16,
+      "mass_flow_kg_h": 0.36,
+      "heat_W": 5.967138928191453,
+      "effectiveness": 0.35074612965075963,
+      "sum_total_pressure_drop_Pa": 4.403558680621785,
+      "hydraulic_power_W": 4.4225757563741954e-07,
+      "heat_per_hydraulic_power": 13492451.586818159,
+      "hot_outlet_C": 35.22463263585104,
+      "cold_outlet_C": 23.075367476576787,
+      "area_m2": [
+        0.000744316156011947,
+        0.0007443161560119465
+      ],
+      "material_volume_m3": 1.1754453942588238e-06,
+      "design": {
+        "harmonic": 0.0,
+        "width_mod": 0.0,
+        "axial_ratio": 1.0,
+        "transverse_ratio": 1.0,
+        "grade": 0.0
+      }
+    }
+  ],
+  "historical_unavailable": [
+    {
+      "id": "B2",
+      "state": "memory_limit"
+    },
+    {
+      "id": "B3",
+      "state": "blocked_by_predecessor"
+    },
+    {
+      "id": "B4",
+      "state": "blocked_by_predecessor"
+    },
+    {
+      "id": "G1",
+      "state": "failed"
+    },
+    {
+      "id": "G2",
+      "state": "blocked_by_predecessor"
+    },
+    {
+      "id": "G3",
+      "state": "blocked_by_predecessor"
+    },
+    {
+      "id": "G4",
+      "state": "blocked_by_predecessor"
+    },
+    {
+      "id": "M4L",
+      "state": "failed"
+    },
+    {
+      "id": "M4H",
+      "state": "blocked_by_predecessor"
+    },
+    {
+      "id": "MB72",
+      "state": "memory_limit"
+    },
+    {
+      "id": "MS72",
+      "state": "failed"
+    }
+  ],
+  "pressure_tests": {
+    "PCG48b": "failed strict direct-reference tolerance",
+    "PCG72b": "passed",
+    "PCGN48": "passed",
+    "PCGN72": "passed"
+  },
+  "pressure_backend_production": "direct SuperLU; iterative PCG+AMG remains experimental",
+  "memory_scope": "Recovery-stage peaks only; saved converged flows were reused.",
+  "next_actions": [
+    "Resolve PCG48b random-predictor discrepancy without loosening acceptance limits.",
+    "Benchmark an entire steady solve before changing production pressure backend.",
+    "Refine M3 at n72 for a matched-grid pressure/heat comparison.",
+    "Further pressure grid study before pressure-optimized ranking."
+  ]
+}

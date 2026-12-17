@@ -1,0 +1,15 @@
+{
+  "unknowns": 70144,
+  "matrix_nnz": 482752,
+  "matrix_storage_bytes": 6073604,
+  "rss_before_factorization": 140664832,
+  "factorization_seconds": 8.119934800022747,
+  "factor_nnz_including_allocated_zeros": 98761548,
+  "rss_with_factor": 1134510080,
+  "fill_ratio": 204.580297958372,
+  "peak_sampled_rss_bytes": 1373462528,
+  "scipy": "1.18.1",
+  "temperature_difference_K": 1.7053025658242404e-13,
+  "heat_W": 2.2178839967112047,
+  "scope": "Local n24 saved-flow thermal diagnostic, explicit SuperLU COLAMD. Not a measurement of the larger remote factor sizes."
+}

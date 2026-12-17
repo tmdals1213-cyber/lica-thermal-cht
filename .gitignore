@@ -1,0 +1,17 @@
+private/
+runs/
+build*/
+vendor/
+__pycache__/
+*.pyc
+*.dll
+*.so
+*.o
+*.mod
+*.exe
+*.npz
+*.npy
+*.mp4
+*.wav
+*.tar.gz
+.venv/

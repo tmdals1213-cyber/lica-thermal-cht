@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "maximum_profile_difference": 0.0,
+  "checkpoint_binary_identical": true,
+  "baseline_case": "[local/server path omitted]",
+  "baseline_checkpoint_sha256": "9fe1f1c16288b070f752873393c20709d635dc3f29ac5ff76244161ca9d79b75",
+  "current_executable_sha256": "3a978259e690c331e022194b969d4cffee8d136004a3a4fbe96189bbee35d1ab",
+  "elapsed_s": 7.438242399999581,
+  "scope": "Current native kernel and open-boundary extensions preserve the saved periodic-channel transient; no inlet/outlet momentum claim."
+}

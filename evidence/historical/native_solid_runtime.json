@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "fields_exactly_equal": true,
+  "checkpoint_exactly_equal": true,
+  "blocked_face_velocity_max_m_s": 0.0,
+  "scope": "Native finite-fin 12-step smoke and 5+7 restart; normal impermeability and positive fluid SST scales. Not steady convergence or physical accuracy validation."
+}

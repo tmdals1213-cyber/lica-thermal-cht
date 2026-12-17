@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "planar_thermal_field_unchanged_exactly": true,
+  "isothermal_error_K": 1.1766587704187259e-11,
+  "contact_resistance_m2K_W": 0.001,
+  "ideal_contact_heat_W": 6.081743149428407,
+  "resistive_contact_heat_W": 5.123956565132854,
+  "contact_energy_imbalance": 1.4148313345405627e-10,
+  "scope": "Minimal shared-geometry/contact implementation checks; not model or mesh accuracy verification"
+}

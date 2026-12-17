@@ -1,0 +1,79 @@
+{
+  "state": "passed",
+  "passed": true,
+  "grid_count": 3,
+  "cases": [
+    {
+      "half_channel_cells": 64,
+      "bulk_velocity_m_s": 6.968808527494496,
+      "Cf_from_imposed_gradient": 0.006336022222753826,
+      "wall_shear_balance_relative_error": 2.561171354997782e-07,
+      "first_cell_y_plus": 0.4931480499281658,
+      "stationary_balance_audit_passed": true,
+      "profile_L2_vs_reference": {
+        "u_m_s": 0.0005182814424000606,
+        "k_m2_s2": 0.0006964752796439444,
+        "omega_1_s": 2.438286658998023e-05,
+        "nu_t_m2_s": 0.00035406179895156666
+      },
+      "case_folder": "[local/server path omitted]"
+    },
+    {
+      "half_channel_cells": 128,
+      "bulk_velocity_m_s": 6.874245504325728,
+      "Cf_from_imposed_gradient": 0.006511539501668204,
+      "wall_shear_balance_relative_error": 2.413474177176411e-07,
+      "first_cell_y_plus": 0.24368461787438406,
+      "stationary_balance_audit_passed": true,
+      "profile_L2_vs_reference": {
+        "u_m_s": 0.00012567945564350257,
+        "k_m2_s2": 0.00016915568924062046,
+        "omega_1_s": 2.055848198524897e-06,
+        "nu_t_m2_s": 8.07865579962395e-05
+      },
+      "case_folder": "[local/server path omitted]"
+    },
+    {
+      "half_channel_cells": 256,
+      "bulk_velocity_m_s": 6.820702355079422,
+      "Cf_from_imposed_gradient": 0.006614173152599992,
+      "wall_shear_balance_relative_error": 2.388340315517823e-07,
+      "first_cell_y_plus": 0.12112839732831446,
+      "stationary_balance_audit_passed": true,
+      "profile_L2_vs_reference": {
+        "u_m_s": 3.180545121005105e-05,
+        "k_m2_s2": 4.142625223471166e-05,
+        "omega_1_s": 1.8022139868018683e-07,
+        "nu_t_m2_s": 1.9178972951887333e-05
+      },
+      "case_folder": "[local/server path omitted]"
+    }
+  ],
+  "fine_pair_bulk_relative_change": 0.007788949232699571,
+  "fine_pair_Cf_relative_change": 0.015761810383779995,
+  "all_stationary_balance_audits_passed": true,
+  "acceptance": {
+    "minimum_grids": 3,
+    "bulk_change_max": 0.01,
+    "Cf_change_max": 0.02,
+    "first_y_plus_max": 1
+  },
+  "physics_source_sha256": {
+    "thermal_core": "8cd69c59f4071ab7e2d9a09c6815345b9c69dce8e3bb8fd5c2e7f9cd7da16f95",
+    "scalar_transport": "3e20b9f7da44a78e9a1a7daf9d5d956527b52c4821ad4feb12c683b3da21aa04",
+    "sst2003m_core": "729bb4305a189bbf4398ca90f9cf33a80354e3a8453e3bb6064953efd43b7d76",
+    "lica_rans_channel": "3159a015a83f6107d7e5929082be4345272ff50b9bb01387c6bb8de0f4b951f7",
+    "channel_pressure": "052ec11a4d338f86e5d8a2fc2d943cd866a77993e5faf0441e0cf93f6e9c0d64",
+    "lica_operators": "2e9d92cc6594197d72b550c72b68dd53b731dc0860831bf38237be773da3908f",
+    "lica_stress_operators": "2d46e7711122008ced8af226d1f9393a7436d3cd0e4fe976c1331f7d084d444c"
+  },
+  "settings": {
+    "model": "SST-2003m",
+    "dt_s": 0.0005,
+    "nu_m2_s": 1e-05,
+    "rho_kg_m3": 1.2,
+    "acceleration_m_s2": 15.385221760000004,
+    "flow_boundaries": "periodic x/z, no-slip y walls"
+  },
+  "scope": "Native periodic-channel spatial refinement only. Timestep sensitivity, generic 3D geometry and experimental validation remain separate."
+}

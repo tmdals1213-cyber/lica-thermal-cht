@@ -1,0 +1,164 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "build_thermal",
+      "passed": true,
+      "elapsed_s": 0.36370739999983925
+    },
+    {
+      "check": "build_sst",
+      "passed": true,
+      "elapsed_s": 0.2641126999988046
+    },
+    {
+      "check": "build_transport",
+      "passed": true,
+      "elapsed_s": 0.7976874999985739
+    },
+    {
+      "check": "build_projection",
+      "passed": true,
+      "elapsed_s": 1.2583592999981192
+    },
+    {
+      "check": "thermal_core",
+      "passed": true,
+      "elapsed_s": 1.1473977000023297
+    },
+    {
+      "check": "sst_closure_and_stress",
+      "passed": true,
+      "elapsed_s": 0.42943989999912446
+    },
+    {
+      "check": "scalar_transport_3d",
+      "passed": true,
+      "elapsed_s": 0.5781324000017776
+    },
+    {
+      "check": "scalar_boundary_profiles",
+      "passed": true,
+      "elapsed_s": 0.39705229999890435
+    },
+    {
+      "check": "open_pressure_projection",
+      "passed": true,
+      "elapsed_s": 3.8861011000008148
+    },
+    {
+      "check": "geometry_restart",
+      "passed": true,
+      "elapsed_s": 1.1339256999999634
+    },
+    {
+      "check": "native_adapter",
+      "passed": true,
+      "elapsed_s": 2.6354527000003145
+    },
+    {
+      "check": "native_laminar_channel",
+      "passed": true,
+      "elapsed_s": 9.279999899998074
+    },
+    {
+      "check": "rans_transport_reference",
+      "passed": true,
+      "elapsed_s": 1.0859221999999136
+    },
+    {
+      "check": "dns_model_comparison",
+      "passed": true,
+      "elapsed_s": 0.31341469999824767
+    },
+    {
+      "check": "internal_convection_reference",
+      "passed": true,
+      "elapsed_s": 0.35176159999900847
+    },
+    {
+      "check": "native_open_channel",
+      "passed": true,
+      "elapsed_s": 29.40714189999926
+    },
+    {
+      "check": "native_open_dynamics",
+      "passed": true,
+      "elapsed_s": 9.82388009999704
+    },
+    {
+      "check": "native_open_acceptance",
+      "passed": true,
+      "elapsed_s": 0.34254430000146385
+    }
+  ],
+  "elapsed_s": 63.52105559999836,
+  "cpu_limit": 2,
+  "source_sha256": {
+    "src\\channel_pressure.f90": "052ec11a4d338f86e5d8a2fc2d943cd866a77993e5faf0441e0cf93f6e9c0d64",
+    "src\\lica_open_channel.f90": "e7ac09c396c7c2b00fb61271a582cc38ccf826bffa17f6c362af244015c92446",
+    "src\\lica_rans_channel.f90": "d3d60d7da6f84a4a7bdbcdaaaf7e0b49405910634221579d532f894809a3abb4",
+    "src\\lica_thermal_bridge.f90": "238ebcf67bd5b329e2112c07c647deb796b0038927d2244b414008e9c1337f68",
+    "src\\pressure_projection.f90": "d8e33dceeb03470439295281788af0aa08c59b9164c81411ef8b8426e3293d53",
+    "src\\scalar_transport.f90": "f8191b833bc9a6221b63f59d479c6a37ba1fcfd9ccd5f79d31d5ae6ca8e43a1d",
+    "src\\sst2003m_core.f90": "729bb4305a189bbf4398ca90f9cf33a80354e3a8453e3bb6064953efd43b7d76",
+    "src\\thermal_core.f90": "27b5b3702cc443c19f817f1904aca8d1e6703ad855b4db57d0ab402dff99901c",
+    "src\\benchmarks\\open_channel_native.f90": "26125eb0a77bead6fef53196fc7458685769e448aa5bc3fad974a05421d72e97",
+    "src\\benchmarks\\open_sst_native.f90": "c5173e07509484cbadd41b7a64c5ec04cf1964943f717d6568eee317db8faf8d",
+    "src\\benchmarks\\rans_channel_native.f90": "97627f645f14eb1be769b731d878014142f0826b8db614367a5e1ff694b1735e",
+    "src\\benchmarks\\startup_channel.f90": "197ab1dda5aeb52ec56ce3d0f5ed1aed5affeea8a04c96ef0d657e5f2b7143b5",
+    "lica_thermal\\channel_rans.py": "29fbe1ce158d8c1dad1661b6f5c1cedd3f89ca144fc3427099f3c35ef9ba31e6",
+    "lica_thermal\\cli.py": "b86d0fa72586250f575352169bfcf07347bdf592a31455f94cff9526b4716bd1",
+    "lica_thermal\\model.py": "ff9a0eb13a8500ddbb610e8c940dde048621e6be0fe4f93c7d6f0c957a5d9a77",
+    "lica_thermal\\native.py": "2579355032ba0421ccaae127f9329cad17bd5b4a0bcd69d2b89b6b240495b7d3",
+    "lica_thermal\\native_channel_audit.py": "d43ff427f5fd3547577a265140526a1d0e63e38cad90d4ec70e5ae50fda1ae2c",
+    "lica_thermal\\projection.py": "96460df7a76965f53828c83f5f74b80e270601ddff4877c3ac0f332efdf43fa2",
+    "lica_thermal\\rans.py": "1dd0f567c58f44f63435cd8919e383e48faa0422f7b946f1fae3210df474e171",
+    "lica_thermal\\runner.py": "d41a0afb5fef74df346ff20e401fad651cbeb654c6e29fc253cd498542e04a29",
+    "lica_thermal\\transport.py": "9c98910b3e37c9772e034a90d40a4f493bcf28415ebffdd65bda8e173c5c9851",
+    "lica_thermal\\turbulence.py": "1530754be78c472f87c1df73aa25d75a6a695b11c9bc3b4a5b3d4e2729d4f01c",
+    "lica_thermal\\__init__.py": "bb3dfd3b8d72ad110059b0b31fc4c20ad509091f6afc7795c3812cbcf09df67f",
+    "tools\\build_lica.py": "240af833c14a9cf2842bff3f2f2f0bfa28b70c29bdbf46b39518dd8bd8e312df",
+    "tools\\build_native.py": "9403ca6d281b2671af0c0bca601010165aa4a1cb11356cadf9d158e9c47bf49b",
+    "tools\\compare_channel_dns.py": "7224dd92c753f682f035e89d187c39139e3cfc5b5d1894e74bbe7c128365eac5",
+    "tools\\plot_native_rans_verification.py": "e9ca6829328fe1b2f082040548033b7d98485857a0acc3a03fbccf34cbf98e2d",
+    "tools\\plot_verification.py": "9d077ce887d49b9e3ec0da25d9ed28df4eb8635729762ff75dd95609b490972e",
+    "tools\\run_native_channel.py": "e74cfbdccdeb43961ee1081faf691801b5ebb440ccb11c0d08a57767a52c7f46",
+    "tools\\run_native_open_channel.py": "be3b2fb871dace5892b13b783d063c42658a9a0a6ca9f55368ab965ccd9b2c33",
+    "tools\\run_native_open_sst.py": "b39f76173d879c806fe5cc23167db01b7c9e9709dee90c6d523692494a73afdd",
+    "tools\\run_native_rans_channel.py": "105eec8fa6d717ef91d839fc5c69386d7de0703706c38f1246c912b6c5db6acf",
+    "tools\\run_rans_channel.py": "c8ff6741b7143a1699b72e88f44572101d5d8a66dca0aa43b9e7bf1c064318ab",
+    "tools\\run_verification_suite.py": "ac1188693a16da5f55676630eb7d2dbcd5229a9af6aaf7f2495a697cfad9e414",
+    "tools\\summarize_native_open_channel.py": "13d05412689b356b5cf684a9b1d623c395de2de1e6cd624440ca8bcbdd66ba10",
+    "tools\\summarize_native_open_sst.py": "54292b4385da816df8e61aebfd81a423ddca14772aa046512966467c31102287",
+    "tools\\summarize_native_rans_campaign.py": "c7fff93f5dded3a032223fc8494073ab9640623fef675f097664857e08b1c4ea",
+    "tools\\verify_geometry_restart.py": "038a58a782fc5664886330846319318b7e3fe5d5b26209bda6835cce94514957",
+    "tools\\verify_internal_convection.py": "58516572104fd15c7f91e34631110584e862e88e6f7aae325d26b72df05a025a",
+    "tools\\verify_lica_bridge.py": "4d0d287490d4bdf24fa91f120587f1397a4c133bf4d2ec4ed9b8ddf2d8e5956b",
+    "tools\\verify_native_open_dynamics.py": "b5b7865858dd42c38a93574ed1245d358443a89a094b497fd99b141282dff2fe",
+    "tools\\verify_native_open_sst_dynamics.py": "2b42e46cf23c1910032a6a886c1973d73c13748950a91077d3d6b22cfd63b79d",
+    "tools\\verify_native_periodic_acceptance.py": "6d15cfe53dd4663720a430fb9b9a3dc4f718ebc06ee6e350c47ec2def2c304db",
+    "tools\\verify_native_rans_regression.py": "1f1c16a92630862368c0c0180a550d6d38b74b05984b613ce47a04dbc32bdc1d",
+    "tools\\verify_native_rans_restart.py": "7396aa8bfcf2aab0da57f9b239e506b8b733690ec7dcc9de3958612b533a6f4c",
+    "tools\\verify_native_rans_timestep.py": "4293735bfd859f4fa2ad45e377536eef9aced821188825bd40967c03043fe0de",
+    "tools\\verify_pressure_projection.py": "2b0cc8fb1e14779a0dcbe2a7fb04ccc5b854b002e270d4188535136eace45412",
+    "tools\\verify_scalar_boundaries.py": "403dd96e93a1bdffc393812ab8b00a2b6a3e06081af22e8e58522eece5bac8fe",
+    "tools\\verify_scalar_transport.py": "4a1c1737e6293d7b7c873e7a95b5479147f713e45cfa544fb6bc463906b3f6df",
+    "tools\\verify_sst.py": "549809d7135d79404a69f7b8211ee09ddb29d6ef42b2bf4e966d7b1aaecc6fe5",
+    "tools\\verify_thermal.py": "1be49281b9ee175a1cb9da5a3f91bd480ec31a9aec6de414f9da4ce16cbf562e",
+    "cases\\channel_heating.json": "3c4752db5129cb1da3e0f10d780f507fe595abb457f8c4b41af2358748c0462d",
+    "cases\\contact_cooling.json": "5302ba2af5328c6b32c3cbf891446bc3c7b41e91ccfb0ce98df8fd1fd240ca6d",
+    "cases\\rans_channel.json": "9aeaacc676315ba488eeb4d0922f436f4d3f3ac8f4996d6db267c97f102960ea"
+  },
+  "existing_native_libraries_hash_checked": false,
+  "native_rans_included": false,
+  "native_open_channel_included": true,
+  "unimplemented_gates": [
+    "Generic inlet/outlet and immersed-wall RANS coupling",
+    "EARSMko2005 implementation",
+    "Native RANS heated internal flow",
+    "Generic shared IBM material geometry",
+    "Sharp-interface coupled CHT"
+  ],
+  "meaning": "Passing implemented checks is not completion of the pending development gates."
+}

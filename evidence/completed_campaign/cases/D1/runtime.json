@@ -1,0 +1,11 @@
+{
+  "pid": 23823,
+  "create_time": 1797439403.28,
+  "rss_GiB": 0.20761489868164062,
+  "peak_rss_GiB": 0.4738960266113281,
+  "cpu_percent_of_one_core": 99.6,
+  "cpu_equivalent": 0.996,
+  "elapsed_s": 154.15667700767517,
+  "observed_epoch": 1797439557.217857,
+  "stop_reason": null
+}

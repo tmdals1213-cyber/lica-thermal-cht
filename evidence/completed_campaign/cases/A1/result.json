@@ -1,0 +1,106 @@
+{
+  "streams": {
+    "hot": {
+      "inlet_kg_s": 2.5000415576321156e-05,
+      "outlet_kg_s": 2.500041557632115e-05,
+      "inlet_K": 322.65,
+      "outlet_K": 301.2920659363632,
+      "heat_gained_W": -2.2319412107099996,
+      "prescribed_port_net_kg_s": 2.5000000000000055e-05,
+      "total_boundary_reverse_inflow_kg_s": 4.1557632110065363e-10,
+      "bulk_scope": "All outgoing mass weighted; any local boundary backflow is supplied at the stream inlet temperature and reported explicitly"
+    },
+    "cold": {
+      "inlet_kg_s": 2.500023562054444e-05,
+      "outlet_kg_s": 2.500023562054433e-05,
+      "inlet_K": 281.95,
+      "outlet_K": 303.3080878015337,
+      "heat_gained_W": 2.2319412107101404,
+      "prescribed_port_net_kg_s": 2.4999999999999852e-05,
+      "total_boundary_reverse_inflow_kg_s": 2.3562054458675825e-10,
+      "bulk_scope": "All outgoing mass weighted; any local boundary backflow is supplied at the stream inlet temperature and reported explicitly"
+    }
+  },
+  "heat_transfer_W": 2.23194121071007,
+  "relative_heat_balance": 6.307347113218937e-14,
+  "relative_interface_balance": 1.6912444940807878e-14,
+  "linear_ordering": "platform default",
+  "linear_solve_seconds": 3269.0195138845593,
+  "thermal_unknowns": 505984,
+  "thermal_matrix_nnz": 3505984,
+  "scaled_thermal_residual": 1.0980422454951221e-13,
+  "interface_fluid_to_solid_W": {
+    "hot": 2.231941210709975,
+    "cold": -2.2319412107101027
+  },
+  "temperature_min_K": 281.9503779800108,
+  "temperature_max_K": 322.6496188139123,
+  "effectiveness": 0.5247687420524074,
+  "thermal_geometry": "Separate temperature per occupied phase per Cartesian cell; actual cut areas and centroids; existing fan CHT phase-volume normal-distance closure at embedded patches",
+  "model": "Laminar constant-property water/water CHT; no prescribed convection coefficient",
+  "state": "complete",
+  "passed": true,
+  "flows": [
+    {
+      "name": "hot",
+      "steps": 14,
+      "steady_converged": true,
+      "iteration": 14,
+      "native_residual_evaluations": 1137,
+      "nonlinear_residual": 6.361286475353722e-08,
+      "max_free_velocity_m_s": 0.008399766970946888,
+      "flow_fraction": 1.0,
+      "relative_local_mass_defect": 5.816595850454982e-15,
+      "relative_prescribed_flow_defect": 2.3039296165316973e-15,
+      "max_wall_interpolation_residual_m_s": 0.0,
+      "method": "Newton-Krylov on actual native surface-projected fixed point",
+      "time_scope": "Steady solve; dt is the native residual-map increment, not elapsed physical time"
+    },
+    {
+      "name": "cold",
+      "steps": 14,
+      "steady_converged": true,
+      "iteration": 14,
+      "native_residual_evaluations": 1137,
+      "nonlinear_residual": 7.256901657370918e-08,
+      "max_free_velocity_m_s": 0.008427573593255286,
+      "flow_fraction": 1.0,
+      "relative_local_mass_defect": 6.614032378339957e-15,
+      "relative_prescribed_flow_defect": 5.827586677109587e-15,
+      "max_wall_interpolation_residual_m_s": 0.0,
+      "method": "Newton-Krylov on actual native surface-projected fixed point",
+      "time_scope": "Steady solve; dt is the native residual-map increment, not elapsed physical time"
+    }
+  ],
+  "geometry": {
+    "cells": 451584,
+    "shape": [
+      144,
+      56,
+      56
+    ],
+    "spacing_m": 0.00016666666666666666,
+    "cut_cells": 54400,
+    "core_periods": 2,
+    "core_length_m": 0.016,
+    "domain_length_m": 0.024,
+    "phase_volume_m3": [
+      1.176384203425741e-06,
+      4.571412316204626e-07,
+      4.5714123162046243e-07
+    ],
+    "partition_error_m3": 5.977672395402739e-26,
+    "negative_roundoff_removed_m3": 1.1970854427290847e-21,
+    "interface_area_m2": [
+      0.000744228248807307,
+      0.0007442282488073068
+    ],
+    "exact_pure_face_repairs": 68030,
+    "exact_pure_volume_repairs": 0,
+    "scope": "Conforming piecewise-linear tetrahedral level-set cuts; exact measures of represented polyhedra, no centre-mask substitution"
+  },
+  "elapsed_s": 5757.554414073005,
+  "active_solvers": 0,
+  "turbulence": "Laminar first actual-surface commissioning; SST/EARSM remain available only in the older branches",
+  "limitations": "First-order ghost interpolation/face-centroid quadrature and phase-volume thermal layer closure; no mesh-independent accuracy claim"
+}

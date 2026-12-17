@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "axis": "y",
+  "cases": [
+    {
+      "folder": "[local/server path omitted]",
+      "level": 32,
+      "shape": [
+        256,
+        32,
+        4
+      ]
+    },
+    {
+      "folder": "[local/server path omitted]",
+      "level": 64,
+      "shape": [
+        256,
+        64,
+        4
+      ]
+    },
+    {
+      "folder": "[local/server path omitted]",
+      "level": 128,
+      "shape": [
+        256,
+        128,
+        4
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "coarser": "[local/server path omitted]",
+      "finer": "[local/server path omitted]",
+      "scaled_RMS_or_relative_change": {
+        "u": 0.0012248193714643847,
+        "v": 0.0008875011049090431,
+        "pressure": 0.0008661256081360783,
+        "L98_m_relative": 0.015934241907108307,
+        "L99_m_relative": 0.02540439301922043
+      }
+    },
+    {
+      "coarser": "[local/server path omitted]",
+      "finer": "[local/server path omitted]",
+      "scaled_RMS_or_relative_change": {
+        "u": 0.00032429510794076386,
+        "v": 0.00025596325990429394,
+        "pressure": 0.00021948868237660143,
+        "L98_m_relative": 0.0036643211282665106,
+        "L99_m_relative": 0.005825078066262805
+      }
+    }
+  ],
+  "timestep_orders": {},
+  "complete_entrance_gate": false,
+  "scope": "One isolated entrance sensitivity axis. Other spatial/time/domain and independent-reference checks are not implied."
+}

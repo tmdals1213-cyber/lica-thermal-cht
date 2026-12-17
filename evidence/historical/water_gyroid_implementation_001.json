@@ -1,0 +1,137 @@
+{
+  "passed": true,
+  "checks": [
+    "two isolated through-passages and a connected enclosure at 12/24/48 cells per period",
+    "half-cell lattice distances agree with exact rectangle distances on curved and porous masks",
+    "cold staggered-face reflection is an involution and preserves cell divergence",
+    "fine-grid iterative thermal algorithm agrees with the direct coupled solution",
+    "equal inlet temperatures preserve the uniform equilibrium on the actual two-flow field",
+    "cell mask rejects coordinate mismatch",
+    "actual native two-stream execution, opposite inlets, energy balance and eight-CPU limits"
+  ],
+  "geometry_audits": [
+    {
+      "shape": [
+        36,
+        14,
+        14
+      ],
+      "cells": 7056,
+      "spacing_m": 0.0006666666666666666,
+      "cells_per_period": 12,
+      "core_dimensions_m": [
+        0.016,
+        0.008,
+        0.008
+      ],
+      "domain_dimensions_m": [
+        0.024,
+        0.009333333333333334,
+        0.009333333333333334
+      ],
+      "shell_thickness_m": 0.0006666666666666666,
+      "hot_cold_adjacent_faces": 0,
+      "wall_components": 1,
+      "streams": {
+        "hot": {
+          "cells": 1536,
+          "components": 1,
+          "xmin_area_m2": 2.1333333333333335e-05,
+          "xmax_area_m2": 2.1333333333333335e-05
+        },
+        "cold": {
+          "cells": 1536,
+          "components": 1,
+          "xmin_area_m2": 2.1333333333333335e-05,
+          "xmax_area_m2": 2.1333333333333335e-05
+        }
+      },
+      "representation": "Uniform nodal-Gyroid sheet abs(F)<=0.65 with an insulated solid enclosure; whole-cell surface",
+      "boundary": "Hot enters xmin, cold enters xmax; two isolated passages, no bypass or shared inlet plenum",
+      "extensions": "Straight extrusions from core cross-sections, 4 mm at each end; not manufactured manifolds"
+    },
+    {
+      "shape": [
+        72,
+        28,
+        28
+      ],
+      "cells": 56448,
+      "spacing_m": 0.0003333333333333333,
+      "cells_per_period": 24,
+      "core_dimensions_m": [
+        0.016,
+        0.008,
+        0.008
+      ],
+      "domain_dimensions_m": [
+        0.024,
+        0.009333333333333334,
+        0.009333333333333334
+      ],
+      "shell_thickness_m": 0.0006666666666666666,
+      "hot_cold_adjacent_faces": 0,
+      "wall_components": 1,
+      "streams": {
+        "hot": {
+          "cells": 12160,
+          "components": 1,
+          "xmin_area_m2": 2.0444444444444443e-05,
+          "xmax_area_m2": 2.0444444444444443e-05
+        },
+        "cold": {
+          "cells": 12160,
+          "components": 1,
+          "xmin_area_m2": 2.0444444444444443e-05,
+          "xmax_area_m2": 2.0444444444444443e-05
+        }
+      },
+      "representation": "Uniform nodal-Gyroid sheet abs(F)<=0.65 with an insulated solid enclosure; whole-cell surface",
+      "boundary": "Hot enters xmin, cold enters xmax; two isolated passages, no bypass or shared inlet plenum",
+      "extensions": "Straight extrusions from core cross-sections, 4 mm at each end; not manufactured manifolds"
+    },
+    {
+      "shape": [
+        144,
+        56,
+        56
+      ],
+      "cells": 451584,
+      "spacing_m": 0.00016666666666666666,
+      "cells_per_period": 48,
+      "core_dimensions_m": [
+        0.016,
+        0.008,
+        0.008
+      ],
+      "domain_dimensions_m": [
+        0.024,
+        0.009333333333333334,
+        0.009333333333333334
+      ],
+      "shell_thickness_m": 0.0006666666666666666,
+      "hot_cold_adjacent_faces": 0,
+      "wall_components": 1,
+      "streams": {
+        "hot": {
+          "cells": 98816,
+          "components": 1,
+          "xmin_area_m2": 2.011111111111111e-05,
+          "xmax_area_m2": 2.011111111111111e-05
+        },
+        "cold": {
+          "cells": 98816,
+          "components": 1,
+          "xmin_area_m2": 2.011111111111111e-05,
+          "xmax_area_m2": 2.011111111111111e-05
+        }
+      },
+      "representation": "Uniform nodal-Gyroid sheet abs(F)<=0.65 with an insulated solid enclosure; whole-cell surface",
+      "boundary": "Hot enters xmin, cold enters xmax; two isolated passages, no bypass or shared inlet plenum",
+      "extensions": "Straight extrusions from core cross-sections, 4 mm at each end; not manufactured manifolds"
+    }
+  ],
+  "iterative_temperature_error_K": 3.0009346119186375e-09,
+  "uniform_equilibrium_residual_W": 9.833939218495402e-13,
+  "scope": "Implementation and conservation checks only; short flow is not a converged performance result"
+}

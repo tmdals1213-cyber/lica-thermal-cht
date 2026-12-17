@@ -1,0 +1,62 @@
+{
+  "streams": {
+    "hot": {
+      "stations": [
+        {
+          "local_x_m": 0.002,
+          "volume_flow_m3_s": 2.5107964246258895e-08,
+          "static_pressure_flux_average_Pa": 0.44167547465394874,
+          "kinetic_pressure_flux_average_Pa": 0.004774238778466514,
+          "total_pressure_flux_average_Pa": 0.4464497134324153,
+          "reverse_flow_fraction": 5.479769521433767e-05
+        },
+        {
+          "local_x_m": 0.022000000000000002,
+          "volume_flow_m3_s": 2.510796424625889e-08,
+          "static_pressure_flux_average_Pa": 0.007868034338106632,
+          "kinetic_pressure_flux_average_Pa": 0.0023065429578136287,
+          "total_pressure_flux_average_Pa": 0.010174577295920261,
+          "reverse_flow_fraction": 3.0373639212143495e-05
+        }
+      ],
+      "total_pressure_drop_Pa": 0.43627513613649505,
+      "static_pressure_drop_Pa": 0.4338074403158421,
+      "hydraulic_power_W": 1.095398051964685e-08,
+      "positive_loss": true,
+      "scope": "Signed flux-weighted p+rho|u|^2/2 between internal stations 2 mm from each port; excludes remaining extensions, external manifolds and pump efficiency"
+    },
+    "cold": {
+      "stations": [
+        {
+          "local_x_m": 0.002,
+          "volume_flow_m3_s": 2.5107964246258793e-08,
+          "static_pressure_flux_average_Pa": 0.44261669288437216,
+          "kinetic_pressure_flux_average_Pa": 0.004787037699707656,
+          "total_pressure_flux_average_Pa": 0.44740373058407984,
+          "reverse_flow_fraction": 2.800837846576506e-05
+        },
+        {
+          "local_x_m": 0.022000000000000002,
+          "volume_flow_m3_s": 2.510796424625876e-08,
+          "static_pressure_flux_average_Pa": 0.007875735882561302,
+          "kinetic_pressure_flux_average_Pa": 0.00231791733470222,
+          "total_pressure_flux_average_Pa": 0.010193653217263522,
+          "reverse_flow_fraction": 2.006427943151839e-05
+        }
+      ],
+      "total_pressure_drop_Pa": 0.43721007736681633,
+      "static_pressure_drop_Pa": 0.43474095700181087,
+      "hydraulic_power_W": 1.0977454990630064e-08,
+      "positive_loss": true,
+      "scope": "Signed flux-weighted p+rho|u|^2/2 between internal stations 2 mm from each port; excludes remaining extensions, external manifolds and pump efficiency"
+    }
+  },
+  "heat_W": 2.2280506481374043,
+  "effectiveness": 0.5238338106600654,
+  "hydraulic_power_W": 2.1931435510276916e-08,
+  "sum_total_pressure_drop_Pa": 0.8734852135033113,
+  "heat_per_pressure_W_Pa": 2.5507594332379133,
+  "heat_per_hydraulic_power": 101591646.70699988,
+  "accuracy_scope": "Preliminary discrete-model comparison; square-duct pressure gradient error about10% at24 cells across. Require fine-grid ranking before design selection.",
+  "efficiency_scope": "Heat moved per ideal fluid pumping work, not thermodynamic efficiency or electrical pump COP"
+}

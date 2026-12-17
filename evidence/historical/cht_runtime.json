@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "scope": "Short CHT implementation checks, not a mesh/model-accuracy campaign",
+  "restart_8_plus_12_matches_20_steps_exactly": true,
+  "isothermal_10_step_error_K": 5.684341886080802e-14,
+  "solid_conductivity_response": [
+    {
+      "solid_conductivity_W_mK": 15.0,
+      "heat_into_solid_W": 4.120443728103305,
+      "max_interface_temperature_K": 300.507719891254
+    },
+    {
+      "solid_conductivity_W_mK": 1.5,
+      "heat_into_solid_W": 3.9165659826335255,
+      "max_interface_temperature_K": 304.40855292414216
+    }
+  ],
+  "conductivity_response_solver": "Direct solution of same discrete CHT equations; operational coupling check",
+  "commands": [
+    [
+      "[local/server path omitted]",
+      "[local/server path omitted]",
+      "--case",
+      "[local/server path omitted]",
+      "--flow-run",
+      "[local/server path omitted]",
+      "--output",
+      "[local/server path omitted]",
+      "--stop-after-steps",
+      "20"
+    ],
+    [
+      "[local/server path omitted]",
+      "[local/server path omitted]",
+      "--case",
+      "[local/server path omitted]",
+      "--flow-run",
+      "[local/server path omitted]",
+      "--output",
+      "[local/server path omitted]",
+      "--stop-after-steps",
+      "8"
+    ],
+    [
+      "[local/server path omitted]",
+      "[local/server path omitted]",
+      "--case",
+      "[local/server path omitted]",
+      "--flow-run",
+      "[local/server path omitted]",
+      "--output",
+      "[local/server path omitted]",
+      "--stop-after-steps",
+      "12",
+      "--resume",
+      "[local/server path omitted]"
+    ]
+  ]
+}

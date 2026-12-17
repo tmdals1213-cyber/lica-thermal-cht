@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "units": "SI",
+  "name": "Computed SST hot channel over a conducting cold-backed wall",
+  "flow_case": "native_flow_channel.json",
+  "fluid": {"cp_J_kgK": 1005.0, "k_W_mK": 0.026, "initial_K": 300.0, "inlet_K": 330.0, "backflow_K": 300.0, "Pr_t": 0.9},
+  "wall": {"thickness_m": 0.002, "cells": 4, "rho_kg_m3": 2700.0, "cp_J_kgK": 900.0, "k_W_mK": 15.0, "initial_K": 300.0, "outer_temperature_K": 300.0},
+  "solve": {"dt_s": 0.0002, "end_s": 5.0, "max_steps": 40000, "write_every": 1000, "temperature_rate_tolerance_K_s": 0.0001, "energy_balance_relative_tolerance": 0.0001, "minimum_time_s": 0.1, "wall_seconds": 300},
+  "scope": "Illustrative constant-property forced-flow CHT. Native solved SST flow is frozen; fluid-solid temperatures exchange heat bidirectionally. No density, buoyancy or thermal feedback to momentum. 3D operators with spanwise-uniform planar setup; no arbitrary IBM claim."
+}

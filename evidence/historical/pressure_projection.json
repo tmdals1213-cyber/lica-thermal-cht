@@ -1,0 +1,171 @@
+{
+  "passed": true,
+  "tests": [
+    {
+      "test": "nonuniform_3d_manufactured_projection_with_pressure_outlet",
+      "passed": true,
+      "velocity_max_error_m_s": 5.773159728050814e-14,
+      "pressure_max_error_Pa": 3.93574062229618e-13,
+      "linear_residual": 9.173501750971132e-13,
+      "max_divergence_before_1_s": 0.8497298028935957,
+      "max_divergence_after_1_s": 1.1952168743477205e-12,
+      "net_volume_flux_before_m3_s": -4.944684321109977e-08,
+      "net_volume_flux_after_m3_s": -2.854971707532333e-16,
+      "iterations": 51
+    },
+    {
+      "test": "fixed_inlet_and_corrected_outlet_restore_flux",
+      "passed": true,
+      "velocity_max_error_m_s": 6.001250046584649e-14,
+      "inlet_bit_identical": true,
+      "linear_residual": 4.921844948712182e-13,
+      "max_divergence_before_1_s": 1.88253967443581,
+      "max_divergence_after_1_s": 1.342721391539244e-12,
+      "net_volume_flux_before_m3_s": -0.3,
+      "net_volume_flux_after_m3_s": 2.4290610809548127e-17,
+      "iterations": 37
+    },
+    {
+      "test": "pressure_scales_with_density_over_timestep",
+      "passed": true,
+      "pressure_scaling_error_Pa": 1.5543122344752192e-15,
+      "velocity_difference_m_s": 2.220446049250313e-16
+    },
+    {
+      "test": "closed_periodic_projection_and_pressure_gauge",
+      "passed": true,
+      "pressure_max_error_Pa": 8.347489366400396e-13,
+      "velocity_max_error_m_s": 1.0381973059025995e-13,
+      "linear_residual": 9.474236408615413e-13,
+      "max_divergence_before_1_s": 1.6604266708048148,
+      "max_divergence_after_1_s": 2.751442094863644e-12,
+      "net_volume_flux_before_m3_s": 1.734723475976807e-18,
+      "net_volume_flux_after_m3_s": 7.494178599599612e-30,
+      "iterations": 57
+    },
+    {
+      "test": "spatial_pressure_all_six_sides_vs_independent_matrix",
+      "passed": true,
+      "pressure_max_error_Pa": 1.957545237019076e-12,
+      "linear_residual": 8.454671408979867e-13,
+      "max_divergence_before_1_s": 4.639601164289735,
+      "max_divergence_after_1_s": 1.03711483845359e-11,
+      "net_volume_flux_before_m3_s": 0.14457184636607742,
+      "net_volume_flux_after_m3_s": 3.094908995054936e-14,
+      "iterations": 23
+    },
+    {
+      "test": "analytic_gradient_pressure_grid_refinement",
+      "passed": true,
+      "grids": [
+        8,
+        16,
+        32
+      ],
+      "pressure_RMS_errors_Pa": [
+        0.007456561915434303,
+        0.001850394454477246,
+        0.00046173897925029934
+      ],
+      "observed_orders": [
+        2.0106777360235055,
+        2.002683414822173
+      ],
+      "max_corrected_velocity_m_s": [
+        0.042004053034533584,
+        0.011139672504051568,
+        0.002825234935755372
+      ],
+      "max_divergence_1_s": [
+        5.135336600403662e-13,
+        8.976819287909166e-12,
+        1.383515524366885e-11
+      ]
+    },
+    {
+      "test": "stretched_wall_pressure_difference_form_and_defect_refinement",
+      "passed": true,
+      "cases": [
+        {
+          "half_grid": 64,
+          "pressure_RMS_error_Pa": 1.3520837662622157e-14,
+          "velocity_max_error_m_s": 8.881784197001252e-16,
+          "max_divergence_1_s": 1.447858535570429e-10,
+          "projection_solves": 1
+        },
+        {
+          "half_grid": 128,
+          "pressure_RMS_error_Pa": 2.4087457147281756e-14,
+          "velocity_max_error_m_s": 2.0421218969307597e-15,
+          "max_divergence_1_s": 6.844390420732807e-10,
+          "projection_solves": 1
+        },
+        {
+          "half_grid": 256,
+          "pressure_RMS_error_Pa": 1.3567398273265789e-15,
+          "velocity_max_error_m_s": 8.881784197001252e-16,
+          "max_divergence_1_s": 1.76392505389303e-13,
+          "projection_solves": 2
+        }
+      ]
+    },
+    {
+      "test": "long_80H_stretched_3d_pressure_modes",
+      "passed": true,
+      "pressure_RMS_error_Pa": 1.1647481963936604e-13,
+      "velocity_max_error_m_s": 8.881784197001252e-16,
+      "projection_iterations": [
+        317,
+        340
+      ],
+      "linear_residual": 5.700292993823667e-12,
+      "max_divergence_before_1_s": 2.5421151497778676e-08,
+      "max_divergence_after_1_s": 3.5421780926856896e-14,
+      "net_volume_flux_before_m3_s": -4.725992685333886e-18,
+      "net_volume_flux_after_m3_s": -2.3740073788843217e-20,
+      "iterations": 340
+    },
+    {
+      "test": "one_wall_normal_line",
+      "passed": true,
+      "pressure_max_error_Pa": 3.3306690738754696e-16,
+      "velocity_max_error_m_s": 6.646549866233878e-17,
+      "linear_residual": 1.176468876004843e-14,
+      "max_divergence_before_1_s": 0.043266681459120986,
+      "max_divergence_after_1_s": 9.10439713636874e-16,
+      "net_volume_flux_before_m3_s": -0.02768476534337382,
+      "net_volume_flux_after_m3_s": 6.646549866233876e-17,
+      "iterations": 1
+    },
+    {
+      "test": "fully_periodic_y_fallback",
+      "passed": true,
+      "pressure_max_error_Pa": 6.718514633519135e-13,
+      "velocity_max_error_m_s": 1.2188485514992166e-13,
+      "linear_residual": 8.881104321297988e-13,
+      "max_divergence_before_1_s": 1.1082048165223197,
+      "max_divergence_after_1_s": 1.961351179508346e-12,
+      "net_volume_flux_before_m3_s": -6.071532165918825e-18,
+      "net_volume_flux_after_m3_s": 3.747089299799806e-30,
+      "iterations": 31
+    },
+    {
+      "test": "unbalanced_all_neumann_flux_rejected",
+      "passed": true
+    },
+    {
+      "test": "inconsistent_periodic_velocity_seam_rejected",
+      "passed": true
+    },
+    {
+      "test": "nonpositive_density_rejected",
+      "passed": true
+    },
+    {
+      "test": "nonfinite_timestep_rejected",
+      "passed": true
+    }
+  ],
+  "elapsed_s": 1.1015180999820586,
+  "scope": "Native fluid-only pressure-correction kernel, prescribed provisional velocities. This does not establish coupled LICA inlet/outlet momentum/RANS validation."
+}

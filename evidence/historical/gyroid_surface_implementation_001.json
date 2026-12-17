@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "checks": {
+    "tetrahedral_volume_convex_hull_error": 5.551115123125783e-17,
+    "projector_idempotence_m_s": 1.4210854715227853e-13,
+    "full_face_kinetic_metric_contraction": 0.30997308879753016,
+    "relative_local_mass_defect": 2.331069724884398e-12,
+    "relative_prescribed_flow_defect": 6.7220534694101275e-15,
+    "max_wall_interpolation_residual_m_s": 0.0,
+    "eight_thread_native_repeat_max_error": 0.0,
+    "thermal_temperature_shift_error_K": 0.0,
+    "relative_heat_balance": 7.202508111257195e-15,
+    "relative_interface_balance": 1.689819210718034e-14
+  },
+  "geometry": [
+    {
+      "n": 12,
+      "max_relative_face_normal_closure": 1.4770137017746862e-14,
+      "max_implicit_surface_error_m": 8.05740519304091e-18,
+      "cells": 7056,
+      "shape": [
+        36,
+        14,
+        14
+      ],
+      "spacing_m": 0.0006666666666666666,
+      "cut_cells": 3232,
+      "phase_volume_m3": [
+        1.2037272170662021e-06,
+        4.43469724800232e-07,
+        4.43469724800232e-07
+      ],
+      "partition_error_m3": 8.271806125530277e-25,
+      "negative_roundoff_removed_m3": 1.9852334701272664e-23,
+      "interface_area_m2": [
+        0.0007427271824403698,
+        0.0007427271824403698
+      ],
+      "scope": "Conforming piecewise-linear tetrahedral level-set cuts; exact measures of represented polyhedra, no centre-mask substitution"
+    },
+    {
+      "n": 24,
+      "max_relative_face_normal_closure": 4.264281493833368e-14,
+      "max_implicit_surface_error_m": 1.04604909523689e-17,
+      "cells": 56448,
+      "shape": [
+        72,
+        28,
+        28
+      ],
+      "spacing_m": 0.0003333333333333333,
+      "cut_cells": 13696,
+      "phase_volume_m3": [
+        1.1813308440918138e-06,
+        4.546679112874271e-07,
+        4.5466791128742673e-07
+      ],
+      "partition_error_m3": 2.972680326362443e-25,
+      "negative_roundoff_removed_m3": 1.5621822855946773e-21,
+      "interface_area_m2": [
+        0.0007441335811832176,
+        0.0007441335811832174
+      ],
+      "scope": "Conforming piecewise-linear tetrahedral level-set cuts; exact measures of represented polyhedra, no centre-mask substitution"
+    }
+  ],
+  "scope": "Implementation/conservation/threading checks; not a mesh-independent flow/heat validation"
+}

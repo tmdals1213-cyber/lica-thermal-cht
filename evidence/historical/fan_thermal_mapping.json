@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "isothermal_error_K": 7.306044835786452e-08,
+  "native_snapshot": {
+    "snapshot_time_s": 0.017649432257982763,
+    "sample_duration_s": 0.0,
+    "instantaneous_not_mean": true,
+    "source_field": "runs\\fan_system_pilot_001\\case\\fld000003"
+  },
+  "thermal_cells": 34816,
+  "mapping": {
+    "linear_residual": 9.737294105017384e-12,
+    "max_divergence_before_1_s": 0.4861246543867263,
+    "max_divergence_after_1_s": 6.094196328132462e-13,
+    "net_volume_flux_before_m3_s": -5.585124775672023e-09,
+    "net_volume_flux_after_m3_s": 4.627903235564172e-21,
+    "iterations": 287,
+    "fluid_cells": 20360,
+    "solid_cells": 14456,
+    "geometry_scope": "Whole-cell mask; normal impermeability, not tangential no-slip or momentum solve"
+  },
+  "scope": "Actual startup fan face-field import, conservative thermal mapping and uniform-temperature preservation only. No operating-point or cooling result."
+}

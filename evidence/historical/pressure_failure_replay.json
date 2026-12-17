@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "previous_failure": {
+    "pass_index": 1,
+    "info": 1,
+    "iterations": 20001,
+    "relative_residual": 2.49324695094542e-10
+  },
+  "shape": [
+    64,
+    128,
+    4
+  ],
+  "elapsed_s": 0.4052298000024166,
+  "pressure_RMS_relative_to_independent_LU": 3.023986247136269e-10,
+  "independent_LU_true_relative_residual": 1.8634805196380234e-09,
+  "relative_flux_defect": 1.966193968191948e-15,
+  "pressure_max_Pa": 890.7416284136393,
+  "failure_sha256": "b7d0f58b090076b0e9daba373e139a22daf8b9fd246d81e343bac7e4243a3141",
+  "source_sha256": "785b738ce929f93e91bcad1ab3bee78266585ec31ec697859a52d35384fa5997",
+  "linear_residual": 4.9663321654729485e-11,
+  "max_divergence_before_1_s": 72.12825476340672,
+  "max_divergence_after_1_s": 7.697740567030244e-10,
+  "net_volume_flux_before_m3_s": -4.983287127196514e-06,
+  "net_volume_flux_after_m3_s": -5.480811716897722e-18,
+  "iterations": 322,
+  "scope": "Actual failed native provisional velocity replay; independent face-once sparse assembly/LU. Public pressure is rounded to double after the high-precision correction gradients. Not steady SST validation."
+}

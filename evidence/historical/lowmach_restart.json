@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "outer_iteration": 3,
+  "native_fields_exactly_equal": true,
+  "native_checkpoints_exactly_equal": true,
+  "temperature_max_difference_K": 0.0,
+  "density_max_difference_kg_m3": 0.0,
+  "continuous": "runs\\lowmach_fin_002",
+  "resumed": "runs\\lowmach_restart_001",
+  "scope": "Exact restart of the coupled steady nonlinear iteration; not a physical transient accuracy check"
+}

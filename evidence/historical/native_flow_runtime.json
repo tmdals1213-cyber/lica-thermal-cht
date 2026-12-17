@@ -1,0 +1,41 @@
+{
+  "checked_KST": "2026-12-14T12:15:07.914498+09:00",
+  "passed": true,
+  "scope": "Minimal runtime control and same-build restart smoke; no model-accuracy or mesh study.",
+  "transient_reaches_requested_step_despite_loose_steady_threshold": true,
+  "steady_minimum_and_stable_count_passed": true,
+  "steady_control_stop_step": 8,
+  "split_restart_fields_and_checkpoint_binary_identical": true,
+  "unsupported_features_rejected": [
+    "model",
+    "density_coupling",
+    "energy"
+  ],
+  "compiled_provenance_sha256": "d414e06612b2088ef4c2346fbeca8e61e8237e7bc6ab0cb93a1c83cd2f5e5efa",
+  "commands": [
+    {
+      "executable": "[local/server path omitted]",
+      "cwd": "[local/server path omitted]",
+      "benchmark": "5.0000000000000002e-05 12 1.0000000000000001e-05 1.2 1 1 1 0 2428.2146146440004\n0479b80c6314f7015722285d77ca4f61033fb4e4da77acb1fab57658287e8377\n",
+      "control": "transient\n1000000 1 0\n"
+    },
+    {
+      "executable": "[local/server path omitted]",
+      "cwd": "[local/server path omitted]",
+      "benchmark": "5.0000000000000002e-05 5 1.0000000000000001e-05 1.2 1 1 1 0 2428.2146146440004\n0479b80c6314f7015722285d77ca4f61033fb4e4da77acb1fab57658287e8377\n",
+      "control": "transient\n1000000 1 0\n"
+    },
+    {
+      "executable": "[local/server path omitted]",
+      "cwd": "[local/server path omitted]",
+      "benchmark": "5.0000000000000002e-05 12 1.0000000000000001e-05 1.2 1 1 1 0 2428.2146146440004\n0479b80c6314f7015722285d77ca4f61033fb4e4da77acb1fab57658287e8377\n",
+      "control": "transient\n1000000 1 0\n"
+    },
+    {
+      "executable": "[local/server path omitted]",
+      "cwd": "[local/server path omitted]",
+      "benchmark": "5.0000000000000002e-05 12 1.0000000000000001e-05 1.2 1 1 1 0 2428.2146146440004\n033c871a0da34694e8ca5d356cca02b8860009ea1b47fc287ced72723f7b3c80\n",
+      "control": "steady\n1000000 3 6\n"
+    }
+  ]
+}

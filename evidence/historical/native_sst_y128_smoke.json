@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "case": "[local/server path omitted]",
+  "result_sha256": "d938a1671d0074c9828c6b95ea1b394fdc08adb1a38360eba371ae3210facb3d",
+  "case_sha256": "b0075da28d3cc05179840947c978432fc06ee07cf48686152529110da18e376c",
+  "runner_sha256": "cfb3bd757bd950dbd4b270990776f4f142ce3b5cb94a86cb37629775145e0c5b",
+  "exact_inlet_bulk_preserved": true,
+  "reference_profile_unscaled": true,
+  "algorithm_matches_coarse_except_allocation": true,
+  "archived_checkpoint_binary_identical": true,
+  "max_divergence_1_s": 9.377592571841172e-10,
+  "max_scalar_flux_defect": 4.985553669981535e-14,
+  "steps": 20,
+  "time_s": 0.0010000000000000007,
+  "complete_entrance_gate": false,
+  "scope": "Fine-grid 20-step integration only; final wall resolution and steady physical acceptance not yet tested."
+}

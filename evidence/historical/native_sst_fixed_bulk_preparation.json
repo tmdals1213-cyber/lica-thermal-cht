@@ -1,0 +1,130 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "default_original_bulk_exact",
+      "passed": true
+    },
+    {
+      "name": "matched_native_reference_exact_inlet_without_scaling",
+      "passed": true
+    },
+    {
+      "name": "wrong_operating_point",
+      "passed": true,
+      "rejection": "Periodic reference does not match requested bulk velocity within 1e-6"
+    },
+    {
+      "name": "nonpositive",
+      "passed": true,
+      "rejection": "Requested bulk velocity must be positive and finite"
+    },
+    {
+      "name": "nonfinite",
+      "passed": true,
+      "rejection": "Requested bulk velocity must be positive and finite"
+    },
+    {
+      "name": "wrong_grid",
+      "passed": true,
+      "rejection": "Periodic reference model/grid differs"
+    },
+    {
+      "name": "mutated_velocity_rejected_by_stationary_balance",
+      "passed": true,
+      "rejection": "Periodic reference fails recomputed stationary balance"
+    }
+  ],
+  "matched_bulk_campaign": "[local/server path omitted]",
+  "target_bulk_m_s": 6.968808527494496,
+  "trials": [
+    {
+      "trial": 1,
+      "bulk_relative_error": 0.0021819170266692556,
+      "balance": {
+        "scaled_equation_residuals": {
+          "momentum": 1.4389985006313701e-11,
+          "k": 3.7666621776270494e-11,
+          "omega": 2.915540043572646e-11
+        },
+        "wall_shear_relative_errors": [
+          2.402369471132815e-07,
+          2.402369340126498e-07
+        ],
+        "total_shear_profile_relative_error": 2.402305681698473e-07,
+        "homogeneity_relative_defect": 5.3607565441652905e-14,
+        "transverse_velocity_over_friction_velocity": 2.2418033736962407e-14,
+        "normalization": "max cell |A f-b|/(|diag(A)f|+|offdiag(A)f|+|b|), final stationary spatial equations",
+        "passed": true
+      },
+      "evidence_sha256": {
+        "case.json": "ecfc5d1293c3f00dd76901f261b889944bf805aa0f5614108205f4182b83815a",
+        "result.json": "a76650a59e11e0657f28e0ae7479e70f11faf597373de05db4dcf8886ff0c10c",
+        "grid.dat": "41d50344a24817fea941b5f8cb6794c0cb16af4fbe79ba3aabf2d2a11920fb07",
+        "rans_profile.csv": "2d422c92936609ba126608fb4dca261bb118b4f7c62012e9853c08393e817223",
+        "rans_closure.csv": "f8501572a165861084bfa6e8df48e9988e0e9b579ebbba7755434dc541d85b7f",
+        "profile_symmetry.dat": "afc9ac688f0ad378fedd248ec936471090ab45a3a867ab875f8c25c0d7fb66f7"
+      }
+    },
+    {
+      "trial": 2,
+      "bulk_relative_error": 1.1642264170053096e-05,
+      "balance": {
+        "scaled_equation_residuals": {
+          "momentum": 1.4394021862167975e-11,
+          "k": 3.7676781203982864e-11,
+          "omega": 2.9158775430724697e-11
+        },
+        "wall_shear_relative_errors": [
+          2.402074530394316e-07,
+          2.4020744282537976e-07
+        ],
+        "total_shear_profile_relative_error": 2.4020108503027207e-07,
+        "homogeneity_relative_defect": 5.370792761345201e-14,
+        "transverse_velocity_over_friction_velocity": 2.146522942536489e-14,
+        "normalization": "max cell |A f-b|/(|diag(A)f|+|offdiag(A)f|+|b|), final stationary spatial equations",
+        "passed": true
+      },
+      "evidence_sha256": {
+        "case.json": "3358999b99b266d98d6977e79a8f11ad781c1b620349d750d71dde8def4cec26",
+        "result.json": "24b6dcc3f03a32affaa8cf76a8681df33fe34ac747bc5c9585d77a1a99b30d2d",
+        "grid.dat": "41d50344a24817fea941b5f8cb6794c0cb16af4fbe79ba3aabf2d2a11920fb07",
+        "rans_profile.csv": "3e3e4fffb69ae889bcce32b226b3ce656a7080380c282a5c55363a04c10f7ffa",
+        "rans_closure.csv": "3884bf21954509ee41ba88fd0cf2ff75d9e34d364706f16b4d5da93da682bc16",
+        "profile_symmetry.dat": "e5bb7884b79c81cb432413b52807efe405cbf2211ded625b00070a8a73a7f50a"
+      }
+    },
+    {
+      "trial": 3,
+      "bulk_relative_error": 1.0031065755811142e-08,
+      "balance": {
+        "scaled_equation_residuals": {
+          "momentum": 1.439571117611965e-11,
+          "k": 3.7681217248747354e-11,
+          "omega": 2.9162236440278084e-11
+        },
+        "wall_shear_relative_errors": [
+          2.402355155917135e-07,
+          2.402355060437955e-07
+        ],
+        "total_shear_profile_relative_error": 2.4022914687598914e-07,
+        "homogeneity_relative_defect": 7.161129002565506e-14,
+        "transverse_velocity_over_friction_velocity": 2.3730193678309736e-14,
+        "normalization": "max cell |A f-b|/(|diag(A)f|+|offdiag(A)f|+|b|), final stationary spatial equations",
+        "passed": true
+      },
+      "evidence_sha256": {
+        "case.json": "f545c98990f2dc0d50d99cb6b7213f375eed2bf17a7a462d175cfa48e91c940c",
+        "result.json": "971bc53bc9a9cacb4938c025c538c35f6e649ec771db9295e71766994d6b34d6",
+        "grid.dat": "41d50344a24817fea941b5f8cb6794c0cb16af4fbe79ba3aabf2d2a11920fb07",
+        "rans_profile.csv": "3a2079e101717ec22053c6b5394fda6d528a9add84f3a8d921b4975d62d5c13b",
+        "rans_closure.csv": "134e1bb4446512702037b46fa770247ca6aff3f4defa14a6895bd67049a91efc",
+        "profile_symmetry.dat": "a9be4c60142aae0bd020ad64d18ff2d30ae7b7a6460d67d58ff5dc3027748c14"
+      }
+    }
+  ],
+  "final_relative_bulk_error": 1.0031065755811142e-08,
+  "complete_entrance_gate": false,
+  "runner_sha256": "cfb3bd757bd950dbd4b270990776f4f142ce3b5cb94a86cb37629775145e0c5b",
+  "scope": "Recomputed native periodic balances and fixed-inlet preparation checks; no new developing entrance solution accepted."
+}

@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "ny": 8,
+      "velocity_relative_L2": 0.020986320861482992,
+      "max_divergence_1_s": 1.110223024625158e-15,
+      "temperature_max_K": 308.2226757310394,
+      "max_step_energy_defect_J": 3.093879319404635e-15,
+      "momentum_solved": true,
+      "steps": 400,
+      "physical_time_s": 2.000000000000015
+    },
+    {
+      "ny": 16,
+      "velocity_relative_L2": 0.005251765610648431,
+      "max_divergence_1_s": 5.551115123125793e-16,
+      "temperature_max_K": 309.1393058641527,
+      "max_step_energy_defect_J": 7.864368878340855e-15,
+      "momentum_solved": true,
+      "steps": 400,
+      "physical_time_s": 2.000000000000015
+    },
+    {
+      "ny": 32,
+      "velocity_relative_L2": 0.0013132883282181715,
+      "max_divergence_1_s": 1.110223024625157e-15,
+      "temperature_max_K": 309.6290967107864,
+      "max_step_energy_defect_J": 2.749103028554245e-14,
+      "momentum_solved": true,
+      "steps": 400,
+      "physical_time_s": 2.000000000000015
+    }
+  ],
+  "observed_spatial_order": 1.9985748336386524,
+  "elapsed_s": 8.928187599998637,
+  "lica_source_sha256": "76dbb83b26fa0ad34e417422655c657c7c589d1cb74f1fd7a1a1f02e1e72ee18",
+  "scope": "Actual LICA RHS/ADI/retrieval/projection update with evolving momentum and temperature; fully developed plane-channel symmetry. No IBM bodies or general pressure-Poisson verification."
+}

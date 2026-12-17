@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "tests": [
+    {
+      "test": "new_driver_preserves_old_native_trajectory",
+      "passed": true,
+      "checkpoint_binary_identical": true
+    },
+    {
+      "test": "compatible_initial_velocity_and_equal_transient_times",
+      "passed": true,
+      "initial_divergences_1_s": [
+        8.326672684688674e-15,
+        8.326672684688674e-15,
+        8.326672684688674e-15
+      ],
+      "cases": [
+        {
+          "dt_s": 0.001,
+          "steps": 10,
+          "time_s": 0.01,
+          "still_transient": true,
+          "max_divergence_1_s": 1.5023851424122376e-12
+        },
+        {
+          "dt_s": 0.0005,
+          "steps": 20,
+          "time_s": 0.01,
+          "still_transient": true,
+          "max_divergence_1_s": 1.3570805283802197e-12
+        },
+        {
+          "dt_s": 0.00025,
+          "steps": 40,
+          "time_s": 0.01000000000000001,
+          "still_transient": true,
+          "max_divergence_1_s": 1.3998315220372971e-12
+        }
+      ]
+    },
+    {
+      "test": "native_open_transient_timestep_refinement",
+      "passed": true,
+      "metrics": {
+        "u": {
+          "coarse_pair_scaled_L2": 4.211621914897593e-06,
+          "fine_pair_scaled_L2": 6.362529677515679e-07,
+          "observed_order": 2.726703543116428,
+          "roundoff_floor": false,
+          "passed": true
+        },
+        "v": {
+          "coarse_pair_scaled_L2": 2.5382526330764616e-06,
+          "fine_pair_scaled_L2": 1.6829303729315182e-07,
+          "observed_order": 3.9147882731253882,
+          "roundoff_floor": false,
+          "passed": true
+        },
+        "pressure": {
+          "coarse_pair_scaled_L2": 1.9229830079317665e-05,
+          "fine_pair_scaled_L2": 1.5581681122173107e-06,
+          "observed_order": 3.6254232140087224,
+          "roundoff_floor": false,
+          "passed": true
+        }
+      }
+    },
+    {
+      "test": "native_velocity_and_physical_pressure_restart",
+      "passed": true,
+      "checkpoint_binary_identical": true,
+      "max_field_difference": 0.0
+    },
+    {
+      "test": "wrong_restart_signature_rejected",
+      "passed": true
+    }
+  ],
+  "elapsed_s": 9.490019900000334,
+  "executable_sha256": "3b8e82c293d6fe7f81eb1ebfeaddb4fc6999dffe8b9600139b12ec47108256f3",
+  "scope": "Native laminar open-channel unsteady self-convergence and same-build U/V/W/physical-pressure restart. Not an exact unsteady solution, turbulent open flow or general geometry validation."
+}

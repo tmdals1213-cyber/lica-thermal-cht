@@ -1,0 +1,8 @@
+{
+  "state": "blocked_by_predecessor",
+  "accepted": false,
+  "active_solvers": 0,
+  "elapsed_s": 0.7428619861602783,
+  "completed_epoch": 1797435120.8872368,
+  "peak_rss_GiB": 0.0
+}

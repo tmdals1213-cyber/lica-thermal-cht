@@ -1,0 +1,178 @@
+{
+  "case_version": 1,
+  "units": "SI",
+  "name": "Cylindrical pin on a heated base with finite contact resistance",
+  "physics": {
+    "mode": "steady",
+    "turbulence": "SST-2003m",
+    "density": "ideal_gas_low_mach",
+    "geometry": "stationary_whole_cell",
+    "gravity_m_s2": [
+      0,
+      0,
+      0
+    ],
+    "thermodynamic_pressure_Pa": 101325.0,
+    "Pr_t": 0.9
+  },
+  "mesh": {
+    "lower_m": [
+      0,
+      -0.002,
+      0
+    ],
+    "upper_m": [
+      0.096,
+      0.012,
+      0.016
+    ],
+    "cells": [
+      24,
+      14,
+      12
+    ]
+  },
+  "materials": {
+    "air": {
+      "phase": "fluid",
+      "cp_J_kgK": 1005,
+      "k_W_mK": 0.026,
+      "initial_K": 300,
+      "gas_constant_J_kgK": 287.05,
+      "dynamic_viscosity_Pa_s": 1.8e-05
+    },
+    "base": {
+      "phase": "solid",
+      "rho_kg_m3": 2700,
+      "cp_J_kgK": 900,
+      "k_W_mK": 150,
+      "initial_K": 300
+    },
+    "pin": {
+      "phase": "solid",
+      "rho_kg_m3": 2700,
+      "cp_J_kgK": 900,
+      "k_W_mK": 150,
+      "initial_K": 300
+    }
+  },
+  "geometry": {
+    "background": {
+      "name": "fluid",
+      "material": "air"
+    },
+    "bodies": [
+      {
+        "name": "base",
+        "material": "base",
+        "geometry": {
+          "type": "box",
+          "lower_m": [
+            0,
+            -0.002,
+            0
+          ],
+          "upper_m": [
+            0.096,
+            0,
+            0.016
+          ]
+        }
+      },
+      {
+        "name": "pin",
+        "material": "pin",
+        "geometry": {
+          "type": "cylinder",
+          "axis": 1,
+          "centre_m": [
+            0.042,
+            0,
+            0.008
+          ],
+          "radius_m": 0.005,
+          "lower_m": 0,
+          "upper_m": 0.006
+        }
+      }
+    ],
+    "contacts": [
+      {
+        "bodies": [
+          "base",
+          "pin"
+        ],
+        "resistance_m2K_W": 0.002
+      }
+    ]
+  },
+  "boundaries": {
+    "xmin": {
+      "flow": {
+        "type": "velocity_inlet",
+        "velocity_m_s": 0.1,
+        "k_m2_s2": 5e-05,
+        "omega_1_s": 50.0
+      },
+      "thermal": {
+        "type": "advective",
+        "inflow_K": 300
+      }
+    },
+    "xmax": {
+      "flow": {
+        "type": "convective_outlet"
+      },
+      "thermal": {
+        "type": "advective"
+      }
+    },
+    "ymin": {
+      "flow": {
+        "type": "no_slip"
+      },
+      "thermal": {
+        "type": "temperature",
+        "temperature_K": 330
+      }
+    },
+    "ymax": {
+      "flow": {
+        "type": "no_slip"
+      },
+      "thermal": {
+        "type": "adiabatic"
+      }
+    },
+    "zmin": {
+      "flow": {
+        "type": "periodic"
+      },
+      "thermal": {
+        "type": "periodic"
+      }
+    },
+    "zmax": {
+      "flow": {
+        "type": "periodic"
+      },
+      "thermal": {
+        "type": "periodic"
+      }
+    }
+  },
+  "solve": {
+    "dt_s": 0.0025,
+    "max_steps": 6000,
+    "change_tolerance": 1e-07,
+    "stable_steps": 15,
+    "minimum_steps": 30,
+    "wall_seconds": 600
+  },
+  "coupling": {
+    "max_outer_iterations": 24,
+    "density_relaxation": 0.7,
+    "density_relative_tolerance": 1e-07,
+    "temperature_tolerance_K": 1e-05
+  }
+}

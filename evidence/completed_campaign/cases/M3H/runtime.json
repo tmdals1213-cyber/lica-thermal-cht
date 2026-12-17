@@ -1,0 +1,13 @@
+{
+  "pid": 27444,
+  "create_time": 1797437646.65,
+  "rss_GiB": 4.998165130615234,
+  "peak_rss_GiB": 5.892425537109375,
+  "cpu_percent_of_one_core": 99.9,
+  "cpu_equivalent": 0.9990000000000001,
+  "elapsed_s": 2129.728900194168,
+  "observed_epoch": 1797439776.1815555,
+  "stop_reason": null,
+  "disk_free_GiB": 523.396484375,
+  "case_storage_GiB": 0.06796733569353819
+}

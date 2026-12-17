@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "units": "SI",
+  "name": "Stationary two-solid contact cooling verification",
+  "motion": "stationary",
+  "coupling": "constant_property_forced",
+  "mesh": {"lower_m": [0, 0, 0], "upper_m": [0.02, 0.01, 0.01], "cells": [40, 8, 8]},
+  "background": {"name": "cold_block", "material": "aluminium"},
+  "bodies": [{"name": "hot_block", "material": "copper", "geometry": {"type": "box", "lower_m": [0,0,0], "upper_m": [0.01,0.01,0.01]}}],
+  "materials": {
+    "copper": {"phase": "solid", "rho_kg_m3": 8960, "cp_J_kgK": 385, "k_W_mK": 400, "initial_K": 350},
+    "aluminium": {"phase": "solid", "rho_kg_m3": 2700, "cp_J_kgK": 900, "k_W_mK": 205, "initial_K": 300}
+  },
+  "contacts": [{"bodies": ["hot_block", "cold_block"], "resistance_m2K_W": 0.0002}],
+  "boundaries": {"xmin": {"type": "adiabatic"}, "xmax": {"type": "adiabatic"}, "ymin": {"type": "adiabatic"}, "ymax": {"type": "adiabatic"}, "zmin": {"type": "adiabatic"}, "zmax": {"type": "adiabatic"}},
+  "flow": {"mode": "none"},
+  "time": {"step_s": 0.02, "end_s": 2.0, "write_every": 25}
+}

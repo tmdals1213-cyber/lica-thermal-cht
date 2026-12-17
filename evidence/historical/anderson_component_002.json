@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "iterations": 6,
+  "max_error": 3.099132062089893e-11,
+  "residual_norms": [
+    0.4596528160691652,
+    0.23938715647718747,
+    0.08835029222988751,
+    0.04163255015749074,
+    0.010441164874956884,
+    0.0011993522784740143,
+    2.4441327875128936e-12
+  ],
+  "scope": "Independent affine fixed-point oracle with prescribed exact solution and slow 0.99 eigenmode; no fan acceptance"
+}

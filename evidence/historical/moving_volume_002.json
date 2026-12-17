@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "checks": {
+    "volume_preserved": true,
+    "bounded_fractions": true,
+    "instantaneous_GCL": true,
+    "time_integrated_GCL": true,
+    "cell_cover_uncover_events": true
+  },
+  "relative_volume_errors": [
+    1.378634354255046e-16,
+    2.757268708510092e-16,
+    1.378634354255046e-16
+  ],
+  "local_instantaneous_GCL_relative_error": 4.642421705180537e-09,
+  "sweep": {
+    "physical_dt_s": 0.15,
+    "max_local_GCL_defect_m3": 8.185349207906234e-19,
+    "relative_GCL_defect": 5.764732739558751e-11,
+    "absolute_GCL_tolerance_m3": 1.4204465972976337e-17,
+    "global_volume_change_m3": 0.0,
+    "geometry_evaluations": 875,
+    "subdivisions": 145,
+    "max_depth": 21,
+    "newly_covered_cells": 6,
+    "newly_uncovered_cells": 6,
+    "scope": "One rigid convex box, adaptive time-integrated geometric conservation. Not a multi-body union, thermal energy update or native IBM mass coupling."
+  },
+  "elapsed_s": 18.999755600001663,
+  "scope": "Convex-box geometry, rigid face flux and adaptive swept-volume GCL including changing cell occupancy. Not a coupled thermal or momentum solver."
+}

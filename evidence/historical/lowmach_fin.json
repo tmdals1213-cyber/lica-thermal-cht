@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "run": "runs\\lowmach_fin_002",
+  "outer_iterations": 13,
+  "elapsed_s": 194.35389269998996,
+  "mass_conservation_relative_defect": 1.7985506355591079e-16,
+  "heat_conservation_relative_defect": 1.5788557612767267e-11,
+  "eos_relative_defect": 5.253432388220543e-08,
+  "blocked_wall_mass_flux_max_kg_s": 0.0,
+  "temperature_range_K": [
+    300.0011684272352,
+    329.99975354996025
+  ],
+  "fluid_density_range_kg_m3": [
+    1.0717921437919706,
+    1.1766196988447926
+  ],
+  "mass_flow_kg_s": 2.2591186204493997e-05,
+  "volume_flow_outlet_inlet_ratio": 1.0459823738336198,
+  "outlet_bulk_temperature_K": 313.79471998718174,
+  "heat_solid_to_fluid_W": 0.3131972833086269,
+  "heat_change_vs_matching_frozen_cold_density_percent": -0.7816591540220297,
+  "mass_weighted_static_pressure_drop_first_last_cell_sections_Pa": 0.025910309063733154,
+  "pressure_sample_x_m": [
+    0.002,
+    0.09400000000000001
+  ],
+  "legacy_constant_density_CHT_temperature_difference_K": 0.0,
+  "original_LICA_unchanged": true,
+  "current_sources_match_run": true,
+  "all_native_children_have_checkpoint_archives": true,
+  "restart_receipt": "verification/lowmach_restart.json",
+  "scalar_receipt": "verification/lowmach_scalar.json",
+  "legacy_ABI": "runs/masked_native_abi_004",
+  "physical_transient_implemented": false,
+  "scope": "Coarse steady low-Mach original-LICA/CHT implementation and operational checks; not mesh/model accuracy validation"
+}

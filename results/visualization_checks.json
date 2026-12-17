@@ -1,0 +1,140 @@
+{
+  "original_source_hashes_checked": 10,
+  "cases": {
+    "R_MB72": {
+      "temperature_path_arrays": 32,
+      "native_temperature_sampling_error_K": 0.0,
+      "minimum_material_margin_m": 5.098461688194875e-06,
+      "heat_paths": 9,
+      "heat_curve_temperature_audit": [
+        {
+          "max_local_temperature_rise_K": 0.0,
+          "cumulative_rise_K": 0.0,
+          "net_drop_K": 32.26714848324694
+        },
+        {
+          "max_local_temperature_rise_K": 0.013699705840288345,
+          "cumulative_rise_K": 0.02238583676598438,
+          "net_drop_K": 30.156663547771583
+        },
+        {
+          "max_local_temperature_rise_K": 0.0,
+          "cumulative_rise_K": 0.0,
+          "net_drop_K": 31.296879940798803
+        },
+        {
+          "max_local_temperature_rise_K": 0.04834330898952999,
+          "cumulative_rise_K": 0.2015191806306742,
+          "net_drop_K": 29.20314837282056
+        },
+        {
+          "max_local_temperature_rise_K": 0.003357246406658021,
+          "cumulative_rise_K": 0.004828291930810025,
+          "net_drop_K": 31.113686968662492
+        },
+        {
+          "max_local_temperature_rise_K": 0.0,
+          "cumulative_rise_K": 0.0,
+          "net_drop_K": 13.294889279537877
+        },
+        {
+          "max_local_temperature_rise_K": 0.03246884476369161,
+          "cumulative_rise_K": 0.0335905267581893,
+          "net_drop_K": 13.653274975570564
+        },
+        {
+          "max_local_temperature_rise_K": 0.006732184542251218,
+          "cumulative_rise_K": 0.006732184542251218,
+          "net_drop_K": 29.925400232689814
+        },
+        {
+          "max_local_temperature_rise_K": 0.000639197273962111,
+          "cumulative_rise_K": 0.000639197273962111,
+          "net_drop_K": 31.306245780470242
+        }
+      ],
+      "accepted_result": true,
+      "bulk_ports_C": {
+        "hot": {
+          "inlet": 49.5,
+          "outlet": 35.22463263585104
+        },
+        "cold": {
+          "inlet": 8.800000000000011,
+          "outlet": 23.075367476576787
+        }
+      }
+    },
+    "R_MS72": {
+      "temperature_path_arrays": 32,
+      "native_temperature_sampling_error_K": 0.0,
+      "minimum_material_margin_m": 1.851144542902458e-06,
+      "heat_paths": 9,
+      "heat_curve_temperature_audit": [
+        {
+          "max_local_temperature_rise_K": 0.0016779121153689402,
+          "cumulative_rise_K": 0.00180455694691517,
+          "net_drop_K": 14.200142982243129
+        },
+        {
+          "max_local_temperature_rise_K": 0.0,
+          "cumulative_rise_K": 0.0,
+          "net_drop_K": 16.89532019632979
+        },
+        {
+          "max_local_temperature_rise_K": 0.0,
+          "cumulative_rise_K": 0.0,
+          "net_drop_K": 17.543384277122243
+        },
+        {
+          "max_local_temperature_rise_K": 0.0,
+          "cumulative_rise_K": 0.0,
+          "net_drop_K": 13.85575369042451
+        },
+        {
+          "max_local_temperature_rise_K": 0.0,
+          "cumulative_rise_K": 0.0,
+          "net_drop_K": 13.834584841661773
+        },
+        {
+          "max_local_temperature_rise_K": 0.0,
+          "cumulative_rise_K": 0.0,
+          "net_drop_K": 13.786394829138516
+        },
+        {
+          "max_local_temperature_rise_K": 0.0,
+          "cumulative_rise_K": 0.0,
+          "net_drop_K": 17.434860929761633
+        },
+        {
+          "max_local_temperature_rise_K": 0.0,
+          "cumulative_rise_K": 0.0,
+          "net_drop_K": 14.00195680225692
+        },
+        {
+          "max_local_temperature_rise_K": 0.0,
+          "cumulative_rise_K": 0.0,
+          "net_drop_K": 17.44612696978622
+        }
+      ],
+      "accepted_result": true,
+      "bulk_ports_C": {
+        "hot": {
+          "inlet": 49.5,
+          "outlet": 22.47635164097278
+        },
+        "cold": {
+          "inlet": 8.800000000000011,
+          "outlet": 35.82344342226787
+        }
+      }
+    }
+  },
+  "same_legend_C": [
+    8.8,
+    49.5
+  ],
+  "scalar_contours": "Temperature, not heat-flux magnitude",
+  "heat_curve_scope": "Reconstructed projected conductive flux; no heat-particle speed, line density interpretation or conservative flux integral from reconstructed curves",
+  "reconstruction_limit": "Very small local apparent temperature rises (<0.1 K) can occur in projected, phase-interpolated flux curves. All selected paths connect hot->solid->cold with positive net temperature drop; these are not a new PDE solution."
+}

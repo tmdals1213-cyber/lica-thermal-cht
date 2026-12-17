@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "max_python_native_difference_K": 1.7053025658242404e-13,
+  "native_time_s": 1.0000000000000007,
+  "thermal_steps": 100,
+  "maximum_energy_defect_J": 1.853552034081218e-15,
+  "scope": "Actual LICA array modules and compiled thermal hook; prescribed verification velocity, no momentum solve"
+}

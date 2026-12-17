@@ -1,0 +1,6 @@
+{
+  "state": "failed",
+  "active_solvers": 0,
+  "error": "Nonpositive thermal diagonal",
+  "elapsed_s": 8504.938828404061
+}

@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "half_channel_cells": 64,
+      "mode": "preserve",
+      "shape": [
+        8,
+        128,
+        4
+      ],
+      "converged": true,
+      "steps": 41,
+      "max_step_change": 6.480928203427213e-11,
+      "max_divergence_1_s": 1.7754240428612135e-13,
+      "max_relative_flux_defect": 1.0567790560791924e-17,
+      "max_scalar_flux_defect": 2.3301874631138547e-16,
+      "minimum_k_m2_s2": 2.433822405251598e-05,
+      "minimum_omega_1_s": 289.33670665385256,
+      "extra_pressure_defect_corrections": 0,
+      "minimum_outlet_velocity_during_run_m_s": 0.1934323411552133,
+      "steps_with_outlet_backflow": 0,
+      "maximum_reverse_outlet_flux_over_inlet_flux": 0.0,
+      "final_minimum_outlet_velocity_m_s": 0.19343234131462722,
+      "profile_L2_vs_verified_periodic_inlet": {
+        "velocity": 1.610247994275221e-10,
+        "k": 4.297774402025887e-09,
+        "omega": 1.4535836815288388e-11,
+        "eddy_viscosity": 2.134150619423399e-09
+      },
+      "bulk_velocity_m_s": 6.968808527494498,
+      "pressure_modified_L2_vs_linear_solution": 2.5354938306809486e-07,
+      "pressure_drop_modified_Pa": 0.6461791505348045,
+      "expected_pressure_drop_Pa": 0.6461793139200002,
+      "pressure_drop_relative_error": 2.5284807514402985e-07,
+      "pressure_static_modified_identity_max_error_Pa": 1.942890293094024e-16,
+      "inlet_viscosity_interpolation_max_error_m2_s": 2.168404344971009e-19,
+      "quadratic_open_x_gradient_max_error": 8.526512829121202e-14,
+      "native_momentum_pressure_k_omega_executed": true,
+      "body_acceleration_applied": false,
+      "passed": true
+    }
+  ],
+  "elapsed_s": 8.79389080000692,
+  "scope": "Native original LICA momentum/stress, incremental modified pressure and actual k/omega transport with open x boundaries. Fully-developed periodic-profile transfer only; general inlet/entrance and grid/time/restart gates remain separate."
+}

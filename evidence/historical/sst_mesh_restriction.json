@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "checks": {
+    "constant": {
+      "maximum_absolute_error": 3.552713678800501e-15,
+      "limit": 1e-13,
+      "passed": true
+    },
+    "linear_exact_cell_averages": {
+      "maximum_absolute_error": 3.552713678800501e-15,
+      "limit": 1e-13,
+      "passed": true
+    },
+    "quadratic_exact_cell_averages": {
+      "maximum_absolute_error": 3.552713678800501e-15,
+      "limit": 1e-13,
+      "passed": true
+    },
+    "integral_conservation": {
+      "maximum_absolute_error": 1.1102230246251565e-16,
+      "limit": 1e-14,
+      "passed": true
+    },
+    "nonnested_rejected": {
+      "passed": true
+    },
+    "different_bounds_rejected": {
+      "passed": true
+    },
+    "nonmonotone_rejected": {
+      "passed": true
+    },
+    "empty_rejected": {
+      "passed": true
+    }
+  },
+  "source_sha256": "8d242a2c1e6f62cb2f592fce65d99a8210d91064ac3e4e740d7482992b24f1be",
+  "scope": "Analytical polynomial cell averages, arbitrary-field integral conservation, invalid-mesh rejection; not a native-flow validation."
+}

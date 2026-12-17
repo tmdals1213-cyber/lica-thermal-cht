@@ -1,0 +1,416 @@
+{
+  "streams": {
+    "hot": {
+      "inlet_kg_s": 5.000091141930043e-05,
+      "outlet_kg_s": 5.0000911419300385e-05,
+      "inlet_K": 322.65,
+      "outlet_K": 300.30688597361006,
+      "heat_gained_W": -4.669795952807069,
+      "prescribed_port_net_kg_s": 5.00000000000002e-05,
+      "total_boundary_reverse_inflow_kg_s": 9.114193002336722e-10,
+      "bulk_scope": "All outgoing mass weighted; any local boundary backflow is supplied at the stream inlet temperature and reported explicitly"
+    },
+    "cold": {
+      "inlet_kg_s": 5.0000518352423446e-05,
+      "outlet_kg_s": 5.000051835242314e-05,
+      "inlet_K": 281.95,
+      "outlet_K": 304.29328967145557,
+      "heat_gained_W": 4.66979595283331,
+      "prescribed_port_net_kg_s": 5.000000000000002e-05,
+      "total_boundary_reverse_inflow_kg_s": 5.183524234232055e-10,
+      "bulk_scope": "All outgoing mass weighted; any local boundary backflow is supplied at the stream inlet temperature and reported explicitly"
+    }
+  },
+  "heat_transfer_W": 4.6697959528201896,
+  "relative_heat_balance": 5.619162699325154e-12,
+  "relative_interface_balance": 1.5674086042898252e-12,
+  "linear_solver": "Jacobi-scaled LGMRES + bounded-fill ILU",
+  "ilu_fill_factor": 8.0,
+  "ilu_drop_tol": 0.0001,
+  "ilu_factor_nnz": 45659070,
+  "ilu_setup_seconds": 113.23161453660578,
+  "thermal_matrix_storage_bytes": 73938900,
+  "linear_iterations": 49,
+  "linear_true_residual": 1.0500960798716381e-12,
+  "linear_history": [
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 0,
+      "thermal_residual": 1.0,
+      "linear_elapsed_s": 113.4865060877055
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 1,
+      "thermal_residual": 0.05790355412878723,
+      "linear_elapsed_s": 123.21679699514061
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 2,
+      "thermal_residual": 0.03621664516828528,
+      "linear_elapsed_s": 132.9974666601047
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 3,
+      "thermal_residual": 0.016522253633220397,
+      "linear_elapsed_s": 142.96514138858765
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 4,
+      "thermal_residual": 0.008432780683703999,
+      "linear_elapsed_s": 153.00188825000077
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 5,
+      "thermal_residual": 0.0024872365716860903,
+      "linear_elapsed_s": 163.04920672252774
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 6,
+      "thermal_residual": 0.0007461014559266673,
+      "linear_elapsed_s": 173.1113365618512
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 7,
+      "thermal_residual": 0.0009113157784559416,
+      "linear_elapsed_s": 183.15684786159545
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 8,
+      "thermal_residual": 0.00021476517108812366,
+      "linear_elapsed_s": 193.21692154742777
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 9,
+      "thermal_residual": 0.0005583932014000764,
+      "linear_elapsed_s": 203.23660230264068
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 10,
+      "thermal_residual": 0.00025608598313961255,
+      "linear_elapsed_s": 213.30533658433706
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 11,
+      "thermal_residual": 0.0001839840578007387,
+      "linear_elapsed_s": 223.34886748716235
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 12,
+      "thermal_residual": 9.335703258180976e-05,
+      "linear_elapsed_s": 233.42359042633325
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 13,
+      "thermal_residual": 3.7529053433442464e-05,
+      "linear_elapsed_s": 243.4657768830657
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 14,
+      "thermal_residual": 2.3006040308305386e-05,
+      "linear_elapsed_s": 253.50473712664098
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 15,
+      "thermal_residual": 1.3661170832391847e-05,
+      "linear_elapsed_s": 263.5691056139767
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 16,
+      "thermal_residual": 1.0082225851255344e-05,
+      "linear_elapsed_s": 273.63524978607893
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 17,
+      "thermal_residual": 5.7806241153800346e-06,
+      "linear_elapsed_s": 283.69086489919573
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 18,
+      "thermal_residual": 4.6151356928491916e-06,
+      "linear_elapsed_s": 293.77060625329614
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 19,
+      "thermal_residual": 4.191148572149461e-06,
+      "linear_elapsed_s": 303.8115346841514
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 20,
+      "thermal_residual": 2.076953747742218e-06,
+      "linear_elapsed_s": 313.89482555538416
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 21,
+      "thermal_residual": 1.008544125461153e-06,
+      "linear_elapsed_s": 323.9505618317053
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 22,
+      "thermal_residual": 7.542464056994556e-07,
+      "linear_elapsed_s": 334.0260427547619
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 23,
+      "thermal_residual": 4.083132954644825e-07,
+      "linear_elapsed_s": 344.09683962352574
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 24,
+      "thermal_residual": 1.7786796663247476e-07,
+      "linear_elapsed_s": 354.1488386783749
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 25,
+      "thermal_residual": 1.583368677054132e-07,
+      "linear_elapsed_s": 364.191568386741
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 26,
+      "thermal_residual": 1.0923589387599832e-07,
+      "linear_elapsed_s": 374.26634529139847
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 27,
+      "thermal_residual": 6.263227469528631e-08,
+      "linear_elapsed_s": 384.30592183675617
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 28,
+      "thermal_residual": 8.249145125090932e-08,
+      "linear_elapsed_s": 394.39717667363584
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 29,
+      "thermal_residual": 3.386646356808714e-08,
+      "linear_elapsed_s": 404.4282731488347
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 30,
+      "thermal_residual": 1.693270385376371e-08,
+      "linear_elapsed_s": 414.5114843538031
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 31,
+      "thermal_residual": 7.239047630031993e-09,
+      "linear_elapsed_s": 424.51936482079327
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 32,
+      "thermal_residual": 4.882412596270081e-09,
+      "linear_elapsed_s": 434.6030761823058
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 33,
+      "thermal_residual": 2.0343198472196785e-09,
+      "linear_elapsed_s": 444.65707320254296
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 34,
+      "thermal_residual": 8.590914010032326e-10,
+      "linear_elapsed_s": 454.73066889308393
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 35,
+      "thermal_residual": 6.315015500483614e-10,
+      "linear_elapsed_s": 464.7729750601575
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 36,
+      "thermal_residual": 6.136861848762847e-10,
+      "linear_elapsed_s": 474.8293413594365
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 37,
+      "thermal_residual": 5.342160047996602e-10,
+      "linear_elapsed_s": 484.869117625989
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 38,
+      "thermal_residual": 3.055038216267607e-10,
+      "linear_elapsed_s": 494.9612962594256
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 39,
+      "thermal_residual": 1.3663290396246262e-10,
+      "linear_elapsed_s": 504.9928415622562
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 40,
+      "thermal_residual": 9.149702671418306e-11,
+      "linear_elapsed_s": 515.0789370173588
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 41,
+      "thermal_residual": 4.582088960413361e-11,
+      "linear_elapsed_s": 525.1086332211271
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 42,
+      "thermal_residual": 2.0166232143201278e-11,
+      "linear_elapsed_s": 535.2036990541965
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 43,
+      "thermal_residual": 1.3283080416892425e-11,
+      "linear_elapsed_s": 545.2211866984144
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 44,
+      "thermal_residual": 1.0618011764618511e-11,
+      "linear_elapsed_s": 555.3035957058892
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 45,
+      "thermal_residual": 8.666895458849083e-12,
+      "linear_elapsed_s": 565.3552571805194
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 46,
+      "thermal_residual": 8.823176912639066e-12,
+      "linear_elapsed_s": 575.4298278354108
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 47,
+      "thermal_residual": 6.899602010611317e-12,
+      "linear_elapsed_s": 585.4683547606692
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 48,
+      "thermal_residual": 3.0075773321453203e-12,
+      "linear_elapsed_s": 595.5254262303934
+    },
+    {
+      "linear_stage": "lgmres",
+      "linear_iteration": 49,
+      "thermal_residual": 1.0500960798716381e-12,
+      "linear_elapsed_s": 597.0579640306532
+    }
+  ],
+  "linear_ordering": "platform default",
+  "linear_solve_seconds": 597.0819767359644,
+  "thermal_unknowns": 847616,
+  "thermal_matrix_nnz": 5879036,
+  "scaled_thermal_residual": 1.0548998130823957e-12,
+  "interface_fluid_to_solid_W": {
+    "hot": 4.669795952814389,
+    "cold": -4.669795952833921
+  },
+  "temperature_min_K": 281.95000234400885,
+  "temperature_max_K": 322.64999766164937,
+  "effectiveness": 0.5489751762012969,
+  "thermal_geometry": "Separate temperature per occupied phase per Cartesian cell; actual cut areas and centroids; existing fan CHT phase-volume normal-distance closure at embedded patches",
+  "model": "Laminar constant-property water/water CHT; no prescribed convection coefficient",
+  "state": "complete",
+  "passed": true,
+  "flows": [
+    {
+      "name": "hot",
+      "steps": 18,
+      "steady_converged": true,
+      "iteration": 18,
+      "native_residual_evaluations": 1475,
+      "nonlinear_residual": 2.2270084443221094e-08,
+      "max_free_velocity_m_s": 0.01695253459553027,
+      "flow_fraction": 1.0,
+      "relative_local_mass_defect": 1.3790961129304552e-14,
+      "relative_prescribed_flow_defect": 4.065758146820642e-15,
+      "max_wall_interpolation_residual_m_s": 0.0,
+      "method": "Newton-Krylov on actual native surface-projected fixed point",
+      "time_scope": "Steady solve; dt is the native residual-map increment, not elapsed physical time"
+    },
+    {
+      "name": "cold",
+      "steps": 19,
+      "steady_converged": true,
+      "iteration": 19,
+      "native_residual_evaluations": 1558,
+      "nonlinear_residual": 2.8989869838014215e-08,
+      "max_free_velocity_m_s": 0.01704001721165187,
+      "flow_fraction": 1.0,
+      "relative_local_mass_defect": 1.6829722015895622e-14,
+      "relative_prescribed_flow_defect": 5.421010862427522e-16,
+      "max_wall_interpolation_residual_m_s": 0.0,
+      "method": "Newton-Krylov on actual native surface-projected fixed point",
+      "time_scope": "Steady solve; dt is the native residual-map increment, not elapsed physical time"
+    }
+  ],
+  "geometry": {
+    "cells": 752640,
+    "shape": [
+      240,
+      56,
+      56
+    ],
+    "spacing_m": 0.00016666666666666666,
+    "cut_cells": 94976,
+    "core_periods": 4,
+    "core_length_m": 0.032,
+    "domain_length_m": 0.04,
+    "phase_volume_m3": [
+      1.9798801082976018e-06,
+      7.522821680734202e-07,
+      7.522821680734201e-07
+    ],
+    "partition_error_m3": 5.977672395402739e-26,
+    "negative_roundoff_removed_m3": 1.2025566285580121e-21,
+    "interface_area_m2": [
+      0.0012693519291986153,
+      0.001269351929198614
+    ],
+    "exact_pure_face_repairs": 118872,
+    "exact_pure_volume_repairs": 62940,
+    "scope": "Conforming piecewise-linear tetrahedral level-set cuts; exact measures of represented polyhedra, no centre-mask substitution"
+  },
+  "elapsed_s": 6038.67635565903,
+  "active_solvers": 0,
+  "turbulence": "Laminar first actual-surface commissioning; SST/EARSM remain available only in the older branches",
+  "limitations": "First-order ghost interpolation/face-centroid quadrature and phase-volume thermal layer closure; no mesh-independent accuracy claim"
+}

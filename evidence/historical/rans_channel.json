@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "converged": true,
+      "iterations": 302,
+      "relative_fixed_point_defect": 9.985748774564722e-10,
+      "scaled_equation_residuals": {
+        "momentum": 3.5436676684985343e-12,
+        "k": 1.0031358593759026e-11,
+        "omega": 2.489934930699016e-11
+      },
+      "first_cell_y_plus": 0.24368461787438406,
+      "bulk_velocity_m_s": 6.875110330300277,
+      "friction_coefficient": 0.0065099014205196115,
+      "wall_shear_Pa": 0.1846226611199671,
+      "imposed_pressure_gradient_Pa_m": -18.462266112000005,
+      "wall_shear_balance_relative_error": 1.7829941611956267e-13,
+      "total_shear_profile_relative_error": 6.548728856559347e-09,
+      "max_nu_t_over_nu": 52.374289638413806,
+      "stress_audit": {
+        "minimum_covariance_eigenvalue_m2_s2": 1.6569150379667083e-06,
+        "nonrealizable_cells": 0
+      },
+      "turbulence_clipping_count": 0,
+      "passed": true,
+      "cells": 128
+    },
+    {
+      "converged": true,
+      "iterations": 412,
+      "relative_fixed_point_defect": 9.846622547255512e-10,
+      "scaled_equation_residuals": {
+        "momentum": 1.944555141143927e-12,
+        "k": 4.563623839948995e-12,
+        "omega": 1.2382629292918744e-11
+      },
+      "first_cell_y_plus": 0.12112839732831446,
+      "bulk_velocity_m_s": 6.820919567184254,
+      "friction_coefficient": 0.006613751902771159,
+      "wall_shear_Pa": 0.18462266111997241,
+      "imposed_pressure_gradient_Pa_m": -18.462266112000005,
+      "wall_shear_balance_relative_error": 1.4958509193841894e-13,
+      "total_shear_profile_relative_error": 9.659291700931162e-09,
+      "max_nu_t_over_nu": 52.41281503269536,
+      "stress_audit": {
+        "minimum_covariance_eigenvalue_m2_s2": 1.7304262794364155e-07,
+        "nonrealizable_cells": 0
+      },
+      "turbulence_clipping_count": 0,
+      "passed": true,
+      "cells": 256
+    },
+    {
+      "converged": true,
+      "iterations": 507,
+      "relative_fixed_point_defect": 9.811202774101166e-10,
+      "scaled_equation_residuals": {
+        "momentum": 1.1681144988128265e-12,
+        "k": 2.6206773180939605e-12,
+        "omega": 7.694320348988374e-12
+      },
+      "first_cell_y_plus": 0.06038676499602484,
+      "bulk_velocity_m_s": 6.792988064995516,
+      "friction_coefficient": 0.0066682527544913725,
+      "wall_shear_Pa": 0.1846226611202798,
+      "imposed_pressure_gradient_Pa_m": -18.462266112000005,
+      "wall_shear_balance_relative_error": 1.5153947002404654e-12,
+      "total_shear_profile_relative_error": 1.4436285748850314e-08,
+      "max_nu_t_over_nu": 52.431056496720466,
+      "stress_audit": {
+        "minimum_covariance_eigenvalue_m2_s2": 1.8263026790051222e-08,
+        "nonrealizable_cells": 0
+      },
+      "turbulence_clipping_count": 0,
+      "passed": true,
+      "cells": 512
+    }
+  ],
+  "fine_pair_bulk_relative_change": 0.004094976038585441,
+  "fine_pair_cf_relative_change": 0.008240534649837317,
+  "elapsed_s": 0.7277143000028445,
+  "scope": "SST-2003m wall-normal coupled U/k/omega transport, prescribed pressure gradient; no prescribed velocity or turbulence profiles. Python FV/SciPy transport reference with native Fortran closure. Not yet 3D LICA RANS, no EARSM or heat equation in this case.",
+  "external_reference_validation": "pending; no DNS/experimental accuracy claim"
+}

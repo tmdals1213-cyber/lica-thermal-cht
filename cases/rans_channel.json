@@ -1,0 +1,20 @@
+{
+  "name": "SST-2003m fully-developed internal half-channel verification",
+  "model": "SST-2003m",
+  "scope": "Reference wall-normal transport solver; not yet native 3D LICA RANS",
+  "half_height_m": 0.01,
+  "nu_m2_s": 0.00001,
+  "rho_kg_m3": 1.2,
+  "friction_reynolds_number": 392.24,
+  "mesh_stretch": 3.0,
+  "grids": [128, 256, 512],
+  "turbulent_prandtl": 0.9,
+  "under_relaxation": 0.35,
+  "relative_update_tolerance": 1e-9,
+  "max_iterations": 10000,
+  "boundaries": {"wall": "u=0, k=0, omega=60 nu/(beta1 d1^2)", "centre": "zero normal gradients"},
+  "acceptance": {"first_y_plus_max": 1.0, "fine_pair_bulk_change_max": 0.01, "fine_pair_cf_change_max": 0.02},
+  "fixture_properties": "Illustrative constant-property fluid, not product measurements",
+  "dns_comparison": "MKM nominal Re_tau=395 dataset has actual Re_tau=392.24; match the header, not the nominal name",
+  "cpu_limit": 2
+}

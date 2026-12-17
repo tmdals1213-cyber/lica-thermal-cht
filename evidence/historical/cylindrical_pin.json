@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "run": "runs\\cylindrical_pin_002",
+  "prepared": "runs\\cylindrical_pin_prepared_002",
+  "outer_iterations": 13,
+  "elapsed_s": 574.4879615999816,
+  "same_native_thermal_body_map": true,
+  "independent_mass_defect": 1.2886190472781921e-16,
+  "blocked_mass_max_kg_s": 0.0,
+  "reconstructed_energy_residual": 9.025255152503934e-16,
+  "heat_balance_relative_defect": 1.2418548056398853e-10,
+  "metrics": {
+    "outer_iteration": 13,
+    "flow_iterations": 44,
+    "density_relative_EOS_defect": 5.216118320062119e-08,
+    "temperature_change_K": 1.8258612044519396e-06,
+    "inlet_mass_kg_s": 2.2591186204493997e-05,
+    "outlet_mass_kg_s": 2.2591186204494e-05,
+    "relative_boundary_mass_defect": 1.4997582501193365e-16,
+    "inlet_volume_m3_s": 1.9200000000000006e-05,
+    "outlet_volume_m3_s": 2.0055606907270937e-05,
+    "outlet_bulk_temperature_K": 313.36886556659675,
+    "fluid_density_min_kg_m3": 1.0727865612736782,
+    "fluid_density_max_kg_m3": 1.1766196092530155,
+    "max_Mach": 0.0006623320519547531,
+    "dynamic_over_thermodynamic_pressure": 3.210498865076118e-07,
+    "heat_solid_to_fluid_W": 0.30352862401463554,
+    "heat_entering_base_W": 0.3035286240523192,
+    "enthalpy_rise_W": 0.3035286240146253,
+    "relative_energy_imbalance": 1.2418548056398853e-10,
+    "scaled_equation_residual": 9.025255152503934e-16,
+    "steady_solver": "Sparse FV steady energy solve; same conductances as native thermal kernel"
+  },
+  "heat_to_fluid_by_body_W": {
+    "base": 0.23103855667176046,
+    "pin": 0.07249006734287507
+  },
+  "contacts": [
+    {
+      "first": "base",
+      "second": "pin",
+      "axis": 1,
+      "heat_first_to_second_W": 0.07249006734447075,
+      "area_m2": 8.533333333333328e-05,
+      "contact_surface_jump_max_K": 1.7041838053736804
+    }
+  ],
+  "pin_contact_heat_balance_relative_defect": 2.201242154159967e-11,
+  "perfect_contact_pin_mean_temperature_increase_K_at_frozen_flow": 1.696317458089449,
+  "current_equation_sources_match": true,
+  "original_LICA_unchanged": true,
+  "scope": "Coarse steady common-input integration/contact check; frozen-flow contact response, not model/grid accuracy validation"
+}
