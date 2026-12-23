@@ -1,7 +1,9 @@
 """Find verification examples and limits without running a solver."""
 import argparse
 import json
+import os
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,6 +37,10 @@ def check(text):
 
 
 if __name__ == "__main__":
+    # A redirected Windows stream can default to the local ANSI code page
+    # even in a UTF-8 terminal. Keep any explicit encoding override.
+    if sys.platform == "win32" and not sys.stdout.isatty() and not os.getenv("PYTHONIOENCODING"):
+        sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("query", nargs="?", help="Module name, path or search text")
     parser.add_argument("--check", action="store_true", help="Audit index links and module coverage")
