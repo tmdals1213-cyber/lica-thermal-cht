@@ -7,6 +7,21 @@ operator for the existing VOF solver, with no depth-averaged flow closure.
 import numpy as np
 
 
+def flat_layer_depths(g, alpha):
+    """Lengths of liquid and gas segments in a sharp, horizontal film."""
+    film = WettedFilm(g)
+    eta, _, _, _ = film.geometry(alpha)
+    if (np.any(alpha[:, -1, :] > 0) or np.ptp(film.floor) > film.roundoff
+            or np.ptp(eta) > film.roundoff
+            or np.any((alpha > 0) != (alpha[0, :, 0][None, :, None] > 0))):
+        raise ValueError("Flat-film transport needs a planar floor and level liquid surface")
+    upper_wet = alpha[:, 1:, :] > 0
+    if np.any(upper_wet & g.active[:, :-1, :] & (alpha[:, :-1, :] < 1.-1.e-12)):
+        raise ValueError("Flat-film transport requires a sharp liquid column")
+    area = g.dx[0]*g.dx[2]
+    return g.vol*alpha/area, g.vol*(1.-alpha)/area
+
+
 class WettedFilm:
     """Use as the wetting argument of ClosedTwoPhase for an unbroken film."""
 

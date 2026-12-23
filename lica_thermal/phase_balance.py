@@ -84,6 +84,9 @@ def local_balance(pc,old,new,dt,*,step,operators=vof_phase,external_W=None):
         c[interior(d)]=dt*ar[interior(d)]/g.dx[d]*(2.*left*right/(left+right))
         if d==1:
             c[:,-1,:]=dt*ar[:,-1,:]*2.*s.k_g/g.dx[d]
+            if s.flat_film_conduction:
+                from .film_heat import normal_resistance
+                c=normal_resistance(g,new.alpha,s,pc.fluid).conductance(g,dt)
         conduct.append(c)
     def stored(z):
         l=g.vol*rl*z.alpha

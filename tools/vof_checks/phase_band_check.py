@@ -8,8 +8,8 @@ from lica_thermal.vof_flow import ClosedTwoPhase
 from lica_thermal.moving_mass import MovingMassProjection
 from .two_phase import FLUID
 
-# The optional solvent activity hook leaves the face/band transforms separate.
-SOURCE_SHA='86805bf3799f341e317450ce4aba74bf038f89324a1ac1b27cd560d685c86882'
+# Optional flat-layer conduction leaves the face/band transforms separate.
+SOURCE_SHA='0a97a6d4f6dd3c899ce31072e0f6d230b4fdeb0fce71be707e60de26729a261f'
 def trial_flow(out):
     from lica_thermal import vof_flow
     path=Path(vof_flow.__file__)

@@ -3,7 +3,7 @@
 Gas is a constant-density binary mixture. A single temperature is stored
 per open cell. The high-y vent is the only external mass boundary.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
@@ -26,6 +26,11 @@ class AirWater:
     diffusivity: float=2.5e-5
     latent: float=2.45e6
     reference_K: float=273.15
+    flat_film_conduction: bool=field(default=False, kw_only=True)
+
+    def __post_init__(self):
+        if not isinstance(self.flat_film_conduction, bool):
+            raise ValueError("flat_film_conduction must be a boolean")
 
 
 @dataclass
@@ -148,6 +153,24 @@ def links(g,fraction):
             x[:,-1,:]=fraction[:,-1,:]
         faces.append(area*x)
     return faces
+
+
+def thermal_conductance(g,b,s,fluid,dt):
+    """Integrated thermal coefficients, including the high-y reservoir."""
+    kcell=s.k_g+(s.k_l-s.k_g)*b
+    conduction=[]
+    for d,(area_d,h) in enumerate(zip(g.areas,g.dx)):
+        if d==1 and s.flat_film_conduction:
+            from .film_heat import normal_resistance
+            v=normal_resistance(g,b,s,fluid).conductance(g,dt)
+        else:
+            l,r=kcell[sl(d,slice(None,-1))],kcell[sl(d,slice(1,None))]
+            v=np.zeros_like(area_d)
+            v[interior(d)]=2*dt*area_d[interior(d)]/(h*(1/l+1/r))
+            if d==1:
+                v[:,-1,:]=2*dt*s.k_g*area_d[:,-1,:]/h
+        conduction.append(v)
+    return conduction
 
 
 def implicit_scalar(old,store0,store,integrals,conductance,boundary,load,sink,*,second=None):
@@ -333,15 +356,7 @@ class VentedPhaseChange:
             phi=[rl*l+z for l,z in zip(liquid,fg)]
             heat=[s.cp_g*z for z in fg]
             liquid_heat=[s.cp_l*rl*l for l in liquid]
-            kcell=s.k_g+(s.k_l-s.k_g)*b
-            conduction=[]
-            for d,(area_d,h) in enumerate(zip(g.areas,g.dx)):
-                l,r=kcell[sl(d,slice(None,-1))],kcell[sl(d,slice(1,None))]
-                v=np.zeros_like(area_d)
-                v[interior(d)]=2*dt*area_d[interior(d)]/(h*(1/l+1/r))
-                if d==1:
-                    v[:,-1,:]=2*dt*s.k_g*area_d[:,-1,:]/h
-                conduction.append(v)
+            conduction=thermal_conductance(g,b,s,self.fluid,dt)
             cap=capacity(b)
             temp,out_h=implicit_scalar(initial_T,cap0,cap,heat,conduction,
                        s.reservoir_K-s.reference_K,latent+dt*power,np.zeros_like(a),second=liquid_heat)

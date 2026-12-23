@@ -93,17 +93,9 @@ def _flat_film_metric(g, alpha):
     Each interior wet pair shares the full aperture. The two unknowns are
     averages over the actual liquid segments, including the end segments.
     """
-    from .vof_film import WettedFilm
-    film = WettedFilm(g)
-    eta, _, _, _ = film.geometry(alpha)
-    if (np.any(alpha[:, -1, :] > 0) or np.ptp(film.floor) > film.roundoff
-            or np.ptp(eta) > film.roundoff
-            or np.any((alpha > 0) != (alpha[0, :, 0][None, :, None] > 0))):
-        raise ValueError("Flat-film diffusion needs a planar floor and level liquid surface")
+    from .vof_film import flat_layer_depths
+    height, _ = flat_layer_depths(g, alpha)
     upper_wet = alpha[:, 1:, :] > 0
-    if np.any(upper_wet & g.active[:, :-1, :] & (alpha[:, :-1, :] < 1.-1.e-12)):
-        raise ValueError("Flat-film diffusion requires a sharp liquid column")
-    height = g.vol*alpha/(g.dx[0]*g.dx[2])
     distance = .5*(height[:, :-1, :]+height[:, 1:, :])
     both = (alpha[:, :-1, :] > 0) & upper_wet
     aperture = g.areas[1][:, 1:-1, :]
