@@ -9,11 +9,11 @@ from lica_thermal.moving_mass import MovingMassProjection
 from .two_phase import FLUID
 
 # The optional solvent activity hook leaves the face/band transforms separate.
-SOURCE_SHA='b7a3c076e318844996fa2ebe94003f45c4578c19c08711e7c7d39769d3f18500'
+SOURCE_SHA='86805bf3799f341e317450ce4aba74bf038f89324a1ac1b27cd560d685c86882'
 def trial_flow(out):
     from lica_thermal import vof_flow
     path=Path(vof_flow.__file__)
-    digest='9a76e12f75241e9eb6ad9086e7fcb562cf3005ba0ab3e3b866fa50f0d96c5c1d'
+    digest='23da2ae12dcee06593f3d4b7423b95a8e19fd5b0208237fc4e4314636d0b8b18'
     if hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
         raise RuntimeError('Unexpected projection source revision')
     base=path.read_text(encoding='utf8')

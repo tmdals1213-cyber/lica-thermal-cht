@@ -190,13 +190,15 @@ class _LiquidStep:
                     raise ValueError("Invalid concentration-dependent viscosity")
                 return value
             flow.rheology = viscosity
+        if kwargs.get('surface_law') is not None:
+            kwargs['solute_fraction'] = w
         return flow.momentum(a, u, b, phi, dt, record, **kwargs)
 
 
 class SolutionPhaseChange(VentedPhaseChange):
     """Same native projection, thermal iteration and adaptive step contract."""
-    def __init__(self, flow, thermal, law):
-        super().__init__(flow, thermal)
+    def __init__(self, flow, thermal, law, *, surface_law=None):
+        super().__init__(flow, thermal, surface_law=surface_law)
         self.law = law
 
     def solvent_activity(self, state, adv, liquid_m3, dt):

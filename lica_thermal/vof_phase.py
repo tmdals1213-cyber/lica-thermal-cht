@@ -209,8 +209,11 @@ class VentedPhaseChange:
     liquid. The other velocity is solenoidal and transports the PLIC surface.
     A phase change must fit inside the recipient cell during one step.
     """
-    def __init__(self,flow,thermal):
+    def __init__(self,flow,thermal,*,surface_law=None):
         self.flow=flow
+        self.surface_law=surface_law
+        if surface_law is not None and flow.sigma<=0:
+            raise ValueError('Set a positive reference surface tension first')
         self.g=flow.grid
         self.prop=thermal
         self.fluid=flow.phases
@@ -371,7 +374,8 @@ class VentedPhaseChange:
             raise PhaseStepLimit('Vapor bound violated. Reduce step')
         exp_u=[np.divide(v,dt*ar,out=np.zeros_like(v),where=ar>0)
                for v,ar in zip(lift,g.areas)]
-        b,u,p,log=f.momentum(a,state.velocity(),b,phi,dt,vof,expansion=exp_u)
+        options={} if self.surface_law is None else dict(surface_law=self.surface_law,temperature_K=T)
+        b,u,p,log=f.momentum(a,state.velocity(),b,phi,dt,vof,expansion=exp_u,**options)
         new=ThermoState(b,u,exp_u,T,Y)
         flux=[dt*ar*v for v,ar in zip(new.velocity(),g.areas)]
         e=float(np.sum(cap*temp-cap0*initial_T)+out_h-transfer.latent_J.sum()-power.sum()*dt)

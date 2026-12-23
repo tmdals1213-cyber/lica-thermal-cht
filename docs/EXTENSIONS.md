@@ -21,7 +21,8 @@ python tools/check_extensions.py --compiler gfortran
 
 The core command builds PLIC, the transient mass projection and its
 moving-aperture variant. It regenerates the acoustic test histories, then
-runs 134 tests in tools/species_checks and tools/vof_checks, including
+runs 143 tests in tools/species_checks and tools/vof_checks, including
+9 [surface stress checks](MARANGONI.md),
 13 [liquid composition tests](COATING.md) and four optional-physics tests
 for ideal solvent activity. The [diffusion benchmark](../evidence/coating_reference.json)
 is run separately. No earlier
@@ -61,6 +62,7 @@ python -m unittest tools.laminar.test_flame
 | Free surface and wetting | vof, vof_flow, vof_momentum, vof_surface, vof_wetting | Cartesian PLIC and finite subcycling on cut cells. Curvature and contact-angle fixtures have different interface restrictions. |
 | Evaporation and condensation | vof_phase, phase_initial, phase_balance, phase_interval, gas_layer | Air and water, one temperature per open cell, prescribed gas density and a high-y vent |
 | Nonvolatile solute | coating | Liquid-phase transport with optional viscosity and ideal solvent activity feedback. Wet regime only. |
+| Marangoni forces | marangoni, vof_phase, coating | Opt-in linear surface tension law. [Planar and spherical force checks](MARANGONI.md) and short curved support tests. |
 | Rotation | vof_rotor, rotor_balance, rotor_history | Spin on a fixed axisymmetric surface and a separate rigid-frame path. Arbitrary moving-solid remeshing is outside this scope. |
 | Heat and material properties | thermal_cavity, density_law, rheology | Boussinesq cavity, prescribed isobaric density table and viscosity tests are separate paths |
 | Lagrangian particles and sound | particles, contact_precision, fwh | Contact location, subsonic free-space surface terms and synthetic histories. The acoustic fixture does not predict a complete fan spectrum. |

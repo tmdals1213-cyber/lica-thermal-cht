@@ -1,0 +1,176 @@
+{
+  "scope": "Prescribed field, force operator only. No migration or wafer validation.",
+  "reference_K": 298.15,
+  "reference_N_m": 0.072,
+  "slope_N_m_K": -0.0001,
+  "gradient_K_m": 100.0,
+  "radius_m": 0.007,
+  "planar": [
+    {
+      "fill": 4.0,
+      "exact_x_N": -9e-07,
+      "integrated_N": [
+        -8.999999999999008e-07,
+        0.0,
+        0.0
+      ],
+      "relative_error": 1.1023192660795548e-13
+    },
+    {
+      "fill": 4.4,
+      "exact_x_N": -9e-07,
+      "integrated_N": [
+        -9.000000000339733e-07,
+        0.0,
+        0.0
+      ],
+      "relative_error": 3.7748140937852795e-11
+    }
+  ],
+  "sphere": [
+    {
+      "n": 28,
+      "dx_m": 0.0008571428571428572,
+      "exact_tangent_x_N": -4.105014400690663e-06,
+      "tangent_N": [
+        -4.131523883404904e-06,
+        2.2424349418429735e-24,
+        2.1584244108805566e-24
+      ],
+      "normal_N": [
+        4.115288889177185e-06,
+        -3.1170812458958252e-19,
+        -6.513153968793536e-19
+      ],
+      "relative_tangent_error": 0.006457829407317263,
+      "relative_net_force": 0.003954917728178451,
+      "wet_center_relative_net_force": 0.01666450606355424
+    },
+    {
+      "n": 32,
+      "dx_m": 0.00075,
+      "exact_tangent_x_N": -4.105014400690663e-06,
+      "tangent_N": [
+        -4.136502300520986e-06,
+        -3.594826388012245e-19,
+        -1.2737537764028132e-19
+      ],
+      "normal_N": [
+        4.109290676098179e-06,
+        -2.202285662861181e-20,
+        -7.411538288475128e-20
+      ],
+      "relative_tangent_error": 0.007670594243232071,
+      "relative_net_force": 0.006628874290484463,
+      "wet_center_relative_net_force": 0.018517575500156966
+    },
+    {
+      "n": 36,
+      "dx_m": 0.0006666666666666666,
+      "exact_tangent_x_N": -4.105014400690663e-06,
+      "tangent_N": [
+        -4.126451192231398e-06,
+        -3.2316994345779753e-19,
+        4.059602787305492e-18
+      ],
+      "normal_N": [
+        4.110913591167005e-06,
+        1.4615024109280918e-18,
+        1.2723427484494655e-18
+      ],
+      "relative_tangent_error": 0.0052220989863343125,
+      "relative_net_force": 0.003785029612022447,
+      "wet_center_relative_net_force": 0.012236212630988806
+    },
+    {
+      "n": 40,
+      "dx_m": 0.0006000000000000001,
+      "exact_tangent_x_N": -4.105014400690663e-06,
+      "tangent_N": [
+        -4.131799358396279e-06,
+        6.083318610768305e-19,
+        2.9190140760662245e-19
+      ],
+      "normal_N": [
+        4.106608151411423e-06,
+        9.114074512456272e-19,
+        8.817612980917267e-19
+      ],
+      "relative_tangent_error": 0.006524936356157249,
+      "relative_net_force": 0.006136691501159578,
+      "wet_center_relative_net_force": 0.01608177521724526
+    },
+    {
+      "n": 48,
+      "dx_m": 0.0005,
+      "exact_tangent_x_N": -4.105014400690663e-06,
+      "tangent_N": [
+        -4.116954549269637e-06,
+        -2.7085453847470512e-18,
+        3.556825880308208e-18
+      ],
+      "normal_N": [
+        4.107085825529131e-06,
+        7.453889935837843e-20,
+        1.2909807820115103e-20
+      ],
+      "relative_tangent_error": 0.002908673981013214,
+      "relative_net_force": 0.0024040655591476816,
+      "wet_center_relative_net_force": 0.011367833742726945
+    },
+    {
+      "n": 56,
+      "dx_m": 0.0004285714285714286,
+      "exact_tangent_x_N": -4.105014400690663e-06,
+      "tangent_N": [
+        -4.131385438560804e-06,
+        -4.982298725518603e-19,
+        -2.7160242768631383e-20
+      ],
+      "normal_N": [
+        4.107092722026827e-06,
+        -4.0657581468206416e-20,
+        2.6804539595597096e-19
+      ],
+      "relative_tangent_error": 0.006424103619637513,
+      "relative_net_force": 0.005917815179866398,
+      "wet_center_relative_net_force": 0.01245803608715204
+    },
+    {
+      "n": 64,
+      "dx_m": 0.000375,
+      "exact_tangent_x_N": -4.105014400690663e-06,
+      "tangent_N": [
+        -4.131434174963577e-06,
+        -2.2588667554643686e-19,
+        -1.6098850806622715e-19
+      ],
+      "normal_N": [
+        4.106739187723866e-06,
+        1.0418505251227894e-18,
+        1.0904523491939551e-18
+      ],
+      "relative_tangent_error": 0.006435976026897326,
+      "relative_net_force": 0.006015810135904988,
+      "wet_center_relative_net_force": 0.012214078880655965
+    }
+  ],
+  "unresolved": [
+    {
+      "n": 24,
+      "reason": "Unresolved height stencils: 8/824"
+    }
+  ],
+  "source_sha256": {
+    "lica_thermal/marangoni.py": "513685a8d14925caf481644d62694fc37468895b8c0e57c1b08ddadad99b75d5",
+    "lica_thermal/vof.py": "b20b22743e469568f70137992e0376643920ceaa9aa03636196ebf3aa0e7243e",
+    "lica_thermal/vof_flow.py": "23da2ae12dcee06593f3d4b7423b95a8e19fd5b0208237fc4e4314636d0b8b18",
+    "lica_thermal/vof_surface.py": "c3849234155832344c6178a9e014008e1750f53ca23230cd81d7d69a181782a5",
+    "lica_thermal/vof_phase.py": "86805bf3799f341e317450ce4aba74bf038f89324a1ac1b27cd560d685c86882",
+    "lica_thermal/coating.py": "218fe996b0a322208223c4cccefc116513cc04b27d2197fd15027f0c6e74468c",
+    "tools/vof_checks/marangoni_reference.py": "2978f3206dbc3920c0b06f71198b86902d4fcb93a3f338aaee17b4b88278ce9e",
+    "tools/vof_checks/test_marangoni.py": "d1341be367a46b0e86980ccde88fd64c92ed6d56b65a1062c8376cc9180079bd",
+    "tools/vof_checks/two_phase.py": "5845dfa4213e778dcdf1c426fbf630d064226a14b3643d115b57c1d20cabe6c3",
+    "tools/vof_checks/wetting.py": "6180b2a921b008d9c63a8ca76010e5a4b367ad8aaae2e782ec6fc86693d7ecc3"
+  }
+}

@@ -362,7 +362,8 @@ class ClosedTwoPhase:
         finally:
             self.rotating_frame,self.g,w.omega=saved
 
-    def momentum(self,a,u,y,phi,dt,vof,*,expansion=None,buoyancy=None,pressure_guess=None):
+    def momentum(self,a,u,y,phi,dt,vof,*,expansion=None,buoyancy=None,pressure_guess=None,
+                 surface_law=None,temperature_K=None,solute_fraction=None):
         """Advance momentum using the same integrated mass as the phase update.
 
         An optional expansion field lifts the nonzero divergence and vent
@@ -375,6 +376,15 @@ class ClosedTwoPhase:
         new=grid.vol*rho
         pred,advection=advect_momentum(u,old,new,phi,apertures=grid.areas)
         mass=self.dual(new)
+        surface=None
+        if surface_law is not None:
+            from .marangoni import resolve
+            surface=resolve(self,y,temperature_K,solute_fraction,surface_law,dt)
+            vof.update(surface.stats)
+            # MAC force is already integrated in N. Apply before the implicit
+            # stress solve, with the same dual mass as momentum advection.
+            for v,m,force,free in zip(pred,mass,surface.tangent_N,self.free):
+                v[free]+=dt*force[free]/m[free]
         if pressure_guess is not None:
             # Incremental projection for a single Boussinesq fluid.
             # Remove constant hydrostatics, apply the old dynamic pressure
@@ -436,11 +446,21 @@ class ClosedTwoPhase:
             jumps=[np.where(self.free[d][interior(d)],np.diff(y,axis=d),0.)
                    for d in range(3)]
             total=sum(abs(j).sum() for j in jumps)
-            k0=sum((k*abs(j)).sum() for k,j in zip(kappa,jumps))/total if total else 0.
-            hydro+=self.sigma*k0*y
-            for d,(k,j,v,m,area) in enumerate(zip(kappa,jumps,pred,mass,grid.areas)):
+            # Remove only a spatially constant pressure jump. Subtracting
+            # sigma(x)*mean(kappa) from pressure creates a false gradient.
+            if surface is None or (surface.stats['sigma_min_N_m']==self.sigma
+                                   and surface.stats['sigma_max_N_m']==self.sigma):
+                k0=sum((k*abs(j)).sum() for k,j in zip(kappa,jumps))/total if total else 0.
+                hydro+=self.sigma*k0*y
+                impulse=(dt*self.sigma*(k-k0) for k in kappa)
+            else:
+                jump=surface.pressure_jump(kappa)
+                p0=sum((p*abs(j)).sum() for p,j in zip(jump,jumps))/total if total else 0.
+                hydro+=p0*y
+                impulse=(dt*(p-p0) for p in jump)
+            for d,(dp,j,v,m,area) in enumerate(zip(impulse,jumps,pred,mass,grid.areas)):
                 s=interior(d)
-                force=dt*self.sigma*(k-k0)*j*area[s]
+                force=dp*j*area[s]
                 v[s]+=np.divide(force,m[s],out=np.zeros_like(force),where=self.free[d][s])
         after,p,log=self.project(pred,mass,dt)
         if pressure_guess is not None:

@@ -4,6 +4,9 @@ The opt-in [solution solver](../lica_thermal/coating.py) couples dissolved
 mass to the existing vented VOF and momentum update. The baseline code paths
 are unchanged. All quantities use SI units.
 
+The optional [Marangoni coupling](MARANGONI.md) also uses the updated
+liquid mass fraction and temperature to drive surface stress.
+
 ## Equations and limits
 
 Let M = ρₗ V α be the cell's total liquid mass, S the nonvolatile mass,
