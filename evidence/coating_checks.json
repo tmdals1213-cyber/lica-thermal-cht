@@ -1,0 +1,71 @@
+{
+  "scope": "Synthetic component checks only. Contrast changes initial viscosity.",
+  "rotating_duration_s": 0.00015,
+  "duct_duration_s": 0.0002,
+  "duct": {
+    "evaporation": {
+      "transfer_kg": -4.2900249330792786e-12,
+      "solute_defect_kg": 1.3552527156068805e-20,
+      "solvent_defect_kg": -2.654417496583194e-20,
+      "peak_viscosity_multiplier": 1.0000000859818343,
+      "min_viscosity_multiplier": 0.9999999999999998,
+      "energy_defect_J": -4.30218875932184e-15
+    },
+    "condensation": {
+      "transfer_kg": 3.1473542772982506e-12,
+      "solute_defect_kg": 1.3552527156068805e-20,
+      "solvent_defect_kg": 7.447606271239281e-21,
+      "peak_viscosity_multiplier": 1.0000000000000004,
+      "min_viscosity_multiplier": 0.9999999369199065,
+      "energy_defect_J": -1.757042794136958e-15
+    },
+    "saturated": {
+      "transfer_kg": 0.0,
+      "solute_defect_kg": 6.776263578034403e-21,
+      "solvent_defect_kg": 0.0,
+      "peak_viscosity_multiplier": 1.0000000000000004,
+      "min_viscosity_multiplier": 0.9999999999999998,
+      "energy_defect_J": -4.571987349928404e-15
+    }
+  },
+  "rotating": {
+    "passive": {
+      "steps": 3,
+      "final_torque_Nm": 1.1029137120146141e-06,
+      "peak_mu_ratio": 1.0,
+      "total_evaporated_kg": 2.557558173879525e-11,
+      "relative_solute_error": 0.0,
+      "dry_inventory_error": 2.220446049250313e-16,
+      "max_solute_cell_defect_kg": 5.930553624079437e-22,
+      "water_error_kg": -3.395317920588756e-23,
+      "energy_error_J": -1.4385025017948222e-13
+    },
+    "matched": {
+      "steps": 3,
+      "final_torque_Nm": 1.1029137120146141e-06,
+      "peak_mu_ratio": 1.0000000177608217,
+      "total_evaporated_kg": 2.557558173879525e-11,
+      "relative_solute_error": 0.0,
+      "dry_inventory_error": 2.220446049250313e-16,
+      "max_solute_cell_defect_kg": 5.930553621121209e-22,
+      "water_error_kg": -3.3688222915929166e-23,
+      "energy_error_J": -1.4384959965817873e-13
+    },
+    "contrast": {
+      "steps": 3,
+      "final_torque_Nm": 1.6452777062544681e-06,
+      "peak_mu_ratio": 1.4918247241373028,
+      "total_evaporated_kg": 2.5575581739187358e-11,
+      "relative_solute_error": 0.0,
+      "dry_inventory_error": 2.220446049250313e-16,
+      "max_solute_cell_defect_kg": 4.08614096152948e-22,
+      "water_error_kg": 1.3911387832597572e-20,
+      "energy_error_J": -1.4663655489507987e-13
+    }
+  },
+  "sha256": {
+    "lica_thermal/coating.py": "8806c662125162125a4083539e0ffc63f9e5c65eeaa2a3982bdd96fe2f42a1df",
+    "tools/vof_checks/test_coating.py": "91c46eed80b1f201ad4eb1ec4360247cd490c45e9191fcf3027d794518fb30d6",
+    "tools/vof_checks/coating_check.py": "3a0d68bc41624d50af506ba928909c2bc39f52a8b0a0b2978546d5dbcbe4e1f4"
+  }
+}

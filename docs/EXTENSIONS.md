@@ -18,7 +18,8 @@ python tools/check_extensions.py --compiler gfortran
 
 The core command builds PLIC, the transient mass projection and its
 moving-aperture variant. It regenerates the acoustic test histories, then
-runs 117 tests in tools/species_checks and tools/vof_checks. No earlier
+runs 130 tests in tools/species_checks and tools/vof_checks, including
+13 [liquid composition tests](COATING.md). No earlier
 run directory or upstream CFD checkout is needed for this command. The
 small [reference values](../evidence/regression_fixtures.json) come from
 an earlier gas-side initialization study and an accelerating wall test.
@@ -54,6 +55,7 @@ python -m unittest tools.laminar.test_flame
 | Species, moisture and deposition on surfaces | species, moving_wet, wet_surface, phase_change | Dilute transport, prescribed wall laws and inventory checks |
 | Free surface and wetting | vof, vof_flow, vof_momentum, vof_surface, vof_wetting | Cartesian PLIC and finite subcycling on cut cells. Curvature and contact-angle fixtures have different interface restrictions. |
 | Evaporation and condensation | vof_phase, phase_initial, phase_balance, phase_interval, gas_layer | Air and water, one temperature per open cell, prescribed gas density and a high-y vent |
+| Nonvolatile solute | coating | Conservative liquid-phase transport with optional viscosity feedback. Wet regime only. |
 | Rotation | vof_rotor, rotor_balance, rotor_history | Spin on a fixed axisymmetric surface and a separate rigid-frame path. Arbitrary moving-solid remeshing is outside this scope. |
 | Heat and material properties | thermal_cavity, density_law, rheology | Boussinesq cavity, prescribed isobaric density table and viscosity tests are separate paths |
 | Lagrangian particles and sound | particles, contact_precision, fwh | Contact location, subsonic free-space surface terms and synthetic histories. The acoustic fixture does not predict a complete fan spectrum. |

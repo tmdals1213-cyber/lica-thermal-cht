@@ -1,11 +1,12 @@
 # LICA thermal / conjugate heat-transfer extension
 
-**Multiphysics update** · [Reproduce the 117 core and 7 optional Cantera tests](docs/EXTENSIONS.md)
+**Multiphysics update** · [Reproduce the 130 core and 7 optional Cantera tests](docs/EXTENSIONS.md)
+· [Nonvolatile transport and viscosity](docs/COATING.md)
 · [Numerical checks](evidence/extension_checks.json)
 · [Source hashes](EXTENSION_MANIFEST.json)
 
 The update adds cut-cell VOF, rotating walls, phase change, species transport,
-thermal buoyancy, rheology, particle and acoustic tools, a reacting column,
+thermal buoyancy, liquid composition and rheology, particle and acoustic tools, a reacting column,
 and CPU cooling components. The gyroid results below describe the original study.
 
 Case-driven CPU/OpenMP flow and thermal development based on
