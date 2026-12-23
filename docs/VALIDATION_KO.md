@@ -27,6 +27,7 @@
 | 1D 층류 화염 · reacting_column laminar_reference | [Cantera 기준 화염과 분할 적분](../tools/laminar/test_flame.py) · [수치 기록](../evidence/extension_checks.json) | 동일 화학 라이브러리를 공유한다. Le=1 기둥의 짧은 적분을 확인했고 3D 화염과 난류 연소는 다루지 않았다. |
 | 액상 농도와 용매 활성도 · coating vof_phase phase_balance | [원관 확산의 해석해와 이상용액 평형](../tools/vof_checks/coating_reference.py) · [오차 기록](../evidence/coating_reference.json) | 고정 단면의 정지 액체와 한 단계 상변화에 한정된다. 실제 코팅액의 증기압과 회전막 두께는 별도 검증한다. |
 | 온도 구배에 의한 계면력 · marangoni | [평면과 구의 해석해](../tools/vof_checks/marangoni_reference.py) · [격자별 힘 잔차](../evidence/marangoni_reference.json) | 지정된 온도장에 대한 힘만 비교했다. 구의 순힘 잔차는 비단조적이며 24³에서 곡률 해상도가 부족했다. 액적 이동 속도는 별도 검증한다. |
+| 연속 액막의 높이와 곡률 · vof_film | [굴곡진 바닥과 코사인 자유표면](../tools/vof_checks/film_reference.py) · [수평 격자별 오차](../evidence/film_reference.json) | 바닥 전체가 젖어 있는 단일 계면으로 한정한다. 높이와 곡률의 비교이며 두께 방향 유동과 열전달 수렴성은 별도 확인한다. |
 | 수치해법 · pressure_direct steady_globalized | [기준 직접해와 비교](../tools/test_parallel_direct.py) · [잔차 및 압력 투영](../tools/check_globalized_solver.py) · [CPU 할당 기록](NATIVE_PARALLEL.md) | 선택적 백엔드 설치 여부와 실제 스레드 수, 새 형상의 압력 구속식과 조건수를 확인한다. |
 
 ## 기능 예제 위주이며 적용 조건의 독립 검증이 남은 범위
@@ -39,6 +40,7 @@
 | 회전 자유표면 · vof_rotor rotor_balance rotor_history | [회전 반전과 증발](../tools/vof_checks/spin.py) · [교반날개](../tools/vof_checks/impeller.py) · [토크 수지](../tools/vof_checks/test_rotor_history.py) | 고정 축대칭 벽 또는 회전 좌표계의 범위다. 임의 이동체 및 실제 액면 높이와 토크는 별도 검증한다. |
 | 농도·점도·회전 연성 · coating | [성분 수지와 응력 피드백](../tools/vof_checks/test_coating.py) · [짧은 회전 시험](../evidence/coating_checks.json) | 같은 초기 점도의 비교가 필요하다. 열별 건조 환산량에는 부유 액적도 포함되며 기판 고화막의 측정치로 쓸 수 없다. |
 | 열·농도 마랑고니 응력 연성 · marangoni vof_phase coating | [곡면 위 액적 한 스텝](../tools/vof_checks/test_marangoni.py) · [모델과 한계](MARANGONI.md) | 농도에 따른 부호와 유동 반응, 수지 확인 단계다. 실제 용액의 계수, 얇은 막에서의 구배와 접촉선, 장시간 안정성을 확인한다. |
+| 회전·증발·표면장력 연성 · vof_film vof_rotor coating marangoni | [정지·정회전·역회전과 시간 간격](WETTED_FILM.md) · [기능 검사](../tools/vof_checks/test_film.py) | 30 µs 시험의 액막 두께는 한 셀보다 작다. 두께 방향 온도와 농도 구배, 건조 시간, 실제 코팅 균일도는 미검증이다. |
 | 입자 부착과 열오염 · particles contact_precision | [접촉 위치](../tools/vof_checks/test_contacts_mapped.py) · [오염 민감도](../tools/vof_checks/fouling.py) | 일방향 수송과 완전 부착 가정이다. 실제 재비산과 막힘에 따른 유동 변화는 확인되지 않았다. |
 | 계면 및 점도 후보 연산자 · phase_contact vof_phase_band rheology_acceleration | [접합부](../tools/vof_checks/test_junction_band.py) · [점도 반복](../tools/vof_checks/test_viscosity_iteration.py) | 격리된 후보 코드의 결과다. 실제로 선택한 연산자와 소스 버전을 확인한다. |
 | 압력 기저와 연결성 · pressure_basis sheet_audit | [선택 가능한 단품 계산 경로](../tools/run_cpu_loop_component.py) | 새 절단 셀 배치에 대한 독립 검증 예제 미확보. 유로 연결, 고립 셀, 기저 순위와 질량 결손을 점검한다. |

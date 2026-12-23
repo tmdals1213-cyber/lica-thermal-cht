@@ -10,7 +10,8 @@ for one module. A check for one operator does not qualify a coupled process.
 
 **Native CPU update** · [Allocation bug, verified OpenMP teams and optional parallel direct LU](docs/NATIVE_PARALLEL.md) · [Bounded checks](evidence/native_parallel_checks.json)
 
-**Multiphysics update** · [Reproduce the 143 core and 7 optional Cantera tests](docs/EXTENSIONS.md)
+**Multiphysics update** · [Reproduce the 151 core and 7 optional Cantera tests](docs/EXTENSIONS.md)
+· [Continuous films on immersed floors](docs/WETTED_FILM.md)
 · [Thermal and solutal Marangoni forces](docs/MARANGONI.md)
 · [Nonvolatile transport and viscosity](docs/COATING.md)
 · [Tube diffusion and ideal solution checks](evidence/coating_reference.json)

@@ -1,0 +1,143 @@
+{
+  "scope": "Prescribed geometry and 30 microsecond coupling checks only.",
+  "static": {
+    "n": 24,
+    "wall_angle_candidates": 576,
+    "contacts": 0,
+    "vertical_normal_error": 0.0,
+    "height_error_m": 8.673617379884035e-19,
+    "relative_area_error": 6.340261649029344e-12,
+    "max_alpha_change": 0.0,
+    "peak_velocity_m_s": 0.0,
+    "clearance_m": 0.0001799999999999996
+  },
+  "ripple": [
+    {
+      "n": 12,
+      "height_error_m": 4.336808689942018e-19,
+      "slope_relative_l2": 0.06668855854764306,
+      "curvature_relative_l2": 0.04473007482963384,
+      "clearance_m": 0.00024204365008680681
+    },
+    {
+      "n": 16,
+      "height_error_m": 8.673617379884035e-19,
+      "slope_relative_l2": 0.03796372966987282,
+      "curvature_relative_l2": 0.025386628603696386,
+      "clearance_m": 0.00024131570015476118
+    },
+    {
+      "n": 24,
+      "height_error_m": 8.673617379884035e-19,
+      "slope_relative_l2": 0.017017741647236625,
+      "curvature_relative_l2": 0.01135533892018903,
+      "clearance_m": 0.00024063985440135214
+    },
+    {
+      "n": 32,
+      "height_error_m": 1.3010426069826053e-18,
+      "slope_relative_l2": 0.009601207350830514,
+      "curvature_relative_l2": 0.006401703982479571,
+      "clearance_m": 0.0002403710332152956
+    },
+    {
+      "n": 48,
+      "height_error_m": 8.673617379884035e-19,
+      "slope_relative_l2": 0.004276349557465947,
+      "curvature_relative_l2": 0.002849760066857926,
+      "clearance_m": 0.00024016847058348648
+    },
+    {
+      "n": 64,
+      "height_error_m": 1.3010426069826053e-18,
+      "slope_relative_l2": 0.002407250231200105,
+      "curvature_relative_l2": 0.0016038886072583694,
+      "clearance_m": 0.00024009547121481766
+    }
+  ],
+  "curvature_orders_on_doubling": [
+    1.9778744053768946,
+    1.9875409421433827,
+    1.994458403461908,
+    1.9968820198994768
+  ],
+  "coupled": [
+    {
+      "omega_rad_s": 0.0,
+      "dt_s": 1e-05,
+      "steps": 3,
+      "transfer_to_liquid_kg": -5.182092975810631e-12,
+      "liquid_change_kg": -5.182092993583078e-12,
+      "relative_mass_error": 3.429588486218003e-09,
+      "solute_error_kg": 0.0,
+      "peak_energy_defect_J": 1.0183814444400356e-14,
+      "peak_divergence_defect": 3.5064203222627486e-19,
+      "torque_Nm": 6.963656892846253e-22,
+      "tangent_x_N": -8.639993455010032e-07,
+      "incomplete_gradients": 144,
+      "min_depth_cells": 0.28874999408735535,
+      "cut_plic": 656
+    },
+    {
+      "omega_rad_s": 20.0,
+      "dt_s": 1e-05,
+      "steps": 3,
+      "transfer_to_liquid_kg": -5.18209297576626e-12,
+      "liquid_change_kg": -5.182092982225497e-12,
+      "relative_mass_error": 1.2464533046699234e-09,
+      "solute_error_kg": 0.0,
+      "peak_energy_defect_J": 1.0183814444400356e-14,
+      "peak_divergence_defect": 3.506357686401123e-19,
+      "torque_Nm": 3.9980416156506746e-07,
+      "tangent_x_N": -8.639993445004966e-07,
+      "incomplete_gradients": 144,
+      "min_depth_cells": 0.28874998829288034,
+      "cut_plic": 666
+    },
+    {
+      "omega_rad_s": -20.0,
+      "dt_s": 1e-05,
+      "steps": 3,
+      "transfer_to_liquid_kg": -5.182092975757604e-12,
+      "liquid_change_kg": -5.182092982225497e-12,
+      "relative_mass_error": 1.2481237331849426e-09,
+      "solute_error_kg": 6.776263578034403e-21,
+      "peak_energy_defect_J": 1.0183814444400356e-14,
+      "peak_divergence_defect": 3.5080813937013496e-19,
+      "torque_Nm": -3.998041615650674e-07,
+      "tangent_x_N": -8.639993445004837e-07,
+      "incomplete_gradients": 144,
+      "min_depth_cells": 0.28874998829288034,
+      "cut_plic": 666
+    },
+    {
+      "omega_rad_s": 20.0,
+      "dt_s": 5e-06,
+      "steps": 6,
+      "transfer_to_liquid_kg": -5.182392689962588e-12,
+      "liquid_change_kg": -5.182392669966785e-12,
+      "relative_mass_error": 3.8584113698019504e-09,
+      "solute_error_kg": 2.710505431213761e-20,
+      "peak_energy_defect_J": 4.90460579118915e-15,
+      "peak_divergence_defect": 1.7645692743741537e-19,
+      "torque_Nm": 3.9980424775288356e-07,
+      "tangent_x_N": -8.639993441111407e-07,
+      "incomplete_gradients": 144,
+      "min_depth_cells": 0.2887499864779047,
+      "cut_plic": 1668
+    }
+  ],
+  "source_sha256": {
+    "lica_thermal/vof_film.py": "8d7b9624627e5c18bce1f3e13f63c9e676c97a0badb566a603802036a058c5b1",
+    "lica_thermal/vof.py": "b20b22743e469568f70137992e0376643920ceaa9aa03636196ebf3aa0e7243e",
+    "lica_thermal/vof_flow.py": "23da2ae12dcee06593f3d4b7423b95a8e19fd5b0208237fc4e4314636d0b8b18",
+    "lica_thermal/vof_phase.py": "86805bf3799f341e317450ce4aba74bf038f89324a1ac1b27cd560d685c86882",
+    "lica_thermal/vof_wetting.py": "ab623305fc2a603abbeeccfe8d6278373eeb0ece1c3741a1b3a2042dd5870734",
+    "lica_thermal/vof_rotor.py": "859e57ba50c61fed94dd8e9a9109f3ee0d38e4b4d25a754eb92ba6ddc78b3cc6",
+    "lica_thermal/marangoni.py": "513685a8d14925caf481644d62694fc37468895b8c0e57c1b08ddadad99b75d5",
+    "lica_thermal/coating.py": "218fe996b0a322208223c4cccefc116513cc04b27d2197fd15027f0c6e74468c",
+    "tools/vof_checks/wetting.py": "6180b2a921b008d9c63a8ca76010e5a4b367ad8aaae2e782ec6fc86693d7ecc3",
+    "tools/vof_checks/film_reference.py": "ed3fcfd6b47e1aed59455b6ed82b0d03b5017f62fdb0a3d54730980d3851a8f8",
+    "tools/vof_checks/test_film.py": "c5bcd26efbe991b8c6c4c8bc245cbb3d8ad56fa74115e6006a6260302fd6237e"
+  }
+}
