@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-23",
+  "status": "bounded numerical checks passed; two-second production intervals ongoing",
+  "direct_unit_tests": {
+    "tests": 5,
+    "passed": true,
+    "scope": "Import environment preservation, default SuperLU, LU same equations, SPD multiple right-hand sides, rejection of nonsymmetric/zero-thread inputs"
+  },
+  "current_flux_reference": {
+    "0": {
+      "passed": true,
+      "threads": 2,
+      "physical_clock_s": 0.00030000000000000003,
+      "physical_dt_s": [
+        0.0001,
+        0.0001,
+        5e-05,
+        5e-05
+      ],
+      "max_temperature_difference_K": 8.190777678786765e-12,
+      "max_energy_defect_J": 2.9103830456729206e-11,
+      "max_mass_defect": 9.317362419797308e-16,
+      "max_uniform_operator_error": 1.4558666772135354e-15
+    },
+    "600": {
+      "passed": true,
+      "threads": 2,
+      "physical_clock_s": 0.00030000000000000003,
+      "physical_dt_s": [
+        0.0001,
+        0.0001,
+        5e-05,
+        5e-05
+      ],
+      "max_temperature_difference_K": 9.585678478117078e-12,
+      "max_energy_defect_J": 2.9103830456733704e-11,
+      "max_mass_defect": 7.093900933254768e-16,
+      "max_uniform_operator_error": 9.039123616272349e-13
+    }
+  },
+  "restart": {
+    "passed": true,
+    "steps": 8,
+    "rpm": 600,
+    "threads": 2,
+    "differences": {
+      "theta": 5.684341886080802e-14,
+      "velocity_0": 8.881784197001252e-15,
+      "velocity_1": 2.55351295663786e-15,
+      "velocity_2": 2.248201624865942e-15,
+      "time_s": 8.673617379884035e-19,
+      "cumulative_out_J": 9.087677628146056e-28,
+      "cumulative_interface_J": 6.938893903907228e-18
+    },
+    "scope": "Same final source/configuration and native binary, physical checkpoint plus fluid/solid energy and cumulative balances restored"
+  },
+  "performance": {
+    "equivalence": {
+      "bench_block_1": {
+        "theta": 1.4210854715202004e-13,
+        "velocity_0": 8.970602038971265e-14,
+        "velocity_1": 3.780309398848658e-14,
+        "velocity_2": 3.735900477863652e-14
+      },
+      "bench_sixteen_cores": {
+        "theta": 3.610942655996041e-09,
+        "velocity_0": 8.79296635503124e-14,
+        "velocity_1": 3.012694260728921e-14,
+        "velocity_2": 3.237687895563113e-14
+      },
+      "bench_one_core": {
+        "theta": 3.6108858125771803e-09,
+        "velocity_0": 9.50350909079134e-14,
+        "velocity_1": 3.8018199699507704e-14,
+        "velocity_2": 3.480549182199866e-14
+      }
+    },
+    "final_one_core_s": 0.7152128400281071,
+    "final_sixteen_core_s": 0.48064690495375545,
+    "same_algorithm_thread_speedup": 1.4880213159739788,
+    "same_sixteen_core_code_speedup": 3.7322261757563595,
+    "original_one_core_to_final_sixteen_speedup": 6.360444379328907,
+    "observed_physical_cores": 16,
+    "scope": "Matched 138240-cell, 20-step startup measurements; combined code speedup is not pure parallel scaling"
+  },
+  "physical_core_participation": {
+    "active_thread_count": 32,
+    "observed_active_physical_cores": 16,
+    "physical_core_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "scope": "CPU time advanced on threads bound to individual physical-core places"
+  },
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pypardiso": "0.4.7",
+    "mkl": "2026.3.0",
+    "gfortran": "13"
+  },
+  "limits": [
+    "Startup timing is not whole-run scaling or an ETA guarantee.",
+    "Only the initial two-second physical transient was launched; no steady cooling conclusion.",
+    "No grid-independence or experimental-performance validation."
+  ]
+}

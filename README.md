@@ -1,5 +1,7 @@
 # LICA thermal / conjugate heat-transfer extension
 
+**Physical transient example** · [Stationary/rotating brake-disc cooling](examples/brake_disc/README.md) · [16-core checks and measured speed](docs/BRAKE_TRANSIENT.md)
+
 **Native CPU update** · [Allocation bug, verified OpenMP teams and optional parallel direct LU](docs/NATIVE_PARALLEL.md) · [Bounded checks](evidence/native_parallel_checks.json)
 
 **Multiphysics update** · [Reproduce the 130 core and 7 optional Cantera tests](docs/EXTENSIONS.md)

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "base_commit": "fd4a8a3777082f9e32592ae847191199041f6b2f",
+  "scope": "Verified opt-in pressure Cholesky plus time-resolved brake example; no promotion of failed Newton attempts",
+  "files": {
+    "lica_thermal/pressure_direct.py": "608b77d1d47bfe77be0d6b7872e7d3f064756545565c67678fdb2532fec97074",
+    "tools/test_parallel_direct.py": "a9a2f1d904592e074068145cb9dab95a22f44f6000ff0bd5b8ce7eb420401038",
+    "docs/BRAKE_TRANSIENT.md": "eb0ff213fc23377f2ceb469436e99f9c988cff8de7314a7c3fa34434f2f769ea",
+    "docs/NATIVE_PARALLEL.md": "d6a723b6c93a6bf2d331cd2d1facd2ebdb232847b548956190be1cc929a486a1",
+    "evidence/brake_transient_checks.json": "40be2109471b15ff626357a7a240fc79caf2431006f4c7e4b2e89c84f6199d08",
+    "README.md": "cabb6f4a4a7f35b4ff461a381c01d7f53acac03454c65b7db712b39249115197",
+    "examples/brake_disc/src/common.py": "6c8ba938919892ca160b0a0a77d3585248c4d26553a5ad0de64672582da78762",
+    "examples/brake_disc/src/geometry.py": "766f0764d69ab6cb74c6500348be2a919827f417ebdc90511e9d38dbe39099ea",
+    "examples/brake_disc/src/projection.py": "847e076bd9c382f07c88f64856d15a9049dd5d050e7dd129c016af42c6c4151a",
+    "examples/brake_disc/src/run_transient.py": "4cc707aef05eec870b2f32915c40022747d66d92f3ed1b10656c36e71f43000e",
+    "examples/brake_disc/src/surface_projection_base.py": "f971d76b63f375c4aa641828ef0bcd930dd587e647300aaaca4fd2e137d5ec28",
+    "examples/brake_disc/src/thermal.py": "57154d0f3aab2f8174fca837465d7b775bf2e2ec1095f1910e8b4dfe593146c0",
+    "examples/brake_disc/src/transient_thermal.py": "b28506113a8e06cfab232e3824cd915c9d3a48aca5ecd82733f3649843e21655",
+    "examples/brake_disc/src/verify_transient.py": "fdb8ef2eb22b4bfd6966b199a010ec245a48aaec1f42089ec9ab29dbe48b9200",
+    "examples/brake_disc/CASE_SETUP.json": "8521e2332cced45334ddf906ee29d5f13030efaccd12cfe27028e258f9468af3",
+    "examples/brake_disc/README.md": "8f6ec9218fb7dfd2561b93f8306144742db76dd0758fc3bdee7c327451edadcf",
+    "examples/brake_disc/.gitignore": "c8305f492e829c208e7d4f257b8db3443eea357a51550cb02c37d31dfb96b218",
+    "examples/brake_disc/verify_restart.py": "4aff6b5d24fdb9ee1e6d7bd0cdbc121a5cbea8626bdcaa569646875a70feaabc"
+  }
+}

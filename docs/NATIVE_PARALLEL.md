@@ -38,3 +38,14 @@ python tools/check_globalized_solver.py
 The recorded native startup comparison uses the same 40×32×32 annular-disc grid, material values, mass flow, RK increment and 0/600 rpm. Both rebuilt native workers executed 16-thread teams. Pressure factorization changed from about 20.6 s to 1.1 s. This combines a backend change and an allocation correction; it is **not** a whole-run or pure 1-to-16 scaling claim. Initial heat flux, wall temperature, mass balance and energy balance agree. The actual first 300 s brake-cooling comparison was not completed for this report.
 
 Evidence: [native_parallel_checks.json](../evidence/native_parallel_checks.json). Original gyroid publication and extension manifests remain historical records. Experimental Newton attempts used during diagnosis are not promoted by this update.
+
+
+## Follow-up: time-resolved brake example
+
+The [brake transient guide](BRAKE_TRANSIENT.md) replaces the earlier uncompleted
+steady-initialized brake experiment with actual time-resolved momentum plus
+energy. It adds an opt-in exactly symmetric pressure `pardiso_spd` mode and
+cell-local thermal phase-block preconditioning. The preceding startup timings
+remain historical evidence; the new matched 60x48x48 timings distinguish pure
+thread scaling from numerical-algorithm improvement. The production default
+for existing cases is unchanged.
