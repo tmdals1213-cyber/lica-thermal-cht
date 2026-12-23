@@ -1,7 +1,9 @@
 """Build/run a bounded real-LICA momentum + thermal verification campaign."""
 from pathlib import Path
 import argparse,hashlib,json,os,re,subprocess,sys,time
-os.environ.update(OMP_NUM_THREADS='2',OMP_DYNAMIC='FALSE',OMP_STACKSIZE='32M',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1')
+# CLI-only bounded defaults must not override an importing caller's allocation.
+if __name__ == '__main__':
+    os.environ.update(OMP_NUM_THREADS='2',OMP_DYNAMIC='FALSE',OMP_STACKSIZE='32M',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1')
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 ACTIVE_OUTPUT=None
 import numpy as np

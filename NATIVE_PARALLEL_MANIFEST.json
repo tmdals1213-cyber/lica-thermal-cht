@@ -1,0 +1,17 @@
+{
+  "base_commit": "d085a65a7fa203b4fbfe85d7ed6d89cb9f0afe5a",
+  "scope": "Git blob contents for the native allocation/direct-backend update; historical manifests unchanged",
+  "files": {
+    "tools/run_native_channel.py": "d483dade146f8436e7048a57fa597c92083045fd09eb36ab2af974b02f29a061",
+    "src/gyroid_native_api.f90": "b5524f1cc42ee1fcf17ae870a86f02a426fff500c90414b2ac3d9dfd2921fc10",
+    "lica_thermal/gyroid_native.py": "17c7102a7c539222e2406eac1c6e60c405c762dd92cfdb2b9d96a95953933a43",
+    "lica_thermal/gyroid_ibm.py": "29af948be299fc6e105195d1ac6f8eae427f4690cb826f5de322a2f310822f4b",
+    "lica_thermal/pressure_direct.py": "273657250560fee2d80256b1f0c6048d34698f8bb46425e08267b0a88125c5ca",
+    "tools/test_native_thread_import.py": "f6cc858ec2d6a85ee00d3e1b904385f688f458ad19f49ec78f8f2936336e6f8f",
+    "tools/test_parallel_direct.py": "4c60dbfd62085947193dbcc94fb1b332af2951f3c6fdea81db688fc5f28af151",
+    "requirements-parallel-direct.txt": "a4aa6f6745de91ae1b1459356b0724cffa2ab9e193d7896122906ac1a7e33a12",
+    "docs/NATIVE_PARALLEL.md": "b1f05d92efc28303712786b6241fad3bdf4fd576562516eae34a3a91881846f7",
+    "evidence/native_parallel_checks.json": "805c0707f1070ece28f4995d9fb742ac46cddd7b4f727c0f46a090804150958b",
+    "README.md": "53924de33360576cc2939cf863687eb90162006c1ee08caf67b3778ea210cebb"
+  }
+}
