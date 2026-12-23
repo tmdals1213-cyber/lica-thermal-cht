@@ -1,0 +1,2 @@
+pypardiso>=0.4.7,<0.5
+threadpoolctl>=3.6,<4

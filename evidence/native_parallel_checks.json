@@ -1,0 +1,71 @@
+{
+  "base_commit": "d085a65a7fa203b4fbfe85d7ed6d89cb9f0afe5a",
+  "scope": "Import allocation regression, actual native OpenMP team, optional direct backend and startup conservation; no completed brake-cooling claim",
+  "tests": {
+    "import_environment_allocations": [
+      1,
+      4,
+      16
+    ],
+    "direct_matrix_tests": "symmetric/nonsymmetric, vector/multiple RHS, unchanged input, default SuperLU",
+    "existing_globalized_checks_passed": 18
+  },
+  "matched_startup_checks": [
+    {
+      "rpm": 0,
+      "shape": [
+        40,
+        32,
+        32
+      ],
+      "before_backend": "SuperLU; imported helper limited OpenMP to 2",
+      "after_backend": "oneMKL PARDISO; explicit 16-thread native worker",
+      "before_factor_seconds": 20.600137200206518,
+      "after_factor_seconds": 1.1227525998838246,
+      "factor_time_ratio": 18.34788643761599,
+      "native_parallel_team": {
+        "requested_threads": 16,
+        "max_threads": 16,
+        "actual_team_threads": 16,
+        "scope": "Probe executed in the native worker OpenMP context"
+      },
+      "mass_defect": 7.411538288475131e-16,
+      "wall_residual_ms": 0.0,
+      "thermal_energy_defect_J": -2.760369710586019e-10,
+      "surface_temperature_difference_C": 0.0,
+      "solid_to_air_difference_W": 0.0
+    },
+    {
+      "rpm": 600,
+      "shape": [
+        40,
+        32,
+        32
+      ],
+      "before_backend": "SuperLU; imported helper limited OpenMP to 2",
+      "after_backend": "oneMKL PARDISO; explicit 16-thread native worker",
+      "before_factor_seconds": 20.615199400112033,
+      "after_factor_seconds": 1.1123378002084792,
+      "factor_time_ratio": 18.533218412831285,
+      "native_parallel_team": {
+        "requested_threads": 16,
+        "max_threads": 16,
+        "actual_team_threads": 16,
+        "scope": "Probe executed in the native worker OpenMP context"
+      },
+      "mass_defect": 9.317362419797308e-16,
+      "wall_residual_ms": 8.881784197001252e-16,
+      "thermal_energy_defect_J": -1.7470247470896538e-10,
+      "surface_temperature_difference_C": 0.0,
+      "solid_to_air_difference_W": 0.0
+    }
+  ],
+  "cpu_observation": {
+    "sample_seconds": 5,
+    "process_cpu_seconds_per_wall_second": 14.23,
+    "team_threads": 16,
+    "scope": "Observed short sample; not full-run scaling efficiency"
+  },
+  "convergence_status": "Brake steady-map startup is still being diagnosed; failed experimental Newton variants are not qualified by these tests",
+  "physical_guards_unchanged": true
+}

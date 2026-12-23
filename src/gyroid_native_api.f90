@@ -3,6 +3,7 @@
 ! applied by the host after EACH native RK stage, not once after a full step.
 module gyroid_native_api
  use iso_c_binding
+ use omp_lib,only:omp_set_num_threads,omp_set_dynamic,omp_get_max_threads,omp_get_num_threads
  use mod_common
  use mod_flowarray
  use mod_ibm_pressure_neumann,only:pressure_gradient
@@ -10,6 +11,21 @@ module gyroid_native_api
  real(c_double),parameter::length_ref=.02d0,time_ref=.1d0,speed_ref=.2d0
  logical::ready=.false.
 contains
+ subroutine gyroid_configure_threads(nthreads) bind(C)
+  integer(c_int),value::nthreads
+  logical(kind=4)::dynamic
+  if(nthreads<1)error stop 'Positive native thread count required'
+  dynamic=.false.;call omp_set_dynamic(dynamic);call omp_set_num_threads(nthreads)
+ end subroutine
+ subroutine gyroid_parallel_info(max_threads,team_threads) bind(C)
+  integer(c_int),intent(out)::max_threads,team_threads
+  max_threads=omp_get_max_threads();team_threads=0
+!$omp parallel shared(team_threads)
+!$omp single
+  team_threads=omp_get_num_threads()
+!$omp end single
+!$omp end parallel
+ end subroutine
  subroutine gyroid_initialize(nu_si) bind(C)
   real(c_double),value::nu_si
   if(ready)error stop 'Native initialization only once per worker'

@@ -10,6 +10,7 @@ import numpy as np
 from scipy.sparse import coo_matrix,diags,vstack
 from scipy.sparse.linalg import splu,lsmr
 from scipy.spatial import cKDTree
+from .pressure_direct import factorize
 
 
 class ProjectionFailure(RuntimeError):
@@ -41,7 +42,7 @@ class StreamGeometry:
 
 
 class SurfaceProjection:
-    def __init__(self,g,rho,mass_flow,pressure_solver='direct',inlet_profile=None,projection_metric='full',physical_refinement=False,local_mass_basis=False):
+    def __init__(self,g,rho,mass_flow,pressure_solver='direct',inlet_profile=None,projection_metric='full',physical_refinement=False,local_mass_basis=False,direct_backend='superlu',direct_threads=None):
         if pressure_solver not in ('direct','amg_cg'):raise ValueError('Unsupported pressure solver')
         self.pressure_solver=pressure_solver;self.iterative=None
         self.physical_refinement=physical_refinement
@@ -210,8 +211,8 @@ class SurfaceProjection:
         else:
             normal=(self.A@self.A.T).tocsc()
             try:
-                if self.basis is None:self.factor=splu(normal)
-                else:self.factor=splu(normal,permc_spec='MMD_AT_PLUS_A',diag_pivot_thresh=.01,options={'SymmetricMode':True})
+                if self.basis is None:self.factor=factorize(normal,direct_backend,direct_threads)
+                else:self.factor=factorize(normal,direct_backend,direct_threads,permc_spec='MMD_AT_PLUS_A',diag_pivot_thresh=.01,options={'SymmetricMode':True})
             except RuntimeError:self.factor=None
         self.audit=dict(free_velocity_dofs=nfree,ghost_constraints=len(ghost_rows),max_ghost_ratio=max(ratios),
             neighbour_order='Integer lattice squared distance, then global index; complete KD distance shell before truncation',
@@ -219,11 +220,11 @@ class SurfaceProjection:
             active_pressure_cells=int(self.pressure_active.sum()),null_mass_rows=int(null.sum()),null_flux_volume_fraction=null_volume,
             null_constraint_scope='Exact 0=0 rows only; all occupied-cell mass defects still checked; pressure undefined in null cells',
             factor_nnz=int(self.factor.nnz) if self.factor else 0,factor_seconds=time.monotonic()-started,
-            factor_nnz_scope='SuperLU internal nnz; explicit L/U CSC copies are never materialized for diagnostics',
+            factor_nnz_scope='Direct-solver internal factor nnz; explicit L/U CSC copies are not materialized',
             actual_surface_interpolation=True,partial_face_centroid_flux=True,original_LICA_momentum_predictor=True,
             inlet_boundary='Prescribed total mass flow; velocity profile solved with native momentum, actual-surface wall constraints and mass projection',
             interpolation='Linear directional ghost interpolation at true represented-surface intercepts; not the original rotor-specific RHS_IBM routine')
-        self.audit.update(self.iterative.audit if self.iterative else dict(pressure_solver='Sparse direct LU'))
+        self.audit.update(self.iterative.audit if self.iterative else dict(pressure_solver='Sparse direct LU',direct_backend=direct_backend,direct_threads=direct_threads))
         self.audit['projection_metric']=projection_metric
         self.audit['physical_constraint_refinement']=physical_refinement
         if self.basis is not None:self.audit['local_mass_basis']=self.basis.audit

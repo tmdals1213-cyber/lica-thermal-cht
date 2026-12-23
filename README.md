@@ -1,5 +1,7 @@
 # LICA thermal / conjugate heat-transfer extension
 
+**Native CPU update** · [Allocation bug, verified OpenMP teams and optional parallel direct LU](docs/NATIVE_PARALLEL.md) · [Bounded checks](evidence/native_parallel_checks.json)
+
 **Multiphysics update** · [Reproduce the 130 core and 7 optional Cantera tests](docs/EXTENSIONS.md)
 · [Nonvolatile transport and viscosity](docs/COATING.md)
 · [Numerical checks](evidence/extension_checks.json)
