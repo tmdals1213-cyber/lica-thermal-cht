@@ -1,0 +1,96 @@
+# Multiphysics extension guide
+
+Start in a **fresh checkout** of the repository root. The original n72
+gyroid results and publication receipts remain historical records. See
+[the numerical summary](../evidence/extension_checks.json) for the extension
+and [the notices](../NOTICE.md) before reusing the source.
+
+## Reproduce the checks
+
+Use a Python environment with NumPy, SciPy and psutil. The full requirements
+also cover visualization. GNU Fortran with OpenMP is needed for the core
+suite. The compiler can be on PATH or passed as an absolute path.
+
+```sh
+python -m pip install -r requirements.txt
+python tools/check_extensions.py --compiler gfortran
+```
+
+The core command builds PLIC, the transient mass projection and its
+moving-aperture variant. It regenerates the acoustic test histories, then
+runs 117 tests in tools/species_checks and tools/vof_checks. No earlier
+run directory or upstream CFD checkout is needed for this command. The
+small [reference values](../evidence/regression_fixtures.json) come from
+an earlier gas-side initialization study and an accelerating wall test.
+These are regression targets. No accepted flow field is bundled.
+
+```sh
+python -m pip install -r requirements-cantera.txt
+python tools/check_extensions.py --suite flame
+```
+
+The optional command solves two planar methane–air references with Cantera
+and GRI-Mech 3.0. It regenerates the 8, 16, 32 and 64 step integrations over
+16 microseconds and runs seven tests including restart equivalence. The
+LICA column uses constant-pressure chemistry and unit Lewis number
+diffusion of enthalpy and mass fractions. The mixture-averaged reference
+is a sensitivity comparison. Only the unit Lewis number reference initializes
+the column. These checks cover one-dimensional laminar flow.
+
+With both dependencies installed, `--suite both` runs both sets in order.
+The runner protects existing build and verification directories. To rerun
+tests on the same generated fixtures without rebuilding, use
+
+```sh
+python -m unittest discover -s tools/species_checks -t .
+python -m unittest discover -s tools/vof_checks -t .
+python -m unittest tools.laminar.test_flame
+```
+
+## Choose a starting point
+
+| Work | Modules under lica_thermal | Limits of the current checks |
+|---|---|---|
+| Species, moisture and deposition on surfaces | species, moving_wet, wet_surface, phase_change | Dilute transport, prescribed wall laws and inventory checks |
+| Free surface and wetting | vof, vof_flow, vof_momentum, vof_surface, vof_wetting | Cartesian PLIC and finite subcycling on cut cells. Curvature and contact-angle fixtures have different interface restrictions. |
+| Evaporation and condensation | vof_phase, phase_initial, phase_balance, phase_interval, gas_layer | Air and water, one temperature per open cell, prescribed gas density and a high-y vent |
+| Rotation | vof_rotor, rotor_balance, rotor_history | Spin on a fixed axisymmetric surface and a separate rigid-frame path. Arbitrary moving-solid remeshing is outside this scope. |
+| Heat and material properties | thermal_cavity, density_law, rheology | Boussinesq cavity, prescribed isobaric density table and viscosity tests are separate paths |
+| Lagrangian particles and sound | particles, contact_precision, fwh | Contact location, subsonic free-space surface terms and synthetic histories. The acoustic fixture does not predict a complete fan spectrum. |
+| Reacting flow | reacting_column, laminar_reference | One-dimensional chemistry and diffusion. No turbulent combustion closure. |
+| CPU loop and exchanger | cartesian_plate, component_geometry, cpu_stack, cooling_loop, cpu_system_analysis, steady_globalized | Component CFD and algebraic system coupling. A smoke run cannot be accepted as a converged operating point. |
+
+The guarded candidate transforms under `tools/vof_checks/stage_*` and
+`phase_band_check.py` are loaded into isolated modules. Passing those
+tests does not activate a candidate in the baseline solver. Review the
+operator and regenerate the reference comparison before changing a
+pinned source hash. Keep LF line endings for Python sources.
+
+## Bounded cooling checks
+
+Run these scripts separately in a disposable checkout. They write reports
+under verification. The first regenerates the original component receipt.
+
+```sh
+python tools/verify_publication_components.py
+python tools/check_cpu_system_analysis.py
+python tools/check_cpu_cartesian.py
+python tools/check_globalized_solver.py
+python tools/check_hx_boundaries.py
+```
+
+The five scripts check algebra, component acceptance, Cartesian geometry,
+pressure projection and curved ports. Native three-dimensional momentum
+runs require the separately supplied upstream LICA sources and local
+configuration described in the [main guide](../README.md).
+`tools/run_cpu_loop_component.py --help` lists component inputs.
+Set GYROID_THREADS within the CPU allocation. The optional
+`check_cpu_stack.py` expects a compatible 1 mm cold-plate smoke run
+under verification/cpu_component_smoke_001. Drivers for replay, grid
+comparison and system assembly require the corresponding generated fields.
+The standalone checks above do not depend on those field archives.
+
+The numerical tests target implementation errors and conservation.
+They do not establish experimental accuracy, device performance or mesh
+independence. Server settings, private run records, binaries and open
+optimization studies are excluded.

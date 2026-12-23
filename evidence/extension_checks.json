@@ -1,0 +1,82 @@
+{
+  "scope": "Fresh Git index exports on Windows. Software verification, no device calibration.",
+  "environment": {
+    "python": "3.13.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "psutil": "7.2.2",
+    "cantera": "3.2.0",
+    "cpu_limit": 2
+  },
+  "unittest": {
+    "core": 117,
+    "optional_cantera": 7,
+    "failures": 0,
+    "errors": 0
+  },
+  "additional_assertions_by_report": {
+    "cpu_cartesian_checks": 20,
+    "cpu_system_analysis_001": 26,
+    "globalized_solver_001": 18,
+    "hx_boundary_checks_001": 24,
+    "publication_components": 12
+  },
+  "flame": {
+    "reference_conditions": {
+      "mechanism": "gri30.yaml",
+      "species": 53,
+      "reactions": 325,
+      "pressure_Pa": 101325.00000000003,
+      "temperature_K": 300.0,
+      "phi": 1.0
+    },
+    "finest_reference": {
+      "unity-Lewis-number": {
+        "points": 284,
+        "speed_m_s": 0.28770548328874096,
+        "consumption_m_s": 0.28502352272640924,
+        "mass_flux_relative": 3.3736868854106206e-09,
+        "relative_speed_change": 0.004404618943283922,
+        "outlet_K": 2229.0979019826423
+      },
+      "mixture-averaged": {
+        "points": 319,
+        "speed_m_s": 0.3793572561067969,
+        "consumption_m_s": 0.3771160643233792,
+        "mass_flux_relative": 2.4264812381602496e-11,
+        "relative_speed_change": 0.011945967397173574,
+        "outlet_K": 2231.160275643384
+      }
+    },
+    "unit_Lewis_column": [
+      {
+        "steps": 8,
+        "time_s": 1.6e-05,
+        "mean_consumption_m_s": 0.28040073791359865,
+        "element_mass_relative": 3.548761649769013e-16,
+        "enthalpy_defect_J_m2": 2.0743655113619752e-06
+      },
+      {
+        "steps": 16,
+        "time_s": 1.6000000000000003e-05,
+        "mean_consumption_m_s": 0.2829406799281684,
+        "element_mass_relative": 1.7743808248845066e-16,
+        "enthalpy_defect_J_m2": 2.9774191716569476e-06
+      },
+      {
+        "steps": 32,
+        "time_s": 1.6000000000000003e-05,
+        "mean_consumption_m_s": 0.2838059910555324,
+        "element_mass_relative": 3.548761649769013e-16,
+        "enthalpy_defect_J_m2": 3.878870302287396e-06
+      },
+      {
+        "steps": 64,
+        "time_s": 1.599999999999998e-05,
+        "mean_consumption_m_s": 0.28413464755049506,
+        "element_mass_relative": 1.7743808248845066e-16,
+        "enthalpy_defect_J_m2": 5.25155701325275e-06
+      }
+    ]
+  }
+}

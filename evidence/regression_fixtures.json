@@ -1,0 +1,23 @@
+{
+  "rig": {
+    "ramp": {
+      "shaft_W": 5.91739289692865e-06,
+      "mechanical_gap_W": 1.2016081647007495e-06,
+      "lab_kinetic_rate_W": 5.9544349245849476e-06,
+      "split_power_W": 7.142485384629361e-06,
+      "surface_torque_gap_Nm": 1.5800614799297793e-08
+    }
+  },
+  "sign_sensitivity": [
+    {
+      "side": "gas",
+      "frac": 0.06,
+      "flux": 0.00013701807560320724
+    },
+    {
+      "side": "gas",
+      "frac": 0.1,
+      "flux": -0.00013197195547292166
+    }
+  ]
+}

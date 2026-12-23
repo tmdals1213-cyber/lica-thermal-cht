@@ -91,7 +91,7 @@ def assemble_fan_thermal_graph(geometry,state,angle_rad,*,contacts,phase_conduct
         field=np.asarray(phase_conductivity,dtype=float)
         if field.shape!=volume.shape or not np.isfinite(field[volume>0]).all() or np.any(field[volume>0]<=0):
             raise ValueError('Positive finite conductivity per occupied material cell required')
-    walls={k:[] for k in ['cell','area_m2','point_m','normal','distance_m','solid_phase','velocity_m_s']}
+    walls={k:[] for k in ['cell','area_m2','point_m','normal','distance_m','solid_phase','velocity_m_s','solid_node','G_s_W_K','G_f_W_K']}
     if np.any(conductivity<=0):raise ValueError('Positive phase conductivities required')
     fractional=volume/geometry.cell_volume;rows=[];cols=[];values=[];surface_area={name:0. for name in geometry.names};patch_count=0;cross_pairs={};interface_node_indices=[]
     for d,areas in enumerate(state['phase_face_area_m2']):
@@ -154,7 +154,7 @@ def assemble_fan_thermal_graph(geometry,state,angle_rad,*,contacts,phase_conduct
                 if l1<=0:raise ValueError('Occupied cut fluid needs positive wall distance')
                 velocity=np.zeros(3)
                 if phase==2:velocity=np.cross([spec['rotor']['rpm']*2*np.pi/60,0.,0.],point-np.array([-.06286,0.,0.]))
-                for key,value in zip(walls,[np.ravel_multi_index(other_cell,shape),area,point,normal,l1,phase,velocity]):walls[key].append(value)
+                for key,value in zip(walls,[np.ravel_multi_index(other_cell,shape),area,point,normal,l1,phase,velocity,ids[ii],area*k0/l0,area*k1/l1]):walls[key].append(value)
             i,j=int(ids[ii]),int(ids[jj]);key=(min(i,j),max(i,j));cross_pairs[key]=cross_pairs.get(key,0.)+float(g);patch_count+=1
             interface_node_indices.extend([i,j])
     casing=spec['geometry']['casing_radius_mm']*.001
@@ -168,7 +168,7 @@ def assemble_fan_thermal_graph(geometry,state,angle_rad,*,contacts,phase_conduct
     i,j,g=np.concatenate(rows),np.concatenate(cols),np.concatenate(values)
     source=np.zeros_like(volume);base=geometry.names.index('base');source[base]=spec['thermal']['base_power_W']*volume[base]/volume[base].sum()
     if not np.isfinite(g).all() or g.min()<0:raise RuntimeError('Invalid geometry-derived conductance')
-    walls={key:np.asarray(value,dtype=np.int64 if key in ["cell","solid_phase"] else float) for key,value in walls.items()}
+    walls={key:np.asarray(value,dtype=np.int64 if key in ["cell","solid_phase","solid_node"] else float) for key,value in walls.items()}
     return dict(exchange=(i,j,g),power_W=source,rho_kg_m3=rho,cp_J_kgK=cp,fluid_walls=walls,
                 audit=dict(spatial_conductivity=field is not None,fluid_wall_patch_count=len(walls['cell']),phase_names=geometry.names,conduction_edges=len(g),embedded_and_contact_patch_count=patch_count,unique_interface_node_pairs=len(cross_pairs),interface_surface_area_m2=surface_area,source_power_W=float(source.sum()),
                            closure='One temperature per material per cell; harmonic face conduction and geometric volume-fraction normal distance at embedded patches. First-order, not a sharp thermal IBM or an accuracy certificate; no empirical convection coefficient.'))

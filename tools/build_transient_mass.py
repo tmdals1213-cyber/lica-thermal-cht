@@ -12,7 +12,7 @@ def once(s,a,b):
 
 
 def build(out):
-    compiler=json.loads((ROOT/'private/local_environment.json').read_text(encoding='utf-8'))['compiler']
+    compiler=os.environ.get('LICA_FC') or json.loads((ROOT/'private/local_environment.json').read_text(encoding='utf-8'))['compiler']
     out=Path(out).resolve();out.mkdir(parents=True,exist_ok=False)
     s=(ROOT/'src/pressure_projection.f90').read_text(encoding='utf-8')
     start=s.index(' subroutine project_grid(');end=s.index('\n end subroutine',start)+len('\n end subroutine')
@@ -28,7 +28,7 @@ def build(out):
     (out/'pressure_projection.f90').write_text(s,encoding='utf-8')
     for name in ['thermal_core','transient_mass_bridge']:(out/(name+'.f90')).write_text((ROOT/'src'/(name+'.f90')).read_text(encoding='utf-8'),encoding='utf-8')
     env=os.environ.copy();env['PATH']=str(Path(compiler).parent)+os.pathsep+env.get('PATH','');env['OMP_NUM_THREADS']='2'
-    cmd=[compiler,'-O2','-fopenmp','-ffree-line-length-none','-fcheck=bounds','-shared','thermal_core.f90','pressure_projection.f90','transient_mass_bridge.f90','-o','transient_mass.dll']
+    cmd=[compiler,*(['-fPIC'] if os.name!='nt' else []),'-O2','-fopenmp','-ffree-line-length-none','-fcheck=bounds','-shared','thermal_core.f90','pressure_projection.f90','transient_mass_bridge.f90','-o','transient_mass.dll']
     with (out/'build.log').open('w') as log:subprocess.run(cmd,cwd=out,env=env,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=180)
     atomic_json(out/'provenance.json',dict(source_sha256={n:sha(ROOT/n) for n in ['src/pressure_projection.f90','src/thermal_core.f90','src/transient_mass_bridge.f90','tools/build_transient_mass.py']},
         compiled_source_sha256={n:sha(out/(n+'.f90')) for n in ['thermal_core','pressure_projection','transient_mass_bridge']},runtime_dir=str(Path(compiler).parent),command=cmd,

@@ -8,7 +8,7 @@ from lica_thermal.cht import sha
 from lica_thermal.runner import atomic_json
 
 
-def build(folder,shape,source_root=None,compiler=None):
+def build(folder,shape,source_root=None,compiler=None,advection='centered'):
     folder=Path(folder).resolve();folder.mkdir(parents=True,exist_ok=False)
     if source_root is None or compiler is None:
         local=json.loads((ROOT/'private/local_environment.json').read_text())
@@ -18,6 +18,10 @@ def build(folder,shape,source_root=None,compiler=None):
     text,count=re.subn(r'M1\s*=\s*105,M2\s*=\s*97,M3\s*=\s*97',f'M1 = {nx+1},M2 = {ny+1},M3 = {nz+1}',text,count=1)
     if count!=1:raise ValueError('Original layout signature differs')
     operators=extract((source/'lica.f90').read_text(),ROUTINES)
+    if advection=='donor_cell':
+        from lica_thermal.native_advection import donor_cell
+        operators=donor_cell(operators)
+    elif advection!='centered':raise ValueError('Unsupported native advection')
     files=dict(mod_common=text,mod_flowarray=(source/'mod_flowarray.f90').read_text(),
         pressure_field='module mod_ibm_pressure_neumann\nreal*8,allocatable::pressure_gradient(:,:,:,:)\nend module\n',
         gyroid_native_api=(ROOT/'src/gyroid_native_api.f90').read_text(),
@@ -37,6 +41,6 @@ def build(folder,shape,source_root=None,compiler=None):
         compiled_sources={n:sha(folder/(n+'.f90')) for n in files},dll_sha256=sha(folder/library),
         library_file=library,library_sha256=sha(folder/library),compiler=str(compiler),
         compiler_version=subprocess.check_output([compiler,'--version'],env=env,text=True).splitlines()[0],
-        thread_local_scratch=True,advection='Unmodified original LICA conservative centred advection',
+        thread_local_scratch=True,advection='Unmodified original LICA conservative centred advection' if advection=='centered' else 'Uniform-grid conservative first-order donor-cell momentum face fluxes; original viscous ADI retained',
         scope='Original LICA 3D nonlinear momentum and implicit viscous ADI; external true-surface ghost/partial-face pressure projection each RK stage. Laminar commissioning.'))
     return folder

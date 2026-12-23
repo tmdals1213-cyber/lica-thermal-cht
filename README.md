@@ -1,5 +1,13 @@
 # LICA thermal / conjugate heat-transfer extension
 
+**Multiphysics update** · [Reproduce the 117 core and 7 optional Cantera tests](docs/EXTENSIONS.md)
+· [Numerical checks](evidence/extension_checks.json)
+· [Source hashes](EXTENSION_MANIFEST.json)
+
+The update adds cut-cell VOF, rotating walls, phase change, species transport,
+thermal buoyancy, rheology, particle and acoustic tools, a reacting column,
+and CPU cooling components. The gyroid results below describe the original study.
+
 Case-driven CPU/OpenMP flow and thermal development based on
 [hairdryer-ibm-cfd](https://github.com/tmdals1213-cyber/hairdryer-ibm-cfd).
 The current study resolves two isolated water passages and a conducting gyroid
@@ -106,7 +114,8 @@ pressure-station and signed flux definitions.
 - `results/`: numerical tables, representative figures and video script.
 - `evidence/`: historical numerical receipts including failures; machine paths
   and process identifiers are omitted, numerical values preserved.
-- `PUBLICATION_MANIFEST.json`: copied-source hashes and excluded workstation tools.
+- `PUBLICATION_MANIFEST.json` records the original publication. The extension
+  manifest identifies the added or changed files relative to that snapshot.
 
 ![Temperature-colored streamlines](results/temperature_streamlines.png)
 

@@ -1,0 +1,12 @@
+{
+  "initial_RH": 0.6,
+  "inlet_RH": 0.6,
+  "pressure_Pa": 101325,
+  "D_m2_s": 0.000025,
+  "Sc_t": 0.7,
+  "hfg_J_kg": 2450000,
+  "wet_solids": [
+    "rotor",
+    "base"
+  ]
+}

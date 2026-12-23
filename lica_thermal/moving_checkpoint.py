@@ -32,6 +32,10 @@ def check_components(directory,flow_file):
     occupied=volume>0
     if not np.isfinite(temperature[occupied]).all() or np.any(temperature[occupied]<=0) or not np.isnan(temperature[~occupied]).all() or not np.isfinite(rho).all() or np.any(rho<=0):
         raise ValueError('Invalid moving temperature/density storage')
+    wet_enabled = 'wet_case' in identity.get('control',{})
+    if wet_enabled or any(name in state for name in ('vapor_Y','wet_time_s','net_condensed_kg','gross_condensed_kg','gross_evaporated_kg')):
+        from .moving_wet import verify_checkpoint
+        verify_checkpoint(state, volume[0]>0, time_s, wet_enabled)
     sst_names={'k_m2_s2','omega_s','nu_t_m2_s','sst_time_s'}
     use_sst=bool(identity.get('control',{}).get('sst',False))
     if use_sst:

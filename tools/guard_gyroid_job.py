@@ -45,6 +45,24 @@ def main():
         if option in case:argv.extend(['--'+option.replace('_','-'),str(case[option])])
     if case.get('mode')=='thermal_recovery':
         argv=[sys.executable,'-u','tools/recover_gyroid_thermal.py','--flow-run',case['flow_source'],'--output','runs/result']
+    if case.get('mode')=='cpu_loop_component':
+        argv=[sys.executable,'-u','tools/run_cpu_loop_component.py','--component',case['component'],
+              '--h-mm',str(case['h_mm']),'--flow-L-min',str(case['flow_L_min']),
+              '--heater-W',str(case.get('heater_W',50.)),'--output','runs/result']
+        if case.get('layered_package'):argv.append('--layered-package')
+        for key in ('pitch_mm','sheet_family','sheet_level','hot_start','axial_cycles','grade','bend','taper'):
+            if case.get(key) is not None:argv.extend(['--'+key.replace('_','-'),str(case[key])])
+        if case.get('check_ports'):argv.append('--check-ports')
+        if case.get('flow_seed_run'):argv.extend(['--flow-seed-run',case['flow_seed_run']])
+        if 'krylov_inner_m' in case:argv.extend(['--krylov-inner-m',str(case['krylov_inner_m'])])
+        if 'krylov_rdiff' in case:argv.extend(['--krylov-rdiff',str(case['krylov_rdiff'])])
+        if 'inlet_profile' in case:argv.extend(['--inlet-profile',case['inlet_profile']])
+        if 'advection' in case:argv.extend(['--advection',case['advection']])
+        if 'cold_plate_layout' in case:argv.extend(['--cold-plate-layout',case['cold_plate_layout']])
+        if 'projection_metric' in case:argv.extend(['--projection-metric',case['projection_metric']])
+        if case.get('physical_refinement'):argv.append('--physical-refinement')
+        if case.get('local_mass_basis'):argv.append('--local-mass-basis')
+        if 'steady_method' in case:argv.extend(['--steady-method',case['steady_method']])
     if case.get('resume'):argv.append('--resume')
     def stopping(signum,frame):
         nonlocal reason,requested
@@ -80,7 +98,7 @@ def main():
                     elif campaign_start+time.monotonic()-mono_start>=deadline:reason='campaign_window_expired'
                     elif time.monotonic()-mono_start>=case['walltime_s']-300:reason='case_walltime'
                     if not reason and case.get('require_pressure_factor',False):
-                        for name in ('hot','cold'):
+                        for name in ('hot','cold','water'):
                             operator=ROOT/'runs/result'/(name+'_operator.json')
                             if operator.exists() and json.loads(operator.read_text()).get('pressure_solver','Sparse direct LU')=='Sparse direct LU' and json.loads(operator.read_text()).get('factor_nnz')==0:
                                 reason='pressure_factorization_failed';break
@@ -101,6 +119,14 @@ def main():
         accepted=code==0 and result.get('passed') is True
         terminal('complete' if accepted else (reason or 'failed'),accepted,returncode=code,
             checkpoint_available=any((ROOT/'runs/result').glob('*_newton.npz')))
+        if case.get('cpu_system_root'):
+            # Independent completed CFD components can update the system report.
+            # Analysis must never convert a failed component to an accepted run.
+            try:
+                post=subprocess.run([sys.executable,'tools/assemble_cpu_loop.py','--root',case['cpu_system_root']],
+                    stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=180,universal_newlines=True)
+                (ROOT/'system_postprocess.log').write_text(post.stdout)
+            except Exception as e:(ROOT/'system_postprocess.log').write_text(type(e).__name__+': '+str(e))
         if case.get('postprocess_root'):
             # Optional saved-field reporting cannot change solver acceptance.
             # The analysis wrapper takes a nonblocking inter-job lock.

@@ -1,0 +1,105 @@
+"""Optional, cellwise backward-Euler audit for the fixed-grid vented VOF solver.
+
+Replay the old-state geometric sweep, but do not solve pressure or scalars.
+The phase transfer is inferred from the accepted T and Y. Consequently the
+defects also include the finite nonlinear iteration tolerance. SI quantities
+are extensive over the physical step. Positive transfer means condensation.
+"""
+import numpy as np
+from . import vof_phase
+from .vof import div, axis_slice as sl
+from .vof_flow import interior
+from .wet_surface import vapor_fraction
+
+
+def _transport(x,advection,diffusion,boundary):
+    """Net integrated outward scalar transport, with the high-y vent."""
+    flux=[]
+    for d,(mass,k) in enumerate(zip(advection,diffusion)):
+        left=x[sl(d,slice(None,-1))]
+        right=x[sl(d,slice(1,None))]
+        f=mass[interior(d)]
+        q=np.zeros_like(mass)
+        q[interior(d)]=f*np.where(f>=0.,left,right)+k[interior(d)]*(left-right)
+        if d==1:
+            f=mass[:,-1,:]
+            q[:,-1,:]=f*np.where(f>=0.,x[:,-1,:],boundary)+k[:,-1,:]*(x[:,-1,:]-boundary)
+        flux.append(q)
+    return div(flux)
+
+
+def local_balance(pc,old,new,dt,*,step,operators=vof_phase,external_W=None):
+    """Read two consecutive states of one accepted step, never a multi-step retry.
+
+    Pass the matching operator module for an isolated switching-band trial.
+    Production calls use the original face stencil. Returns cell fields plus
+    two index arrays and the signed face transfer for junction diagnostics.
+    """
+    if not isinstance(pc,operators.VentedPhaseChange):
+        raise TypeError('Pass the phase operators used for this step')
+    if not np.isfinite(dt) or dt<=0:
+        raise ValueError('Positive finite dt required')
+    f,g,s=pc.flow,pc.g,pc.prop
+    rl,rg=pc.fluid.rho_l,pc.fluid.rho_g
+    power=np.zeros_like(g.vol) if external_W is None else np.asarray(external_W,dtype=float)
+    if power.shape!=g.shape or not np.isfinite(power).all() or np.any(power[~g.active]):
+        raise ValueError('Heat input must be finite watts per fluid cell')
+    for state in (old,new):
+        for x in (state.temperature,state.vapor,state.alpha):
+            if x.shape!=g.shape or not np.isfinite(x).all():
+                raise ValueError('Invalid cell state')
+    q=f.flux(old.solenoidal)
+    adv,fl,_=f.transport(old.alpha,q,dt,step)
+    if hasattr(operators,'band_geometry'):
+        front,area,gap=operators.band_geometry(f,adv,operators.FaceFront,operators._plic_area)
+    else:
+        front=operators.FaceFront(g,adv)
+        area=operators._plic_area(f,adv,front.owned)
+        gap=.5*g.dx.min()
+    T,Y=new.temperature,new.vapor
+    active=area>0.
+    driving=np.zeros_like(area)
+    driving[active]=Y[active]-vapor_fraction(T[active],1.,s.pressure_Pa)
+    factor=dt*rg*s.diffusivity
+    dm_cell=factor*area*driving/gap
+    dm_face=factor*front.area/front.gap*(
+        Y.flat[front.r]-vapor_fraction(T.flat[front.l],1.,s.pressure_Pa))
+    dm_gas=dm_cell+front.scatter(dm_face)
+    dm_heat=dm_cell+front.scatter(dm_face,liquid=True)
+    liquid=front.displace(fl,dm_face,rl)
+    ml=[rl*x for x in liquid]
+    mg=[rg*(dt*(v+a*w)-l) for v,a,w,l in zip(q,g.areas,new.expansion,liquid)]
+    gas=operators.links(g,1.-adv)
+    diff=[factor*ar/h for ar,h in zip(gas,g.dx)]
+    diff[1][:,-1,:]*=2.
+    conduct=[]
+    k=s.k_l*new.alpha+s.k_g*(1.-new.alpha)
+    for d,ar in enumerate(g.areas):
+        left,right=k[sl(d,slice(None,-1))],k[sl(d,slice(1,None))]
+        c=np.zeros_like(ar)
+        c[interior(d)]=dt*ar[interior(d)]/g.dx[d]*(2.*left*right/(left+right))
+        if d==1:
+            c[:,-1,:]=dt*ar[:,-1,:]*2.*s.k_g/g.dx[d]
+        conduct.append(c)
+    def stored(z):
+        l=g.vol*rl*z.alpha
+        b=g.vol*rg*(1.-z.alpha)
+        return l,b,b*z.vapor,(s.cp_l*l+s.cp_g*b)*(z.temperature-s.reference_K)
+    dl,dg,dv,de=(b-a for a,b in zip(stored(old),stored(new)))
+    theta=T-s.reference_K
+    hgas=_transport(theta,[s.cp_g*x for x in mg],conduct,s.reservoir_K-s.reference_K)
+    hliq=_transport(theta,[s.cp_l*x for x in ml],f.zeros(),0.)
+    vapor=_transport(Y,mg,diff,pc.inlet)
+    rho0=pc.fluid.properties(old.alpha)[0]
+    rho1=pc.fluid.properties(new.alpha)[0]
+    fields=dict(
+        density_kg_m3=rho1,delta_density_kg_m3=rho1-rho0,
+        mixture_kg=g.vol*(rho1-rho0)+div([u+v for u,v in zip(ml,mg)]),
+        liquid_kg=dl+div(ml)-dm_gas,gas_kg=dg+div(mg)+dm_gas,
+        vapor_kg=dv+vapor+dm_gas,
+        sensible_J=de+hgas+hliq-dt*power-s.latent*dm_heat,
+        latent_source_J=s.latent*dm_heat,cell_transfer_kg=dm_cell,
+        face_transfer_kg=dm_face,liquid_index=front.l,gas_index=front.r)
+    if not all(np.isfinite(v).all() for v in fields.values()):
+        raise RuntimeError('Nonfinite reconstructed balance')
+    return fields

@@ -12,15 +12,27 @@ from scipy.sparse.linalg import splu,lsmr
 from scipy.spatial import cKDTree
 
 
+class ProjectionFailure(RuntimeError):
+    """A candidate velocity failed the unchanged physical projection guards."""
+
+
 class StreamGeometry:
     def __init__(self,g,phase):
         self.parent=g;self.phase=phase;self.reflect=phase==2
         self.shape=g.shape;self.edges=g.edges;self.centres=g.centres;self.h=g.h
         self.volume=g.volume[phase][::-1].copy() if self.reflect else g.volume[phase].copy()
         self.areas=[];self.face_centres=[]
-        for area,centroid in zip(g.faces,g.face_centroids):
+        for d,(area,centroid) in enumerate(zip(g.faces,g.face_centroids)):
             a=area[phase].copy();c=centroid[phase].copy()
             if self.reflect:a=a[::-1].copy();c=c[::-1].copy();c[...,0]=g.edges[0][-1]-c[...,0]
+            # An aperture centroid lies exactly on its Cartesian face plane.
+            # Reflection/integration roundoff must not introduce interpolation
+            # from a free interior velocity into a prescribed inlet face.
+            dims=[1,1,1];dims[d]=len(g.edges[d])
+            plane=np.broadcast_to(np.asarray(g.edges[d]).reshape(dims),a.shape)
+            if np.max(abs(c[...,d]-plane)[a>0],initial=0)>g.h*1e-10:
+                raise ValueError('Aperture centroid lies outside its face plane')
+            c[...,d]=plane
             self.areas.append(a);self.face_centres.append(c)
     def field(self,p):
         q=np.asarray(p).copy()
@@ -29,12 +41,22 @@ class StreamGeometry:
 
 
 class SurfaceProjection:
-    def __init__(self,g,rho,mass_flow,pressure_solver='direct'):
+    def __init__(self,g,rho,mass_flow,pressure_solver='direct',inlet_profile=None,projection_metric='full',physical_refinement=False,local_mass_basis=False):
         if pressure_solver not in ('direct','amg_cg'):raise ValueError('Unsupported pressure solver')
         self.pressure_solver=pressure_solver;self.iterative=None
+        self.physical_refinement=physical_refinement
+        self.basis=None
+        if local_mass_basis and (not physical_refinement or inlet_profile is None or projection_metric!='fluid_cut_test'):
+            raise ValueError('Local mass basis requires prescribed inlet, physical refinement and fluid_cut_test')
+        if physical_refinement and pressure_solver!='direct':raise ValueError('Physical refinement currently requires direct LU')
+        if projection_metric not in ('full','fluid','fluid_cut_test'):raise ValueError('Unknown projection metric')
+        if projection_metric=='fluid' and g.parent.audit.get('cold_plate_layout')!='rectangular_headers':
+            raise ValueError('Fluid-only projection commissioning is restricted to the exact Cartesian plate')
+        self.projection_metric=projection_metric
         self.g=g;self.rho=rho;self.shapes=[a.shape for a in g.areas]
         self.sizes=[a.size for a in g.areas];self.offset=np.r_[0,np.cumsum(self.sizes)]
-        self.ndof=int(self.offset[-1]);points=[];free=[];inlet=[];coordinates=[]
+        self.ndof=int(self.offset[-1]);points=[];free=[];inlet=[];coordinates=[];profiles=[]
+        self.has_inlet_constraint=inlet_profile is None
         for d,shape in enumerate(self.shapes):
             c=g.centres.copy();c[d]=g.edges[d];coordinates.append(c)
             p=np.stack(np.meshgrid(*c,indexing='ij'),axis=-1).reshape(-1,3,order='F')
@@ -43,6 +65,12 @@ class SurfaceProjection:
             # coupled momentum/pressure solution instead of prescribing a
             # centre-node profile incompatible with partial inlet apertures.
             prescribed=np.zeros(len(p),dtype=bool)
+            profile=np.zeros(len(p))
+            if inlet_profile is not None and d==0:
+                prescribed=fluid&(abs(p[:,0]-g.edges[0][0])<g.h*1e-12)
+                profile[prescribed]=inlet_profile(p[prescribed])
+                if not np.isfinite(profile).all() or np.any(profile<0):raise ValueError('Invalid inlet profile')
+            profiles.append(profile)
             points.append(p);free.append(fluid&~prescribed);inlet.append(prescribed)
         self.free=np.flatnonzero(np.concatenate(free));nfree=len(self.free)
         local=np.full(self.ndof,-1,dtype=int);local[self.free]=np.arange(nfree)
@@ -95,9 +123,9 @@ class SurfaceProjection:
                 if np.any(chosen<0):raise ValueError(f'{np.sum(chosen<0)} ghost points lack a resolved fluid interpolation stencil: component {d}, points {p[band[chosen<0]][:4]}')
                 target=chosen+off;source=band+off;is_free=local[target]>=0
                 rows.append(source[is_free]);cols.append(local[target[is_free]]);values.append(-ratio[is_free])
-                constant[source[~is_free]]=-ratio[~is_free] # multiplied by inlet U below
+                constant[source[~is_free]]=-ratio[~is_free]*profiles[d][chosen[~is_free]]
                 ratios.extend(ratio.tolist());ghost_rows.extend(source.tolist());ghost_targets.extend(target.tolist());ghost_coefs.extend(ratio.tolist());surface_points.extend(hit.tolist())
-            constant[np.flatnonzero(inlet[d])+off]=1.
+            fixed=np.flatnonzero(inlet[d]);constant[fixed+off]=profiles[d][fixed]
         self.E=coo_matrix((np.concatenate(values),(np.concatenate(rows),np.concatenate(cols))),shape=(self.ndof,nfree)).tocsr()
         # Face averages evaluated at the actual fluid aperture centroid. Exact
         # for linear velocities; higher-order face quadrature is not claimed.
@@ -117,6 +145,10 @@ class SurfaceProjection:
         if inlet_area<=0:raise ValueError('Nonpositive inlet aperture integral')
         self.inlet_speed=mass_flow/(rho*inlet_area);self.constant=constant*self.inlet_speed
         inlet_rows=np.arange(self.sizes[0]).reshape(self.shapes[0],order='F')[0].ravel()
+        if inlet_profile is not None:
+            imposed=float((self.F@self.constant)[inlet_rows].sum())
+            if imposed<=0:raise ValueError('Inlet profile has no positive aperture-integrated flux')
+            self.constant*=mass_flow/(rho*imposed)
         self.flux_constant=np.zeros(self.ndof)
         self.ghost_rows=np.array(ghost_rows);self.ghost_targets=np.array(ghost_targets);self.ghost_coefs=np.array(ghost_coefs)
         self.surface_points=np.asarray(surface_points)
@@ -129,14 +161,21 @@ class SurfaceProjection:
         active=g.volume.ravel(order='F')>0;self.active=active
         mass=(self.D@self.F@self.E)[active].tocsr()
         inlet_operator=coo_matrix(np.asarray((self.F@self.E)[inlet_rows].sum(axis=0)))
-        self.B=vstack([mass,inlet_operator],format='csr');self.B.eliminate_zeros()
-        self.target=np.r_[-(self.D@(self.F@self.constant+self.flux_constant))[active],mass_flow/rho]
+        if inlet_profile is None:
+            self.B=vstack([mass,inlet_operator],format='csr')
+            self.target=np.r_[-(self.D@(self.F@self.constant+self.flux_constant))[active],mass_flow/rho]
+        else:
+            inlet_operator.eliminate_zeros()
+            if inlet_operator.nnz:raise ValueError('Prescribed inlet aperture still depends on free velocity')
+            self.B=mass;self.target=-(self.D@(self.F@self.constant+self.flux_constant))[active]
+        self.B.eliminate_zeros()
         self.mass_flow=mass_flow
         # Eliminate the ghost equations in the FULL native face kinetic metric.
         # Ignoring ghost entries and projecting only free predictor values is
         # not the joint constrained momentum problem and can amplify energy.
         # Each current E row has one coefficient, so E^T E is exactly diagonal.
         self.inverse_metric=1/np.asarray(self.E.multiply(self.E).sum(axis=0)).ravel()
+        if projection_metric in ('fluid','fluid_cut_test'):self.inverse_metric=np.ones(nfree)
         self.root=np.sqrt(self.inverse_metric)
         weighted=self.B@diags(self.root)
         norm=np.sqrt(np.asarray(weighted.multiply(weighted).sum(axis=1)).ravel())
@@ -146,8 +185,8 @@ class SurfaceProjection:
         # balance, and report the unresolved volume. Never discard a small
         # nonzero row, nonzero RHS, or a nontrivial fluid volume.
         null=norm==0
-        if null[-1] or np.any(self.target[null]!=0):raise ValueError('Inconsistent null mass constraint')
-        null_cells=np.flatnonzero(active)[null[:-1]]
+        if (self.has_inlet_constraint and null[-1]) or np.any(self.target[null]!=0):raise ValueError('Inconsistent null mass constraint')
+        null_cells=np.flatnonzero(active)[null[:-1] if self.has_inlet_constraint else null]
         null_volume=float(g.volume.ravel(order='F')[null_cells].sum()/g.volume.sum())
         if null_volume>1e-6:raise ValueError('Unresolved zero-flux fluid volume exceeds 1e-6 of passage')
         self.pressure_active=active.copy();self.pressure_active[null_cells]=False
@@ -155,6 +194,14 @@ class SurfaceProjection:
         if np.any(null):
             self.B=self.B[~null];self.target=self.target[~null];weighted=weighted[~null];norm=norm[~null]
         self.scale=1/norm;self.A=diags(self.scale)@weighted
+        if local_mass_basis:
+            from .pressure_basis import LocalMassBasis
+            xyz=np.array(np.unravel_index(np.flatnonzero(self.pressure_active),g.shape,order='F')).T
+            self.basis=LocalMassBasis(self.A.tocsr(),xyz,self.scale*self.target)
+            self.A=self.basis.A
+            defined=self.pressure_active.copy()
+            defined[np.flatnonzero(defined)[self.basis.ambiguous]]=False
+            self.pressure_defined=defined.reshape(g.shape,order='F')
         # Cache the fixed-geometry pressure matrix; retain every nonzero row.
         started=time.monotonic();self.factor=None
         if pressure_solver=='amg_cg':
@@ -162,7 +209,9 @@ class SurfaceProjection:
             self.iterative=AMGPressure(self.A,self.scale)
         else:
             normal=(self.A@self.A.T).tocsc()
-            try:self.factor=splu(normal)
+            try:
+                if self.basis is None:self.factor=splu(normal)
+                else:self.factor=splu(normal,permc_spec='MMD_AT_PLUS_A',diag_pivot_thresh=.01,options={'SymmetricMode':True})
             except RuntimeError:self.factor=None
         self.audit=dict(free_velocity_dofs=nfree,ghost_constraints=len(ghost_rows),max_ghost_ratio=max(ratios),
             neighbour_order='Integer lattice squared distance, then global index; complete KD distance shell before truncation',
@@ -175,13 +224,27 @@ class SurfaceProjection:
             inlet_boundary='Prescribed total mass flow; velocity profile solved with native momentum, actual-surface wall constraints and mass projection',
             interpolation='Linear directional ghost interpolation at true represented-surface intercepts; not the original rotor-specific RHS_IBM routine')
         self.audit.update(self.iterative.audit if self.iterative else dict(pressure_solver='Sparse direct LU'))
+        self.audit['projection_metric']=projection_metric
+        self.audit['physical_constraint_refinement']=physical_refinement
+        if self.basis is not None:self.audit['local_mass_basis']=self.basis.audit
+        if inlet_profile is not None:self.audit['inlet_boundary']='Prescribed nonnegative velocity profile, normalized by actual aperture-integrated flux; open outlet'
+
+    def set_mass_flow(self,mass_flow):
+        if mass_flow<=0:raise ValueError('Positive flow required')
+        ratio=mass_flow/self.mass_flow
+        self.mass_flow=mass_flow;self.inlet_speed*=ratio;self.constant*=ratio;self.target*=ratio
 
     def pack(self,faces):return np.concatenate([q.ravel(order='F') for q in faces])
     def unpack(self,flat):return [flat[a:b].reshape(s,order='F').copy() for a,b,s in zip(self.offset[:-1],self.offset[1:],self.shapes)]
 
     def project(self,predictor,dt):
         u0=self.inverse_metric*(self.E.T@(self.pack(predictor)-self.constant))
-        rhs=self.scale*(self.target-self.B@u0)
+        if self.projection_metric in ('fluid','fluid_cut_test'):u0=self.pack(predictor)[self.free]
+        if self.basis is not None:
+            if self.factor is None:raise ProjectionFailure('Local mass basis requires successful sparse LU')
+            reduced_target=self.basis.target(self.scale*self.target)
+            rhs=reduced_target-self.A@u0
+        else:rhs=self.scale*(self.target-self.B@u0)
         if self.iterative is not None:
             lam=self.iterative.solve(rhs);correction=self.A.T@lam
         elif self.factor is None:
@@ -201,16 +264,32 @@ class SurfaceProjection:
         # Residual relative to imposed throughflow, and full background cell
         # volume; no acceptance based only on a sparse-factor success flag.
         scale=self.inlet_speed*self.g.h**2
+        refinements=0
+        if self.physical_refinement:
+            # Refine the actual velocity constraints, including cancellation
+            # in u0 + correction. Do not relax or remove physical equations.
+            for _ in range(8):
+                mass_defect=float(np.max(abs(div))/scale)
+                port=float(self.unpack(flux)[0][0].sum()*self.rho)
+                if max(mass_defect,abs(port/self.mass_flow-1))<=1e-11:break
+                defect=(reduced_target-self.A@q) if self.basis is not None else self.scale*(self.target-self.B@q)
+                dl=self.factor.solve(defect)
+                q+=self.root*(self.A.T@dl);lam+=dl;refinements+=1
+                full=self.E@q+self.constant;flux=self.F@full+self.flux_constant;div=self.D@flux
         mass_error=float(np.max(abs(div[self.active]))/scale)
+        if self.physical_refinement:mass_error=max(mass_error,float(np.max(abs(div))/scale))
         inlet=self.unpack(flux)[0][0].sum()*self.rho
         inlet_defect=float(abs(inlet-self.mass_flow)/self.mass_flow)
         ghost=float(np.max(abs(full[self.ghost_rows]+self.ghost_coefs*full[self.ghost_targets]),initial=0))
-        if not np.isfinite(full).all() or mass_error>1e-8 or ghost>1e-10 or inlet_defect>1e-8:raise RuntimeError(f'IBM/mass projection failed: {mass_error}, {ghost}, {inlet_defect}')
+        if not np.isfinite(full).all() or mass_error>1e-8 or ghost>1e-10 or inlet_defect>1e-8:
+            raise ProjectionFailure(f'IBM/mass projection failed: {mass_error}, {ghost}, {inlet_defect}; max predictor={np.max(abs(u0)):.8g} m/s; inlet={self.inlet_speed:.8g} m/s; refinements={refinements}')
         # Mobility is dt/(rho*full Cartesian dual volume). Exterior x faces
         # currently use the same volume; boundary pressure is therefore an
         # approximate first-order outlet convention, explicitly recorded.
-        p=np.zeros(np.prod(self.g.shape));p[self.pressure_active]=self.rho*self.g.h**3/dt*(self.scale*lam)[:-1]
-        drive=float(self.rho*self.g.h**3/dt*(self.scale*lam)[-1])
+        multiplier=self.scale*(self.basis.expand_dual(lam) if self.basis is not None else lam)
+        p=np.zeros(np.prod(self.g.shape));p[self.pressure_active]=self.rho*self.g.h**3/dt*(multiplier[:-1] if self.has_inlet_constraint else multiplier)
+        drive=float(self.rho*self.g.h**3/dt*multiplier[-1]) if self.has_inlet_constraint else None
         return self.unpack(full),self.unpack(flux),p.reshape(self.g.shape,order='F'),dict(relative_local_mass_defect=mass_error,relative_prescribed_flow_defect=inlet_defect,max_wall_interpolation_residual_m_s=ghost,
-            inlet_constraint_pressure_Pa=drive,outlet_reference_pressure_Pa=0.,constraint_pressure_work_W=drive*self.mass_flow/self.rho,
+            physical_constraint_refinement_steps=refinements,relative_all_cell_mass_defect=float(np.max(abs(div))/scale),
+            inlet_constraint_pressure_Pa=drive,outlet_reference_pressure_Pa=0.,constraint_pressure_work_W=drive*self.mass_flow/self.rho if drive is not None else None,
             pressure_scope='Projection multiplier in Pa with zero exterior outlet reference; requires adapter-specific pressure/energy verification')

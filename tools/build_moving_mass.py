@@ -67,8 +67,8 @@ def build(base,out):
     bridge=once(bridge,'  integer(c_int),intent(in)::periodic(3)', '  real(c_double),intent(in)::beta_x(nx+1,ny,nz),beta_y(nx,ny+1,nz),beta_z(nx,ny,nz+1)\n  integer(c_int),intent(in)::periodic(3)')
     bridge=once(bridge,'iterations,info,fluid,mass_rate)\n','iterations,info,fluid,mass_rate,beta_x,beta_y,beta_z)\n')
     (out/'moving_mass_bridge.f90').write_text(bridge,encoding='utf-8')
-    compiler=json.loads((ROOT/'private/local_environment.json').read_text(encoding='utf-8'))['compiler'];env=os.environ.copy();env['PATH']=str(Path(compiler).parent)+os.pathsep+env.get('PATH','')
-    cmd=[compiler,'-O2','-fopenmp','-ffree-line-length-none','-fcheck=bounds','-shared','thermal_core.f90','pressure_projection.f90','moving_mass_bridge.f90','-o','moving_mass.dll']
+    compiler=os.environ.get('LICA_FC') or json.loads((ROOT/'private/local_environment.json').read_text(encoding='utf-8'))['compiler'];env=os.environ.copy();env['PATH']=str(Path(compiler).parent)+os.pathsep+env.get('PATH','')
+    cmd=[compiler,*(['-fPIC'] if os.name!='nt' else []),'-O2','-fopenmp','-ffree-line-length-none','-fcheck=bounds','-shared','thermal_core.f90','pressure_projection.f90','moving_mass_bridge.f90','-o','moving_mass.dll']
     with (out/'build.log').open('w',encoding='utf-8') as log:subprocess.run(cmd,cwd=out,env=env,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=180)
     atomic_json(out/'provenance.json',dict(base_build=str(base),base_provenance_sha256=sha(base/'provenance.json'),source_sha256={s:sha(ROOT/s) for s in ['tools/build_moving_mass.py','src/transient_mass_bridge.f90']},compiled_source_sha256={n:sha(out/(n+'.f90')) for n in ['pressure_projection','thermal_core','moving_mass_bridge']},runtime_dir=str(Path(compiler).parent),dll_sha256=sha(out/'moving_mass.dll'),command=cmd,
         scope='Existing native density-storage projection with the same shared aperture in pressure coefficients and face mass correction. Time-averaged moving volumes/apertures supplied externally. No rotating momentum or IBM constraint coupling in this component.'))

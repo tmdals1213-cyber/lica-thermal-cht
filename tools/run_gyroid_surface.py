@@ -25,6 +25,8 @@ def main():
     p.add_argument('--pressure-solver',choices=['direct','amg_cg'],default='direct')
     p.add_argument('--harmonic',type=float,default=0.);p.add_argument('--width-mod',type=float,default=0.);p.add_argument('--axial-ratio',type=float,default=1.)
     p.add_argument('--transverse-ratio',type=float,default=1.);p.add_argument('--grade',type=float,default=0.)
+    p.add_argument('--vof-build',type=Path,help='Enable a passive front in the projected moving fluid')
+    p.add_argument('--vof-pulse-s',type=float,default=.05)
     p.add_argument('--method',choices=['march','steady_krylov'],default='march');a=p.parse_args()
     # Resource inputs are environment variables so a scheduler can bound each
     # independent case without changing its physics or command-line recipe.
@@ -44,6 +46,14 @@ def main():
             if abs(q.create_time()-owner['runner_create_time'])<.001:raise RuntimeError('Another project calculation owns '+str(path))
     out=a.output.resolve()
     config=dict(n=a.n,core_periods=a.core_periods,mass_flow=a.mass_flow,dt=a.dt,method=a.method,steps=a.steps,smoke=a.smoke,thermal_solver=a.thermal_solver,pressure_solver=a.pressure_solver,harmonic=a.harmonic,width_mod=a.width_mod,axial_ratio=a.axial_ratio,transverse_ratio=a.transverse_ratio,grade=a.grade)
+    front_kernel=None
+    if a.vof_build:
+        if a.method!='march' or a.resume or a.reuse_flow_run:
+            raise ValueError('VOF requires physical marching from a fresh run')
+        from lica_thermal.vof import PLIC
+        from lica_thermal.gyroid_vof import GyroidFront
+        front_kernel=PLIC(a.vof_build,min(threads,4))
+        config.update(vof_pulse_s=a.vof_pulse_s,vof_kernel=front_kernel.meta)
     reuse=a.reuse_flow_run.resolve() if a.reuse_flow_run else None
     if reuse:
         if a.resume or a.method!='steady_krylov':raise ValueError('Flow reuse requires a new steady case')
@@ -67,6 +77,7 @@ def main():
     active=ROOT/'runs/active_run.json';start=time.monotonic();native=None
     sources=['tools/run_gyroid_surface.py','tools/build_gyroid_native.py','src/gyroid_native_api.f90',
              'lica_thermal/gyroid_cut.py','lica_thermal/gyroid_ibm.py','lica_thermal/gyroid_native.py','lica_thermal/gyroid_cut_cht.py','lica_thermal/gyroid_exchanger.py','lica_thermal/gyroid_steady.py','lica_thermal/thermal_linear.py','lica_thermal/pressure_linear.py']
+    if front_kernel:sources+=['lica_thermal/vof.py','lica_thermal/gyroid_vof.py','src/plic3d.f90']
     frozen={n:sha(ROOT/n) for n in sources}
     if a.resume:
         if frozen!=json.loads((out/'frozen_sources.json').read_text()):raise ValueError('Restart numerical source identity differs')
@@ -118,6 +129,7 @@ def main():
             atomic_json(out/(name+'_operator.json'),project.audit);native.call('reset')
             velocity,flux,pressure,audit=project.project([np.zeros_like(q) for q in stream.areas],a.dt)
             converged=False;quiet=0;history=[];physical_time=0.
+            front=GyroidFront(g,phase,front_kernel,a.vof_pulse_s) if front_kernel else None
             if a.method=='steady_krylov':
                 from lica_thermal.gyroid_steady import solve as steady_solve
                 def notify(record):
@@ -134,6 +146,7 @@ def main():
                     provisional,stage_dt=native.call('stage',a.dt,stage,velocity)
                     velocity,flux,pressure,audit=project.project(provisional,stage_dt)
                 physical_time+=a.dt
+                if front:front.advance(flux,a.dt)
                 free=project.pack(velocity)[project.free];change=float(np.max(abs(free-old))/project.inlet_speed)
                 speed=float(np.max(abs(free)))
                 if not np.isfinite(speed) or speed>100*project.inlet_speed:raise RuntimeError('Native velocity diverged')
@@ -145,7 +158,8 @@ def main():
                     atomic_json(out/(name+'_history.json'),history)
                     np.savez_compressed(out/(name+'_checkpoint.npz'),step=step,time_s=physical_time,pressure_Pa=pressure,pressure_defined=project.pressure_defined,
                         **{'velocity_'+str(d):v for d,v in enumerate(velocity)},**{'volume_flux_'+str(d):v for d,v in enumerate(flux)})
-                if quiet>=20:converged=True;break
+                if front and (step%50==0 or step==a.steps):front.snapshot(out,name,step)
+                if quiet>=20 and (not front or step==a.steps):converged=True;break
                 if (out/'STOP_AFTER_STEP').exists():raise RuntimeError('Checkpoint stop requested; convergence not accepted')
             atomic_json(out/(name+'_history.json'),history)
             np.savez_compressed(out/(name+'_checkpoint.npz'),step=step,time_s=physical_time,pressure_Pa=pressure,pressure_defined=project.pressure_defined,
@@ -166,6 +180,8 @@ def main():
             flows=flow_reports,geometry=g.audit,elapsed_s=time.monotonic()-start,active_solvers=0,cpu_affinity=affinity,
             turbulence='Laminar first actual-surface commissioning; SST/EARSM remain available only in the older branches',
             limitations='First-order ghost interpolation/face-centroid quadrature and phase-volume thermal layer closure; no mesh-independent accuracy claim')
+        if front_kernel:
+            result['vof_passages']={key:{k:v for k,v in json.loads((out/(key+'_vof.json')).read_text()).items() if k!='history'} for key in ('hot','cold')}
         atomic_json(out/'result.json',result);atomic_json(out/'status.json',result);print(json.dumps(result,indent=2),flush=True)
     except BaseException as exc:
         state='checkpoint_stopped' if str(exc)=='Checkpoint stop requested' else 'failed'
