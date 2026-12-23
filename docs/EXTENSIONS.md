@@ -21,7 +21,8 @@ python tools/check_extensions.py --compiler gfortran
 
 The core command builds PLIC, the transient mass projection and its
 moving-aperture variant. It regenerates the acoustic test histories, then
-runs 151 tests in tools/species_checks and tools/vof_checks, including
+runs 158 tests in tools/species_checks and tools/vof_checks, including
+7 [through-film solute checks](FILM_DIFFUSION.md),
 8 [continuous film checks](WETTED_FILM.md),
 9 [surface stress checks](MARANGONI.md),
 13 [liquid composition tests](COATING.md) and four optional-physics tests
@@ -62,6 +63,7 @@ python -m unittest tools.laminar.test_flame
 | Species, moisture and deposition on surfaces | species, moving_wet, wet_surface, phase_change | Dilute transport, prescribed wall laws and inventory checks |
 | Free surface and wetting | vof, vof_flow, vof_momentum, vof_surface, vof_wetting | Cartesian PLIC and finite subcycling on cut cells. Curvature and contact-angle fixtures have different interface restrictions. |
 | Continuous films | vof_film | [Height and curvature](WETTED_FILM.md) on a completely wetted immersed floor. Requires a single liquid layer and gas above. |
+| Through-film solute diffusion | coating, vof_film | [Optional normal conductance](FILM_DIFFUSION.md) for a level film above a flat floor. One liquid cell carries no depth profile. |
 | Evaporation and condensation | vof_phase, phase_initial, phase_balance, phase_interval, gas_layer | Air and water, one temperature per open cell, prescribed gas density and a high-y vent |
 | Nonvolatile solute | coating | Liquid-phase transport with optional viscosity and ideal solvent activity feedback. Wet regime only. |
 | Marangoni forces | marangoni, vof_phase, coating | Opt-in linear surface tension law. [Planar and spherical force checks](MARANGONI.md) and short curved support tests. |

@@ -7,6 +7,9 @@ are unchanged. All quantities use SI units.
 The optional [Marangoni coupling](MARANGONI.md) also uses the updated
 liquid mass fraction and temperature to drive surface stress.
 
+For a horizontal layer, [through-film diffusion](FILM_DIFFUSION.md) can
+use the liquid centroid spacing in y. The equations below show the default.
+
 ## Equations and limits
 
 Let M = ρₗ V α be the cell's total liquid mass, S the nonvolatile mass,

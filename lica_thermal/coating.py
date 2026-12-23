@@ -1,11 +1,11 @@
 """One nonvolatile liquid component on LICA's vented cut-cell VOF path.
 
 Constant solution density and thermal properties. Only solvent changes
-phase. Liquid diffusion uses the shared minimum fill, an approximation
-on unresolved interfaces. The code stops at the wet-solution limit.
+phase. Liquid diffusion uses shared minimum fill by default. An optional
+vertical operator supports flat films. The code stops at the wet-solution limit.
 """
 from copy import copy
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import numpy as np
 
 from .vof import axis_slice as sl, div
@@ -21,8 +21,11 @@ class SolutionLaw:
     max_mass_fraction: float
     reference_mass_fraction: float = 0.
     solute_to_solvent_molar_mass_ratio: float | None = None
+    flat_film_diffusion: bool = field(default=False, kw_only=True)
 
     def __post_init__(self):
+        if not isinstance(self.flat_film_diffusion, bool):
+            raise ValueError("flat_film_diffusion must be a boolean")
         values = np.asarray([self.diffusivity_m2_s, self.log_viscosity_slope,
                              self.max_mass_fraction, self.reference_mass_fraction], dtype=float)
         if (values.shape != (4,) or not np.isfinite(values).all()
@@ -83,6 +86,35 @@ def dry_equivalent_m(solute_kg, spacing_m, dry_density_kg_m3):
     return s.sum(axis=1) / (dx[0] * dx[2] * dry_density_kg_m3)
 
 
+def _flat_film_metric(g, alpha):
+    """Return vertical area/distance, layer count and largest depth fraction.
+
+    Only for a horizontal, fully wetted plane with an optional cut floor.
+    Each interior wet pair shares the full aperture. The two unknowns are
+    averages over the actual liquid segments, including the end segments.
+    """
+    from .vof_film import WettedFilm
+    film = WettedFilm(g)
+    eta, _, _, _ = film.geometry(alpha)
+    if (np.any(alpha[:, -1, :] > 0) or np.ptp(film.floor) > film.roundoff
+            or np.ptp(eta) > film.roundoff
+            or np.any((alpha > 0) != (alpha[0, :, 0][None, :, None] > 0))):
+        raise ValueError("Flat-film diffusion needs a planar floor and level liquid surface")
+    upper_wet = alpha[:, 1:, :] > 0
+    if np.any(upper_wet & g.active[:, :-1, :] & (alpha[:, :-1, :] < 1.-1.e-12)):
+        raise ValueError("Flat-film diffusion requires a sharp liquid column")
+    height = g.vol*alpha/(g.dx[0]*g.dx[2])
+    distance = .5*(height[:, :-1, :]+height[:, 1:, :])
+    both = (alpha[:, :-1, :] > 0) & upper_wet
+    aperture = g.areas[1][:, 1:-1, :]
+    if np.any(both & (abs(aperture/(g.dx[0]*g.dx[2])-1.) > 1.e-12)):
+        raise ValueError("Expected a fully open internal liquid face")
+    metric = np.zeros_like(g.areas[1])
+    np.divide(aperture, distance, out=metric[:, 1:-1, :], where=both)
+    share = height.max(axis=1)/height.sum(axis=1)
+    return metric, int(np.count_nonzero(alpha[0, :, 0])), float(share.max())
+
+
 def transport_solute(g, rho, a, b, solute_kg, liquid_m3, dt, law):
     """Implicit donor transport using the PLIC liquid face integrals.
 
@@ -104,6 +136,11 @@ def transport_solute(g, rho, a, b, solute_kg, liquid_m3, dt, law):
     if np.any(w0 > law.max_mass_fraction * (1 + 1.e-12)):
         raise ValueError("Initial concentration outside the wet solution law")
     flux, diffusion = [], []
+    film_log = {}
+    if law.flat_film_diffusion:
+        vertical, layers, share = _flat_film_metric(g, b)
+        film_log = dict(film_liquid_layers=layers, film_depth_gradient_available=layers >= 2,
+                        film_largest_depth_fraction=share)
     draining = (old > 0) & (new == 0) & (solute_kg > 0)
     for d, (f, support) in enumerate(zip(liquid_m3, links(g, b))):
         if (f.shape != support.shape or not np.isfinite(f).all()
@@ -113,7 +150,10 @@ def transport_solute(g, rho, a, b, solute_kg, liquid_m3, dt, law):
         flux.append(rho * f)
         if draining.any():
             draining &= (f[sl(d, slice(None, -1))] >= 0) & (f[sl(d, slice(1, None))] <= 0)
-        k = dt * rho * law.diffusivity_m2_s * support / g.dx[d]
+        if d == 1 and law.flat_film_diffusion:
+            k = dt * rho * law.diffusivity_m2_s * vertical
+        else:
+            k = dt * rho * law.diffusivity_m2_s * support / g.dx[d]
         k[sl(d, -1)] = 0.
         diffusion.append(k)
     if draining.any():
@@ -151,7 +191,7 @@ def transport_solute(g, rho, a, b, solute_kg, liquid_m3, dt, law):
     return solute, w, dict(solute_kg=float(solute.sum()),
                            solvent_kg=float((new - solute).sum()),
                            solute_defect_kg=defect, solute_cell_defect_kg=worst,
-                           peak_solute_fraction=float(w.max()))
+                           peak_solute_fraction=float(w.max()), **film_log)
 
 
 class _LiquidStep:
