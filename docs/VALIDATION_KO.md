@@ -1,0 +1,49 @@
+# LICA 검증 예제와 적용 범위
+
+모든 기능은 같은 저장소에서 사용할 수 있다. **적용 사례**는 실제 연구 형상과 운전 조건을 계산해 본 이력이다. **기준 비교**는 해석해, 독립 계산 또는 문헌 기준값과 비교한 범위다. **기능 예제**는 보존, 부호, 대칭, 재시작, 제한된 연성 등을 확인한 단계다. 비교 범위가 다르면 같은 모듈이 여러 표에 등장한다.
+
+현재 공개 자료는 실험으로 장비 성능을 검증했다는 근거를 제공하지 않는다. 코드가 실행되거나 회귀 검사를 통과했다는 이유만으로 적용 사례로 분류하지 않는다. 증거가 없는 조합은 미확인으로 기록한다.
+
+## 형상과 운전 조건을 다룬 적용 사례
+
+| 기능과 코드 | 확인할 예제와 결과 | 다른 작업에서 확인할 사항 |
+|---|---|---|
+| 물–고체–물 CHT · gyroid_cut_cht gyroid_ibm gyroid_steady gyroid_native | [자이로이드 열교환기](GYROID_METHOD_ANALYSIS.md) · [완료 기록](../results/review.json) · [계산별 근거](../evidence/completed_campaign/cases) | 같은 유량과 입구 온도에서 비교했다. n48→72의 압손 변화가 열량 변화보다 컸다. 새 피치, 벽 두께, 유량에서는 유로 연결성, 면적, 압손과 열수지를 다시 확인한다. |
+| 냉각판·열교환기와 시스템 연결 · cartesian_plate component_geometry cpu_stack cooling_loop cpu_system_analysis mixed_outlet | [단품 계산](../tools/run_cpu_loop_component.py) · [고체 층 검사](../tools/check_cpu_stack.py) · [시스템 검사](../tools/check_cpu_system_analysis.py) | 연구 적용 이력과 공개 가능한 검사 자료의 범위가 다르다. 시스템 검사는 합성 입력을 사용한다. 고체 층 검사는 별도 유동 파일이 필요하다. 새 부하의 칩 온도와 재유입량은 개별 CFD 수렴 후 확인한다. |
+| 회전 브레이크 과도 CHT · gyroid_native pressure_direct native_advection | [브레이크 사례](BRAKE_TRANSIENT.md) · [공개 검사](../evidence/brake_transient_checks.json) | 원 작성자의 기록은 짧은 과도 응답과 재시작 비교까지다. 정상 냉각 성능, 전체 운전 시간 및 격자 독립성은 별도 확인한다. |
+
+## 기준값과 비교하는 검증 예제가 있는 범위
+
+| 기능과 코드 | 비교 기준과 예제 | 아직 별도로 확인할 사항 |
+|---|---|---|
+| 희석 종수송 · species | [가우스 펄스의 이류·확산 해석해](../tools/species_checks/test_species.py) | 실제 챔버 퍼지의 체류시간, 다성분 확산 및 반응 |
+| 습윤면 · wet_surface | [환상 유로](../tools/species_checks/wet_annulus.py) · [전도와 습윤 외벽](../tools/species_checks/coupled_tube.py) | 이동하는 팬에서의 응축수 분포와 배출 |
+| 계면 수송 · vof gyroid_vof | [절단 평면의 기하학적 체적](../tools/vof_checks/test_plic.py) · [역전 유동 복귀 오차](../tools/vof_checks/return_flow.py) | 실제 유로의 절단 셀, 누적 계면 변형과 작은 방울 보존 |
+| 자유표면과 젖음 · vof_flow vof_momentum vof_surface vof_wetting | [투영 행렬 비교](../tools/vof_checks/test_vof_flow.py) · [액적 Laplace 압력](../tools/vof_checks/two_phase.py) · [접촉각](../tools/vof_checks/test_wetting.py) | 동적 접촉각, 액막 파단, 분열과 합체 |
+| 확산 지배 상변화 · phase_change | [구형 액적 반경 변화와 Maxwell 근사](../tools/species_checks/wet_drop.py) | 이 시험의 구형 계면 가정은 아래 회전·증발 연성 경로에 그대로 적용되지 않는다. |
+| 열부력 · thermal_cavity | [정사각 공동의 전도 한계와 Ra=1000의 평균 Nu](../tools/vof_checks/cavity.py) | 내부 장애물과 고 Rayleigh 수에서 열경계층 격자와 물성 범위 |
+| 비뉴턴 점성 · rheology | [완전 발달 Carreau 채널의 속도 분포와 독립 적분](../tools/vof_checks/rheology_channel.py) | 회전체 토크, 항복응력과 실제 용액의 전단 물성 |
+| 입자와 음향의 개별 연산 · particles fwh | [Stokes 항력 한계](../tools/vof_checks/test_expansion.py) · [조화파와 표면 신호](../tools/vof_checks/acoustics.py) | 실제 입자 부착률, 오염 성장 및 팬의 음압 스펙트럼 |
+| 1D 층류 화염 · reacting_column laminar_reference | [Cantera 기준 화염과 분할 적분](../tools/laminar/test_flame.py) · [수치 기록](../evidence/extension_checks.json) | 동일 화학 라이브러리를 공유한다. Le=1 기둥의 짧은 적분을 확인했고 3D 화염과 난류 연소는 다루지 않았다. |
+| 액상 농도와 용매 활성도 · coating vof_phase phase_balance | [원관 확산의 해석해와 이상용액 평형](../tools/vof_checks/coating_reference.py) · [오차 기록](../evidence/coating_reference.json) | 고정 단면의 정지 액체와 한 단계 상변화에 한정된다. 실제 코팅액의 증기압과 회전막 두께는 별도 검증한다. |
+| 수치해법 · pressure_direct steady_globalized | [기준 직접해와 비교](../tools/test_parallel_direct.py) · [잔차 및 압력 투영](../tools/check_globalized_solver.py) · [CPU 할당 기록](NATIVE_PARALLEL.md) | 선택적 백엔드 설치 여부와 실제 스레드 수, 새 형상의 압력 구속식과 조건수를 확인한다. |
+
+## 기능 예제 위주이며 적용 조건의 독립 검증이 남은 범위
+
+| 기능과 코드 | 현재 예제 | 다른 작업에서 특히 유의할 점 |
+|---|---|---|
+| 이동 습윤면 · moving_wet | [냉·온면과 재시작](../tools/species_checks/test_moving_wet.py) | 이동 경계에서의 국소 응축량과 물·에너지 수지 |
+| 열유동 물성 · density_law physical_cht | [합성 밀도표](../tools/vof_checks/density_pair.py) | 실제 유체의 압력, 온도 범위와 상변화 경계 |
+| VOF 증발·응축 · vof_phase phase_initial phase_interval phase_balance gas_layer | [잠열과 증기 수지](../tools/vof_checks/test_phase_balance.py) · [시간 분할](../tools/vof_checks/test_phase_interval.py) · [기상 확산층](../tools/vof_checks/test_gas_layer.py) | 공통 온도, 일정 기체 밀도, 벤트 위치와 격자 정렬에 따른 증발률 민감도 |
+| 회전 자유표면 · vof_rotor rotor_balance rotor_history | [회전 반전과 증발](../tools/vof_checks/spin.py) · [교반날개](../tools/vof_checks/impeller.py) · [토크 수지](../tools/vof_checks/test_rotor_history.py) | 고정 축대칭 벽 또는 회전 좌표계의 범위다. 임의 이동체 및 실제 액면 높이와 토크는 별도 검증한다. |
+| 농도·점도·회전 연성 · coating | [성분 수지와 응력 피드백](../tools/vof_checks/test_coating.py) · [짧은 회전 시험](../evidence/coating_checks.json) | 같은 초기 점도의 비교가 필요하다. 열별 건조 환산량에는 부유 액적도 포함되며 기판 고화막의 측정치로 쓸 수 없다. |
+| 입자 부착과 열오염 · particles contact_precision | [접촉 위치](../tools/vof_checks/test_contacts_mapped.py) · [오염 민감도](../tools/vof_checks/fouling.py) | 일방향 수송과 완전 부착 가정이다. 실제 재비산과 막힘에 따른 유동 변화는 확인되지 않았다. |
+| 계면 및 점도 후보 연산자 · phase_contact vof_phase_band rheology_acceleration | [접합부](../tools/vof_checks/test_junction_band.py) · [점도 반복](../tools/vof_checks/test_viscosity_iteration.py) | 격리된 후보 코드의 결과다. 실제로 선택한 연산자와 소스 버전을 확인한다. |
+| 압력 기저와 연결성 · pressure_basis sheet_audit | [선택 가능한 단품 계산 경로](../tools/run_cpu_loop_component.py) | 새 절단 셀 배치에 대한 독립 검증 예제 미확보. 유로 연결, 고립 셀, 기저 순위와 질량 결손을 점검한다. |
+
+## 작업 인계
+
+- 입력 유량, 압력 기준, 물성, 격자, 시간 간격과 경계조건을 해당 예제와 대조한다. 단품과 시스템의 압손·열량을 구분한다.
+- 기능 예제만 있어도 사용하고 수정할 수 있다. 새 조건을 해석할 때 해당 수지와 민감도, 사용한 Git 커밋을 남기고 비교하지 못한 항목을 결과와 함께 설명한다.
+- 새 적용 사례나 독립 비교가 생기면 해당 행에 재현 코드와 오차 기록을 연결한다. 예전 커밋의 결과는 현재 수정본을 다시 계산했다는 뜻이 아니다.
+- [실행 안내](EXTENSIONS.md) · [농도와 증기압 모델](COATING.md) · `python tools/validation_status.py coating`으로 특정 모듈의 행을 찾을 수 있다.

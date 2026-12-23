@@ -25,11 +25,12 @@ solve, including rotating-wall traction and any shear-dependent base law.
 The volume-fraction subsweeps share one outer solution transport step.
 
 This wet-solution approximation uses constant density and thermal properties,
-a prescribed diffusivity and the existing air/water saturation law. The
+a prescribed diffusivity and, by default, the existing air/water saturation law. The
 initial viscosity is matched by choosing w_ref equal to the initial liquid
 mass fraction. The concentration cap is an input validity limit. A retry can
 reduce the timestep, but the algorithm cannot advance through solidification.
-There is no solvent activity correction or dry-solid evolution.
+The optional correction below modifies equilibrium vapor pressure. Dry-solid
+evolution remains outside this model.
 
 ## Use
 
@@ -64,7 +65,7 @@ python -m unittest tools.vof_checks.test_coating
 python -m tools.vof_checks.coating_check --out runs/coating_check.json
 ```
 
-All 13 added tests passed in the 130-test core suite. The original
+All 13 original composition tests passed in the earlier 130-test core suite. The original
 [117-test record](../evidence/extension_checks.json) remains available.
 See [the additional numerical results](../evidence/coating_checks.json).
 
@@ -77,3 +78,39 @@ demonstrates stress coupling and cannot quantify the effect of evaporation.
 The tests also place the wall and interface in the same cut cell to exercise
 one-step feedback with equal initial viscosity. None of these small fixtures
 establishes wafer-scale coating uniformity or calibrated material behavior.
+
+## Optional ideal solution and reference cases
+
+Set `solute_to_solvent_molar_mass_ratio` on SolutionLaw to the dimensionless
+solute/solvent molar mass ratio R. Leaving it at None retains pure-water
+equilibrium. For a binary solution of a non-dissociating, nonvolatile solute
+the ideal model uses [Raoult's law](https://goldbook.iupac.org/terms/view/15349).
+It scales the saturation **partial pressure** by the solvent mole fraction
+`(1-w) R / ((1-w) R + w)` before converting to vapor mass fraction.
+The reservoir humidity remains unchanged.
+
+The predictor transports the initial solute with the integrated PLIC liquid
+flux and diffusion. The thermal iteration holds the resulting activity fixed.
+The final inventory solve starts from the original mass. A shared-face source
+reads liquid-side activity, and a mixed-cell source reads its local value.
+The predictor adds a scalar solve per attempted interval. Reduce the timestep
+and check sensitivity when composition changes quickly. A polymer solution
+would need its own activity data and a valid property range.
+
+```sh
+python -m unittest tools.vof_checks.test_solvent_activity
+python -m tools.vof_checks.coating_reference --out runs/new_reference.json
+```
+
+The [record](../evidence/coating_reference.json) covers two limited checks.
+
+- In a stationary, full cut tube, a no-flux cosine mode decays as
+  `exp(-π²Dt/L²)`. The volume-weighted L2 error relative to the exact
+  fluctuation falls from 2.315% to 0.605% to 0.153% for 8, 16 and 32 axial
+  cells as the timestep also decreases by factors of four. The cross section
+  stays fixed. At 16 cells, time refinement against the semidiscrete solution
+  gives orders 0.96 and 0.98. This isolates diffusion without advection.
+- With w = 0.25 and R = 3, the equilibrium relative humidity is 90%.
+  Both interface stencils give evaporation at 85%, no net transfer at 90%
+  and condensation at 95% in a single 0.2 ms step. These checks establish
+  the equilibrium limit and direction, leaving transient rates uncalibrated.

@@ -222,6 +222,10 @@ class VentedPhaseChange:
         if not self.g.areas[1][:,-1,:].any():
             raise ValueError('An open high-y gas vent is required')
 
+    def solvent_activity(self,state,adv,liquid_m3,dt):
+        """Optional cellwise equilibrium correction. Pure water has unit activity."""
+        return None
+
     def _lift(self,expansion,support,dt):
         # Signed change of volume, in m³. Native pressure corrects a zero
         # predictor to divergence = expansion/dt with a vent gauge.
@@ -281,6 +285,13 @@ class VentedPhaseChange:
         vent_tol=64*np.finfo(float).eps
         if np.any(adv[:,-1,:]>vent_tol):
             raise ValueError('Gas vent occupied by liquid')
+        activity=self.solvent_activity(state,adv,fl,dt)
+        if activity is not None:
+            if (activity.shape!=g.shape or not np.isfinite(activity).all()
+                    or np.any(activity<0.) or np.any(activity>1.)):
+                raise ValueError('Invalid solvent activity')
+            if np.any(adv>0):
+                vof['min_solvent_activity']=float(activity[adv>0].min())
         front=FaceFront(g,adv)
         area=_plic_area(f,adv,front.owned)
         # Cell-centre-to-interface gas film closure for unresolved diffusion.
@@ -333,9 +344,9 @@ class VentedPhaseChange:
                        s.reservoir_K-s.reference_K,latent+dt*power,np.zeros_like(a),second=liquid_heat)
             T=temp+s.reference_K
             ys=np.zeros_like(a)
-            ys[active]=vapor_fraction(T[active],1.,s.pressure_Pa)
+            ys[active]=vapor_fraction(T[active],1. if activity is None else activity[active],s.pressure_Pa)
             gas1=(1-b)*rg*g.vol
-            sat=vapor_fraction(T.flat[front.l],1.,s.pressure_Pa)
+            sat=vapor_fraction(T.flat[front.l],1. if activity is None else activity.flat[front.l],s.pressure_Pa)
             load=K*ys+front.scatter(Kface*sat)
             Y,out_y=implicit_scalar(y,gas0,gas1,fg,gasdiff,self.inlet,load,Ktotal)
             target=K*(Y-ys)

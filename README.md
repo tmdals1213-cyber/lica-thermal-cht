@@ -1,11 +1,18 @@
 # LICA thermal / conjugate heat-transfer extension
 
+**[검증 예제와 적용 범위 · Case evidence by feature](docs/VALIDATION_KO.md)**
+lists application studies, comparisons with reference solutions and small
+implementation checks separately. All modules remain available. Run
+`python tools/validation_status.py coating` to see the evidence and limits
+for one module. A check for one operator does not qualify a coupled process.
+
 **Physical transient example** · [Stationary/rotating brake-disc cooling](examples/brake_disc/README.md) · [16-core checks and measured speed](docs/BRAKE_TRANSIENT.md)
 
 **Native CPU update** · [Allocation bug, verified OpenMP teams and optional parallel direct LU](docs/NATIVE_PARALLEL.md) · [Bounded checks](evidence/native_parallel_checks.json)
 
-**Multiphysics update** · [Reproduce the 130 core and 7 optional Cantera tests](docs/EXTENSIONS.md)
+**Multiphysics update** · [Reproduce the 134 core and 7 optional Cantera tests](docs/EXTENSIONS.md)
 · [Nonvolatile transport and viscosity](docs/COATING.md)
+· [Tube diffusion and ideal solution checks](evidence/coating_reference.json)
 · [Numerical checks](evidence/extension_checks.json)
 · [Source hashes](EXTENSION_MANIFEST.json)
 

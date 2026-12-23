@@ -1,0 +1,133 @@
+{
+  "scope": "Component verification only. No real coating recipe or equipment.",
+  "tube": {
+    "length_m": 0.01,
+    "diameter_m": 0.00774,
+    "duration_s": 4000.0,
+    "diffusivity_m2_s": 1e-09,
+    "joint": [
+      {
+        "axial_cells": 8,
+        "cut_cells": 160,
+        "steps": 4,
+        "dt_s": 1000.0000000000001,
+        "continuous_L2": 0.023148403098979437,
+        "semidiscrete_L2": 0.017997192753405198,
+        "relative_mass_error": 1.1102230246251565e-16,
+        "worst_cell_defect_kg": 2.3491929396505986e-21
+      },
+      {
+        "axial_cells": 16,
+        "cut_cells": 320,
+        "steps": 16,
+        "dt_s": 250.00000000000003,
+        "continuous_L2": 0.00604626203642619,
+        "semidiscrete_L2": 0.0047726912197760514,
+        "relative_mass_error": 2.7755575615628914e-15,
+        "worst_cell_defect_kg": 1.390904200007916e-21
+      },
+      {
+        "axial_cells": 32,
+        "cut_cells": 640,
+        "steps": 64,
+        "dt_s": 62.50000000000001,
+        "continuous_L2": 0.0015288394091192796,
+        "semidiscrete_L2": 0.0012114200712171673,
+        "relative_mass_error": 2.475797344914099e-14,
+        "worst_cell_defect_kg": 8.141008191170329e-22
+      }
+    ],
+    "joint_order": [
+      1.9367972622840413,
+      1.9836066322080974
+    ],
+    "time": [
+      {
+        "axial_cells": 16,
+        "cut_cells": 320,
+        "steps": 4,
+        "dt_s": 1000.0000000000001,
+        "continuous_L2": 0.019631230244722055,
+        "semidiscrete_L2": 0.018340461989238256,
+        "relative_mass_error": 1.3322676295501878e-15,
+        "worst_cell_defect_kg": 2.5477162866633252e-21
+      },
+      {
+        "axial_cells": 16,
+        "cut_cells": 320,
+        "steps": 8,
+        "dt_s": 500.00000000000006,
+        "continuous_L2": 0.010695892769382645,
+        "semidiscrete_L2": 0.009416435907295883,
+        "relative_mass_error": 3.3306690738754696e-16,
+        "worst_cell_defect_kg": 1.5575810934373511e-21
+      },
+      {
+        "axial_cells": 16,
+        "cut_cells": 320,
+        "steps": 16,
+        "dt_s": 250.00000000000003,
+        "continuous_L2": 0.00604626203642619,
+        "semidiscrete_L2": 0.0047726912197760514,
+        "relative_mass_error": 2.7755575615628914e-15,
+        "worst_cell_defect_kg": 1.390904200007916e-21
+      }
+    ],
+    "time_order": [
+      0.9617769678024799,
+      0.9803781064740412
+    ]
+  },
+  "ideal_solution": {
+    "solute_fraction": 0.25,
+    "molar_mass_ratio": 3.0,
+    "initial_K": 298.15,
+    "dt_s": 0.0002,
+    "equilibrium_RH": 0.9,
+    "cases": [
+      {
+        "stencil": "shared_face",
+        "relative_humidity": 0.85,
+        "to_liquid_kg": -3.6023314444644833e-13,
+        "peak_vapor_balance_kg": 3.193624488696744e-26
+      },
+      {
+        "stencil": "shared_face",
+        "relative_humidity": 0.9,
+        "to_liquid_kg": 0.0,
+        "peak_vapor_balance_kg": 3.2918895894444526e-26
+      },
+      {
+        "stencil": "shared_face",
+        "relative_humidity": 0.95,
+        "to_liquid_kg": 3.606685635252837e-13,
+        "peak_vapor_balance_kg": 5.098092486081311e-26
+      },
+      {
+        "stencil": "mixed_PLIC",
+        "relative_humidity": 0.85,
+        "to_liquid_kg": -3.5902550435639735e-13,
+        "peak_vapor_balance_kg": 3.189538435726732e-26
+      },
+      {
+        "stencil": "mixed_PLIC",
+        "relative_humidity": 0.9,
+        "to_liquid_kg": 0.0,
+        "peak_vapor_balance_kg": 3.2983948024793655e-26
+      },
+      {
+        "stencil": "mixed_PLIC",
+        "relative_humidity": 0.95,
+        "to_liquid_kg": 3.594618605288593e-13,
+        "peak_vapor_balance_kg": 2.6590017435744026e-26
+      }
+    ]
+  },
+  "source_sha256": {
+    "lica_thermal/coating.py": "cecf3d3f356fb1dab68773ac4edb3034a61099f6f16c6734e29300ab0c329dab",
+    "lica_thermal/vof_phase.py": "b7a3c076e318844996fa2ebe94003f45c4578c19c08711e7c7d39769d3f18500",
+    "lica_thermal/phase_balance.py": "cd5814fecdf9d4012fe9632b4bb011dacc2dc29c2785ddcb75c55da2b86aee64",
+    "tools/vof_checks/test_solvent_activity.py": "42e39d04b17eaee7d4bb765c8c03f59393ace40ab4ac416d63d4add5658f7f89",
+    "tools/vof_checks/coating_reference.py": "558ee690df09760ef68fcf4b9ad854f059bff7596601168c771841370268717b"
+  }
+}

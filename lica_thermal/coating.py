@@ -20,6 +20,7 @@ class SolutionLaw:
     log_viscosity_slope: float
     max_mass_fraction: float
     reference_mass_fraction: float = 0.
+    solute_to_solvent_molar_mass_ratio: float | None = None
 
     def __post_init__(self):
         values = np.asarray([self.diffusivity_m2_s, self.log_viscosity_slope,
@@ -29,6 +30,20 @@ class SolutionLaw:
                 or not 0 <= self.reference_mass_fraction <= self.max_mass_fraction
                 or self.log_viscosity_slope * self.max_mass_fraction > 700):
             raise ValueError("Invalid wet solution law")
+        ratio = self.solute_to_solvent_molar_mass_ratio
+        if ratio is not None and (not np.isscalar(ratio) or not np.isfinite(ratio) or ratio <= 0):
+            raise ValueError("Expected a positive solute/solvent molar mass ratio")
+
+    def ideal_activity(self, fraction):
+        """Solvent mole fraction for a binary, non-dissociating ideal solution."""
+        w = np.asarray(fraction, dtype=float)
+        if not np.isfinite(w).all() or np.any(w < 0) or np.any(w > 1):
+            raise ValueError("Invalid liquid mass fraction")
+        ratio = self.solute_to_solvent_molar_mass_ratio
+        if ratio is None:
+            return np.ones_like(w)
+        solvent = (1. - w) * ratio
+        return solvent / (solvent + w)
 
 
 @dataclass
@@ -184,13 +199,26 @@ class SolutionPhaseChange(VentedPhaseChange):
         super().__init__(flow, thermal)
         self.law = law
 
+    def solvent_activity(self, state, adv, liquid_m3, dt):
+        """Predict composition after transport, before solvent exchange.
+
+        Freeze activity during this thermal iteration. The final mass solve
+        uses the original inventory again, never the predictor as a new step.
+        """
+        if self.law.solute_to_solvent_molar_mass_ratio is None:
+            return None
+        _, w, _ = transport_solute(self.g, self.fluid.rho_l, state.alpha, adv,
+                                    state.solute_kg, liquid_m3, dt, self.law)
+        return self.law.ideal_activity(w)
+
     def advance(self, state, dt, *, step, external_W=None, max_expansion_fraction=None):
         if not isinstance(state, SolutionState):
             raise TypeError("Expected a SolutionState with nonvolatile inventory")
         trial = _LiquidStep(self.flow, state.solute_kg, self.law)
-        coupled = VentedPhaseChange(trial, self.prop)
-        end, pressure, log = coupled.advance(
-            state, dt, step=step, external_W=external_W,
+        coupled = copy(self)
+        coupled.flow = trial
+        end, pressure, log = VentedPhaseChange.advance(
+            coupled, state, dt, step=step, external_W=external_W,
             max_expansion_fraction=max_expansion_fraction)
         new = SolutionState(end.alpha, end.solenoidal, end.expansion,
                             end.temperature, end.vapor, trial.solute)

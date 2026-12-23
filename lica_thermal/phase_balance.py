@@ -1,6 +1,7 @@
 """Optional, cellwise backward-Euler audit for the fixed-grid vented VOF solver.
 
-Replay the old-state geometric sweep, but do not solve pressure or scalars.
+Replay the old-state geometric sweep and any enabled activity predictor.
+Do not re-solve pressure, temperature or vapor.
 The phase transfer is inferred from the accepted T and Y. Consequently the
 defects also include the finite nonlinear iteration tolerance. SI quantities
 are extensive over the physical step. Positive transfer means condensation.
@@ -59,11 +60,14 @@ def local_balance(pc,old,new,dt,*,step,operators=vof_phase,external_W=None):
     T,Y=new.temperature,new.vapor
     active=area>0.
     driving=np.zeros_like(area)
-    driving[active]=Y[active]-vapor_fraction(T[active],1.,s.pressure_Pa)
+    activity=pc.solvent_activity(old,adv,fl,dt)
+    cell_activity=1. if activity is None else activity[active]
+    face_activity=1. if activity is None else activity.flat[front.l]
+    driving[active]=Y[active]-vapor_fraction(T[active],cell_activity,s.pressure_Pa)
     factor=dt*rg*s.diffusivity
     dm_cell=factor*area*driving/gap
     dm_face=factor*front.area/front.gap*(
-        Y.flat[front.r]-vapor_fraction(T.flat[front.l],1.,s.pressure_Pa))
+        Y.flat[front.r]-vapor_fraction(T.flat[front.l],face_activity,s.pressure_Pa))
     dm_gas=dm_cell+front.scatter(dm_face)
     dm_heat=dm_cell+front.scatter(dm_face,liquid=True)
     liquid=front.displace(fl,dm_face,rl)
