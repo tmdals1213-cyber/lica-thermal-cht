@@ -13,13 +13,15 @@ SOURCE_SHA='0a97a6d4f6dd3c899ce31072e0f6d230b4fdeb0fce71be707e60de26729a261f'
 def trial_flow(out):
     from lica_thermal import vof_flow
     path=Path(vof_flow.__file__)
-    digest='23da2ae12dcee06593f3d4b7423b95a8e19fd5b0208237fc4e4314636d0b8b18'
+    digest='8b94ed1dfba47039c93199a3f6325930b783b9dbee4aa7408b72b2c05f101ae4'
     if hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
         raise RuntimeError('Unexpected projection source revision')
     base=path.read_text(encoding='utf8')
     # Rescale only the linear correction RHS by an exact power of two.
     # Undo it on pressure and all three fluxes. No tolerance changes.
     revised=base.replace('            rhs=(err-avg)*(ref*dt)', '''            scale=1.
+            if self.scale_pressure_corrections:
+                raise ValueError('Choose either isolated or integrated pressure scaling')
             if attempt:
                 exponent=int(np.frexp(initial)[1])-int(np.frexp(np.max(abs(err)))[1])
                 scale=np.ldexp(1.,min(500,max(0,exponent)))

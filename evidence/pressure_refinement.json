@@ -1,0 +1,805 @@
+{
+  "scope": "Discrete gradient and circulation on a cut grid. One-step phase checks only.",
+  "manufactured": [
+    {
+      "loop_ratio": 1.0,
+      "pressure_scale_Pa": 1.0,
+      "predictor_m3_s": 2.2633871473072915e-11,
+      "flux_error_over_predictor": 1.2848251985818678e-15,
+      "pressure_error_over_span": 5.262010121200406e-13,
+      "passes": 1,
+      "max_shift": 0,
+      "peak_m3_s": 2.1233774429111156e-11,
+      "defect_m3_s": 6.139231108792002e-26,
+      "relative": 2.8912575714166092e-15,
+      "local": 2.6091732212366004e-20
+    },
+    {
+      "loop_ratio": 3.814697265625e-06,
+      "pressure_scale_Pa": 1.0,
+      "predictor_m3_s": 2.123377442911115e-11,
+      "flux_error_over_predictor": 3.521645197540925e-17,
+      "pressure_error_over_span": 9.39828452196783e-17,
+      "passes": 2,
+      "max_shift": 46,
+      "peak_m3_s": 8.100042125369683e-17,
+      "defect_m3_s": 1.232595164407831e-32,
+      "relative": 1.5217145112706135e-16,
+      "local": 5.238529448733281e-27
+    },
+    {
+      "loop_ratio": 0.0,
+      "pressure_scale_Pa": 1.0,
+      "predictor_m3_s": 2.123377442911115e-11,
+      "flux_error_over_predictor": 4.0153577749327636e-17,
+      "pressure_error_over_span": 1.4065765283935697e-16,
+      "passes": 2,
+      "max_shift": 48,
+      "peak_m3_s": 8.526120124509995e-28,
+      "defect_m3_s": 1.7039789326189776e-40,
+      "relative": 1.9985396730695333e-13,
+      "local": 7.241910463630654e-35
+    },
+    {
+      "loop_ratio": 1.0,
+      "pressure_scale_Pa": 8.673617379884035e-19,
+      "predictor_m3_s": 1.963175409829067e-29,
+      "flux_error_over_predictor": 1.2848251985818678e-15,
+      "pressure_error_over_span": 5.262010121200406e-13,
+      "passes": 1,
+      "max_shift": 0,
+      "peak_m3_s": 1.8417363492887574e-29,
+      "defect_m3_s": 5.324934164434305e-44,
+      "relative": 2.8912575714166092e-15,
+      "local": 2.263097019884579e-38
+    },
+    {
+      "loop_ratio": 3.814697265625e-06,
+      "pressure_scale_Pa": 8.673617379884035e-19,
+      "predictor_m3_s": 1.8417363492887568e-29,
+      "flux_error_over_predictor": 3.521645197540925e-17,
+      "pressure_error_over_span": 9.39828452196783e-17,
+      "passes": 2,
+      "max_shift": 46,
+      "peak_m3_s": 7.025666615639931e-35,
+      "defect_m3_s": 1.0691058840368783e-50,
+      "relative": 1.5217145112706135e-16,
+      "local": 4.543700007156732e-45
+    },
+    {
+      "loop_ratio": 0.0,
+      "pressure_scale_Pa": 8.673617379884035e-19,
+      "predictor_m3_s": 1.8417363492887568e-29,
+      "flux_error_over_predictor": 4.0153577749327636e-17,
+      "pressure_error_over_span": 1.4065765283935697e-16,
+      "passes": 2,
+      "max_shift": 48,
+      "peak_m3_s": 7.395230369492893e-46,
+      "defect_m3_s": 1.4779661284920212e-58,
+      "relative": 1.9985396730695333e-13,
+      "local": 6.281356046091089e-53
+    }
+  ],
+  "vented_probes": [
+    {
+      "mode": "default",
+      "series": false,
+      "gas_loop": false,
+      "dt_s": 1e-07,
+      "projection": {
+        "predictor_m3_s": 4.0299539009955046e-10,
+        "peak_m3_s": 7.615702701175437e-26,
+        "defect_m3_s": 9.67960478801502e-38,
+        "relative": 1.2710061261347602e-12,
+        "local": 4.113832034906383e-32
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.015387881748820727,
+          "iterations": 21
+        },
+        {
+          "rhs_norm_proxy": 4.033217492571236e-16,
+          "iterations": 25
+        }
+      ],
+      "state": "accepted",
+      "transfer_kg": -3.6305890999959445e-16,
+      "sensible_defect_J": 1.2575820723099747e-20,
+      "vapor_defect_kg": 4.639277037286487e-30,
+      "volume_defect": 9.262744898482369e-20
+    },
+    {
+      "mode": "isolated",
+      "series": false,
+      "gas_loop": false,
+      "dt_s": 1e-07,
+      "projection": {
+        "predictor_m3_s": 4.0299539009955046e-10,
+        "peak_m3_s": 7.615702701175437e-26,
+        "defect_m3_s": 9.67960478801502e-38,
+        "relative": 1.2710061261347602e-12,
+        "local": 4.113832034906383e-32
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.015387881748820727,
+          "iterations": 21
+        },
+        {
+          "rhs_norm_proxy": 0.007095311248690619,
+          "iterations": 25
+        }
+      ],
+      "state": "accepted",
+      "transfer_kg": -3.6305890999959445e-16,
+      "sensible_defect_J": 1.2575820723099747e-20,
+      "vapor_defect_kg": 4.639277037286487e-30,
+      "volume_defect": 9.262744898482369e-20
+    },
+    {
+      "mode": "scaled",
+      "series": false,
+      "gas_loop": false,
+      "dt_s": 1e-07,
+      "projection": {
+        "predictor_m3_s": 4.0299539009955046e-10,
+        "peak_m3_s": 7.615702701175437e-26,
+        "defect_m3_s": 9.67960478801502e-38,
+        "relative": 1.2710061261347602e-12,
+        "local": 4.113832034906383e-32,
+        "max_shift": 44
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.015387881748820727,
+          "iterations": 21
+        },
+        {
+          "rhs_norm_proxy": 0.007095311248690619,
+          "iterations": 25
+        }
+      ],
+      "state": "accepted",
+      "transfer_kg": -3.6305890999959445e-16,
+      "sensible_defect_J": 1.2575820723099747e-20,
+      "vapor_defect_kg": 4.639277037286487e-30,
+      "volume_defect": 9.262744898482369e-20
+    },
+    {
+      "mode": "default",
+      "series": true,
+      "gas_loop": false,
+      "dt_s": 1e-07,
+      "projection": {
+        "predictor_m3_s": 4.029954896839142e-10,
+        "peak_m3_s": 1.965117730320905e-26,
+        "defect_m3_s": 1.8992441563249064e-37,
+        "relative": 9.664785610655289e-12,
+        "local": 8.071787664380851e-32
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.015387885551326806,
+          "iterations": 21
+        },
+        {
+          "rhs_norm_proxy": 5.14799509866045e-16,
+          "iterations": 25
+        },
+        {
+          "rhs_norm_proxy": 4.25020111444074e-30,
+          "iterations": 0
+        }
+      ],
+      "state": "rejected",
+      "reason": "Projected cut flow does not meet local continuity"
+    },
+    {
+      "mode": "isolated",
+      "series": true,
+      "gas_loop": false,
+      "dt_s": 1e-07,
+      "projection": {
+        "predictor_m3_s": 4.029954896839142e-10,
+        "peak_m3_s": 1.9651177303258725e-26,
+        "defect_m3_s": 2.8698592549372254e-42,
+        "relative": 1.4604006725140692e-16,
+        "local": 1.2196901833483206e-36
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.015387885551326806,
+          "iterations": 21
+        },
+        {
+          "rhs_norm_proxy": 0.009056448753137634,
+          "iterations": 25
+        },
+        {
+          "rhs_norm_proxy": 0.005261494134581537,
+          "iterations": 26
+        }
+      ],
+      "state": "accepted",
+      "transfer_kg": -3.630589997152379e-16,
+      "sensible_defect_J": 3.8101474251898846e-20,
+      "vapor_defect_kg": 3.430779180724468e-30,
+      "volume_defect": 8.157156859741462e-20
+    },
+    {
+      "mode": "scaled",
+      "series": true,
+      "gas_loop": false,
+      "dt_s": 1e-07,
+      "projection": {
+        "predictor_m3_s": 4.029954896839142e-10,
+        "peak_m3_s": 1.9651177303258725e-26,
+        "defect_m3_s": 2.8698592549372254e-42,
+        "relative": 1.4604006725140692e-16,
+        "local": 1.2196901833483206e-36,
+        "max_shift": 90
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.015387885551326806,
+          "iterations": 21
+        },
+        {
+          "rhs_norm_proxy": 0.009056448753137634,
+          "iterations": 25
+        },
+        {
+          "rhs_norm_proxy": 0.005261494134581537,
+          "iterations": 26
+        }
+      ],
+      "state": "accepted",
+      "transfer_kg": -3.630589997152379e-16,
+      "sensible_defect_J": 3.8101474251898846e-20,
+      "vapor_defect_kg": 3.430779180724468e-30,
+      "volume_defect": 8.157156859741462e-20
+    },
+    {
+      "mode": "default",
+      "series": false,
+      "gas_loop": false,
+      "dt_s": 5e-08,
+      "projection": {
+        "predictor_m3_s": 4.099834623040975e-10,
+        "peak_m3_s": 1.7808062957477408e-26,
+        "defect_m3_s": 2.121859138730387e-37,
+        "relative": 1.1915159688041432e-11,
+        "local": 4.508950669802071e-32
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.03130942532791317,
+          "iterations": 21
+        },
+        {
+          "rhs_norm_proxy": 9.228389363153402e-16,
+          "iterations": 25
+        },
+        {
+          "rhs_norm_proxy": 8.776532798077878e-30,
+          "iterations": 0
+        }
+      ],
+      "state": "rejected",
+      "reason": "Projected cut flow does not meet local continuity"
+    },
+    {
+      "mode": "isolated",
+      "series": false,
+      "gas_loop": false,
+      "dt_s": 5e-08,
+      "projection": {
+        "predictor_m3_s": 4.099834623040975e-10,
+        "peak_m3_s": 1.7808062957445128e-26,
+        "defect_m3_s": 3.682612364245619e-42,
+        "relative": 2.0679466222944852e-16,
+        "local": 7.82555127402194e-37
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.03130942532791317,
+          "iterations": 21
+        },
+        {
+          "rhs_norm_proxy": 0.016234754256690433,
+          "iterations": 25
+        },
+        {
+          "rhs_norm_proxy": 0.010864821356841957,
+          "iterations": 25
+        }
+      ],
+      "state": "accepted",
+      "transfer_kg": -1.846772352721159e-16,
+      "sensible_defect_J": 2.0100884905834768e-20,
+      "vapor_defect_kg": 1.8121501792716206e-30,
+      "volume_defect": 4.639044079027813e-20
+    },
+    {
+      "mode": "scaled",
+      "series": false,
+      "gas_loop": false,
+      "dt_s": 5e-08,
+      "projection": {
+        "predictor_m3_s": 4.099834623040975e-10,
+        "peak_m3_s": 1.7808062957445128e-26,
+        "defect_m3_s": 3.682612364245619e-42,
+        "relative": 2.0679466222944852e-16,
+        "local": 7.82555127402194e-37,
+        "max_shift": 90
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.03130942532791317,
+          "iterations": 21
+        },
+        {
+          "rhs_norm_proxy": 0.016234754256690433,
+          "iterations": 25
+        },
+        {
+          "rhs_norm_proxy": 0.010864821356841957,
+          "iterations": 25
+        }
+      ],
+      "state": "accepted",
+      "transfer_kg": -1.846772352721159e-16,
+      "sensible_defect_J": 2.0100884905834768e-20,
+      "vapor_defect_kg": 1.8121501792716206e-30,
+      "volume_defect": 4.639044079027813e-20
+    },
+    {
+      "mode": "default",
+      "series": true,
+      "gas_loop": false,
+      "dt_s": 5e-08,
+      "projection": {
+        "predictor_m3_s": 4.0998351309435e-10,
+        "peak_m3_s": 3.082544522835634e-26,
+        "defect_m3_s": 1.8114551617163766e-37,
+        "relative": 5.876493099441167e-12,
+        "local": 3.8493422186473e-32
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.03130942920663943,
+          "iterations": 21
+        },
+        {
+          "rhs_norm_proxy": 9.314841108813325e-16,
+          "iterations": 25
+        },
+        {
+          "rhs_norm_proxy": 9.516971106164365e-30,
+          "iterations": 0
+        }
+      ],
+      "state": "rejected",
+      "reason": "Projected cut flow does not meet local continuity"
+    },
+    {
+      "mode": "isolated",
+      "series": true,
+      "gas_loop": false,
+      "dt_s": 5e-08,
+      "projection": {
+        "predictor_m3_s": 4.0998351309435e-10,
+        "peak_m3_s": 3.082544522835521e-26,
+        "defect_m3_s": 2.8698592549372254e-42,
+        "relative": 9.310033427505358e-17,
+        "local": 6.098450916741603e-37
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.03130942920663943,
+          "iterations": 21
+        },
+        {
+          "rhs_norm_proxy": 0.016386841776041824,
+          "iterations": 25
+        },
+        {
+          "rhs_norm_proxy": 0.023562879170085885,
+          "iterations": 25
+        }
+      ],
+      "state": "accepted",
+      "transfer_kg": -1.8467725815060798e-16,
+      "sensible_defect_J": 3.220847664581161e-20,
+      "vapor_defect_kg": 3.356859781880495e-30,
+      "volume_defect": 5.145654089485206e-20
+    },
+    {
+      "mode": "scaled",
+      "series": true,
+      "gas_loop": false,
+      "dt_s": 5e-08,
+      "projection": {
+        "predictor_m3_s": 4.0998351309435e-10,
+        "peak_m3_s": 3.082544522835521e-26,
+        "defect_m3_s": 2.8698592549372254e-42,
+        "relative": 9.310033427505358e-17,
+        "local": 6.098450916741603e-37,
+        "max_shift": 91
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.03130942920663943,
+          "iterations": 21
+        },
+        {
+          "rhs_norm_proxy": 0.016386841776041824,
+          "iterations": 25
+        },
+        {
+          "rhs_norm_proxy": 0.023562879170085885,
+          "iterations": 25
+        }
+      ],
+      "state": "accepted",
+      "transfer_kg": -1.8467725815060798e-16,
+      "sensible_defect_J": 3.220847664581161e-20,
+      "vapor_defect_kg": 3.356859781880495e-30,
+      "volume_defect": 5.145654089485206e-20
+    },
+    {
+      "mode": "default",
+      "series": false,
+      "gas_loop": true,
+      "dt_s": 1e-07,
+      "projection": {
+        "predictor_m3_s": 4.029953927434372e-10,
+        "peak_m3_s": 2.3351970288116397e-12,
+        "defect_m3_s": 4.0389678347315804e-28,
+        "relative": 1.7296047335187703e-16,
+        "local": 1.7165613297609215e-22
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.015387881748824356,
+          "iterations": 23
+        },
+        {
+          "rhs_norm_proxy": 4.4344423780589e-16,
+          "iterations": 25
+        }
+      ],
+      "state": "accepted",
+      "transfer_kg": -3.6305890999959445e-16,
+      "sensible_defect_J": 1.2575820723099747e-20,
+      "vapor_defect_kg": 3.838729779542279e-30,
+      "volume_defect": 1.1310825992694623e-19
+    },
+    {
+      "mode": "isolated",
+      "series": false,
+      "gas_loop": true,
+      "dt_s": 1e-07,
+      "projection": {
+        "predictor_m3_s": 4.029953927434372e-10,
+        "peak_m3_s": 2.3351970288116397e-12,
+        "defect_m3_s": 4.0389678347315804e-28,
+        "relative": 1.7296047335187703e-16,
+        "local": 1.7165613297609215e-22
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.015387881748824356,
+          "iterations": 23
+        },
+        {
+          "rhs_norm_proxy": 0.007801153531805468,
+          "iterations": 25
+        }
+      ],
+      "state": "accepted",
+      "transfer_kg": -3.6305890999959445e-16,
+      "sensible_defect_J": 1.2575820723099747e-20,
+      "vapor_defect_kg": 3.838729779542279e-30,
+      "volume_defect": 1.1310825992694623e-19
+    },
+    {
+      "mode": "scaled",
+      "series": false,
+      "gas_loop": true,
+      "dt_s": 1e-07,
+      "projection": {
+        "predictor_m3_s": 4.029953927434372e-10,
+        "peak_m3_s": 2.3351970288116397e-12,
+        "defect_m3_s": 4.0389678347315804e-28,
+        "relative": 1.7296047335187703e-16,
+        "local": 1.7165613297609215e-22,
+        "max_shift": 44
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.015387881748824356,
+          "iterations": 23
+        },
+        {
+          "rhs_norm_proxy": 0.007801153531805468,
+          "iterations": 25
+        }
+      ],
+      "state": "accepted",
+      "transfer_kg": -3.6305890999959445e-16,
+      "sensible_defect_J": 1.2575820723099747e-20,
+      "vapor_defect_kg": 3.838729779542279e-30,
+      "volume_defect": 1.1310825992694623e-19
+    },
+    {
+      "mode": "default",
+      "series": true,
+      "gas_loop": true,
+      "dt_s": 1e-07,
+      "projection": {
+        "predictor_m3_s": 4.0299549232780135e-10,
+        "peak_m3_s": 2.3351970287131414e-12,
+        "defect_m3_s": 4.0389678347315804e-28,
+        "relative": 1.729604733591725e-16,
+        "local": 1.7165613297609215e-22
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.015387885551330433,
+          "iterations": 23
+        },
+        {
+          "rhs_norm_proxy": 3.7132420349121647e-16,
+          "iterations": 25
+        }
+      ],
+      "state": "accepted",
+      "transfer_kg": -3.630589997152379e-16,
+      "sensible_defect_J": 3.8101474251898846e-20,
+      "vapor_defect_kg": 3.4348466174609754e-30,
+      "volume_defect": 7.270919692041668e-20
+    },
+    {
+      "mode": "isolated",
+      "series": true,
+      "gas_loop": true,
+      "dt_s": 1e-07,
+      "projection": {
+        "predictor_m3_s": 4.0299549232780135e-10,
+        "peak_m3_s": 2.3351970287131414e-12,
+        "defect_m3_s": 4.0389678347315804e-28,
+        "relative": 1.729604733591725e-16,
+        "local": 1.7165613297609215e-22
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.015387885551330433,
+          "iterations": 23
+        },
+        {
+          "rhs_norm_proxy": 0.006532404470612065,
+          "iterations": 25
+        }
+      ],
+      "state": "accepted",
+      "transfer_kg": -3.630589997152379e-16,
+      "sensible_defect_J": 3.8101474251898846e-20,
+      "vapor_defect_kg": 3.4348466174609754e-30,
+      "volume_defect": 7.270919692041668e-20
+    },
+    {
+      "mode": "scaled",
+      "series": true,
+      "gas_loop": true,
+      "dt_s": 1e-07,
+      "projection": {
+        "predictor_m3_s": 4.0299549232780135e-10,
+        "peak_m3_s": 2.3351970287131414e-12,
+        "defect_m3_s": 4.0389678347315804e-28,
+        "relative": 1.729604733591725e-16,
+        "local": 1.7165613297609215e-22,
+        "max_shift": 44
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.015387885551330433,
+          "iterations": 23
+        },
+        {
+          "rhs_norm_proxy": 0.006532404470612065,
+          "iterations": 25
+        }
+      ],
+      "state": "accepted",
+      "transfer_kg": -3.630589997152379e-16,
+      "sensible_defect_J": 3.8101474251898846e-20,
+      "vapor_defect_kg": 3.4348466174609754e-30,
+      "volume_defect": 7.270919692041668e-20
+    },
+    {
+      "mode": "default",
+      "series": false,
+      "gas_loop": true,
+      "dt_s": 5e-08,
+      "projection": {
+        "predictor_m3_s": 4.0998346297909363e-10,
+        "peak_m3_s": 2.3440205231030784e-12,
+        "defect_m3_s": 8.077935669463161e-28,
+        "relative": 3.446188115609743e-16,
+        "local": 1.7165613297609215e-22
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.03130942532791499,
+          "iterations": 23
+        },
+        {
+          "rhs_norm_proxy": 9.400644539603649e-16,
+          "iterations": 25
+        }
+      ],
+      "state": "accepted",
+      "transfer_kg": -1.846772352721159e-16,
+      "sensible_defect_J": 2.0100884905834768e-20,
+      "vapor_defect_kg": 2.0700539918474872e-30,
+      "volume_defect": 5.238529448733281e-20
+    },
+    {
+      "mode": "isolated",
+      "series": false,
+      "gas_loop": true,
+      "dt_s": 5e-08,
+      "projection": {
+        "predictor_m3_s": 4.0998346297909363e-10,
+        "peak_m3_s": 2.3440205231030784e-12,
+        "defect_m3_s": 8.077935669463161e-28,
+        "relative": 3.446188115609743e-16,
+        "local": 1.7165613297609215e-22
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.03130942532791499,
+          "iterations": 23
+        },
+        {
+          "rhs_norm_proxy": 0.016537788767813078,
+          "iterations": 25
+        }
+      ],
+      "state": "accepted",
+      "transfer_kg": -1.846772352721159e-16,
+      "sensible_defect_J": 2.0100884905834768e-20,
+      "vapor_defect_kg": 2.0700539918474872e-30,
+      "volume_defect": 5.238529448733281e-20
+    },
+    {
+      "mode": "scaled",
+      "series": false,
+      "gas_loop": true,
+      "dt_s": 5e-08,
+      "projection": {
+        "predictor_m3_s": 4.0998346297909363e-10,
+        "peak_m3_s": 2.3440205231030784e-12,
+        "defect_m3_s": 8.077935669463161e-28,
+        "relative": 3.446188115609743e-16,
+        "local": 1.7165613297609215e-22,
+        "max_shift": 44
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.03130942532791499,
+          "iterations": 23
+        },
+        {
+          "rhs_norm_proxy": 0.016537788767813078,
+          "iterations": 25
+        }
+      ],
+      "state": "accepted",
+      "transfer_kg": -1.846772352721159e-16,
+      "sensible_defect_J": 2.0100884905834768e-20,
+      "vapor_defect_kg": 2.0700539918474872e-30,
+      "volume_defect": 5.238529448733281e-20
+    },
+    {
+      "mode": "default",
+      "series": true,
+      "gas_loop": true,
+      "dt_s": 5e-08,
+      "projection": {
+        "predictor_m3_s": 4.0998351376934613e-10,
+        "peak_m3_s": 2.3440205230778248e-12,
+        "defect_m3_s": 4.0389678347315804e-28,
+        "relative": 1.7230940578234353e-16,
+        "local": 8.582806648804607e-23
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.031309429206641246,
+          "iterations": 23
+        },
+        {
+          "rhs_norm_proxy": 1.091831601964177e-15,
+          "iterations": 24
+        }
+      ],
+      "state": "accepted",
+      "transfer_kg": -1.8467725815060798e-16,
+      "sensible_defect_J": 3.220847664581161e-20,
+      "vapor_defect_kg": 3.356859781880495e-30,
+      "volume_defect": 6.850153587605917e-20
+    },
+    {
+      "mode": "isolated",
+      "series": true,
+      "gas_loop": true,
+      "dt_s": 5e-08,
+      "projection": {
+        "predictor_m3_s": 4.0998351376934613e-10,
+        "peak_m3_s": 2.3440205230778248e-12,
+        "defect_m3_s": 4.0389678347315804e-28,
+        "relative": 1.7230940578234353e-16,
+        "local": 8.582806648804607e-23
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.031309429206641246,
+          "iterations": 23
+        },
+        {
+          "rhs_norm_proxy": 0.00960385233546328,
+          "iterations": 24
+        }
+      ],
+      "state": "accepted",
+      "transfer_kg": -1.8467725815060798e-16,
+      "sensible_defect_J": 3.220847664581161e-20,
+      "vapor_defect_kg": 3.356859781880495e-30,
+      "volume_defect": 6.850153587605917e-20
+    },
+    {
+      "mode": "scaled",
+      "series": true,
+      "gas_loop": true,
+      "dt_s": 5e-08,
+      "projection": {
+        "predictor_m3_s": 4.0998351376934613e-10,
+        "peak_m3_s": 2.3440205230778248e-12,
+        "defect_m3_s": 4.0389678347315804e-28,
+        "relative": 1.7230940578234353e-16,
+        "local": 8.582806648804607e-23,
+        "max_shift": 43
+      },
+      "solves": [
+        {
+          "rhs_norm_proxy": 0.031309429206641246,
+          "iterations": 23
+        },
+        {
+          "rhs_norm_proxy": 0.00960385233546328,
+          "iterations": 24
+        }
+      ],
+      "state": "accepted",
+      "transfer_kg": -1.8467725815060798e-16,
+      "sensible_defect_J": 3.220847664581161e-20,
+      "vapor_defect_kg": 3.356859781880495e-30,
+      "volume_defect": 6.850153587605917e-20
+    }
+  ],
+  "source_sha256": {
+    "lica_thermal/vof_flow.py": "8b94ed1dfba47039c93199a3f6325930b783b9dbee4aa7408b72b2c05f101ae4",
+    "lica_thermal/moving_mass.py": "94297b363e4241273c884c4a1b461fd4ecc5d83bbe08be23cc23a17a6dbbfa1c",
+    "lica_thermal/vof_phase.py": "0a97a6d4f6dd3c899ce31072e0f6d230b4fdeb0fce71be707e60de26729a261f",
+    "lica_thermal/vof_film.py": "2bda292a299b9faa86e34ea027096ece3b89eb2f1ca55786271fb16c15c31fc5",
+    "lica_thermal/phase_balance.py": "c55b487829b0e4461e4678c6f4f7bcebe79508dcb4f407930c91ff08555d45ab",
+    "lica_thermal/film_heat.py": "6058e02a5bfce105763c92a82e079cd16902db7d813b7f1d96d8d942973725cf",
+    "tools/vof_checks/pressure_refinement.py": "4477b62f12fc7c462ab4d5df0cce9525cf39d89e8382f599e51b443714c47046",
+    "tools/vof_checks/test_pressure_refinement.py": "74b59f27cc339e73d6c096fde5c32390671bd800e0b24f37122d8a8cd5a1fae3",
+    "tools/vof_checks/phase_band_check.py": "a20cb3cac8a221f0b676d1b444c8fb2074a15c020c7876437c1642006541f0a7",
+    "tools/vof_checks/film_thermal.py": "96978f1abcdccfbb18297f48cc9484b2093c073d7ca5938ebeb6403820374963",
+    "src/pressure_projection.f90": "600d4ced7e0db68b44ca5994744417aff855be0c56d0f69ec88a753e870e4462"
+  }
+}

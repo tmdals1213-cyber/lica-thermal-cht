@@ -20,6 +20,7 @@
 | 습윤면 · wet_surface | [환상 유로](../tools/species_checks/wet_annulus.py) · [전도와 습윤 외벽](../tools/species_checks/coupled_tube.py) | 이동하는 팬에서의 응축수 분포와 배출 |
 | 계면 수송 · vof gyroid_vof | [절단 평면의 기하학적 체적](../tools/vof_checks/test_plic.py) · [역전 유동 복귀 오차](../tools/vof_checks/return_flow.py) | 실제 유로의 절단 셀, 누적 계면 변형과 작은 방울 보존 |
 | 자유표면과 젖음 · vof_flow vof_momentum vof_surface vof_wetting | [투영 행렬 비교](../tools/vof_checks/test_vof_flow.py) · [액적 Laplace 압력](../tools/vof_checks/two_phase.py) · [접촉각](../tools/vof_checks/test_wetting.py) | 동적 접촉각, 액막 파단, 분열과 합체 |
+| 정지에 가까운 유동의 압력 투영 · vof_flow moving_mass | [압력 구배와 순환 유량의 이산 기준해](PRESSURE_REFINEMENT.md) · [두 압력 크기와 세 순환 조건](../evidence/pressure_refinement.json) | 선택한 경우 두 번째 보정부터 연립방정식의 크기를 조정한다. 첫 풀이부터 우변이 매우 작거나 유체 영역이 여러 개로 나뉜 경우는 추가 확인이 필요하다. |
 | 확산 지배 상변화 · phase_change | [구형 액적 반경 변화와 Maxwell 근사](../tools/species_checks/wet_drop.py) | 이 시험의 구형 계면 가정은 아래 회전·증발 연성 경로에 그대로 적용되지 않는다. |
 | 열부력 · thermal_cavity | [정사각 공동의 전도 한계와 Ra=1000의 평균 Nu](../tools/vof_checks/cavity.py) | 내부 장애물과 고 Rayleigh 수에서 열경계층 격자와 물성 범위 |
 | 비뉴턴 점성 · rheology | [완전 발달 Carreau 채널의 속도 분포와 독립 적분](../tools/vof_checks/rheology_channel.py) | 회전체 토크, 항복응력과 실제 용액의 전단 물성 |
@@ -45,6 +46,7 @@
 | 회전·증발·표면장력 연성 · vof_film vof_rotor coating marangoni | [정지·정회전·역회전과 시간 간격](WETTED_FILM.md) · [기능 검사](../tools/vof_checks/test_film.py) | 30 µs 시험의 액막 두께는 한 셀보다 작다. 두께 방향 온도와 농도 구배, 건조 시간, 실제 코팅 균일도는 미검증이다. |
 | 평탄 액막의 확산·증발 연결 · coating vof_phase | [용질 질량과 에너지 수지](../tools/vof_checks/test_film_diffusion.py) | 증발 한 단계만 확인했다. 수직 온도 분포와 계면 농도, 증발률 정확도는 별도 검증한다. |
 | 직렬 열저항과 증발 연결 · film_heat phase_balance vof_flow | [기상 순환과 정지 초기 조건](../tools/vof_checks/film_thermal.py) · [국소 수지](../tools/vof_checks/test_film_thermal.py) | 정지 기체 시험 4건 중 3건이 압력 투영에서 거절됐다. 기상 순환을 준 4건은 단일 단계 수지 검사다. 장시간 안정성과 증발률은 미검증이다. |
+| 압력 보정과 상변화 연결 · vof_flow vof_phase phase_balance | [기본 경로와 격리 후보 및 선택 기능 비교](../tools/vof_checks/pressure_refinement.py) · [연속성과 국소 수지 검사](../tools/vof_checks/test_pressure_refinement.py) | 선택 기능으로 정지 4건과 순환 4건이 한 단계 검사를 통과했다. 장시간 증발량과 잠열에 의한 계면 온도 변화는 미검증이다. |
 | 입자 부착과 열오염 · particles contact_precision | [접촉 위치](../tools/vof_checks/test_contacts_mapped.py) · [오염 민감도](../tools/vof_checks/fouling.py) | 일방향 수송과 완전 부착 가정이다. 실제 재비산과 막힘에 따른 유동 변화는 확인되지 않았다. |
 | 계면 및 점도 후보 연산자 · phase_contact vof_phase_band rheology_acceleration | [접합부](../tools/vof_checks/test_junction_band.py) · [점도 반복](../tools/vof_checks/test_viscosity_iteration.py) | 격리된 후보 코드의 결과다. 실제로 선택한 연산자와 소스 버전을 확인한다. |
 | 압력 기저와 연결성 · pressure_basis sheet_audit | [선택 가능한 단품 계산 경로](../tools/run_cpu_loop_component.py) | 새 절단 셀 배치에 대한 독립 검증 예제 미확보. 유로 연결, 고립 셀, 기저 순위와 질량 결손을 점검한다. |

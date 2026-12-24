@@ -155,10 +155,15 @@ class ClosedTwoPhase:
     'projection' is LICA Thermal's native MovingMassProjection. We solve
     volume continuity by multiplying it by a CONSTANT reference density.
     This does not project or overwrite the physical mass flux from PLIC.
+    scale_pressure_corrections rescales linear refinement solves only.
+    Both convergence checks always use the returned physical flux.
     """
     def __init__(self,grid,projection,phases,gravity,*,sigma=0.,wetting=None,
                  max_vof_substeps=1,vof_courant=.30,rotor=None,slip_axes=(),rheology=None,
-                 rotating_frame=None):
+                 rotating_frame=None,scale_pressure_corrections=False):
+        if type(scale_pressure_corrections) is not bool:
+            raise ValueError('Expected a boolean pressure refinement switch')
+        self.scale_pressure_corrections=scale_pressure_corrections
         self.grid=grid
         self.projection=projection
         self.phases=phases
@@ -275,6 +280,7 @@ class ClosedTwoPhase:
         pressure=np.zeros(grid.shape)
         iterations=0
         initial=peak(q)
+        max_shift=0
         linear=0.
         u=predicted
         removed=0.
@@ -296,11 +302,23 @@ class ClosedTwoPhase:
             if removed>128*np.finfo(float).eps*initial:
                 raise RuntimeError('Incompatible closed-component volume flux')
             rhs=(err-avg)*(ref*dt)
+            # The native PCG has an absolute small-RHS exit. Recover the
+            # predictor's order of magnitude on residual solves, then
+            # undo the exact binary factor on both linear outputs.
+            shift=0
+            if self.scale_pressure_corrections and attempt:
+                gap=int(np.frexp(initial)[1])-int(np.frexp(np.max(abs(err)))[1])
+                shift=min(500,max(0,gap))
+                max_shift=max(max_shift,shift)
+                rhs=np.ldexp(rhs,shift)
             z,p,info=self.projection.project(self.edges,self.zeros(),dt,
                         np.maximum(-rhs,0.),np.maximum(rhs,0.),support,
                         pressure_kind=(0,)*6,tolerance=2.e-14)
             iterations+=info['iterations']
             linear=max(linear,info['linear_residual'])
+            if shift:
+                p=np.ldexp(p,-shift)
+                z=[np.ldexp(v,-shift) for v in z]
             pressure+=p
             q=[f+v/(ref*dt) for f,v in zip(q,z)]
             u=[np.divide(f,a,out=np.zeros_like(a),where=mask)
@@ -308,9 +326,12 @@ class ClosedTwoPhase:
             q=self.flux(u)
         # Recompute from returned velocities, including wall conditions.
         grid.flow(q)
-        return u,pressure,dict(pcg=iterations,linear=float(linear),passes=attempt,
-                               rhs_roundoff_m3_s=removed,
-                               continuity=float(np.max(abs(err)*grid.inv*dt)))
+        log=dict(pcg=iterations,linear=float(linear),passes=attempt,
+                 rhs_roundoff_m3_s=removed,
+                 continuity=float(np.max(abs(err)*grid.inv*dt)))
+        if self.scale_pressure_corrections:
+            log['max_pressure_shift']=max_shift
+        return u,pressure,log
 
     def advance(self,a,u,dt,*,step,buoyancy=None,pressure_guess=None):
         grid=self.grid
