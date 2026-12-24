@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-24",
+  "scope": "I/O-only repair; unchanged momentum, thermal, geometry, CFL and physical checkpoint arrays",
+  "failure": {
+    "kind": "PermissionError during atomic status.json replacement",
+    "stopped_status_time_s": 1.5380789657323994,
+    "last_valid_checkpoint_s": 1.5247064275775735,
+    "checkpoint_step": 20006,
+    "numerical_failure": false
+  },
+  "unit_tests": {
+    "passed": true,
+    "tests": 4,
+    "checks": [
+      "Transient reader sharing lock retries",
+      "Permanent denial is bounded; old JSON preserved",
+      "Disk-full and nonfinite serialization fail explicitly",
+      "Only optional status metadata write failure is nonfatal"
+    ]
+  },
+  "windows_wsl_sharing": {
+    "passed": true,
+    "results": [
+      {
+        "result": "PermissionError",
+        "mode": "legacy"
+      },
+      {
+        "result": "success",
+        "retries": 10,
+        "mode": "retry"
+      }
+    ],
+    "scope": "Controlled Windows reader handle denies delete while WSL replaces the same JSON; retry succeeds after reader closes"
+  },
+  "checkpoint_migration": {
+    "unchanged_npy_members": {
+      "time_s.npy": "b7b4fb3a564102c2e31d5b6a0a5928bafe8199ba99acf12858d954867330de16",
+      "step.npy": "488374e65ddb122bb32a8dc81fc7b8318115d64fa2f2cb0eaafc73c7d7314d0d",
+      "theta.npy": "dff25f9da0cc01a4fd5ba09d4e6a28735727a307d70a1412a0db5e22dfbbbf5d",
+      "cumulative_out_J.npy": "baed0099c1234415ef7f6fa163b3397cc8d734d5b6f26f0ee26804a72acad8ea",
+      "cumulative_interface_J.npy": "f99d8ae96b3b628e777b267fdf1a5a0dd8f66254d49f733d2841268800403a67",
+      "velocity_0.npy": "2a15df8a4ffc16f14b584b379c32d053a8d8f453b7e72d4056d7d88ffb472db1",
+      "velocity_1.npy": "d146053186f4499d6d43322f4c867a435a369e5b52779d7175688d9899b44c2d",
+      "velocity_2.npy": "207615a185a8ea4b3bdd9b17b18b724b22605a3ef1c6bd85476d344ec92b5066"
+    },
+    "physics_config_unchanged": true,
+    "numerical_kernels_unchanged": true,
+    "old_failed_record_preserved": true
+  },
+  "resumed_full_grid": {
+    "passed": true,
+    "start_step": 20006,
+    "end_step": 20009,
+    "time_s": 1.5249130828130815,
+    "native_team": 16,
+    "mass_defect": 1.4110587649824073e-15,
+    "thermal_residual": 2.096560109658596e-15,
+    "cumulative_energy_defect_J": 3.0981735221757845e-07
+  }
+}

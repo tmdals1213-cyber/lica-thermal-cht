@@ -6,10 +6,16 @@ LICA=Path(os.environ.get('LICA_REPO',str(CASE.parents[1]))).resolve()
 OUT=CASE/'deliverables'
 sys.path.insert(0,str(LICA));sys.path.insert(0,str(LICA/'tools'))
 CFG=json.loads((CASE/'CASE_SETUP.json').read_text())
+from lica_thermal.atomic_io import atomic_json
+
 def write(path,data):
-    path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
-    temp=path.with_suffix(path.suffix+'.tmp')
-    temp.write_text(json.dumps(data,indent=2,allow_nan=False),encoding='utf-8');temp.replace(path)
+    try:return atomic_json(path,data)
+    except OSError as exc:
+        if Path(path).name!='status.json':raise
+        data['status_io_warnings']=data.get('status_io_warnings',0)+1
+        print(json.dumps(dict(event='monitor_write_warning',count=data['status_io_warnings'],error=str(exc))),file=sys.stderr,flush=True)
+        return None
+
 def sha(path):
     h=hashlib.sha256()
     with Path(path).open('rb') as f:

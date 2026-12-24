@@ -101,3 +101,45 @@ See the exact measured records in
 Publication excludes the controller's machine-specific paths, private settings,
 full fields, native binaries, failed exploratory solver implementations and
 render caches. Upstream notices remain in [NOTICE.md](../NOTICE.md).
+
+
+## Status-file sharing repair (2026-12-24)
+
+The stationary case completed its 2 s interval. The rotating case later stopped
+at 1.53808 s when replacing optional `status.json` raised `PermissionError` on
+the Windows-backed WSL filesystem. Last recorded mass and thermal equation
+residuals were small; this exception was in monitoring I/O, not a numerical
+convergence guard. The last complete checkpoint was at 1.52470643 s.
+
+A controlled Windows reader handle that denied file deletion reproduced the
+same rename failure in WSL. The original single-attempt writer failed; the new
+writer succeeded after the reader closed, following ten retries. This establishes
+a relevant sharing mechanism; it does not identify which transient reader held
+the production file at the earlier instant.
+
+`lica_thermal.atomic_io.atomic_json` creates a unique sibling temporary file,
+serializes complete finite JSON, and attempts atomic replacement. Only
+`PermissionError` is retried, with a 25 ms interval and a 2 s deadline. Failed
+replacement preserves the previous complete destination. Other errors propagate;
+there is no in-place truncation of the JSON destination. The brake wrapper
+reports an optional `status.json` write failure to stderr, counts it, and tries
+again on the next status update instead of aborting valid physical timesteps.
+This exception does not apply to physical checkpoint/frame writes or to numerical
+checks. Permanent checkpoint/storage failures still require intervention.
+
+The owned run was recovered in a separate folder. Every non-identity NPY member
+of the adopted checkpoint was verified byte-identical. Only the I/O source
+identity was migrated, with an explicit record; physical configuration and
+numerical kernels were unchanged. Three full-grid native timesteps passed after
+recovery and the 16-core rotating calculation continued. The failed record and
+completed stationary case were preserved. Existing source-bound checkpoints are
+not silently accepted under changed hashes by the public driver.
+
+```sh
+python -m unittest tools.test_atomic_io -v
+```
+
+See [status_io_checks.json](../evidence/status_io_checks.json). Older numerical
+and publication manifests remain historical snapshots; the status I/O manifest
+records this later overlay. No new cooling accuracy or mesh claim follows from
+an I/O robustness fix.

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "base_commit": "157ffea76324ae6bc02c2710aa389a41583cc9ae",
+  "scope": "Status JSON I/O robustness only; concurrent VOF/coating updates preserved; numerical kernels and previous manifests unchanged",
+  "files": {
+    "lica_thermal/atomic_io.py": "381b717f15c4dc5efa97656725622421ebc0695c52f6b70e3b656fa8592a03d8",
+    "tools/test_atomic_io.py": "e372a66795ce7bdfe8d7b214af62402c345232a22f07ffd2f8034f99cdcf98c5",
+    "examples/brake_disc/src/common.py": "c448f1d709aa96c42d586e003588901d3bc4c550460e2734d42d6f4b9d6b31ff",
+    "examples/brake_disc/src/run_transient.py": "979a27fe0c418dcb9621755ce7cb4dcea2325cc583c3455c06a0d7cda14ddccc",
+    "docs/BRAKE_TRANSIENT.md": "398d45e13aa24cb3855c03b2667bc2ee850e0bd7c89488668771559d93ab1d76",
+    "evidence/status_io_checks.json": "d13cdaaa0945786591acc6389821f7088b282cf171476f053cc10363e8f308ae"
+  }
+}
