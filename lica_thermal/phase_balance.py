@@ -58,18 +58,30 @@ def local_balance(pc,old,new,dt,*,step,operators=vof_phase,external_W=None):
         area=operators._plic_area(f,adv,front.owned)
         gap=.5*g.dx.min()
     T,Y=new.temperature,new.vapor
+    equilibrium_T=T
+    jump=None
+    if s.flat_film_jump:
+        from .film_heat import FlatInterfaceHeat
+        jump=FlatInterfaceHeat(g,adv,s,pc.fluid)
+        # Recover the source independently of the Picard iterates. An
+        # internal vertical displacement cancels in the column integral.
+        energy=(rl*s.latent)*((new.alpha-adv)*g.vol).sum(axis=1)
+        interface_K=jump.temperature(T,energy,dt)
+        equilibrium_T=np.broadcast_to(interface_K[:,None,:],T.shape)
     active=area>0.
     driving=np.zeros_like(area)
     activity=pc.solvent_activity(old,adv,fl,dt)
     cell_activity=1. if activity is None else activity[active]
     face_activity=1. if activity is None else activity.flat[front.l]
-    driving[active]=Y[active]-vapor_fraction(T[active],cell_activity,s.pressure_Pa)
+    driving[active]=Y[active]-vapor_fraction(equilibrium_T[active],cell_activity,s.pressure_Pa)
     factor=dt*rg*s.diffusivity
     dm_cell=factor*area*driving/gap
     dm_face=factor*front.area/front.gap*(
-        Y.flat[front.r]-vapor_fraction(T.flat[front.l],face_activity,s.pressure_Pa))
+        Y.flat[front.r]-vapor_fraction(equilibrium_T.flat[front.l],face_activity,s.pressure_Pa))
     dm_gas=dm_cell+front.scatter(dm_face)
-    dm_heat=dm_cell+front.scatter(dm_face,liquid=True)
+    heat_J=s.latent*(dm_cell+front.scatter(dm_face,liquid=True))
+    if jump is not None:
+        heat_J=jump.distribute(heat_J.sum(axis=1))
     liquid=front.displace(fl,dm_face,rl)
     ml=[rl*x for x in liquid]
     mg=[rg*(dt*(v+a*w)-l) for v,a,w,l in zip(q,g.areas,new.expansion,liquid)]
@@ -77,7 +89,8 @@ def local_balance(pc,old,new,dt,*,step,operators=vof_phase,external_W=None):
     diff=[factor*ar/h for ar,h in zip(gas,g.dx)]
     diff[1][:,-1,:]*=2.
     conduct=[]
-    k=s.k_l*new.alpha+s.k_g*(1.-new.alpha)
+    thermal_alpha=adv if jump is not None else new.alpha
+    k=s.k_l*thermal_alpha+s.k_g*(1.-thermal_alpha)
     for d,ar in enumerate(g.areas):
         left,right=k[sl(d,slice(None,-1))],k[sl(d,slice(1,None))]
         c=np.zeros_like(ar)
@@ -86,7 +99,7 @@ def local_balance(pc,old,new,dt,*,step,operators=vof_phase,external_W=None):
             c[:,-1,:]=dt*ar[:,-1,:]*2.*s.k_g/g.dx[d]
             if s.flat_film_conduction:
                 from .film_heat import normal_resistance
-                c=normal_resistance(g,new.alpha,s,pc.fluid).conductance(g,dt)
+                c=normal_resistance(g,thermal_alpha,s,pc.fluid).conductance(g,dt)
         conduct.append(c)
     def stored(z):
         l=g.vol*rl*z.alpha
@@ -104,8 +117,8 @@ def local_balance(pc,old,new,dt,*,step,operators=vof_phase,external_W=None):
         mixture_kg=g.vol*(rho1-rho0)+div([u+v for u,v in zip(ml,mg)]),
         liquid_kg=dl+div(ml)-dm_gas,gas_kg=dg+div(mg)+dm_gas,
         vapor_kg=dv+vapor+dm_gas,
-        sensible_J=de+hgas+hliq-dt*power-s.latent*dm_heat,
-        latent_source_J=s.latent*dm_heat,cell_transfer_kg=dm_cell,
+        sensible_J=de+hgas+hliq-dt*power-heat_J,
+        latent_source_J=heat_J,cell_transfer_kg=dm_cell,
         face_transfer_kg=dm_face,liquid_index=front.l,gas_index=front.r)
     if not all(np.isfinite(v).all() for v in fields.values()):
         raise RuntimeError('Nonfinite reconstructed balance')

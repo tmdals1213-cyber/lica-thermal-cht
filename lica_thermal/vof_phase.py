@@ -27,10 +27,13 @@ class AirWater:
     latent: float=2.45e6
     reference_K: float=273.15
     flat_film_conduction: bool=field(default=False, kw_only=True)
+    flat_film_jump: bool=field(default=False, kw_only=True)
 
     def __post_init__(self):
         if not isinstance(self.flat_film_conduction, bool):
             raise ValueError("flat_film_conduction must be a boolean")
+        if not isinstance(self.flat_film_jump, bool) or (self.flat_film_jump and not self.flat_film_conduction):
+            raise ValueError("flat_film_jump requires a boolean and flat_film_conduction when enabled")
 
 
 @dataclass
@@ -327,6 +330,13 @@ class VentedPhaseChange:
         if not Ktotal.any() and np.any(adv>0) and np.any((adv<1)&g.active):
             raise ValueError('No connected resolved interface')
         active=K>0
+        jump=None
+        if s.flat_film_jump:
+            from .film_heat import FlatInterfaceHeat
+            jump=FlatInterfaceHeat(g,adv,s,self.fluid)
+            count=active+front.scatter(np.ones_like(front.area),liquid=True)
+            if np.any(count.sum(axis=1)!=1) or np.any(front.axis!=1) or np.any(front.sign!=1):
+                raise ValueError('Expected one upward liquid-to-gas interface per column')
         gas=links(g,1-adv)
         gasdiff=[dt*rg*s.diffusivity*v/h for v,h in zip(gas,g.dx)]
         gasdiff[1][:,-1,:]*=2.
@@ -356,15 +366,24 @@ class VentedPhaseChange:
             phi=[rl*l+z for l,z in zip(liquid,fg)]
             heat=[s.cp_g*z for z in fg]
             liquid_heat=[s.cp_l*rl*l for l in liquid]
-            conduction=thermal_conductance(g,b,s,self.fluid,dt)
+            # Use one interface geometry for both sides of the jump and
+            # the gas transfer law. Storage still uses the updated volumes.
+            conduction=thermal_conductance(g,adv if jump is not None else b,s,self.fluid,dt)
+            if jump is not None:
+                column_J=latent.sum(axis=1)
+                latent=jump.distribute(column_J)
             cap=capacity(b)
             temp,out_h=implicit_scalar(initial_T,cap0,cap,heat,conduction,
                        s.reservoir_K-s.reference_K,latent+dt*power,np.zeros_like(a),second=liquid_heat)
             T=temp+s.reference_K
+            equilibrium_T=T
+            if jump is not None:
+                interface_K=jump.temperature(T,column_J,dt)
+                equilibrium_T=np.broadcast_to(interface_K[:,None,:],T.shape)
             ys=np.zeros_like(a)
-            ys[active]=vapor_fraction(T[active],1. if activity is None else activity[active],s.pressure_Pa)
+            ys[active]=vapor_fraction(equilibrium_T[active],1. if activity is None else activity[active],s.pressure_Pa)
             gas1=(1-b)*rg*g.vol
-            sat=vapor_fraction(T.flat[front.l],1. if activity is None else activity.flat[front.l],s.pressure_Pa)
+            sat=vapor_fraction(equilibrium_T.flat[front.l],1. if activity is None else activity.flat[front.l],s.pressure_Pa)
             load=K*ys+front.scatter(Kface*sat)
             Y,out_y=implicit_scalar(y,gas0,gas1,fg,gasdiff,self.inlet,load,Ktotal)
             target=K*(Y-ys)
@@ -380,6 +399,10 @@ class VentedPhaseChange:
         source_cfl=float(np.max(np.abs(transfer.expansion_m3)*g.inv))
         if max_expansion_fraction is not None and source_cfl>max_expansion_fraction:
             raise PhaseStepLimit('Volume source exceeds requested fraction of cell volume')
+        if jump is not None:
+            from .vof_film import flat_layer_depths
+            flat_layer_depths(g,b)
+            vof.update(min_interface_K=float(interface_K.min()),max_interface_K=float(interface_K.max()))
         # Y has no physical value at zero remaining gas mass. A residual
         # through-flux of a few ulps can otherwise define a spurious ratio
         # in a pure liquid cell. Never clip or alter a gas-bearing cell.

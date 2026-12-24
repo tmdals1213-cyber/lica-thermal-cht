@@ -30,7 +30,8 @@
 | 온도 구배에 의한 계면력 · marangoni | [평면과 구의 해석해](../tools/vof_checks/marangoni_reference.py) · [격자별 힘 잔차](../evidence/marangoni_reference.json) | 지정된 온도장에 대한 힘만 비교했다. 구의 순힘 잔차는 비단조적이며 24³에서 곡률 해상도가 부족했다. 액적 이동 속도는 별도 검증한다. |
 | 연속 액막의 높이와 곡률 · vof_film | [굴곡진 바닥과 코사인 자유표면](../tools/vof_checks/film_reference.py) · [수평 격자별 오차](../evidence/film_reference.json) | 바닥 전체가 젖어 있는 단일 계면으로 한정한다. 높이와 곡률의 비교이며 두께 방향 유동과 열전달 수렴성은 별도 확인한다. |
 | 평탄 액막의 두께 방향 용질 확산 · coating vof_film | [무유속 코사인 해와 셀 평균](FILM_DIFFUSION.md) · [절단 위치 및 시간 간격](../evidence/film_diffusion.json) | 고정된 평탄 액막에서만 비교했다. 한 층에서는 구배를 관측할 수 없고 두 층이 95 대 5로 나뉜 조건에서 선택 모델의 오차가 증가했다. |
-| 평탄 액막과 기체의 직렬 열저항 · film_heat vof_phase vof_film | [정상 열유속과 과도 온도 해석해](FILM_THERMAL.md) · [격자와 시간 간격 비교](../evidence/film_thermal.json) | 고정 계면에서 열전도만 검증했다. 연속 열유속을 가정한 계면 온도는 진단용이다. 증발 중 잠열에 따른 열유속 차이는 별도 검증한다. |
+| 평탄 액막과 기체의 직렬 열저항 · film_heat vof_phase vof_film | [정상 열유속과 과도 온도 해석해](FILM_THERMAL.md) · [격자와 시간 간격 비교](../evidence/film_thermal.json) | 고정 계면에서 열전도만 검증했다. 연속 열유속을 가정한 계면 온도는 진단용이다. |
+| 평탄 계면의 잠열과 평형 온도 · film_heat vof_phase | [양측 열유속이 다른 선형 온도장과 습도 고정 해](FILM_JUMP.md) · [기준값과 오차](../evidence/film_jump.json) | 고정된 평면에서의 열수지와 증기 평형식 비교다. 실제 증발속도, 이동하는 곡면, 액적 접촉선은 추가 검증이 필요하다. |
 | 수치해법 · pressure_direct steady_globalized | [기준 직접해와 비교](../tools/test_parallel_direct.py) · [잔차 및 압력 투영](../tools/check_globalized_solver.py) · [CPU 할당 기록](NATIVE_PARALLEL.md) | 선택적 백엔드 설치 여부와 실제 스레드 수, 새 형상의 압력 구속식과 조건수를 확인한다. |
 
 ## 기능 예제 위주이며 적용 조건의 독립 검증이 남은 범위
@@ -41,12 +42,14 @@
 | 열유동 물성 · density_law physical_cht | [합성 밀도표](../tools/vof_checks/density_pair.py) | 실제 유체의 압력, 온도 범위와 상변화 경계 |
 | VOF 증발·응축 · vof_phase phase_initial phase_interval phase_balance gas_layer | [잠열과 증기 수지](../tools/vof_checks/test_phase_balance.py) · [시간 분할](../tools/vof_checks/test_phase_interval.py) · [기상 확산층](../tools/vof_checks/test_gas_layer.py) | 공통 온도, 일정 기체 밀도, 벤트 위치와 격자 정렬에 따른 증발률 민감도 |
 | 회전 자유표면 · vof_rotor rotor_balance rotor_history | [회전 반전과 증발](../tools/vof_checks/spin.py) · [교반날개](../tools/vof_checks/impeller.py) · [토크 수지](../tools/vof_checks/test_rotor_history.py) | 고정 축대칭 벽 또는 회전 좌표계의 범위다. 임의 이동체 및 실제 액면 높이와 토크는 별도 검증한다. |
+| 상태 파일 저장 · atomic_io | [일시적 파일 잠금과 기록 오류 시험](../tools/test_atomic_io.py) · [재시도 결과](../evidence/status_io_checks.json) | 상태 파일 갱신과 오류 처리만 확인한다. 유동 및 열전달 수렴은 별도로 판정한다. |
 | 농도·점도·회전 연성 · coating | [성분 수지와 응력 피드백](../tools/vof_checks/test_coating.py) · [짧은 회전 시험](../evidence/coating_checks.json) | 같은 초기 점도의 비교가 필요하다. 열별 건조 환산량에는 부유 액적도 포함되며 기판 고화막의 측정치로 쓸 수 없다. |
 | 열·농도 마랑고니 응력 연성 · marangoni vof_phase coating | [곡면 위 액적 한 스텝](../tools/vof_checks/test_marangoni.py) · [모델과 한계](MARANGONI.md) | 농도에 따른 부호와 유동 반응, 수지 확인 단계다. 실제 용액의 계수, 얇은 막에서의 구배와 접촉선, 장시간 안정성을 확인한다. |
 | 회전·증발·표면장력 연성 · vof_film vof_rotor coating marangoni | [정지·정회전·역회전과 시간 간격](WETTED_FILM.md) · [기능 검사](../tools/vof_checks/test_film.py) | 30 µs 시험의 액막 두께는 한 셀보다 작다. 두께 방향 온도와 농도 구배, 건조 시간, 실제 코팅 균일도는 미검증이다. |
 | 평탄 액막의 확산·증발 연결 · coating vof_phase | [용질 질량과 에너지 수지](../tools/vof_checks/test_film_diffusion.py) | 증발 한 단계만 확인했다. 수직 온도 분포와 계면 농도, 증발률 정확도는 별도 검증한다. |
 | 직렬 열저항과 증발 연결 · film_heat phase_balance vof_flow | [기상 순환과 정지 초기 조건](../tools/vof_checks/film_thermal.py) · [국소 수지](../tools/vof_checks/test_film_thermal.py) | 정지 기체 시험 4건 중 3건이 압력 투영에서 거절됐다. 기상 순환을 준 4건은 단일 단계 수지 검사다. 장시간 안정성과 증발률은 미검증이다. |
 | 압력 보정과 상변화 연결 · vof_flow vof_phase phase_balance | [기본 경로와 격리 후보 및 선택 기능 비교](../tools/vof_checks/pressure_refinement.py) · [연속성과 국소 수지 검사](../tools/vof_checks/test_pressure_refinement.py) | 선택 기능으로 정지 4건과 순환 4건이 한 단계 검사를 통과했다. 장시간 증발량과 잠열에 의한 계면 온도 변화는 미검증이다. |
+| 잠열과 증기 평형의 연성 · film_heat vof_phase phase_balance | [응축과 증발 방향 및 국소 수지](../tools/vof_checks/test_film_jump.py) · [시간 간격과 격자 위치](../tools/vof_checks/film_jump.py) | 선택 기능으로 면과 혼합 셀에서 한 단계씩 검사했다. 액체가 수직 셀의 작은 일부만 차지하면 시간 간격에 민감하다. 장시간 안정성과 실제 코팅은 미검증이다. |
 | 입자 부착과 열오염 · particles contact_precision | [접촉 위치](../tools/vof_checks/test_contacts_mapped.py) · [오염 민감도](../tools/vof_checks/fouling.py) | 일방향 수송과 완전 부착 가정이다. 실제 재비산과 막힘에 따른 유동 변화는 확인되지 않았다. |
 | 계면 및 점도 후보 연산자 · phase_contact vof_phase_band rheology_acceleration | [접합부](../tools/vof_checks/test_junction_band.py) · [점도 반복](../tools/vof_checks/test_viscosity_iteration.py) | 격리된 후보 코드의 결과다. 실제로 선택한 연산자와 소스 버전을 확인한다. |
 | 압력 기저와 연결성 · pressure_basis sheet_audit | [선택 가능한 단품 계산 경로](../tools/run_cpu_loop_component.py) | 새 절단 셀 배치에 대한 독립 검증 예제 미확보. 유로 연결, 고립 셀, 기저 순위와 질량 결손을 점검한다. |

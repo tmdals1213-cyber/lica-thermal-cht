@@ -21,7 +21,8 @@ python tools/check_extensions.py --compiler gfortran
 
 The core command builds PLIC, the transient mass projection and its
 moving-aperture variant. It regenerates the acoustic test histories, then
-runs 170 tests in tools/species_checks and tools/vof_checks, including
+runs 178 tests in tools/species_checks and tools/vof_checks, including
+8 [planar latent heat checks](FILM_JUMP.md),
 6 [pressure refinement checks](PRESSURE_REFINEMENT.md),
 6 [two-layer thermal checks](FILM_THERMAL.md),
 7 [through-film solute checks](FILM_DIFFUSION.md),
@@ -67,6 +68,7 @@ python -m unittest tools.laminar.test_flame
 | Continuous films | vof_film | [Height and curvature](WETTED_FILM.md) on a completely wetted immersed floor. Requires a single liquid layer and gas above. |
 | Through-film solute diffusion | coating, vof_film | [Optional normal conductance](FILM_DIFFUSION.md) for a level film above a flat floor. One liquid cell carries no depth profile. |
 | Two-layer thermal conduction | film_heat, vof_phase, phase_balance | [Optional series resistance](FILM_THERMAL.md) for flat films. Separate evaporation probes include pressure rejections. |
+| Flat interface heat balance | film_heat, vof_phase, phase_balance | [Optional flux jump and equilibrium temperature](FILM_JUMP.md). Exact stationary profiles, fixed-humidity roots and one-step exchange checks. Thin liquid segments remain sensitive to step size. |
 | Pressure correction near rest | vof_flow | [Optional binary rescaling](PRESSURE_REFINEMENT.md) for closed pressure increments. The original failures and the one-step replay are both recorded. |
 | Evaporation and condensation | vof_phase, phase_initial, phase_balance, phase_interval, gas_layer | Air and water, one temperature per open cell, prescribed gas density and a high-y vent |
 | Nonvolatile solute | coating | Liquid-phase transport with optional viscosity and ideal solvent activity feedback. Wet regime only. |

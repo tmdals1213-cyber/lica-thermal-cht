@@ -8,8 +8,8 @@ from lica_thermal.vof_flow import ClosedTwoPhase
 from lica_thermal.moving_mass import MovingMassProjection
 from .two_phase import FLUID
 
-# Optional flat-layer conduction leaves the face/band transforms separate.
-SOURCE_SHA='0a97a6d4f6dd3c899ce31072e0f6d230b4fdeb0fce71be707e60de26729a261f'
+# Planar heat and jump options default off for isolated face/band trials.
+SOURCE_SHA='bedd13859efb685bd54cc8d798e7c62beb9e941f86d770ff59354376a86b20c1'
 def trial_flow(out):
     from lica_thermal import vof_flow
     path=Path(vof_flow.__file__)
