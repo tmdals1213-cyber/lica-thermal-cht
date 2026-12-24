@@ -103,10 +103,10 @@ planarity check on this build. The record preserves the failure without
 assigning a transfer value.
 
 H/Δy = 4.001 exposes strong sensitivity. The optional flux changed from
-+1.35 to +5.53 W/m² as the step fell from 100 to 12.5 ns. A small liquid
-segment and face switching require further investigation. These values
-describe different time intervals. They do not establish time convergence
-at a fixed final time. Curved drops, dry contact lines, long-time evaporation
++1.35 to +5.53 W/m² as the step fell from 100 to 12.5 ns. In this shifted
+grid the wet cell contains 0.1% gas and 99.9% liquid. The two fluxes
+describe different time intervals. A [fixed-duration follow-up](FILM_VAPOR.md)
+tests gas diffusion and the transition between mixed and face exchange. Curved drops, dry contact lines, long-time evaporation
 and product coating performance remain outside the evidence.
 
 After the [core build](EXTENSIONS.md), run the checks with a fresh output path.

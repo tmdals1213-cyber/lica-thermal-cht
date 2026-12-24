@@ -32,6 +32,7 @@
 | 평탄 액막의 두께 방향 용질 확산 · coating vof_film | [무유속 코사인 해와 셀 평균](FILM_DIFFUSION.md) · [절단 위치 및 시간 간격](../evidence/film_diffusion.json) | 고정된 평탄 액막에서만 비교했다. 한 층에서는 구배를 관측할 수 없고 두 층이 95 대 5로 나뉜 조건에서 선택 모델의 오차가 증가했다. |
 | 평탄 액막과 기체의 직렬 열저항 · film_heat vof_phase vof_film | [정상 열유속과 과도 온도 해석해](FILM_THERMAL.md) · [격자와 시간 간격 비교](../evidence/film_thermal.json) | 고정 계면에서 열전도만 검증했다. 연속 열유속을 가정한 계면 온도는 진단용이다. |
 | 평탄 계면의 잠열과 평형 온도 · film_heat vof_phase | [양측 열유속이 다른 선형 온도장과 습도 고정 해](FILM_JUMP.md) · [기준값과 오차](../evidence/film_jump.json) | 고정된 평면에서의 열수지와 증기 평형식 비교다. 실제 증발속도, 이동하는 곡면, 액적 접촉선은 추가 검증이 필요하다. |
+| 평탄 액막 위 기상 확산 · film_vapor vof_phase | [고정 기체층의 선형 정상해와 과도 확산 급수해](FILM_VAPOR.md) · [두 시간 기준과 격자 비교](../evidence/film_vapor.json) | 유동이 없는 평면 확산에 한정한다. 100 ns에서 두께 64.001격자도 누적 수송량을 약 7.48% 작게 계산한다. |
 | 수치해법 · pressure_direct steady_globalized | [기준 직접해와 비교](../tools/test_parallel_direct.py) · [잔차 및 압력 투영](../tools/check_globalized_solver.py) · [CPU 할당 기록](NATIVE_PARALLEL.md) | 선택적 백엔드 설치 여부와 실제 스레드 수, 새 형상의 압력 구속식과 조건수를 확인한다. |
 
 ## 기능 예제 위주이며 적용 조건의 독립 검증이 남은 범위
@@ -49,7 +50,8 @@
 | 평탄 액막의 확산·증발 연결 · coating vof_phase | [용질 질량과 에너지 수지](../tools/vof_checks/test_film_diffusion.py) | 증발 한 단계만 확인했다. 수직 온도 분포와 계면 농도, 증발률 정확도는 별도 검증한다. |
 | 직렬 열저항과 증발 연결 · film_heat phase_balance vof_flow | [기상 순환과 정지 초기 조건](../tools/vof_checks/film_thermal.py) · [국소 수지](../tools/vof_checks/test_film_thermal.py) | 정지 기체 시험 4건 중 3건이 압력 투영에서 거절됐다. 기상 순환을 준 4건은 단일 단계 수지 검사다. 장시간 안정성과 증발률은 미검증이다. |
 | 압력 보정과 상변화 연결 · vof_flow vof_phase phase_balance | [기본 경로와 격리 후보 및 선택 기능 비교](../tools/vof_checks/pressure_refinement.py) · [연속성과 국소 수지 검사](../tools/vof_checks/test_pressure_refinement.py) | 선택 기능으로 정지 4건과 순환 4건이 한 단계 검사를 통과했다. 장시간 증발량과 잠열에 의한 계면 온도 변화는 미검증이다. |
-| 잠열과 증기 평형의 연성 · film_heat vof_phase phase_balance | [응축과 증발 방향 및 국소 수지](../tools/vof_checks/test_film_jump.py) · [시간 간격과 격자 위치](../tools/vof_checks/film_jump.py) | 선택 기능으로 면과 혼합 셀에서 한 단계씩 검사했다. 액체가 수직 셀의 작은 일부만 차지하면 시간 간격에 민감하다. 장시간 안정성과 실제 코팅은 미검증이다. |
+| 잠열과 증기 평형의 연성 · film_heat vof_phase phase_balance | [응축과 증발 방향 및 국소 수지](../tools/vof_checks/test_film_jump.py) · [시간 간격과 격자 위치](../tools/vof_checks/film_jump.py) | 선택 기능으로 면과 혼합 셀에서 한 단계씩 검사했다. H/Δy = 4.001에서 최상단 혼합 셀의 기체 비율이 0.1%로 작고 시간 간격에 민감하다. 장시간 안정성과 실제 코팅은 미검증이다. |
+| 기상 확산과 상변화 연성 · film_vapor vof_phase phase_balance | [100 ns 동일 시각·면 전환·국소 수지](../tools/vof_checks/test_film_vapor.py) · [재현 코드](../tools/vof_checks/film_vapor.py) | 새 경로 42건 중 3건은 평탄성 검사로 중단됐다. 면 전환 직전과 직후 차이가 남으며 회전막 및 장시간 증발량은 미검증이다. |
 | 입자 부착과 열오염 · particles contact_precision | [접촉 위치](../tools/vof_checks/test_contacts_mapped.py) · [오염 민감도](../tools/vof_checks/fouling.py) | 일방향 수송과 완전 부착 가정이다. 실제 재비산과 막힘에 따른 유동 변화는 확인되지 않았다. |
 | 계면 및 점도 후보 연산자 · phase_contact vof_phase_band rheology_acceleration | [접합부](../tools/vof_checks/test_junction_band.py) · [점도 반복](../tools/vof_checks/test_viscosity_iteration.py) | 격리된 후보 코드의 결과다. 실제로 선택한 연산자와 소스 버전을 확인한다. |
 | 압력 기저와 연결성 · pressure_basis sheet_audit | [선택 가능한 단품 계산 경로](../tools/run_cpu_loop_component.py) | 새 절단 셀 배치에 대한 독립 검증 예제 미확보. 유로 연결, 고립 셀, 기저 순위와 질량 결손을 점검한다. |

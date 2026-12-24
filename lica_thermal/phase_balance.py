@@ -57,6 +57,10 @@ def local_balance(pc,old,new,dt,*,step,operators=vof_phase,external_W=None):
         front=operators.FaceFront(g,adv)
         area=operators._plic_area(f,adv,front.owned)
         gap=.5*g.dx.min()
+    face_gap=front.gap
+    if s.flat_film_vapor:
+        from .film_vapor import vapor_paths
+        gap,face_gap,normal=vapor_paths(g,adv,area,front)
     T,Y=new.temperature,new.vapor
     equilibrium_T=T
     jump=None
@@ -66,6 +70,13 @@ def local_balance(pc,old,new,dt,*,step,operators=vof_phase,external_W=None):
         # Recover the source independently of the Picard iterates. An
         # internal vertical displacement cancels in the column integral.
         energy=(rl*s.latent)*((new.alpha-adv)*g.vol).sum(axis=1)
+        if s.flat_film_vapor:
+            # A thin gas segment amplifies roundoff in alpha_new-alpha_old
+            # through the short vapor resistance. Infer heat independently
+            # from the volume lift and retain the liquid estimate below.
+            alpha_energy=energy
+            lift=div([dt*ar*u for ar,u in zip(g.areas,new.expansion)])
+            energy=s.latent*lift.sum(axis=1)/(1./rl-1./rg)
         interface_K=jump.temperature(T,energy,dt)
         equilibrium_T=np.broadcast_to(interface_K[:,None,:],T.shape)
     active=area>0.
@@ -76,7 +87,7 @@ def local_balance(pc,old,new,dt,*,step,operators=vof_phase,external_W=None):
     driving[active]=Y[active]-vapor_fraction(equilibrium_T[active],cell_activity,s.pressure_Pa)
     factor=dt*rg*s.diffusivity
     dm_cell=factor*area*driving/gap
-    dm_face=factor*front.area/front.gap*(
+    dm_face=factor*front.area/face_gap*(
         Y.flat[front.r]-vapor_fraction(equilibrium_T.flat[front.l],face_activity,s.pressure_Pa))
     dm_gas=dm_cell+front.scatter(dm_face)
     heat_J=s.latent*(dm_cell+front.scatter(dm_face,liquid=True))
@@ -88,6 +99,8 @@ def local_balance(pc,old,new,dt,*,step,operators=vof_phase,external_W=None):
     gas=operators.links(g,1.-adv)
     diff=[factor*ar/h for ar,h in zip(gas,g.dx)]
     diff[1][:,-1,:]*=2.
+    if s.flat_film_vapor:
+        diff[1]=factor*normal
     conduct=[]
     thermal_alpha=adv if jump is not None else new.alpha
     k=s.k_l*thermal_alpha+s.k_g*(1.-thermal_alpha)
@@ -120,6 +133,8 @@ def local_balance(pc,old,new,dt,*,step,operators=vof_phase,external_W=None):
         sensible_J=de+hgas+hliq-dt*power-heat_J,
         latent_source_J=heat_J,cell_transfer_kg=dm_cell,
         face_transfer_kg=dm_face,liquid_index=front.l,gas_index=front.r)
+    if s.flat_film_vapor:
+        fields.update(column_alpha_J=alpha_energy,column_expansion_J=energy)
     if not all(np.isfinite(v).all() for v in fields.values()):
         raise RuntimeError('Nonfinite reconstructed balance')
     return fields

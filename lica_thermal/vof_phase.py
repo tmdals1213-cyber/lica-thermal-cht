@@ -28,8 +28,11 @@ class AirWater:
     reference_K: float=273.15
     flat_film_conduction: bool=field(default=False, kw_only=True)
     flat_film_jump: bool=field(default=False, kw_only=True)
+    flat_film_vapor: bool=field(default=False, kw_only=True)
 
     def __post_init__(self):
+        if not isinstance(self.flat_film_vapor, bool) or (self.flat_film_vapor and not self.flat_film_jump):
+            raise ValueError("flat_film_vapor requires a boolean and flat_film_jump when enabled")
         if not isinstance(self.flat_film_conduction, bool):
             raise ValueError("flat_film_conduction must be a boolean")
         if not isinstance(self.flat_film_jump, bool) or (self.flat_film_jump and not self.flat_film_conduction):
@@ -323,9 +326,15 @@ class VentedPhaseChange:
                 vof['min_solvent_activity']=float(activity[adv>0].min())
         front=FaceFront(g,adv)
         area=_plic_area(f,adv,front.owned)
-        # Cell-centre-to-interface gas film closure for unresolved diffusion.
-        K=dt*rg*s.diffusivity*area/(.5*g.dx.min())
-        Kface=dt*rg*s.diffusivity*front.area/front.gap
+        if s.flat_film_vapor:
+            from .film_vapor import vapor_paths
+            gap,face_gap,normal=vapor_paths(g,adv,area,front)
+            K=dt*rg*s.diffusivity*area/gap
+            Kface=dt*rg*s.diffusivity*front.area/face_gap
+        else:
+            # Cell-centre-to-interface gas film closure for unresolved diffusion.
+            K=dt*rg*s.diffusivity*area/(.5*g.dx.min())
+            Kface=dt*rg*s.diffusivity*front.area/front.gap
         Ktotal=K+front.scatter(Kface)
         if not Ktotal.any() and np.any(adv>0) and np.any((adv<1)&g.active):
             raise ValueError('No connected resolved interface')
@@ -340,6 +349,8 @@ class VentedPhaseChange:
         gas=links(g,1-adv)
         gasdiff=[dt*rg*s.diffusivity*v/h for v,h in zip(gas,g.dx)]
         gasdiff[1][:,-1,:]*=2.
+        if s.flat_film_vapor:
+            gasdiff[1]=dt*rg*s.diffusivity*normal
         capacity=lambda x:g.vol*(s.cp_l*rl*x+s.cp_g*rg*(1-x))
         cap0=capacity(a)
         gas0=(1-a)*rg*g.vol
@@ -348,6 +359,7 @@ class VentedPhaseChange:
         facial=np.zeros_like(front.area)
         T=t.copy()
         total_pcg=0
+        previous=None
         for it in range(1,41):
             dm=local+front.scatter(facial)
             latent=s.latent*(local+front.scatter(facial,liquid=True))
@@ -392,8 +404,16 @@ class VentedPhaseChange:
             scale=float(abs(target).sum()+abs(face_target).sum())
             if delta<=max(2.e-10*scale,2.e-15*float(gas0.sum())):
                 break
-            local=.75*target+.25*local
-            facial=.75*face_target+.25*facial
+            if s.flat_film_vapor:
+                from .film_vapor import transfer_weight
+                residual=np.r_[target[active]-local[active],face_target-facial]
+                weight=transfer_weight(previous,residual)
+                previous=(residual,weight)
+                local+=weight*(target-local)
+                facial+=weight*(face_target-facial)
+            else:
+                local=.75*target+.25*local
+                facial=.75*face_target+.25*facial
         else:
             raise PhaseStepLimit('Coupled thermal and vapor iteration did not converge')
         source_cfl=float(np.max(np.abs(transfer.expansion_m3)*g.inv))
