@@ -109,8 +109,9 @@ Of 42 new coupled intervals in the main comparison, 39 reached 100 ns.
 The planarity guard rejected uniform startup at 4.05 with four and eight
 steps and at 4.25 with eight. No interval average was assigned to partial
 runs. All 42 original intervals and three extra evaporation controls
-finished. Longer coupled calculations and the origin of the planarity
-loss require separate work.
+finished. The [sidewall comparison](FILM_PLANARITY.md) reproduces the
+three rejections and checks a separate lateral symmetry setup. Longer
+coupled calculations remain unverified.
 
 After the [core build](EXTENSIONS.md), use a new output path.
 

@@ -10,6 +10,8 @@ import numpy as np
 
 from lica_thermal import vof_phase as vp
 from lica_thermal.film_heat import FlatInterfaceHeat
+from lica_thermal.vof_film import FilmPlanarityError, level_metrics
+from lica_thermal.vof_flow import peak
 from lica_thermal.film_vapor import vapor_paths
 from lica_thermal.wet_surface import vapor_fraction
 from . import film_thermal as ft
@@ -92,14 +94,18 @@ def alpha_replay(pc, old, end, step, dt):
     return factor*((area*force/gap).sum()+(face.area*force.flat[face.r]/face_gap).sum())
 
 
-def coupled(kernel, projection, offset, steps, enabled, *, linear=False, fixed=False, jump=10.):
+def coupled(kernel, projection, offset, steps, enabled, *, linear=False, fixed=False,
+            jump=10., slip_axes=(), trace=False):
     """Same initial fields for both stencils. Never fill in a rejected interval."""
+    slip_axes = tuple(slip_axes)
+    if not set(slip_axes).issubset({0, 2}):
+        raise ValueError("Only lateral slip axes are available in this film check")
     g, a, yl, yg = ft.layers(kernel, 4, offset)
     f = ft.FLUID
     s = vp.AirWater(ft.RESERVOIR, .8, flat_film_conduction=True, flat_film_jump=True,
                     flat_film_vapor=enabled)
     flow = ft.ClosedTwoPhase(g, projection, f, [0, 0, 0], sigma=ft.SIGMA,
-                             wetting=ft.WettedFilm(g), scale_pressure_corrections=True)
+                             wetting=ft.WettedFilm(g), scale_pressure_corrections=True, slip_axes=slip_axes)
     pc = vp.VentedPhaseChange(flow, s)
     ql, qg = ft.HEAT_FLUX, ft.HEAT_FLUX+jump
     ti = ft.RESERVOIR+qg*ft.DEPTH/s.k_g
@@ -119,6 +125,10 @@ def coupled(kernel, projection, offset, steps, enabled, *, linear=False, fixed=F
     row = dict(depth_over_dy=4+offset, gas_part=float(1.-a[0, j, 0]), centroid=enabled,
                initial='linear' if linear else 'uniform', slope_scale_W_m2=jump, dt_s=dt,
                requested_steps=steps, fixed_weight_control=fixed, accepted_steps=0)
+    if trace or slip_axes:
+        row['slip_axes'] = list(slip_axes)
+    if trace:
+        row['trace'] = []
     # Isolate the iteration response of the new geometry without changing
     # the default solver or the iteration limit.
     control = (patch('lica_thermal.film_vapor.transfer_weight', return_value=.75)
@@ -128,6 +138,13 @@ def coupled(kernel, projection, offset, steps, enabled, *, linear=False, fixed=F
     alpha_gap = replay_error = liquid_error = 0.
     with control:
         for i in range(steps):
+            if trace:
+                # Replay only transport, with identical sweep order and input.
+                adv, _, _ = flow.transport(old.alpha, flow.flux(old.solenoidal), dt, i)
+                sample = dict(step=i+1, advected=level_metrics(flow.wetting, adv),
+                              input_solenoidal_m_s=peak(old.solenoidal),
+                              input_expansion_m_s=peak(old.expansion))
+                row['trace'].append(sample)
             try:
                 end, _, record = pc.advance(old, dt, step=i, external_W=power)
             except (ValueError, RuntimeError) as exc:
@@ -137,7 +154,13 @@ def coupled(kernel, projection, offset, steps, enabled, *, linear=False, fixed=F
                     'Liquid-vapor saturation requires 273.16 to 647.096 K',
                 }:
                     raise
+                if trace and isinstance(exc, FilmPlanarityError):
+                    sample['rejected_geometry'] = exc.diagnostics
                 return dict(row, state='rejected', reason=str(exc), failed_step=i+1)
+            if trace:
+                sample.update(final=level_metrics(flow.wetting, end.alpha),
+                              solenoidal_m_s=peak(end.solenoidal), expansion_m_s=peak(end.expansion),
+                              vent_m_s=float(end.expansion[1][:, -1, :].mean()))
             audit = ft.local_balance(pc, old, end, dt, step=i, external_W=power)
             water = max(water, np.max(abs(audit['vapor_kg'])))
             sensible = max(sensible, np.max(abs(audit['sensible_J'])))

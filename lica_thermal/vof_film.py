@@ -7,14 +7,29 @@ operator for the existing VOF solver, with no depth-averaged flow closure.
 import numpy as np
 
 
+class FilmPlanarityError(ValueError):
+    """The flat-film closure rejected a column field. No volume was edited."""
+
+    def __init__(self, diagnostics):
+        super().__init__("Flat-film transport needs a planar floor and level liquid surface")
+        self.diagnostics = diagnostics
+
+
+def level_metrics(film, alpha):
+    """Report the same gate used by flat transport, including occupancy."""
+    eta, _, _, _ = film.geometry(alpha)
+    wet = alpha > 0
+    return dict(floor_span_m=float(np.ptp(film.floor)), level_span_m=float(np.ptp(eta)),
+                limit_m=float(film.roundoff), wet_vent_cells=int(wet[:, -1, :].sum()),
+                support_mismatches=int(np.count_nonzero(wet != wet[0, :, 0][None, :, None])))
+
+
 def flat_layer_depths(g, alpha):
     """Lengths of liquid and gas segments in a sharp, horizontal film."""
-    film = WettedFilm(g)
-    eta, _, _, _ = film.geometry(alpha)
-    if (np.any(alpha[:, -1, :] > 0) or np.ptp(film.floor) > film.roundoff
-            or np.ptp(eta) > film.roundoff
-            or np.any((alpha > 0) != (alpha[0, :, 0][None, :, None] > 0))):
-        raise ValueError("Flat-film transport needs a planar floor and level liquid surface")
+    info = level_metrics(WettedFilm(g), alpha)
+    if (info['wet_vent_cells'] or info['floor_span_m'] > info['limit_m']
+            or info['level_span_m'] > info['limit_m'] or info['support_mismatches']):
+        raise FilmPlanarityError(info)
     upper_wet = alpha[:, 1:, :] > 0
     if np.any(upper_wet & g.active[:, :-1, :] & (alpha[:, :-1, :] < 1.-1.e-12)):
         raise ValueError("Flat-film transport requires a sharp liquid column")
