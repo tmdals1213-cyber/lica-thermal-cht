@@ -33,10 +33,13 @@ class PLIC:
         fp=np.ctypeslib.ndpointer(dtype=np.float64,flags='C_CONTIGUOUS')
         self.fn.argtypes=[C.c_int]*3+[fp]*5
         self.fn.restype=None
+        self.relative_fn=self.lib.plic_relative
+        self.relative_fn.argtypes=self.fn.argtypes
+        self.relative_fn.restype=None
         self.workers=workers
         self.meta=meta
 
-    def sweep(self,normal,levels,alpha,slabs,axis):
+    def sweep(self,normal,levels,alpha,slabs,axis,*,relative_slabs=False):
         n,g,a,b=[np.ascontiguousarray(x,dtype=float) for x in (normal,levels,alpha,slabs)]
         m=a.size
         if (n.shape!=(m,3) or g.shape!=(m,8) or a.shape!=(m,) or b.shape!=(m,2)
@@ -48,7 +51,10 @@ class PLIC:
             raise ValueError("Missing normal or no open cell")
         out=np.empty((m,5))
         if m:
-            self.fn(m,axis+1,self.workers,np.ascontiguousarray(n/scale[:,None]),g,a,b,out)
+            fn=self.relative_fn if relative_slabs else self.fn
+            fn(m,axis+1,self.workers,np.ascontiguousarray(n/scale[:,None]),g,a,b,out)
+            if relative_slabs and (np.any(out[:,:2]<0.) or np.any(out[:,:2]-b>2.e-10*b)):
+                raise RuntimeError("Relative swept-volume check failed")
             if (not np.isfinite(out).all() or np.min(out[:,2])<=0 or
                     np.max(np.abs(out[:,4]-a))>2.e-9 or np.any(out[:,:2]<-2.e-12)
                     or np.any(out[:,:2]-b>2.e-10)):

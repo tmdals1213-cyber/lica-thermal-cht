@@ -10,22 +10,34 @@ from .gyroid_cut import CORNERS, TETS, positive_simplex
 from .vof import GeometricVOF, youngs, axis_slice
 
 
-def embedded_grid(kernel,level,spacing):
-    """Build shared open volumes and areas using the GyroidCut triangulation."""
+def embedded_grid(kernel,level,spacing,*,vertex_mode='strict'):
+    """Build shared open volumes and areas using the GyroidCut triangulation.
+
+    Opt in to 'local' for isolated vertices or 'roundoff' to additionally
+    canonicalize isolated, transverse zeros within floating-point noise.
+    """
     level=np.asarray(level,dtype=float)
     h=np.broadcast_to(spacing,(3,)).astype(float)
     if (level.ndim!=3 or min(level.shape)<3 or not np.isfinite(level).all()
             or not np.isfinite(h).all() or h.min()<=0):
         raise ValueError('Finite nodal field and positive spacing required')
+    if vertex_mode=='strict':
+        def measure(pts,values):
+            return positive_simplex(pts,values)[0]
+    else:
+        from . import vof_vertex
+        level,audit=vof_vertex.prepare(level,vertex_mode)
+        kernel=vof_vertex.VertexPLIC(kernel)
+        measure=vof_vertex.measure
     shape=tuple(n-1 for n in level.shape)
     values=np.lib.stride_tricks.sliding_window_view(level,(2,2,2)).reshape(-1,8)
     vol=(values.min(axis=1)>=0).astype(float)
     cut=(values.min(axis=1)<0)&(values.max(axis=1)>0)
-    if np.any(values.max(axis=1)==0):
+    if vertex_mode=='strict' and np.any(values.max(axis=1)==0):
         raise ValueError('Use a genuinely cut surface away from grid-aligned degeneracies')
     for tet in TETS:
         pts=np.broadcast_to(CORNERS[tet].astype(float),(cut.sum(),4,3))
-        vol[cut]+=positive_simplex(pts,values[cut][:,tet])[0]
+        vol[cut]+=measure(pts,values[cut][:,tet])
     areas=[]
     for d in range(3):
         axes=tuple(k for k in range(3) if k!=d)
@@ -35,10 +47,13 @@ def embedded_grid(kernel,level,spacing):
         keep=(q.min(axis=1)<0)&(q.max(axis=1)>0)
         for t in ([0,1,3],[0,3,2]):
             tri=np.broadcast_to(CORNERS[t].astype(float),(keep.sum(),3,3))
-            a[keep]+=positive_simplex(tri,q[keep][:,t])[0]
+            a[keep]+=measure(tri,q[keep][:,t])
         areas.append(a.reshape(window.shape[:3])*h.prod()/h[d])
-    return GeometricVOF(kernel,shape,h,volume=vol.reshape(shape)*h.prod(),
-                        areas=areas,levels=level)
+    grid=GeometricVOF(kernel,shape,h,volume=vol.reshape(shape)*h.prod(),
+                      areas=areas,levels=level)
+    if vertex_mode!='strict':
+        grid.vertex_report=audit
+    return grid
 
 
 def unit(x):
@@ -70,6 +85,10 @@ class WallAngle:
         av=np.stack([np.diff(area,axis=d) for d,area in enumerate(grid.areas)],axis=-1)
         # Integral of the outward normals on the Cartesian apertures
         # equals the solid-to-fluid area vector on the embedded wall.
+        if hasattr(grid,'vertex_report'):
+            # A small physical area need not be a small *direction*.
+            scale=np.max(abs(av),axis=-1,keepdims=True)
+            av=np.divide(av,scale,out=np.zeros_like(av),where=scale>0.)
         self.wall=unit(av)
         self.cut_index=np.full(grid.shape,-1,dtype=int)
         self.cut_index[grid.partial]=np.arange(grid.partial.sum())

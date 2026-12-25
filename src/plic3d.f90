@@ -87,19 +87,47 @@ contains
     end select
   end subroutine
 
-  pure real(dp) function plane_offset(coords,weights,n,requested) result(d)
+  pure real(dp) function slab_fraction(s) result(f)
+    ! When a thin strip leaves three vertices just inside the plane,
+    ! 1 - volume(outside) loses all significant digits. Accumulate
+    ! the positive tetrahedra in the same order as trim_tet instead.
+    real(dp), intent(in) :: s(4)
+    integer :: i
+    real(dp) :: d,u,remaining
+    d=minval(s)
+    if (d<0 .and. count(s>0)==3) then
+       f=0; remaining=1
+       do i=1,4
+          if (s(i)<=0) cycle
+          u=s(i)/(s(i)-d)
+          f=f+remaining*u
+          remaining=remaining*(1._dp-u)
+       end do
+    else
+       f=tet_fraction(s)
+    end if
+  end function
+
+  pure real(dp) function plane_offset(coords,weights,n,requested,steps,relative) result(d)
     ! Invert volume(d) in the actually open polyhedron. No container-wide
     ! bisection is needed when a fluid sliver occupies only a small interval.
-    integer,intent(in) :: n
+    integer,intent(in) :: n,steps
+    logical,intent(in) :: relative
     real(dp),intent(in) :: coords(4,18),weights(18),requested
     real(dp) :: lo,hi,amount
     integer :: m,k
     lo=minval(coords(:,1:n)); hi=maxval(coords(:,1:n))
-    do k=1,47
+    do k=1,steps
        d=.5_dp*(hi+lo); amount=0
-       do m=1,n
-          amount=amount+weights(m)*tet_fraction(d-coords(:,m))
-       end do
+       if (relative) then
+          do m=1,n
+             amount=amount+weights(m)*slab_fraction(d-coords(:,m))
+          end do
+       else
+          do m=1,n
+             amount=amount+weights(m)*tet_fraction(d-coords(:,m))
+          end do
+       end if
        if (amount<requested) then
           lo=d
        else
@@ -151,16 +179,18 @@ contains
     end if
   end function
 
-  pure subroutine one(normal,level,alpha,swept,axis,out)
+  pure subroutine one(normal,level,alpha,swept,axis,out,relative)
     ! swept(1:2) = nonnegative fractions of open donor volume exiting
     ! the low/high face; output(1:2) = corresponding liquid volumes
     ! divided by the open donor volume. out(3:5) = eps, d, rebuilt Y.
     real(dp),intent(in) :: normal(3),level(8),alpha,swept(2)
     integer,intent(in) :: axis
+    logical,intent(in) :: relative
     real(dp),intent(out) :: out(5)
     type(simplex) :: unit,fluid(18),bits(3)
     real(dp) :: xyz(3,8),m(3),d,lo,hi,thick,s(4),tot,dirs(4,18),plane(4,18),weights(18)
-    integer :: i,j,k,n,side,nb
+    real(dp) :: requested,recovered,origin
+    integer :: i,j,k,n,side,nb,steps
     out=0
     if (minval(level)>=0.and.maxval(level)>0) then
        lo=sum(min(0._dp,normal)); hi=sum(max(0._dp,normal))
@@ -196,7 +226,7 @@ contains
     end do
     if (n==0) return
     tot=sum(weights(1:n))
-    d=plane_offset(plane,weights,n,alpha*tot)
+    d=plane_offset(plane,weights,n,alpha*tot,47,.false.)
     out(3:4)=[tot,d]
     do j=1,n
        out(5)=out(5)+weights(j)*tet_fraction(d-plane(:,j))/tot
@@ -207,14 +237,33 @@ contains
           dirs(:,j)=fluid(j)%x(axis,:)
           if (side==2) dirs(:,j)=1._dp-dirs(:,j)
        end do
-       thick=plane_offset(dirs,weights,n,swept(side)*tot)
+       steps=47
+       requested=swept(side)*tot
+       if (relative) then
+          ! Resolve the slab from its own end of the open interval.
+          ! Relative accuracy matters when the receiver is a tiny corner.
+          origin=minval(dirs(:,1:n))
+          dirs(:,1:n)=dirs(:,1:n)-origin
+          steps=47+max(0,1-exponent(swept(side)))
+       end if
+       thick=plane_offset(dirs,weights,n,requested,steps,relative)
+       recovered=0
        do j=1,n
           s=thick-dirs(:,j)
           call trim_tet(fluid(j),s,bits,nb)
           do k=1,nb
              out(side)=out(side)+bits(k)%vol*tet_fraction(d-matmul(normal,bits(k)%x))/tot
+             if (relative) recovered=recovered+bits(k)%vol
           end do
        end do
+       if (relative) then
+          ! Never use normalization to rescue a geometrically incorrect slab.
+          if (recovered<=0 .or. abs(recovered-requested)>2.e-10_dp*requested) then
+             out(side)=-1._dp
+          else
+             out(side)=out(side)*(requested/recovered)
+          end if
+       end if
     end do
   end subroutine
 
@@ -225,7 +274,19 @@ contains
     integer::i
     !$omp parallel do if(n>=256.and.workers>1) num_threads(workers) schedule(static) default(shared) private(i)
     do i=1,n
-       call one(normals(:,i),levels(:,i),alphas(i),swept(:,i),axis,out(:,i))
+       call one(normals(:,i),levels(:,i),alphas(i),swept(:,i),axis,out(:,i),.false.)
+    end do
+    !$omp end parallel do
+  end subroutine
+
+  subroutine plic_relative(n,axis,workers,normals,levels,alphas,swept,out) bind(C,name='plic_relative')
+    integer(c_int),value::n,axis,workers
+    real(c_double),intent(in)::normals(3,n),levels(8,n),alphas(n),swept(2,n)
+    real(c_double),intent(out)::out(5,n)
+    integer::i
+    !$omp parallel do if(n>=256.and.workers>1) num_threads(workers) schedule(static) default(shared) private(i)
+    do i=1,n
+       call one(normals(:,i),levels(:,i),alphas(i),swept(:,i),axis,out(:,i),.true.)
     end do
     !$omp end parallel do
   end subroutine
