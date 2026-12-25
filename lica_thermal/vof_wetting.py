@@ -1,8 +1,8 @@
-"""Static contact angle for resolved interfaces at a stationary immersed wall.
+"""Contact-angle geometry for resolved interfaces at a fixed immersed wall.
 
 Positive nodal level means open fluid. The angle is measured in liquid.
 Coordinates in local PLIC cells are dimensionless. All fitted normals and
-curvatures are in physical coordinates. No dynamic-angle or slip closure.
+curvatures are in physical coordinates. WallAngle prescribes a constant angle.
 """
 import numpy as np
 from scipy.spatial import cKDTree
@@ -95,6 +95,12 @@ class WallAngle:
         meet=(dist.min(axis=2)<=1.e-12)&(dist.max(axis=2)>=-1.e-12)&self.valid[ids]
         return meet.any(axis=1)
 
+    def _prescribed(self,near,wall,tangent):
+        return self.cos*wall+self.sin*tangent
+
+    def _angle_stats(self,cells,measured):
+        return dict(max_angle_constraint_deg=float(np.max(abs(measured-self.theta_deg),initial=0.)))
+
     def orient(self,a,directions,mixed):
         """Classify line cells on the original and rotated volume planes.
 
@@ -114,7 +120,7 @@ class WallAngle:
         if not good.any():
             return contact
         near[near]=good
-        prescribed=self.cos*wall[good]+self.sin*unit(tangent[good])
+        prescribed=self._prescribed(near,wall[good],unit(tangent[good]))
         vec,d,_=plane(g,a,near,prescribed)
         hit=self.intersection(self.cut_index[near],vec,d)
         if not hit.all():
@@ -253,6 +259,5 @@ class WallAngle:
         dot=(n[cl]*self.wall[tuple(ids[cl].T)]).sum(axis=1)
         self.last=dict(contact_count=int(cl.sum()),pre_rotation_only=self.pre_only,sample_count=len(k),
                        mean_kappa_m=float(k.mean()),
-                       max_angle_constraint_deg=float(np.max(abs(np.rad2deg(
-                           np.arccos(np.clip(dot,-1.,1.)))-self.theta_deg),initial=0.)))
+                       **self._angle_stats(ids[cl],np.rad2deg(np.arccos(np.clip(dot,-1.,1.)))))
         return faces

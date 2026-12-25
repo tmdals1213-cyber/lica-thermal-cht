@@ -1,0 +1,747 @@
+{
+  "scope": "Prescribed kinematics, geometric constraints and short feedback only.",
+  "speed_scale_m_s": 0.02,
+  "prescribed_speed_m_s": 0.01,
+  "limits_deg": [
+    45.0,
+    135.0
+  ],
+  "oblique": [
+    {
+      "line_m_s": 0.0,
+      "wall_m_s": 0.0,
+      "expected_deg": 90.0,
+      "contacts": 55,
+      "max_error_deg": 2.842170943040401e-14
+    },
+    {
+      "line_m_s": 0.01,
+      "wall_m_s": 0.0,
+      "expected_deg": 120.0,
+      "contacts": 55,
+      "max_error_deg": 1.4210854715202004e-14
+    },
+    {
+      "line_m_s": 0.0,
+      "wall_m_s": 0.01,
+      "expected_deg": 60.0,
+      "contacts": 55,
+      "max_error_deg": 1.4210854715202004e-14
+    },
+    {
+      "line_m_s": 0.01,
+      "wall_m_s": 0.01,
+      "expected_deg": 90.0,
+      "contacts": 55,
+      "max_error_deg": 2.842170943040401e-14
+    },
+    {
+      "line_m_s": 0.03,
+      "wall_m_s": 0.02,
+      "expected_deg": 120.0,
+      "contacts": 55,
+      "max_error_deg": 2.842170943040401e-14
+    },
+    {
+      "line_m_s": 0.02,
+      "wall_m_s": 0.03,
+      "expected_deg": 60.0,
+      "contacts": 55,
+      "max_error_deg": 3.552713678800501e-14
+    },
+    {
+      "line_m_s": 0.03,
+      "wall_m_s": 0.0,
+      "expected_deg": 135.0,
+      "contacts": 55,
+      "max_error_deg": 2.842170943040401e-14
+    },
+    {
+      "line_m_s": 0.0,
+      "wall_m_s": 0.03,
+      "expected_deg": 45.0,
+      "contacts": 55,
+      "max_error_deg": 3.552713678800501e-14
+    }
+  ],
+  "rings": [
+    {
+      "support": "plane",
+      "n": 24,
+      "contacts": 52,
+      "signed_distance_error_m_s": 5.007426764902512e-13,
+      "wrong_sign": 0,
+      "static_mean_error_deg": 18.883027333143747,
+      "mean_error_deg": 0.41575336288138914,
+      "max_error_deg": 1.2205292509036383,
+      "min_deg": 60.08837638248195,
+      "max_deg": 119.91162361751803,
+      "constraint_error_deg": 1.4210854715202004e-14
+    },
+    {
+      "support": "plane",
+      "n": 32,
+      "contacts": 68,
+      "signed_distance_error_m_s": 6.097587712527996e-13,
+      "wrong_sign": 0,
+      "static_mean_error_deg": 18.97272915058734,
+      "mean_error_deg": 0.3651272328511977,
+      "max_error_deg": 1.3948529722951264,
+      "min_deg": 60.058327913620836,
+      "max_deg": 119.94167208637914,
+      "constraint_error_deg": 1.4210854715202004e-14
+    },
+    {
+      "support": "plane",
+      "n": 48,
+      "contacts": 100,
+      "signed_distance_error_m_s": 2.992710246285668e-13,
+      "wrong_sign": 0,
+      "static_mean_error_deg": 18.980822619067666,
+      "mean_error_deg": 0.39482507117802285,
+      "max_error_deg": 1.502523953365099,
+      "min_deg": 60.027266044565714,
+      "max_deg": 119.97273395543428,
+      "constraint_error_deg": 1.4210854715202004e-14
+    },
+    {
+      "support": "sphere",
+      "n": 24,
+      "contacts": 52,
+      "signed_distance_error_m_s": 9.148165298206168e-12,
+      "wrong_sign": 0,
+      "static_mean_error_deg": 18.883027333143747,
+      "mean_error_deg": 0.5537179330320232,
+      "max_error_deg": 1.831765035052669,
+      "min_deg": 60.0735153298088,
+      "max_deg": 119.9264846701912,
+      "constraint_error_deg": 1.4210854715202004e-14
+    },
+    {
+      "support": "sphere",
+      "n": 32,
+      "contacts": 68,
+      "signed_distance_error_m_s": 9.135697406903454e-12,
+      "wrong_sign": 0,
+      "static_mean_error_deg": 18.867541486551172,
+      "mean_error_deg": 0.37940299884199824,
+      "max_error_deg": 1.3073011613115284,
+      "min_deg": 60.055863094999104,
+      "max_deg": 119.94413690500089,
+      "constraint_error_deg": 2.842170943040401e-14
+    },
+    {
+      "support": "sphere",
+      "n": 48,
+      "contacts": 100,
+      "signed_distance_error_m_s": 9.207599092897478e-12,
+      "wrong_sign": 0,
+      "static_mean_error_deg": 18.93341588984063,
+      "mean_error_deg": 0.46039258535372807,
+      "max_error_deg": 1.3898362113887401,
+      "min_deg": 60.02446397571013,
+      "max_deg": 119.97553602428987,
+      "constraint_error_deg": 2.842170943040401e-14
+    }
+  ],
+  "controls": [
+    {
+      "support": "plane",
+      "equilibrium_deg": 70.0,
+      "steps": 4,
+      "dt_s": 0.0001,
+      "static": [
+        {
+          "peak_m_s": 0.0006118486912893732,
+          "continuity": 5.925290089484601e-18,
+          "relative_mass": 0.0,
+          "liquid_defect_m3": 0.0,
+          "contact_count": 52,
+          "constraint_error_deg": 0.0
+        },
+        {
+          "peak_m_s": 0.0012470138064467912,
+          "continuity": 6.378462280541484e-18,
+          "relative_mass": 4.098526454422532e-16,
+          "liquid_defect_m3": -1.7708349600401273e-25,
+          "contact_count": 60,
+          "constraint_error_deg": 0.0
+        },
+        {
+          "peak_m_s": 0.0018821135268712623,
+          "continuity": 1.2146232624471553e-17,
+          "relative_mass": 2.964020779324778e-16,
+          "liquid_defect_m3": 4.14701022431065e-25,
+          "contact_count": 60,
+          "constraint_error_deg": 0.0
+        },
+        {
+          "peak_m_s": 0.0025135789991476217,
+          "continuity": 4.156582578078963e-18,
+          "relative_mass": 2.3008222608618527e-16,
+          "liquid_defect_m3": -9.40271711925512e-25,
+          "contact_count": 60,
+          "constraint_error_deg": 0.0
+        }
+      ],
+      "feedback": [
+        {
+          "peak_m_s": 0.0006118486912893732,
+          "continuity": 5.925290089484601e-18,
+          "relative_mass": 0.0,
+          "liquid_defect_m3": 0.0,
+          "contact_count": 52,
+          "constraint_error_deg": 0.0,
+          "min_target_deg": 70.0,
+          "max_target_deg": 70.0,
+          "min_speed_m_s": 0.0,
+          "max_speed_m_s": 0.0,
+          "limited_count": 0
+        },
+        {
+          "peak_m_s": 0.0011987263815581145,
+          "continuity": 4.9395955239100314e-18,
+          "relative_mass": 4.098526454422532e-16,
+          "liquid_defect_m3": -3.010545649813052e-25,
+          "contact_count": 60,
+          "constraint_error_deg": 1.4210854715202004e-14,
+          "min_target_deg": 71.15445991116067,
+          "max_target_deg": 71.59681981819618,
+          "min_speed_m_s": 0.00038004259904453916,
+          "max_speed_m_s": 0.0005263687968052471,
+          "limited_count": 0
+        },
+        {
+          "peak_m_s": 0.0017380188859918919,
+          "continuity": 3.868442612749212e-18,
+          "relative_mass": 2.744317084986719e-16,
+          "liquid_defect_m3": 7.342843523542013e-25,
+          "contact_count": 60,
+          "constraint_error_deg": 1.4210854715202004e-14,
+          "min_target_deg": 72.2558898072971,
+          "max_target_deg": 73.4064280590447,
+          "min_speed_m_s": 0.0007450749778260901,
+          "max_speed_m_s": 0.0011287858537952422,
+          "limited_count": 0
+        },
+        {
+          "peak_m_s": 0.002230547736941029,
+          "continuity": 2.497051474144452e-18,
+          "relative_mass": 3.4172252821243394e-16,
+          "liquid_defect_m3": 1.231885189593132e-24,
+          "contact_count": 60,
+          "constraint_error_deg": 1.4210854715202004e-14,
+          "min_target_deg": 73.25726157214585,
+          "max_target_deg": 74.98748560433248,
+          "min_speed_m_s": 0.0010789047702648607,
+          "max_speed_m_s": 0.0016598025876574706,
+          "limited_count": 0
+        }
+      ],
+      "same_first_step": true,
+      "final_alpha_difference": 2.5668068549075662e-05,
+      "final_velocity_difference_m_s": 0.0003374924928412808
+    },
+    {
+      "support": "plane",
+      "equilibrium_deg": 90.0,
+      "steps": 4,
+      "dt_s": 0.0001,
+      "static": [
+        {
+          "peak_m_s": 9.044526280688361e-05,
+          "continuity": 5.028204264407374e-19,
+          "relative_mass": 0.0,
+          "liquid_defect_m3": 0.0,
+          "contact_count": 52,
+          "constraint_error_deg": 0.0
+        },
+        {
+          "peak_m_s": 0.0001803108892908034,
+          "continuity": 3.8301842666592993e-19,
+          "relative_mass": 2.3393174613462878e-15,
+          "liquid_defect_m3": -1.2233465591550198e-23,
+          "contact_count": 52,
+          "constraint_error_deg": 0.0
+        },
+        {
+          "peak_m_s": 0.00026957528216298805,
+          "continuity": 3.573088429486962e-19,
+          "relative_mass": 1.5624448185039347e-15,
+          "liquid_defect_m3": -1.9469907556196e-23,
+          "contact_count": 52,
+          "constraint_error_deg": 0.0
+        },
+        {
+          "peak_m_s": 0.00034991826169151953,
+          "continuity": 2.0954165126587437e-19,
+          "relative_mass": 4.376452677891813e-15,
+          "liquid_defect_m3": -3.726980288692636e-23,
+          "contact_count": 52,
+          "constraint_error_deg": 0.0
+        }
+      ],
+      "feedback": [
+        {
+          "peak_m_s": 9.044526280688361e-05,
+          "continuity": 5.028204264407374e-19,
+          "relative_mass": 0.0,
+          "liquid_defect_m3": 0.0,
+          "contact_count": 52,
+          "constraint_error_deg": 0.0,
+          "min_target_deg": 90.0,
+          "max_target_deg": 90.0,
+          "min_speed_m_s": 0.0,
+          "max_speed_m_s": 0.0,
+          "limited_count": 0
+        },
+        {
+          "peak_m_s": 0.00017509876180394948,
+          "continuity": 3.653650303298187e-19,
+          "relative_mass": 2.3393174613462878e-15,
+          "liquid_defect_m3": -1.2848079744582372e-23,
+          "contact_count": 52,
+          "constraint_error_deg": 1.4210854715202004e-14,
+          "min_target_deg": 89.8009818151073,
+          "max_target_deg": 90.07646219277366,
+          "min_speed_m_s": -6.947031225682817e-05,
+          "max_speed_m_s": 2.669033242160425e-05,
+          "limited_count": 0
+        },
+        {
+          "peak_m_s": 0.0002543576396129378,
+          "continuity": 1.032624264915816e-18,
+          "relative_mass": 2.254398364569448e-15,
+          "liquid_defect_m3": -2.6617833016388765e-23,
+          "contact_count": 52,
+          "constraint_error_deg": 0.0,
+          "min_target_deg": 89.61654853585094,
+          "max_target_deg": 90.14956443711027,
+          "min_speed_m_s": -0.00013384881224599306,
+          "max_speed_m_s": 5.220777813737515e-05,
+          "limited_count": 0
+        },
+        {
+          "peak_m_s": 0.0003212188578827968,
+          "continuity": 3.5322327163894852e-19,
+          "relative_mass": 2.2526260654835678e-15,
+          "liquid_defect_m3": -3.842407678522023e-23,
+          "contact_count": 52,
+          "constraint_error_deg": 0.0,
+          "min_target_deg": 89.4457071495999,
+          "max_target_deg": 90.21951061339901,
+          "min_speed_m_s": -0.00019348168714342122,
+          "max_speed_m_s": 7.662347149130492e-05,
+          "limited_count": 0
+        }
+      ],
+      "same_first_step": true,
+      "final_alpha_difference": 2.399479320791542e-06,
+      "final_velocity_difference_m_s": 3.011439595527988e-05
+    },
+    {
+      "support": "plane",
+      "equilibrium_deg": 110.0,
+      "steps": 4,
+      "dt_s": 0.0001,
+      "static": [
+        {
+          "peak_m_s": 0.0007685014621267916,
+          "continuity": 4.104771941454359e-18,
+          "relative_mass": 0.0,
+          "liquid_defect_m3": 0.0,
+          "contact_count": 52,
+          "constraint_error_deg": 0.0
+        },
+        {
+          "peak_m_s": 0.0015693731509218661,
+          "continuity": 4.0867892138948016e-18,
+          "relative_mass": 3.4224290882826077e-15,
+          "liquid_defect_m3": -2.732139596965004e-23,
+          "contact_count": 52,
+          "constraint_error_deg": 0.0
+        },
+        {
+          "peak_m_s": 0.0023976678169235605,
+          "continuity": 3.4293943815205504e-18,
+          "relative_mass": 2.7488310354388153e-15,
+          "liquid_defect_m3": -4.5595352528207536e-23,
+          "contact_count": 52,
+          "constraint_error_deg": 0.0
+        },
+        {
+          "peak_m_s": 0.003224296836350274,
+          "continuity": 3.1730131309651292e-18,
+          "relative_mass": 2.097788194571298e-15,
+          "liquid_defect_m3": -5.255343387839343e-23,
+          "contact_count": 52,
+          "constraint_error_deg": 0.0
+        }
+      ],
+      "feedback": [
+        {
+          "peak_m_s": 0.0007685014621267916,
+          "continuity": 4.104771941454359e-18,
+          "relative_mass": 0.0,
+          "liquid_defect_m3": 0.0,
+          "contact_count": 52,
+          "constraint_error_deg": 0.0,
+          "min_target_deg": 110.0,
+          "max_target_deg": 110.0,
+          "min_speed_m_s": 0.0,
+          "max_speed_m_s": 0.0,
+          "limited_count": 0
+        },
+        {
+          "peak_m_s": 0.0015195290976675229,
+          "continuity": 3.9517261295013775e-18,
+          "relative_mass": 3.4224290882826077e-15,
+          "liquid_defect_m3": -2.6764498035887456e-23,
+          "contact_count": 52,
+          "constraint_error_deg": 1.4210854715202004e-14,
+          "min_target_deg": 108.71759314823855,
+          "max_target_deg": 109.13259062343167,
+          "min_speed_m_s": -0.0004223263804431141,
+          "max_speed_m_s": -0.00028529594877987267,
+          "limited_count": 0
+        },
+        {
+          "peak_m_s": 0.0022307101638794984,
+          "continuity": 4.761011007648208e-18,
+          "relative_mass": 2.5139278973450943e-15,
+          "liquid_defect_m3": -3.861157324517316e-23,
+          "contact_count": 52,
+          "constraint_error_deg": 1.4210854715202004e-14,
+          "min_target_deg": 107.48273750333716,
+          "max_target_deg": 108.28975791247876,
+          "min_speed_m_s": -0.0008320340073865104,
+          "max_speed_m_s": -0.000563948198311707,
+          "limited_count": 0
+        },
+        {
+          "peak_m_s": 0.0029004999645486818,
+          "continuity": 3.185689276169516e-18,
+          "relative_mass": 3.977203938602864e-15,
+          "liquid_defect_m3": -5.215266729499219e-23,
+          "contact_count": 52,
+          "constraint_error_deg": 1.4210854715202004e-14,
+          "min_target_deg": 106.26978373439756,
+          "max_target_deg": 107.45008372393242,
+          "min_speed_m_s": -0.0012371929823400438,
+          "max_speed_m_s": -0.0008429067850553105,
+          "limited_count": 0
+        }
+      ],
+      "same_first_step": true,
+      "final_alpha_difference": 1.3630374483167285e-05,
+      "final_velocity_difference_m_s": 0.00032379687874468975
+    },
+    {
+      "support": "sphere",
+      "equilibrium_deg": 70.0,
+      "steps": 4,
+      "dt_s": 0.0001,
+      "static": [
+        {
+          "peak_m_s": 0.0011374711645834915,
+          "continuity": 2.0663700598738365e-14,
+          "relative_mass": 0.0,
+          "liquid_defect_m3": 0.0,
+          "contact_count": 52,
+          "constraint_error_deg": 1.4210854715202004e-14
+        },
+        {
+          "peak_m_s": 0.0023101334490598464,
+          "continuity": 9.363063267070196e-15,
+          "relative_mass": 2.504184291340588e-16,
+          "liquid_defect_m3": -1.1465115069864933e-24,
+          "contact_count": 52,
+          "constraint_error_deg": 1.4210854715202004e-14
+        },
+        {
+          "peak_m_s": 0.0034816528510992406,
+          "continuity": 2.2843545130236284e-14,
+          "relative_mass": 3.472801479530246e-16,
+          "liquid_defect_m3": -2.99590439141215e-25,
+          "contact_count": 52,
+          "constraint_error_deg": 1.4210854715202004e-14
+        },
+        {
+          "peak_m_s": 0.004653081190425087,
+          "continuity": 4.8953363935389883e-14,
+          "relative_mass": 2.898718747372838e-16,
+          "liquid_defect_m3": 5.501074190904413e-25,
+          "contact_count": 52,
+          "constraint_error_deg": 1.4210854715202004e-14
+        }
+      ],
+      "feedback": [
+        {
+          "peak_m_s": 0.0011374711645834915,
+          "continuity": 2.0663700598738365e-14,
+          "relative_mass": 0.0,
+          "liquid_defect_m3": 0.0,
+          "contact_count": 52,
+          "constraint_error_deg": 1.4210854715202004e-14,
+          "min_target_deg": 70.0,
+          "max_target_deg": 70.0,
+          "min_speed_m_s": 0.0,
+          "max_speed_m_s": 0.0,
+          "limited_count": 0
+        },
+        {
+          "peak_m_s": 0.0021256954174857776,
+          "continuity": 7.733762401657457e-15,
+          "relative_mass": 2.994749246611416e-16,
+          "liquid_defect_m3": -6.771329574927495e-25,
+          "contact_count": 52,
+          "constraint_error_deg": 1.4210854715202004e-14,
+          "min_target_deg": 72.23810462317132,
+          "max_target_deg": 73.74507575240148,
+          "min_speed_m_s": 0.0007391624130446652,
+          "max_speed_m_s": 0.0012421723896623652,
+          "limited_count": 0
+        },
+        {
+          "peak_m_s": 0.0029556573155269605,
+          "continuity": 2.4534229084674177e-14,
+          "relative_mass": 3.3073168894056236e-16,
+          "liquid_defect_m3": -1.3516405858929234e-24,
+          "contact_count": 52,
+          "constraint_error_deg": 1.4210854715202004e-14,
+          "min_target_deg": 74.31876323435374,
+          "max_target_deg": 76.91072476241226,
+          "min_speed_m_s": 0.001434699487140036,
+          "max_speed_m_s": 0.0023110230206529804,
+          "limited_count": 0
+        },
+        {
+          "peak_m_s": 0.0036518111335844474,
+          "continuity": 1.5507048880711405e-15,
+          "relative_mass": 2.7696979588601724e-16,
+          "liquid_defect_m3": -1.326397036925851e-24,
+          "contact_count": 52,
+          "constraint_error_deg": 1.4210854715202004e-14,
+          "min_target_deg": 76.0817872269517,
+          "max_target_deg": 79.53894564384424,
+          "min_speed_m_s": 0.002029670971406251,
+          "max_speed_m_s": 0.003209060149178235,
+          "limited_count": 0
+        }
+      ],
+      "same_first_step": true,
+      "final_alpha_difference": 5.813104101259903e-05,
+      "final_velocity_difference_m_s": 0.0010012700568406397
+    },
+    {
+      "support": "sphere",
+      "equilibrium_deg": 90.0,
+      "steps": 4,
+      "dt_s": 0.0001,
+      "static": [
+        {
+          "peak_m_s": 6.655049413543086e-05,
+          "continuity": 8.421427665531315e-16,
+          "relative_mass": 0.0,
+          "liquid_defect_m3": 0.0,
+          "contact_count": 52,
+          "constraint_error_deg": 0.0
+        },
+        {
+          "peak_m_s": 0.00013287259940523904,
+          "continuity": 1.3274289651861548e-15,
+          "relative_mass": 6.872173009212134e-16,
+          "liquid_defect_m3": -3.517500010805188e-24,
+          "contact_count": 52,
+          "constraint_error_deg": 0.0
+        },
+        {
+          "peak_m_s": 0.00019917203184218672,
+          "continuity": 2.4854211516110917e-15,
+          "relative_mass": 7.581739383288757e-16,
+          "liquid_defect_m3": -5.57227204304423e-24,
+          "contact_count": 52,
+          "constraint_error_deg": 0.0
+        },
+        {
+          "peak_m_s": 0.00026543787208879835,
+          "continuity": 1.4290102763762154e-15,
+          "relative_mass": 6.416350750384687e-16,
+          "liquid_defect_m3": -8.53773113668028e-24,
+          "contact_count": 52,
+          "constraint_error_deg": 0.0
+        }
+      ],
+      "feedback": [
+        {
+          "peak_m_s": 6.655049413543086e-05,
+          "continuity": 8.421427665531315e-16,
+          "relative_mass": 0.0,
+          "liquid_defect_m3": 0.0,
+          "contact_count": 52,
+          "constraint_error_deg": 0.0,
+          "min_target_deg": 90.0,
+          "max_target_deg": 90.0,
+          "min_speed_m_s": 0.0,
+          "max_speed_m_s": 0.0,
+          "limited_count": 0
+        },
+        {
+          "peak_m_s": 0.0001242403825211646,
+          "continuity": 8.304402573505481e-16,
+          "relative_mass": 6.872173009212134e-16,
+          "liquid_defect_m3": -3.968789979742214e-24,
+          "contact_count": 52,
+          "constraint_error_deg": 1.4210854715202004e-14,
+          "min_target_deg": 89.75480758514304,
+          "max_target_deg": 90.09947839117171,
+          "min_speed_m_s": -8.558803756828412e-05,
+          "max_speed_m_s": 3.47244917646196e-05,
+          "limited_count": 0
+        },
+        {
+          "peak_m_s": 0.00017441551618811,
+          "continuity": 1.8325456804649782e-16,
+          "relative_mass": 4.966632918302935e-16,
+          "liquid_defect_m3": -6.988599223165276e-24,
+          "contact_count": 52,
+          "constraint_error_deg": 1.4210854715202004e-14,
+          "min_target_deg": 89.54172149936116,
+          "max_target_deg": 90.19174046084036,
+          "min_speed_m_s": -0.0001599676688636334,
+          "max_speed_m_s": 6.692992209337877e-05,
+          "limited_count": 0
+        },
+        {
+          "peak_m_s": 0.0002178570438825112,
+          "continuity": 1.65300815237432e-15,
+          "relative_mass": 5.953535523622382e-16,
+          "liquid_defect_m3": -9.31812914211008e-24,
+          "contact_count": 52,
+          "constraint_error_deg": 1.4210854715202004e-14,
+          "min_target_deg": 89.35634932204096,
+          "max_target_deg": 90.27775641564357,
+          "min_speed_m_s": -0.00022467174564152622,
+          "max_speed_m_s": 9.69548996761201e-05,
+          "limited_count": 0
+        }
+      ],
+      "same_first_step": true,
+      "final_alpha_difference": 3.2615433375460245e-06,
+      "final_velocity_difference_m_s": 5.219929264637177e-05
+    },
+    {
+      "support": "sphere",
+      "equilibrium_deg": 110.0,
+      "steps": 4,
+      "dt_s": 0.0001,
+      "static": [
+        {
+          "peak_m_s": 0.0008817074769064336,
+          "continuity": 2.8359439366126343e-14,
+          "relative_mass": 0.0,
+          "liquid_defect_m3": 0.0,
+          "contact_count": 52,
+          "constraint_error_deg": 1.4210854715202004e-14
+        },
+        {
+          "peak_m_s": 0.0017636029049850463,
+          "continuity": 7.911127499704993e-14,
+          "relative_mass": 1.0688336736921518e-15,
+          "liquid_defect_m3": -4.632696106437123e-24,
+          "contact_count": 52,
+          "constraint_error_deg": 1.4210854715202004e-14
+        },
+        {
+          "peak_m_s": 0.0026455495849759397,
+          "continuity": 2.2388055479019376e-14,
+          "relative_mass": 4.930578062184245e-16,
+          "liquid_defect_m3": -5.7601739775024434e-24,
+          "contact_count": 52,
+          "constraint_error_deg": 1.4210854715202004e-14
+        },
+        {
+          "peak_m_s": 0.0035270830340573362,
+          "continuity": 7.483205223626795e-15,
+          "relative_mass": 4.439286092703166e-16,
+          "liquid_defect_m3": -6.588768228797627e-24,
+          "contact_count": 52,
+          "constraint_error_deg": 1.4210854715202004e-14
+        }
+      ],
+      "feedback": [
+        {
+          "peak_m_s": 0.0008817074769064336,
+          "continuity": 2.8359439366126343e-14,
+          "relative_mass": 0.0,
+          "liquid_defect_m3": 0.0,
+          "contact_count": 52,
+          "constraint_error_deg": 1.4210854715202004e-14,
+          "min_target_deg": 110.0,
+          "max_target_deg": 110.0,
+          "min_speed_m_s": 0.0,
+          "max_speed_m_s": 0.0,
+          "limited_count": 0
+        },
+        {
+          "peak_m_s": 0.0016831460369686273,
+          "continuity": 2.9998431842703167e-15,
+          "relative_mass": 1.0688336736921518e-15,
+          "liquid_defect_m3": -4.101369887778183e-24,
+          "contact_count": 52,
+          "constraint_error_deg": 1.4210854715202004e-14,
+          "min_target_deg": 107.05377621443397,
+          "max_target_deg": 108.15310222853962,
+          "min_speed_m_s": -0.0009750201328773533,
+          "max_speed_m_s": -0.0006092580195253963,
+          "limited_count": 0
+        },
+        {
+          "peak_m_s": 0.0024355248363031536,
+          "continuity": 1.1635200322171787e-14,
+          "relative_mass": 5.47776934649801e-16,
+          "liquid_defect_m3": -5.435339989394156e-24,
+          "contact_count": 52,
+          "constraint_error_deg": 1.4210854715202004e-14,
+          "min_target_deg": 104.41257491450503,
+          "max_target_deg": 106.42228181517254,
+          "min_speed_m_s": -0.0018623536731887267,
+          "max_speed_m_s": -0.0011861127846984143,
+          "limited_count": 0
+        },
+        {
+          "peak_m_s": 0.003111131498923383,
+          "continuity": 7.077755790067773e-14,
+          "relative_mass": 3.9513222327179047e-16,
+          "liquid_defect_m3": -9.43341327479908e-24,
+          "contact_count": 52,
+          "constraint_error_deg": 1.4210854715202004e-14,
+          "min_target_deg": 101.96410008380889,
+          "max_target_deg": 104.79364391570228,
+          "min_speed_m_s": -0.002694427458459515,
+          "max_speed_m_s": -0.0017336328225188355,
+          "limited_count": 0
+        }
+      ],
+      "same_first_step": true,
+      "final_alpha_difference": 4.904661343851924e-05,
+      "final_velocity_difference_m_s": 0.00048150146997572247
+    }
+  ],
+  "source_sha256": {
+    "lica_thermal/vof_dynamic.py": "f289af81945a41c80275cf29728d3c967b6b628f9f3520085a5171965429d4e8",
+    "lica_thermal/vof_wetting.py": "671eefdb2b720746c44a4384263efe2a3f3c7eec5396192efc2beaec2edc934f",
+    "lica_thermal/vof.py": "b20b22743e469568f70137992e0376643920ceaa9aa03636196ebf3aa0e7243e",
+    "lica_thermal/vof_flow.py": "8b94ed1dfba47039c93199a3f6325930b783b9dbee4aa7408b72b2c05f101ae4",
+    "lica_thermal/vof_momentum.py": "b9696048ea71efb96727dacf9feb46c6d62ed99c26fb6e1b295790f64cbdc66a",
+    "lica_thermal/vof_surface.py": "c3849234155832344c6178a9e014008e1750f53ca23230cd81d7d69a181782a5",
+    "lica_thermal/gyroid_cut.py": "a3d088e1757668e620b7f80d57a1cd9c2372a7c844707ae5f32ce93c63e26500",
+    "lica_thermal/moving_mass.py": "94297b363e4241273c884c4a1b461fd4ecc5d83bbe08be23cc23a17a6dbbfa1c",
+    "tools/vof_checks/dynamic_wetting.py": "4ca9487367d09bc9680dc0e3a331d884975723fd8737c21b0533ac79ffd75d8d",
+    "tools/vof_checks/test_dynamic_wetting.py": "181b638c1f07e5949230f01a8176f86f39cc7050f39b5c9245b1f9a70b5204c1",
+    "tools/vof_checks/wetting.py": "6180b2a921b008d9c63a8ca76010e5a4b367ad8aaae2e782ec6fc86693d7ecc3",
+    "tools/vof_checks/two_phase.py": "5845dfa4213e778dcdf1c426fbf630d064226a14b3643d115b57c1d20cabe6c3",
+    "src/plic3d.f90": "c0387c757a457de63e627fbc6b6bf05326506e77f8ef11a4302aeb9b90a42714",
+    "src/pressure_projection.f90": "600d4ced7e0db68b44ca5994744417aff855be0c56d0f69ec88a753e870e4462"
+  }
+}

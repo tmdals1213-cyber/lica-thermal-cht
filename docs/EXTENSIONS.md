@@ -21,7 +21,8 @@ python tools/check_extensions.py --compiler gfortran
 
 The core command builds PLIC, the transient mass projection and its
 moving-aperture variant. It regenerates the acoustic test histories, then
-runs 193 tests in tools/species_checks and tools/vof_checks, including
+runs 201 tests in tools/species_checks and tools/vof_checks, including
+8 [wall-relative contact-angle checks](DYNAMIC_WETTING.md),
 8 [lateral symmetry and wall checks](FILM_PLANARITY.md),
 7 [gas centroid and vapor checks](FILM_VAPOR.md),
 8 [planar latent heat checks](FILM_JUMP.md),
@@ -67,6 +68,7 @@ python -m unittest tools.laminar.test_flame
 |---|---|---|
 | Species, moisture and deposition on surfaces | species, moving_wet, wet_surface, phase_change | Dilute transport, prescribed wall laws and inventory checks |
 | Free surface and wetting | vof, vof_flow, vof_momentum, vof_surface, vof_wetting | Cartesian PLIC and finite subcycling on cut cells. Curvature and contact-angle fixtures have different interface restrictions. |
+| Dynamic wetting | vof_dynamic, vof_wetting, vof_flow | [Prescribed motion and explicit velocity feedback](DYNAMIC_WETTING.md) on a fixed immersed support. Real line speed and material response require additional checks. |
 | Continuous films | vof_film | [Height and curvature](WETTED_FILM.md) on a completely wetted immersed floor. Requires a single liquid layer and gas above. |
 | Through-film solute diffusion | coating, vof_film | [Optional normal conductance](FILM_DIFFUSION.md) for a level film above a flat floor. One liquid cell carries no depth profile. |
 | Two-layer thermal conduction | film_heat, vof_phase, phase_balance | [Optional series resistance](FILM_THERMAL.md) for flat films. Separate evaporation probes include pressure rejections. |
