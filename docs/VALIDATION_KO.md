@@ -20,6 +20,7 @@
 | 습윤면 · wet_surface | [환상 유로](../tools/species_checks/wet_annulus.py) · [전도와 습윤 외벽](../tools/species_checks/coupled_tube.py) | 이동하는 팬에서의 응축수 분포와 배출 |
 | 계면 수송 · vof gyroid_vof | [절단 평면의 기하학적 체적](../tools/vof_checks/test_plic.py) · [역전 유동 복귀 오차](../tools/vof_checks/return_flow.py) | 실제 유로의 절단 셀, 누적 계면 변형과 작은 방울 보존 |
 | 자유표면과 젖음 · vof_flow vof_momentum vof_surface vof_wetting | [투영 행렬 비교](../tools/vof_checks/test_vof_flow.py) · [액적 Laplace 압력](../tools/vof_checks/two_phase.py) · [접촉각](../tools/vof_checks/test_wetting.py) | 정적 각도 기준이다. 액막 파단과 분열·합체는 추가 검증이 필요하다. |
+| 구형 액적의 초기 체적과 미세 변위 · vof_ball vof_footprint | [구의 경계 적분과 독립 단면 적분](CONTACT_STEP.md) · [격자와 벽 위치에 따른 오차](../evidence/contact_step.json) | 작은 변위의 평면 오류는 줄었으나 구면 32격자에서 0.1셀 회전 시 평균 오차 7.62%가 남았다. 격자 꼭짓점과 거의 일치한 경사면 한 건은 PLIC 격자 검사에서 중단됐다. |
 | 접촉선 변위와 전단 편향 · vof_footprint vof_dynamic | [두 시각의 PLIC 교선 및 벽면 외삽](FOOTPRINT.md) · [속도 오차](../evidence/footprint.json) | 평면 병진과 구면 회전의 지정 운동을 비교했다. 0.005격자 이동에서 평균 오차가 기준 속도의 24.93%까지 커졌다. 두 층 보정은 90° 평면 전단에 한정한다. |
 | 접촉선의 상대 속도와 동적 접촉각 · vof_dynamic vof_wetting | [경사 평면과 구면 위 접촉선의 이동 방향](DYNAMIC_WETTING.md) · [부호와 각도 오차](../evidence/dynamic_wetting.json) | 속도를 지정한 기하학적 비교다. 격자에 따라 오차가 단조롭게 감소하지 않았고 실제 액체의 속도·각도 관계는 미검증이다. |
 | 정지에 가까운 유동의 압력 투영 · vof_flow moving_mass | [압력 구배와 순환 유량의 이산 기준해](PRESSURE_REFINEMENT.md) · [두 압력 크기와 세 순환 조건](../evidence/pressure_refinement.json) | 선택한 경우 두 번째 보정부터 연립방정식의 크기를 조정한다. 첫 풀이부터 우변이 매우 작거나 유체 영역이 여러 개로 나뉜 경우는 추가 확인이 필요하다. |
@@ -42,6 +43,7 @@
 
 | 기능과 코드 | 현재 예제 | 다른 작업에서 특히 유의할 점 |
 |---|---|---|
+| 구형 초기 조건의 VOF 반전 수송 · vof_ball vof_footprint vof | [24단계 이송 검사](../tools/vof_checks/test_contact_step.py) · [시간 구간 비교](../tools/vof_checks/contact_step.py) | 유속과 접촉각을 지정했다. 네 단계 이상을 묶은 두 시험에서는 속도를 반전한 직후 접촉선 방향이 모두 틀렸다. 실제 운동량 반응은 별도 검증한다. |
 | 접촉선 이력과 유동 연성 · vof_footprint vof_flow | [VOF 수송과 표면장력 응답](../tools/vof_checks/test_footprint.py) · [재현 코드](../tools/vof_checks/footprint.py) | 두 시각의 체적분율을 이용한 짧은 기능 검사다. 실제 재료의 접촉각과 장시간 연성 안정성은 미검증이다. |
 | 동적 접촉각과 유동 연성 · vof_dynamic vof_wetting vof_flow | [면 유량·체적 수송·운동량 검사](../tools/vof_checks/test_dynamic_wetting.py) · [평면과 구면의 액적](../tools/vof_checks/dynamic_wetting.py) | 기판은 고정돼 있다. 벽 부근 유속으로 접촉선 속도를 근사하며 정지 액적의 수치 유동에도 반응한다. 이동 벽 전단, 접촉선 이력 및 실제 접촉선 속도는 미검증이다. |
 | 이동 습윤면 · moving_wet | [냉·온면과 재시작](../tools/species_checks/test_moving_wet.py) | 이동 경계에서의 국소 응축량과 물·에너지 수지 |
