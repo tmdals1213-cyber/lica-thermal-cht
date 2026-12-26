@@ -21,7 +21,8 @@
 | 계면 수송 · vof gyroid_vof | [절단 평면의 기하학적 체적](../tools/vof_checks/test_plic.py) · [역전 유동 복귀 오차](../tools/vof_checks/return_flow.py) | 실제 유로의 절단 셀, 누적 계면 변형과 작은 방울 보존 |
 | 자유표면과 젖음 · vof_flow vof_momentum vof_surface vof_wetting | [투영 행렬 비교](../tools/vof_checks/test_vof_flow.py) · [액적 Laplace 압력](../tools/vof_checks/two_phase.py) · [접촉각](../tools/vof_checks/test_wetting.py) | 정적 각도 기준이다. 액막 파단과 분열·합체는 추가 검증이 필요하다. |
 | 꼭짓점 부근의 절단 체적과 PLIC 역산 · vof_vertex vof vof_wetting | [모서리 비율과 국소 좌표 확대](VERTEX_CUT.md) · [기본·국소·반올림 처리 비교](../evidence/vertex_cut.json) | 선택 경로에서 단일 꼭짓점과 양쪽 미소 변위를 비교했다. 원래 입력은 국소 좌표에서 역산해도 벽 삼각형 생성이 중단된다. 반올림 모드에서는 노드 하나를 0으로 바꾼다. |
-| 물의 온도별 물성과 엔탈피 수송 · water_cht gyroid_cut_cht | [물성표 중간점과 독립 열수지 비교](WATER_ENERGY.md) · [수치와 거절 기록](../evidence/water_energy.json) | 0.2 MPa 절대압의 단상 물 5~100°C다. 주어진 면 질량유량에 비열 적분과 열전도율을 적용한다. 밀도와 점도는 조회만 하며 운동량 연성은 미검증이다. |
+| 층류 점성 응력 · water_shear vof_flow | [평판 압력 구동 적분해와 3차원 제조해](WATER_SHEAR.md) · [오차와 반복 기록](../evidence/water_shear.json) | 물의 점도 구배와 4배 점도 단차에서 속도·유량·전단을 대조했다. 3차원은 절단면 없는 직교격자의 대칭 응력 연산만 확인했다. |
+| 물의 온도별 물성과 엔탈피 수송 · water_cht gyroid_cut_cht | [물성표 중간점과 독립 열수지 비교](WATER_ENERGY.md) · [수치와 거절 기록](../evidence/water_energy.json) | 0.2 MPa 절대압의 단상 물 5~100°C다. 주어진 면 질량유량에 비열 적분과 열전도율을 적용한다. 이 유량 지정 경로에서 밀도와 점도는 조회만 한다. |
 | 구면 벽의 전단과 접촉선 이동 분리 · vof_depth vof_paired vof_footprint | [반경에 따라 회전량이 다른 액적](WALL_SHEAR.md) · [회전과 고정 접촉선의 비교 18건](../evidence/wall_shear.json) | 32격자 고정 접촉선에서 평균 허위 속도가 4.839에서 0.045 mm/s로 줄었다. 큰 변위 3건은 표본 부족과 조건수로 중단했다. 단일 고정벽과 두께 방향 선형 변화 가정에 한정한다. |
 | 구면 벽 접촉선의 행 전환 · vof_paired vof_footprint | [회전하는 구형 액적의 속도 기준](CURVED_CONTACT.md) · [방향과 벽 위치 비교 24건](../evidence/curved_contact.json) | 32격자 0.1셀에서 평균 오차가 7.62%에서 0.82%로 감소했다. 10건은 오차가 커졌고 48격자 0.6셀은 양쪽 표본이 부족해 중단됐다. 90° 고정벽의 강체에 가까운 이동에 한정한다. |
 | 구형 액적의 초기 체적과 미세 변위 · vof_ball vof_footprint | [구의 경계 적분과 독립 단면 적분](CONTACT_STEP.md) · [격자와 벽 위치에 따른 오차](../evidence/contact_step.json) | 작은 변위의 평면 오류는 줄었으나 구면 32격자에서 0.1셀 회전 시 평균 오차 7.62%가 남았다. 격자 꼭짓점과 거의 일치한 경사면 한 건은 PLIC 격자 검사에서 중단됐다. |
@@ -48,6 +49,7 @@
 | 기능과 코드 | 현재 예제 | 다른 작업에서 특히 유의할 점 |
 |---|---|---|
 | 작은 절단 셀로 들어가는 VOF 유량 · vof_vertex vof | [네 셀 순환 수송](../tools/vof_checks/vertex_cut.py) · [수지와 거절 검사](../tools/vof_checks/test_vertex_cut.py) | 작은 셀 체적에 맞춰 순환 유량을 정한 한 단계 검사다. 실유속에서 허용 시간 간격과 장시간 안정성은 미검증이다. |
+| 평판 두 유로의 온도–점도–유량 되먹임 · water_shear water_cht | [압력 구동과 지정 질량유량의 교차 확인](WATER_SHEAR.md) · [기능 검사](../tools/species_checks/test_water_shear.py) | 고정 밀도와 완전 발달 유동 가정으로 각 유로의 행별 평균 점도를 갱신한다. 실제 3차원 유로의 압력 보정과 곡면의 벽 전단 검증이 남아 있다. |
 | 온도 의존 물성의 곡면 열교환기 연결 · water_cht gyroid_cut_cht | [원형 유로 두 개의 열수지, 역류와 반복해법](../tools/species_checks/test_water_energy.py) · [검사 조건](WATER_ENERGY.md) | 유량을 지정한 소형 절단 격자다. 실제 열교환기의 열량과 압력손실에 대한 적용 검증은 별개다. |
 | 전단 보정과 동적 접촉각 연성 · vof_depth vof_dynamic vof_flow | [평면 PLIC 수송과 구면 운동량 한 단계](../tools/vof_checks/test_wall_shear.py) · [각도와 속도 반응](../evidence/wall_shear.json) | 두 분율장을 지정했다. 평면에서 최대 오차는 기존 공통 셀 추정보다 커졌고 두 행 외삽이 더 정확했다. 미끄럼 모델과 장시간 연성은 미검증이다. |
 | 공통 절단 셀의 속도와 동적 접촉각 · vof_paired vof_dynamic vof_flow | [평면 이송과 구면 운동량 검사](../tools/vof_checks/test_curved_contact.py) · [단일 시간 단계 결과](../evidence/curved_contact.json) | 과거 두 분율장을 지정했다. 고정 접촉선의 전단 시험은 평균 0.956 mm/s의 허위 속도가 남았다. 장시간 운동과 물성별 응답은 미검증이다. |

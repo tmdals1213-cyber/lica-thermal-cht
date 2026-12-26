@@ -125,12 +125,15 @@ def _report(g, assembly, T, law, hot, cold, reference):
 
 
 def solve(g, hot_flux, cold_local_flux, hot_K, cold_K, *, law, solver='direct',
-          ordering=None, callback=None, solid_k_W_mK=None, fouling_m2K_W=None, maxiter=30):
+          ordering=None, callback=None, solid_k_W_mK=None, fouling_m2K_W=None, maxiter=30,
+          start_at_inlets=False):
     """Picard iteration for enthalpy and face conductivity on frozen mass flows.
 
     Flows are m3/s referenced to WATER['rho_kg_m3'], in each stream's local
     inlet-to-outlet frame. Temperature-dependent density and viscosity are
     evaluated for diagnostics only. All boundary backflow uses that inlet's T.
+    Starting each fluid at its own inlet matches the first advective enthalpy
+    secant to the imposed inlet. This can avoid a first-step overshoot.
     """
     from .gyroid_cut_cht import solve as assemble
     if (not isinstance(law, WaterLaw) or hot_K <= cold_K or type(maxiter) is not int
@@ -144,6 +147,11 @@ def solve(g, hot_flux, cold_local_flux, hot_K, cold_K, *, law, solver='direct',
     fluid = np.flatnonzero(g.volume.ravel()[count:] > 0.)+count
     solid_k = STEEL['k_W_mK'] if solid_k_W_mK is None else float(solid_k_W_mK)
     T = np.full(3*count, reference, dtype=float)
+    if type(start_at_inlets) is not bool:
+        raise ValueError('Expected a boolean water initialization switch')
+    if start_at_inlets:
+        T[count:2*count] = hot_K
+        T[2*count:] = cold_K
     history = []
     linear = {}
     for iteration in range(maxiter+1):

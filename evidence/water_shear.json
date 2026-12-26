@@ -1,0 +1,685 @@
+{
+  "scope": "Fixed density. Plate momentum and separate Cartesian stress comparisons.",
+  "gap_m": 0.002,
+  "drive_Pa_m": 15.0,
+  "inlet_K": [
+    363.15,
+    303.15
+  ],
+  "smooth": [
+    {
+      "n": 16,
+      "velocity_L2": 0.006003300063456611,
+      "flow_relative": 0.008594749003989044,
+      "stress_over_total": 0.0002832735779006365,
+      "reference_flow_m2_s": 2.0455586660095486e-05,
+      "reference_lower_Pa": 0.017229909818362237,
+      "drive_Pa_m": 15.0,
+      "flow_m2_s": 2.0631397293168354e-05,
+      "wall_shear_Pa": [
+        0.017221411611025254,
+        -0.012778588388974764
+      ],
+      "momentum_defect": 7.806255641895632e-16,
+      "dissipation_W_m2": 0.0003094709593975255,
+      "work_defect": 7.006810426388424e-16
+    },
+    {
+      "n": 32,
+      "velocity_L2": 0.0015009743729190916,
+      "flow_relative": 0.0021488692415174704,
+      "stress_over_total": 7.082432452442759e-05,
+      "reference_flow_m2_s": 2.0455586660095526e-05,
+      "reference_lower_Pa": 0.017229909818362248,
+      "drive_Pa_m": 15.0,
+      "flow_m2_s": 2.04995430410866e-05,
+      "wall_shear_Pa": [
+        0.017227785088626536,
+        -0.012772214911373472
+      ],
+      "momentum_defect": 1.1564823173178715e-15,
+      "dissipation_W_m2": 0.0003074931456162994,
+      "work_defect": 1.2340787616887038e-15
+    },
+    {
+      "n": 64,
+      "velocity_L2": 0.00037524487836463466,
+      "flow_relative": 0.0005372204205629227,
+      "stress_over_total": 1.770394550473786e-05,
+      "reference_flow_m2_s": 2.04555866600955e-05,
+      "reference_lower_Pa": 0.01722990981836224,
+      "drive_Pa_m": 15.0,
+      "flow_m2_s": 2.0466575818963898e-05,
+      "wall_shear_Pa": [
+        0.017229378699997227,
+        -0.012770621300002746
+      ],
+      "momentum_defect": 3.2236944595235668e-15,
+      "dissipation_W_m2": 0.0003069986372844576,
+      "work_defect": 2.8252950751202343e-15
+    },
+    {
+      "n": 128,
+      "velocity_L2": 9.381222158045161e-05,
+      "flow_relative": 0.00013430633237265788,
+      "stress_over_total": 4.426165764546269e-06,
+      "reference_flow_m2_s": 2.0455586660095513e-05,
+      "reference_lower_Pa": 0.017229909818362244,
+      "drive_Pa_m": 15.0,
+      "flow_m2_s": 2.045833397491636e-05,
+      "wall_shear_Pa": [
+        0.017229777033390195,
+        -0.012770222966610532
+      ],
+      "momentum_defect": 8.420636872970747e-15,
+      "dissipation_W_m2": 0.0003068750096237543,
+      "work_defect": 2.897094105278102e-14
+    }
+  ],
+  "jump": [
+    {
+      "n": 16,
+      "velocity_L2": 0.00847614840827902,
+      "flow_relative": 0.010702054794521576,
+      "stress_over_total": 1.0408340855860843e-15,
+      "reference_flow_m2_s": 1.5208333333333337e-05,
+      "reference_lower_Pa": 0.0105,
+      "drive_Pa_m": 15.0,
+      "flow_m2_s": 1.5371093750000017e-05,
+      "wall_shear_Pa": [
+        0.010500000000000008,
+        -0.01950000000000002
+      ],
+      "momentum_defect": 1.1564823173178715e-15,
+      "dissipation_W_m2": 0.00023056640625000044,
+      "work_defect": 8.229099081296153e-16
+    },
+    {
+      "n": 32,
+      "velocity_L2": 0.002119896260330138,
+      "flow_relative": 0.002675513698630283,
+      "stress_over_total": 1.7058114180438604e-15,
+      "reference_flow_m2_s": 1.520833333333333e-05,
+      "reference_lower_Pa": 0.010499999999999999,
+      "drive_Pa_m": 15.0,
+      "flow_m2_s": 1.5249023437499999e-05,
+      "wall_shear_Pa": [
+        0.010500000000000002,
+        -0.01950000000000002
+      ],
+      "momentum_defect": 1.5901631863120733e-15,
+      "dissipation_W_m2": 0.00022873535156249993,
+      "work_defect": 2.369992581118917e-16
+    },
+    {
+      "n": 64,
+      "velocity_L2": 0.0005300262398626407,
+      "flow_relative": 0.0006688784246611235,
+      "stress_over_total": 4.741577501003273e-15,
+      "reference_flow_m2_s": 1.5208333333333326e-05,
+      "reference_lower_Pa": 0.010499999999999999,
+      "drive_Pa_m": 15.0,
+      "flow_m2_s": 1.5218505859375048e-05,
+      "wall_shear_Pa": [
+        0.010500000000000008,
+        -0.019500000000000076
+      ],
+      "momentum_defect": 5.334274688628682e-15,
+      "dissipation_W_m2": 0.00022827758789062646,
+      "work_defect": 3.32464315815131e-15
+    },
+    {
+      "n": 128,
+      "velocity_L2": 0.00013250979706141926,
+      "flow_relative": 0.0001672196061635045,
+      "stress_over_total": 1.0177044392397269e-14,
+      "reference_flow_m2_s": 1.5208333333333338e-05,
+      "reference_lower_Pa": 0.0105,
+      "drive_Pa_m": 15.0,
+      "flow_m2_s": 1.5210876464843741e-05,
+      "wall_shear_Pa": [
+        0.010500000000000023,
+        -0.019499999999999813
+      ],
+      "momentum_defect": 1.0704689449673542e-14,
+      "dissipation_W_m2": 0.00022816314697265595,
+      "work_defect": 7.127808676846304e-16
+    }
+  ],
+  "mac_channel_max_relative": 2.314295180842758e-14,
+  "manufactured": [
+    {
+      "n": 5,
+      "full_L2": 0.10926253057983334,
+      "omitted_gradient_L2": 0.057426692848656744,
+      "dissipation": 0.5193416323672151,
+      "symmetry_max": 0.0
+    },
+    {
+      "n": 10,
+      "full_L2": 0.028498591724576257,
+      "omitted_gradient_L2": 0.05742669284865675,
+      "dissipation": 0.5652126728428944,
+      "symmetry_max": 0.0
+    },
+    {
+      "n": 20,
+      "full_L2": 0.007200877726142354,
+      "omitted_gradient_L2": 0.057426692848656764,
+      "dissipation": 0.5772872248639511,
+      "symmetry_max": 0.0
+    }
+  ],
+  "plate_fixture": {
+    "pressure": {
+      "control": "pressure gradient",
+      "streams": {
+        "hot": {
+          "inlet_kg_s": 2.854890845331448e-06,
+          "outlet_kg_s": 2.854890845331448e-06,
+          "prescribed_port_net_kg_s": 2.8548908453314475e-06,
+          "total_boundary_reverse_inflow_kg_s": 0.0,
+          "inlet_K": 363.15,
+          "outlet_K": 356.21165577303066,
+          "heat_gained_W": -0.08323171743853436
+        },
+        "cold": {
+          "inlet_kg_s": 1.7197747664746436e-06,
+          "outlet_kg_s": 1.7197747664746436e-06,
+          "prescribed_port_net_kg_s": 1.7197747664746436e-06,
+          "total_boundary_reverse_inflow_kg_s": 0.0,
+          "inlet_K": 303.15,
+          "outlet_K": 314.73054904378984,
+          "heat_gained_W": 0.0832317174370365
+        }
+      },
+      "heat_transfer_W": 0.08323171743778543,
+      "reference_density_kg_m3": 995.7,
+      "hydraulics": {
+        "hot": {
+          "drive_Pa_m": 5.0,
+          "flow_m2_s": 7.168049727155388e-06,
+          "wall_shear_Pa": [
+            0.004218693085848918,
+            -0.0045813069141510815
+          ],
+          "momentum_defect": 1.4784575079347781e-16,
+          "dissipation_W_m2": 3.584024863577693e-05,
+          "work_defect": 3.7813708531419664e-16,
+          "drop_Pa": 0.032,
+          "velocity_m_s": [
+            0.0026744027823274318,
+            0.005480100204705539,
+            0.005752275934719863,
+            0.0036694268929110562,
+            0.0008597962580614349
+          ],
+          "mu_Pa_s": [
+            0.0003154867407203001,
+            0.0003171426423618955,
+            0.0003257728735023492,
+            0.00036012887762114024,
+            0.0004262690721153377
+          ],
+          "mass_kg_s": 2.854890845331448e-06
+        },
+        "cold": {
+          "drive_Pa_m": 7.0,
+          "flow_m2_s": 4.318004334826363e-06,
+          "wall_shear_Pa": [
+            0.005328675269223764,
+            -0.006151324730776232
+          ],
+          "momentum_defect": 1.888853959033981e-16,
+          "dissipation_W_m2": 3.022603034378454e-05,
+          "work_defect": 1.1209317765122644e-16,
+          "drop_Pa": 0.0448,
+          "velocity_m_s": [
+            0.00022513145124359557,
+            0.0022085850401385985,
+            0.003639200522601617,
+            0.0033364903441416623,
+            0.00158822178505967
+          ],
+          "mu_Pa_s": [
+            0.00047338346017749563,
+            0.0005704228380141748,
+            0.0007003130124331228,
+            0.0007590907932459786,
+            0.0007746178510635546
+          ],
+          "mass_kg_s": 1.7197747664746438e-06
+        }
+      },
+      "coupling_history": [
+        {
+          "iteration": 1,
+          "heat_W": 0.08103266765086878,
+          "mass_kg_s": [
+            3.1541743028691625e-06,
+            1.434707615145292e-06
+          ],
+          "drive_Pa_m": [
+            5.0,
+            7.0
+          ],
+          "mass_defect": 1.1102230246251565e-16,
+          "mu_change": 0.4286182234423107,
+          "refreshed_momentum_defect": 0.10035483783507389,
+          "energy_residual": 1.8719748959099504e-11,
+          "heat_defect": 1.3931963405599795e-11,
+          "interface_defect": 2.5208241016103475e-10
+        },
+        {
+          "iteration": 2,
+          "heat_W": 0.08413317132508416,
+          "mass_kg_s": [
+            2.893297081032063e-06,
+            1.7720738844814439e-06
+          ],
+          "drive_Pa_m": [
+            5.0,
+            7.0
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "mu_change": 0.05415741934562002,
+          "refreshed_momentum_defect": 0.013771593283783502,
+          "energy_residual": 1.553386338187676e-11,
+          "heat_defect": 1.7869390694589026e-11,
+          "interface_defect": 2.0326291707380858e-10
+        },
+        {
+          "iteration": 3,
+          "heat_W": 0.08317836068509452,
+          "mass_kg_s": [
+            2.8554385621054752e-06,
+            1.7148739941995548e-06
+          ],
+          "drive_Pa_m": [
+            5.0,
+            7.0
+          ],
+          "mass_defect": 0.0,
+          "mu_change": 0.00478967707784983,
+          "refreshed_momentum_defect": 0.001084849369412526,
+          "energy_residual": 1.6013929645488066e-11,
+          "heat_defect": 1.797841278294619e-11,
+          "interface_defect": 2.062902572514996e-10
+        },
+        {
+          "iteration": 4,
+          "heat_W": 0.083239397891085,
+          "mass_kg_s": [
+            2.855099289690489e-06,
+            1.7203104811681643e-06
+          ],
+          "drive_Pa_m": [
+            5.0,
+            7.0
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "mu_change": 0.0005181852376130447,
+          "refreshed_momentum_defect": 0.00012355749822057222,
+          "energy_residual": 1.596832924760741e-11,
+          "heat_defect": 1.7991905119426988e-11,
+          "interface_defect": 2.0576620114863257e-10
+        },
+        {
+          "iteration": 5,
+          "heat_W": 0.0832310542461672,
+          "mass_kg_s": [
+            2.8548847389332942e-06,
+            1.719721137687792e-06
+          ],
+          "drive_Pa_m": [
+            5.0,
+            7.0
+          ],
+          "mass_defect": 3.3306690738754696e-16,
+          "mu_change": 5.1553869939158226e-05,
+          "refreshed_momentum_defect": 1.1903249375644056e-05,
+          "energy_residual": 1.5969501546847187e-11,
+          "heat_defect": 1.7988373130738457e-11,
+          "interface_defect": 2.058121727382024e-10
+        },
+        {
+          "iteration": 6,
+          "heat_W": 0.0832317929894084,
+          "mass_kg_s": [
+            2.85489235827003e-06,
+            1.7197803748738746e-06
+          ],
+          "drive_Pa_m": [
+            5.0,
+            7.0
+          ],
+          "mass_defect": 0.0,
+          "mu_change": 5.400805469513159e-06,
+          "refreshed_momentum_defect": 1.2694029018280348e-06,
+          "energy_residual": 1.5971632255030623e-11,
+          "heat_defect": 1.7987879997487188e-11,
+          "interface_defect": 2.0579217171259895e-10
+        },
+        {
+          "iteration": 7,
+          "heat_W": 0.08323171007543942,
+          "mass_kg_s": [
+            2.8548907404862954e-06,
+            1.7197741937161809e-06
+          ],
+          "drive_Pa_m": [
+            5.0,
+            7.0
+          ],
+          "mass_defect": 1.1102230246251565e-16,
+          "mu_change": 5.501866956469925e-07,
+          "refreshed_momentum_defect": 1.280303663699964e-07,
+          "energy_residual": 1.597263426154707e-11,
+          "heat_defect": 1.7996234755983345e-11,
+          "interface_defect": 2.0580454850450554e-10
+        },
+        {
+          "iteration": 8,
+          "heat_W": 0.08323171821070904,
+          "mass_kg_s": [
+            2.8548908589095525e-06,
+            1.7197748250231787e-06
+          ],
+          "drive_Pa_m": [
+            5.0,
+            7.0
+          ],
+          "mass_defect": 1.1102230246251565e-16,
+          "mu_change": 5.6941913628705265e-08,
+          "refreshed_momentum_defect": 1.3325136187789816e-08,
+          "energy_residual": 1.59710387241267e-11,
+          "heat_defect": 1.7989563526211073e-11,
+          "interface_defect": 2.0579969302235828e-10
+        },
+        {
+          "iteration": 9,
+          "heat_W": 0.08323171735058968,
+          "mass_kg_s": [
+            2.8548908439518426e-06,
+            1.7197747597759828e-06
+          ],
+          "drive_Pa_m": [
+            5.0,
+            7.0
+          ],
+          "mass_defect": 1.1102230246251565e-16,
+          "mu_change": 5.8414015846608436e-09,
+          "refreshed_momentum_defect": 1.3626835426358794e-09,
+          "energy_residual": 1.5968089709393343e-11,
+          "heat_defect": 1.7990897606284956e-11,
+          "interface_defect": 2.0579802778138764e-10
+        },
+        {
+          "iteration": 10,
+          "heat_W": 0.08323171743778543,
+          "mass_kg_s": [
+            2.854890845331448e-06,
+            1.7197747664746438e-06
+          ],
+          "drive_Pa_m": [
+            5.0,
+            7.0
+          ],
+          "mass_defect": 1.1102230246251565e-16,
+          "mu_change": 6.022169429797941e-10,
+          "refreshed_momentum_defect": 1.4073291747990316e-10,
+          "energy_residual": 1.5973837429530997e-11,
+          "heat_defect": 1.799623316410814e-11,
+          "interface_defect": 2.0579952819672636e-10
+        }
+      ],
+      "prescribed_flux_defects": [
+        0.0,
+        0.0
+      ],
+      "relative_heat_balance": 1.799623316410814e-11,
+      "relative_interface_balance": 2.0579952819672636e-10
+    },
+    "mass": {
+      "control": "mass flow",
+      "streams": {
+        "hot": {
+          "inlet_kg_s": 2.0000000000000003e-06,
+          "outlet_kg_s": 2.0000000000000003e-06,
+          "prescribed_port_net_kg_s": 2.0000000000000003e-06,
+          "total_boundary_reverse_inflow_kg_s": 0.0,
+          "inlet_K": 363.15,
+          "outlet_K": 353.9689419411969,
+          "heat_gained_W": -0.0771381420311989
+        },
+        "cold": {
+          "inlet_kg_s": 1.6e-06,
+          "outlet_kg_s": 1.6e-06,
+          "prescribed_port_net_kg_s": 1.6e-06,
+          "total_boundary_reverse_inflow_kg_s": 0.0,
+          "inlet_K": 303.15,
+          "outlet_K": 314.6861561410587,
+          "heat_gained_W": 0.07713814202960009
+        }
+      },
+      "heat_transfer_W": 0.0771381420303995,
+      "reference_density_kg_m3": 995.7,
+      "hydraulics": {
+        "hot": {
+          "drive_Pa_m": 3.566319157817918,
+          "flow_m2_s": 5.021592849251782e-06,
+          "wall_shear_Pa": [
+            0.002992649052305783,
+            -0.003284072665453754
+          ],
+          "momentum_defect": 1.7273382845982025e-16,
+          "dissipation_W_m2": 1.790860278104809e-05,
+          "work_defect": 1.8919018029718744e-16,
+          "drop_Pa": 0.022824442610034676,
+          "velocity_m_s": [
+            0.0018855628684466227,
+            0.003850699263140801,
+            0.004021917908057796,
+            0.002555561170232027,
+            0.0006006022831305133
+          ],
+          "mu_Pa_s": [
+            0.00031742766071451203,
+            0.00032014635001050457,
+            0.00033231676290307164,
+            0.00037203530566045034,
+            0.00043743725359633614
+          ],
+          "mass_kg_s": 2.0000000000000003e-06
+        },
+        "cold": {
+          "drive_Pa_m": 6.529626663447824,
+          "flow_m2_s": 4.017274279401426e-06,
+          "wall_shear_Pa": [
+            0.004985111504770377,
+            -0.005723476223284049
+          ],
+          "momentum_defect": 1.6199367461240175e-16,
+          "dissipation_W_m2": 2.62313012491627e-05,
+          "work_defect": 2.5832738962008994e-16,
+          "drop_Pa": 0.041789610646066074,
+          "velocity_m_s": [
+            0.00020650525003759138,
+            0.0020458505086915963,
+            0.0033848836350217973,
+            0.00310985980267773,
+            0.001481941227108685
+          ],
+          "mu_Pa_s": [
+            0.0004828072413522531,
+            0.0005748059864804103,
+            0.0006991890664953162,
+            0.0007568597423534354,
+            0.0007724295833851287
+          ],
+          "mass_kg_s": 1.6000000000000001e-06
+        }
+      },
+      "coupling_history": [
+        {
+          "iteration": 1,
+          "heat_W": 0.07698107388813785,
+          "mass_kg_s": [
+            2.0000000000000003e-06,
+            1.6000000000000004e-06
+          ],
+          "drive_Pa_m": [
+            3.1704018357208743,
+            7.806468636374934
+          ],
+          "mass_defect": 4.440892098500626e-16,
+          "mu_change": 0.4027720408975882,
+          "refreshed_momentum_defect": 0.09558590662315454,
+          "energy_residual": 1.866534899912804e-11,
+          "heat_defect": 2.03011644507411e-11,
+          "interface_defect": 1.7790253724505777e-10
+        },
+        {
+          "iteration": 2,
+          "heat_W": 0.07723101587039598,
+          "mass_kg_s": [
+            2.0000000000000003e-06,
+            1.6000000000000001e-06
+          ],
+          "drive_Pa_m": [
+            3.547607507227267,
+            6.481665816950766
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "mu_change": 0.016442798405968073,
+          "refreshed_momentum_defect": 0.0046365457663693835,
+          "energy_residual": 1.6791969646725895e-11,
+          "heat_defect": 2.065989625303884e-11,
+          "interface_defect": 1.644180864502456e-10
+        },
+        {
+          "iteration": 3,
+          "heat_W": 0.07713740332591396,
+          "mass_kg_s": [
+            2e-06,
+            1.6000000000000001e-06
+          ],
+          "drive_Pa_m": [
+            3.5661334725590237,
+            6.530411542235149
+          ],
+          "mass_defect": 1.1102230246251565e-16,
+          "mu_change": 0.00033745080165648034,
+          "refreshed_momentum_defect": 9.241386738214015e-05,
+          "energy_residual": 1.679828625723921e-11,
+          "heat_defect": 2.0729946218112374e-11,
+          "interface_defect": 1.643022390634978e-10
+        },
+        {
+          "iteration": 4,
+          "heat_W": 0.07713818821058338,
+          "mass_kg_s": [
+            2e-06,
+            1.6000000000000004e-06
+          ],
+          "drive_Pa_m": [
+            3.5663113313995964,
+            6.529599719357834
+          ],
+          "mass_defect": 1.1102230246251565e-16,
+          "mu_change": 9.745897591617592e-06,
+          "refreshed_momentum_defect": 2.5927531444690354e-06,
+          "energy_residual": 1.6792110585515112e-11,
+          "heat_defect": 2.072415813766383e-11,
+          "interface_defect": 1.6429445040384747e-10
+        },
+        {
+          "iteration": 5,
+          "heat_W": 0.07713814136299035,
+          "mass_kg_s": [
+            2.0000000000000003e-06,
+            1.6000000000000004e-06
+          ],
+          "drive_Pa_m": [
+            3.566319130010347,
+            6.529627206465089
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "mu_change": 2.2051418535617984e-07,
+          "refreshed_momentum_defect": 5.539415911835681e-08,
+          "energy_residual": 1.6793491159692403e-11,
+          "heat_defect": 2.0725969806347208e-11,
+          "interface_defect": 1.642873538533849e-10
+        },
+        {
+          "iteration": 6,
+          "heat_W": 0.07713814205608993,
+          "mass_kg_s": [
+            2.0000000000000003e-06,
+            1.6000000000000001e-06
+          ],
+          "drive_Pa_m": [
+            3.566319154560261,
+            6.529626647240491
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "mu_change": 5.913671552448818e-09,
+          "refreshed_momentum_defect": 1.5469632568690278e-09,
+          "energy_residual": 1.679568627398235e-11,
+          "heat_defect": 2.0727049069594487e-11,
+          "interface_defect": 1.642949085235505e-10
+        },
+        {
+          "iteration": 7,
+          "heat_W": 0.0771381420303995,
+          "mass_kg_s": [
+            2.0000000000000003e-06,
+            1.6000000000000001e-06
+          ],
+          "drive_Pa_m": [
+            3.566319157817918,
+            6.529626663447824
+          ],
+          "mass_defect": 1.1102230246251565e-16,
+          "mu_change": 1.4065071329838474e-10,
+          "refreshed_momentum_defect": 3.5778570949593494e-11,
+          "energy_residual": 1.6793103892374897e-11,
+          "heat_defect": 2.072650935176048e-11,
+          "interface_defect": 1.6428429399177295e-10
+        }
+      ],
+      "prescribed_flux_defects": [
+        0.0,
+        0.0
+      ],
+      "relative_heat_balance": 2.072650935176048e-11,
+      "relative_interface_balance": 1.6428429399177295e-10
+    }
+  },
+  "rejections": {
+    "one_outer_iteration": "Plate iteration limit, mu change 0.428618, momentum defect 0.100355",
+    "midpoint_start": "Water maximum principle or finite value failure",
+    "same_flux_with_inlet_start": {
+      "temperature_min_K": 303.1843481976458,
+      "temperature_max_K": 363.1486958213694,
+      "scaled_thermal_residual": 1.871974895909951e-11,
+      "heat_transfer_W": 0.08103266765086863
+    }
+  },
+  "source_sha256": {
+    "lica_thermal/water_200kPa.json": "64e47139f0578d670bd1b28efa65e68403ce81ab9b945f84b8fae004c989b0f0",
+    "lica_thermal/water_cht.py": "160a95d7638df953493e78bc310285f536db5140b219032a24fd5e709b3f64d8",
+    "lica_thermal/gyroid_cut_cht.py": "27d2bec4410136759adee5ba8fbd2abd78d97b449234140a6ba138da090afe00",
+    "lica_thermal/gyroid_exchanger.py": "861847300ae2532a403d7133c97c08298260618b8c5af66d04d0a7f9b6f50d50",
+    "lica_thermal/component_geometry.py": "4fc5f2c22a147f205d945e69045e76c3af5e19e0b8b694a879d9e0d69e0a87e2",
+    "lica_thermal/gyroid_cut.py": "a3d088e1757668e620b7f80d57a1cd9c2372a7c844707ae5f32ce93c63e26500",
+    "lica_thermal/thermal_linear.py": "09787b1ca0d486f2f376322cf101bab1185f2c34432e84e34e214ffce7f9c911",
+    "lica_thermal/water_shear.py": "c6eee435536e5125f7dd078788d47e363e9c1a7dfc0365a83dca19e58ace4645",
+    "lica_thermal/vof_flow.py": "8b94ed1dfba47039c93199a3f6325930b783b9dbee4aa7408b72b2c05f101ae4",
+    "lica_thermal/vof.py": "a9c4f36417ab850d87e681571cacbf5ea7ddf7cfd7bde19559689fe76d33ed37",
+    "lica_thermal/vof_momentum.py": "b9696048ea71efb96727dacf9feb46c6d62ed99c26fb6e1b295790f64cbdc66a",
+    "tools/species_checks/water_energy.py": "357d041a38870534a7f3758e0fe8d36631aa2586d81309ff8e1f0461dab4233f",
+    "tools/species_checks/water_shear.py": "7ac1e8b55b6aed7b43fee1c228dfb10a50323a3d162fcf1f2a87ec0a91c5311c",
+    "tools/species_checks/test_water_shear.py": "eb3da485902fbcc3ed43c48734e9b6950dfbe128d1937b7bbf25ffc26428b72c"
+  }
+}
