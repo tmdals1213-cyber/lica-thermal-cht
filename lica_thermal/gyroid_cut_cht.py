@@ -24,7 +24,17 @@ def interface_distances(g):
 
 def solve(g,hot_flux,cold_local_flux,hot_K=322.65,cold_K=281.95,ordering=None,solver='direct',callback=None,assembly_hook=None,
           single_fluid=False,heat_source_W=None,solid_k_W_mK=None,assembly_only=False,mixed_outlet=False,
-          fouling_m2K_W=None):
+          fouling_m2K_W=None,water_law=None,_coefficients=None):
+    if water_law is not None:
+        if (single_fluid or mixed_outlet or assembly_only or heat_source_W is not None
+                or assembly_hook is not None or _coefficients is not None):
+            raise ValueError('Temperature-dependent water requires the two-stream solve with standard ports')
+        from .water_cht import solve as variable_solve
+        return variable_solve(g,hot_flux,cold_local_flux,hot_K,cold_K,law=water_law,solver=solver,
+                              ordering=ordering,callback=callback,solid_k_W_mK=solid_k_W_mK,
+                              fouling_m2K_W=fouling_m2K_W)
+    if _coefficients is not None and (not assembly_only or mixed_outlet or single_fluid):
+        raise ValueError('Internal property fields require two-stream matrix assembly')
     if ordering not in (None,'COLAMD','MMD_AT_PLUS_A'):raise ValueError('Unsupported thermal matrix ordering')
     if solver not in ('direct','ilu_lgmres'):raise ValueError('Unsupported thermal linear solver')
     cold=[-cold_local_flux[0][::-1],cold_local_flux[1][::-1],cold_local_flux[2][::-1]]
@@ -40,6 +50,8 @@ def solve(g,hot_flux,cold_local_flux,hot_K=322.65,cold_K=281.95,ordering=None,so
     if not single_fluid and np.any(source):raise ValueError('Volumetric heating is supported only in single-fluid mode')
     rhs+=source
     stream_inputs=[(1,hot_flux,hot_K)] if single_fluid else [(1,hot_flux,hot_K),(2,cold,cold_K)]
+    if _coefficients is not None:
+        field_k,capacity,inlet_h=_coefficients
     def pair(i,j,coef):
         rows.extend([i,j,i,j]);cols.extend([i,j,j,i]);vals.extend([coef,coef,-coef,-coef])
     for axis,area in enumerate(g.faces):
@@ -48,11 +60,21 @@ def solve(g,hot_flux,cold_local_flux,hot_K=322.65,cold_K=281.95,ordering=None,so
         keep=(a>0)&(g.volume[tuple(lo)]>0)&(g.volume[tuple(hi)]>0)
         ii=i[keep];jj=j[keep];distance=centres[jj,axis]-centres[ii,axis]
         if np.any(distance<=0):raise ValueError('Invalid same-material centroid ordering')
-        kval=np.broadcast_to(conductivity[:,None,None,None],a.shape)[keep]
-        pair(ii,jj,a[keep]*kval/distance)
+        if _coefficients is None:
+            kval=np.broadcast_to(conductivity[:,None,None,None],a.shape)[keep]
+            pair(ii,jj,a[keep]*kval/distance)
+        else:
+            stride=int(np.prod(g.shape[axis+1:]))
+            xf=((ii//stride)%g.shape[axis]+1)*g.h
+            left=xf-centres[ii,axis];right=centres[jj,axis]-xf
+            if min(left.min(initial=0),right.min(initial=0)) < -1.e-10*g.h:
+                raise ValueError('Phase centroid outside its cell')
+            resistance=left/field_k[ii]+right/field_k[jj]
+            if np.any(resistance<=0):raise ValueError('Nonpositive face resistance')
+            pair(ii,jj,a[keep]/resistance)
     p=g.patches;i=p['solid'];j=p['phase']*count+p['fluid'];area=p['area'];normal=p['normal'];point=p['point']
     df,ds=interface_distances(g)
-    resistance=ds/conductivity[0]+df/conductivity[1]
+    resistance=ds/conductivity[0]+df/conductivity[1] if _coefficients is None else ds/field_k[i]+df/field_k[j]
     if fouling_m2K_W is not None:
         extra=np.asarray(fouling_m2K_W,dtype=float)
         if extra.shape!=area.shape or not np.isfinite(extra).all() or extra.min()<0:
@@ -67,15 +89,19 @@ def solve(g,hot_flux,cold_local_flux,hot_K=322.65,cold_K=281.95,ordering=None,so
             a=ids[phase][tuple(lo)].ravel();b=ids[phase][tuple(hi)].ravel();f=q[tuple(face)].ravel()
             keep=f!=0;a=a[keep];b=b[keep];f=f[keep]
             donor=np.where(f>=0,a,b);receiver=np.where(f>=0,b,a);rate=abs(f)*cp
+            if _coefficients is not None:rate=abs(f)*capacity[donor]
             rows.extend([donor,receiver]);cols.extend([donor,donor]);vals.extend([rate,-rate])
             for side,ind in [(0,0),(1,-1)]:
                 select=[slice(None)]*3;select[axis]=ind;select=tuple(select)
                 index=ids[phase][select].ravel();out=q[select].ravel()*(-1 if side==0 else 1)
                 positive=out>0;incoming=out<0
-                rows.append(index[positive]);cols.append(index[positive]);vals.append(out[positive]*cp)
+                out_cp=cp if _coefficients is None else capacity[index[positive]]
+                rows.append(index[positive]);cols.append(index[positive]);vals.append(out[positive]*out_cp)
                 if mixed_outlet and axis==0 and side==(1 if phase==1 else 0):
                     from .mixed_outlet import couple
                     couple(rows,cols,vals,index,out,cp)
+                elif _coefficients is not None:
+                    np.add.at(rhs,index[incoming],-out[incoming]*inlet_h[phase])
                 else:np.add.at(rhs,index[incoming],-out[incoming]*cp*(Tin-reference))
                 if axis==0:boundary.append((phase,side,index,out,Tin))
                 elif np.max(abs(out),initial=0)>1e-14:raise ValueError('Flux leaked through the insulated enclosure')

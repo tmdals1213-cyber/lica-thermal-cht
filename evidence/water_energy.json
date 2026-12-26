@@ -1,0 +1,107 @@
+{
+  "scope": "Prescribed mass flux, no momentum feedback. Numerical checks only.",
+  "table_max_relative_errors": {
+    "HEOS": {
+      "rho_kg_m3": 1.1031848516140919e-05,
+      "mu_Pa_s": 0.00042568820398969365,
+      "k_W_mK": 1.4427836617758594e-05,
+      "cp_J_kgK": 1.0696574068269626e-05,
+      "enthalpy_difference": 1.601328429190474e-06
+    },
+    "IF97": {
+      "rho_kg_m3": 1.5043600439135218e-05,
+      "mu_Pa_s": 0.000425077468853452,
+      "k_W_mK": 2.7040439548930983e-05,
+      "cp_J_kgK": 0.0005239776086491954,
+      "enthalpy_difference": 0.0002099703732671987
+    }
+  },
+  "scalar": {
+    "reference_K": [
+      355.8860153169887,
+      313.1707986016427
+    ],
+    "calculated_K": [
+      355.88601531709435,
+      313.1707986018809
+    ],
+    "max_error_K": 2.382307684456464e-10,
+    "heat_W": 0.06357648686370658,
+    "energy_defect": 3.846660367164338e-11,
+    "interface_defect": 5.344924342612499e-11
+  },
+  "bores": {
+    "cells": 1400,
+    "reference_W": 1.1042792911957484,
+    "constant_replay_W": 1.104279291195748,
+    "replay_max_K": 5.684341886080802e-14,
+    "variable_W": 1.1195136682854763,
+    "iterative_W": 1.1195136682855464,
+    "variable_iterations": 5,
+    "energy_defect": 2.155958362912417e-13,
+    "interface_defect": 3.3062523943334706e-11,
+    "streams": {
+      "hot": {
+        "inlet_kg_s": 1.2e-05,
+        "outlet_kg_s": 1.2e-05,
+        "prescribed_port_net_kg_s": 1.2e-05,
+        "total_boundary_reverse_inflow_kg_s": 0.0,
+        "inlet_K": 363.15,
+        "outlet_K": 340.91659659689634,
+        "heat_gained_W": -1.1195136682853557
+      },
+      "cold": {
+        "inlet_kg_s": 9.6e-06,
+        "outlet_kg_s": 9.6e-06,
+        "prescribed_port_net_kg_s": 9.600000000000001e-06,
+        "total_boundary_reverse_inflow_kg_s": 0.0,
+        "inlet_K": 303.15,
+        "outlet_K": 331.04614570471193,
+        "heat_gained_W": 1.119513668285597
+      }
+    },
+    "direct_iterative_max_K": 1.261923898709938e-11,
+    "history": [
+      1.0,
+      0.007870361721247747,
+      7.553127274994571e-05,
+      7.826844551316059e-07,
+      7.15590416280435e-09,
+      5.350865602568465e-11
+    ],
+    "property_ranges": {
+      "rho_kg_m3": [
+        966.5147330249787,
+        994.8171148285054
+      ],
+      "mu_Pa_s": [
+        0.0003205467474801145,
+        0.0007520431661648216
+      ],
+      "k_W_mK": [
+        0.6185910358723457,
+        0.6719379746910934
+      ],
+      "cp_J_kgK": [
+        4179.005479466511,
+        4203.382238986256
+      ]
+    }
+  },
+  "rejections": {
+    "limit": "Water energy iteration limit, residual 0.0095867338",
+    "outside": "Temperature outside liquid table"
+  },
+  "source_sha256": {
+    "lica_thermal/water_200kPa.json": "64e47139f0578d670bd1b28efa65e68403ce81ab9b945f84b8fae004c989b0f0",
+    "lica_thermal/water_cht.py": "0791e428169c7b6a621fb531948a35be3a6e40e65b67701589b7b23290d7c609",
+    "lica_thermal/gyroid_cut_cht.py": "27d2bec4410136759adee5ba8fbd2abd78d97b449234140a6ba138da090afe00",
+    "lica_thermal/gyroid_exchanger.py": "861847300ae2532a403d7133c97c08298260618b8c5af66d04d0a7f9b6f50d50",
+    "lica_thermal/component_geometry.py": "4fc5f2c22a147f205d945e69045e76c3af5e19e0b8b694a879d9e0d69e0a87e2",
+    "lica_thermal/gyroid_cut.py": "a3d088e1757668e620b7f80d57a1cd9c2372a7c844707ae5f32ce93c63e26500",
+    "lica_thermal/thermal_linear.py": "09787b1ca0d486f2f376322cf101bab1185f2c34432e84e34e214ffce7f9c911",
+    "tools/species_checks/water_table.py": "65e96a51c0fd43b5da0164996d4249eb101498a10ffc45ee900eace8def969de",
+    "tools/species_checks/water_energy.py": "357d041a38870534a7f3758e0fe8d36631aa2586d81309ff8e1f0461dab4233f",
+    "tools/species_checks/test_water_energy.py": "4a8c68ac1f370cf429c165de6cf5482b4e585923ce834288980413287ea87e4c"
+  }
+}
