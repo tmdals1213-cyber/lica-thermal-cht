@@ -1,0 +1,552 @@
+{
+  "scope": "Projected steady Stokes in aligned ducts. Native comparison is separate.",
+  "side_m": 0.002,
+  "mass_kg_s": 4e-07,
+  "density_kg_m3": 995.7,
+  "viscosity_Pa_s": 0.0007972,
+  "sine_reference": [
+    {
+      "modes": 64,
+      "constant_Pa_m": 0.5695411474252496,
+      "water_Pa_m": 0.34011321532207156
+    },
+    {
+      "modes": 128,
+      "constant_Pa_m": 0.5695404133183356,
+      "water_Pa_m": 0.340112713572998
+    },
+    {
+      "modes": 192,
+      "constant_Pa_m": 0.5695403392124343,
+      "water_Pa_m": 0.3401126629869757
+    }
+  ],
+  "square_series_Pa_m": 0.5695403079515472,
+  "constant": [
+    {
+      "n": 6,
+      "reference_Pa_m": 0.5695403079515472,
+      "gradient_Pa_m": 0.5164329741933201,
+      "port_over_length_Pa_m": 0.5164329741933197,
+      "integrated_drag_over_volume_Pa_m": 0.5164329741933193,
+      "pressure_error": 0.093245961728744,
+      "drag_error": 0.09324596172874544,
+      "transverse_over_bulk": 6.002640302138038e-13,
+      "mass_per_slice_kg_s": [
+        4e-07,
+        4.0000000000000003e-07,
+        4.000000000000001e-07,
+        4.000000000000001e-07
+      ],
+      "checks": {
+        "relative_local_mass_defect": 9.473928962669823e-16,
+        "relative_prescribed_flow_defect": 0.0,
+        "max_wall_interpolation_residual_m_s": 0.0,
+        "physical_constraint_refinement_steps": 0,
+        "relative_all_cell_mass_defect": 9.473928962669823e-16,
+        "inlet_constraint_pressure_Pa": 0.0005164329741933197,
+        "outlet_reference_pressure_Pa": 0.0,
+        "constraint_pressure_work_W": 2.0746529042616033e-13,
+        "pressure_scope": "Projection multiplier in Pa with zero exterior outlet reference; requires adapter-specific pressure/energy verification",
+        "model": "3D steady Stokes, projected symmetric stress",
+        "density_kg_m3": 995.7,
+        "iterations": 11,
+        "fixed_point_defect": 1.1204537080060457e-12,
+        "defects": {
+          "momentum": 9.558976133471296e-12,
+          "pressure_work": 4.440892098500626e-16,
+          "wall_drag": 5.551115123125783e-16,
+          "outlet_mass": 2.220446049250313e-16
+        },
+        "wall_drag_N": [
+          5.164329741933194e-10,
+          5.164329741933194e-10,
+          5.164329741933195e-10,
+          5.164329741933194e-10
+        ],
+        "dissipation_W": 2.0746529042616023e-13,
+        "outlet_kg_s": 4.000000000000001e-07,
+        "mu_range_Pa_s": [
+          0.0007972,
+          0.0007972
+        ]
+      }
+    },
+    {
+      "n": 12,
+      "reference_Pa_m": 0.5695403079515472,
+      "gradient_Pa_m": 0.5548557530976892,
+      "port_over_length_Pa_m": 0.5548557530972701,
+      "integrated_drag_over_volume_Pa_m": 0.5548557530974746,
+      "pressure_error": 0.025783170477737705,
+      "drag_error": 0.025783170478114514,
+      "transverse_over_bulk": 1.8974893352441236e-12,
+      "mass_per_slice_kg_s": [
+        4.000000000000001e-07,
+        4.000000000000001e-07,
+        4.000000000000002e-07,
+        4.000000000000002e-07,
+        4.000000000000002e-07,
+        4.000000000000002e-07,
+        4.000000000000002e-07
+      ],
+      "checks": {
+        "relative_local_mass_defect": 1.4050317925216416e-15,
+        "relative_prescribed_flow_defect": 2.6469779601696886e-16,
+        "max_wall_interpolation_residual_m_s": 0.0,
+        "physical_constraint_refinement_steps": 0,
+        "relative_all_cell_mass_defect": 1.4050317925216416e-15,
+        "inlet_constraint_pressure_Pa": 0.0005548557530972701,
+        "outlet_reference_pressure_Pa": 0.0,
+        "constraint_pressure_work_W": 2.2290077456955713e-13,
+        "pressure_scope": "Projection multiplier in Pa with zero exterior outlet reference; requires adapter-specific pressure/energy verification",
+        "model": "3D steady Stokes, projected symmetric stress",
+        "density_kg_m3": 995.7,
+        "iterations": 39,
+        "fixed_point_defect": 2.692346345867236e-12,
+        "defects": {
+          "momentum": 1.9335492249436568e-10,
+          "pressure_work": 3.007594173709549e-13,
+          "wall_drag": 3.6859404417555197e-13,
+          "outlet_mass": 4.440892098500626e-16
+        },
+        "wall_drag_N": [
+          5.548557530974766e-10,
+          5.548557530974734e-10,
+          5.548557530974768e-10,
+          5.548557530974717e-10
+        ],
+        "dissipation_W": 2.2290077456949009e-13,
+        "outlet_kg_s": 4.000000000000002e-07,
+        "mu_range_Pa_s": [
+          0.0007972,
+          0.0007972
+        ]
+      }
+    },
+    {
+      "n": 24,
+      "reference_Pa_m": 0.5695403079515472,
+      "gradient_Pa_m": 0.5657620682692238,
+      "port_over_length_Pa_m": 0.565762068269231,
+      "integrated_drag_over_volume_Pa_m": 0.5657620682705214,
+      "pressure_error": 0.006633840712543249,
+      "drag_error": 0.006633840710264849,
+      "transverse_over_bulk": 1.0479461783532007e-11,
+      "mass_per_slice_kg_s": [
+        4.000000000000001e-07,
+        4.0000000000000014e-07,
+        4.0000000000000014e-07,
+        4.0000000000000014e-07,
+        4.0000000000000014e-07,
+        4.0000000000000014e-07,
+        4.0000000000000014e-07,
+        4.000000000000002e-07,
+        4.000000000000002e-07,
+        4.000000000000002e-07,
+        4.000000000000002e-07,
+        4.000000000000002e-07,
+        4.000000000000002e-07
+      ],
+      "checks": {
+        "relative_local_mass_defect": 1.1570755679191335e-15,
+        "relative_prescribed_flow_defect": 2.6469779601696886e-16,
+        "max_wall_interpolation_residual_m_s": 0.0,
+        "physical_constraint_refinement_steps": 0,
+        "relative_all_cell_mass_defect": 1.1570755679191335e-15,
+        "inlet_constraint_pressure_Pa": 0.000565762068269231,
+        "outlet_reference_pressure_Pa": 0.0,
+        "constraint_pressure_work_W": 2.2728214051189354e-13,
+        "pressure_scope": "Projection multiplier in Pa with zero exterior outlet reference; requires adapter-specific pressure/energy verification",
+        "model": "3D steady Stokes, projected symmetric stress",
+        "density_kg_m3": 995.7,
+        "iterations": 81,
+        "fixed_point_defect": 4.882871884603901e-12,
+        "defects": {
+          "momentum": 3.9889641988319973e-10,
+          "pressure_work": 1.555977569012157e-11,
+          "wall_drag": 2.2810642263948466e-12,
+          "outlet_mass": 4.440892098500626e-16
+        },
+        "wall_drag_N": [
+          5.657620682705211e-10,
+          5.657620682705218e-10,
+          5.65762068270521e-10,
+          5.657620682705222e-10
+        ],
+        "dissipation_W": 2.2728214050835707e-13,
+        "outlet_kg_s": 4.000000000000002e-07,
+        "mu_range_Pa_s": [
+          0.0007972,
+          0.0007972
+        ]
+      }
+    }
+  ],
+  "transverse_water": [
+    {
+      "n": 6,
+      "reference_Pa_m": 0.340112713572998,
+      "gradient_Pa_m": 0.30746261443983786,
+      "port_over_length_Pa_m": 0.3074626144393827,
+      "integrated_drag_over_volume_Pa_m": 0.3074626144394779,
+      "pressure_error": 0.09599787902710222,
+      "drag_error": 0.09599787902816048,
+      "transverse_over_bulk": 9.741030720212328e-12,
+      "mass_per_slice_kg_s": [
+        4.000000000000001e-07,
+        4.000000000000001e-07,
+        4.000000000000001e-07,
+        4.000000000000001e-07
+      ],
+      "checks": {
+        "relative_local_mass_defect": 5.369442823501647e-16,
+        "relative_prescribed_flow_defect": 2.6469779601696886e-16,
+        "max_wall_interpolation_residual_m_s": 0.0,
+        "physical_constraint_refinement_steps": 0,
+        "relative_all_cell_mass_defect": 5.369442823501647e-16,
+        "inlet_constraint_pressure_Pa": 0.0003074626144393827,
+        "outlet_reference_pressure_Pa": 0.0,
+        "constraint_pressure_work_W": 1.2351616528648494e-13,
+        "pressure_scope": "Projection multiplier in Pa with zero exterior outlet reference; requires adapter-specific pressure/energy verification",
+        "model": "3D steady Stokes, projected symmetric stress",
+        "density_kg_m3": 995.7,
+        "iterations": 35,
+        "fixed_point_defect": 3.0199513969156106e-12,
+        "defects": {
+          "momentum": 7.2706771772113e-11,
+          "pressure_work": 2.6123547769429933e-13,
+          "wall_drag": 3.097522238704187e-13,
+          "outlet_mass": 2.220446049250313e-16
+        },
+        "wall_drag_N": [
+          3.4323216838605473e-10,
+          2.782289438978902e-10,
+          3.0419467273698336e-10,
+          3.041946727369834e-10
+        ],
+        "dissipation_W": 1.2351616528645268e-13,
+        "outlet_kg_s": 4.000000000000001e-07,
+        "mu_range_Pa_s": [
+          0.0003331021692556223,
+          0.0007191319883972689
+        ]
+      }
+    },
+    {
+      "n": 12,
+      "reference_Pa_m": 0.340112713572998,
+      "gradient_Pa_m": 0.33105595248141956,
+      "port_over_length_Pa_m": 0.3310559524820123,
+      "integrated_drag_over_volume_Pa_m": 0.33105595248030734,
+      "pressure_error": 0.026628704926770053,
+      "drag_error": 0.026628704930040215,
+      "transverse_over_bulk": 8.862395707136382e-12,
+      "mass_per_slice_kg_s": [
+        4.000000000000001e-07,
+        4.000000000000001e-07,
+        4.000000000000001e-07,
+        4.000000000000001e-07,
+        4.000000000000001e-07,
+        4.0000000000000014e-07,
+        4.000000000000001e-07
+      ],
+      "checks": {
+        "relative_local_mass_defect": 8.689075104624359e-16,
+        "relative_prescribed_flow_defect": 2.6469779601696886e-16,
+        "max_wall_interpolation_residual_m_s": 0.0,
+        "physical_constraint_refinement_steps": 0,
+        "relative_all_cell_mass_defect": 8.689075104624359e-16,
+        "inlet_constraint_pressure_Pa": 0.00033105595248201234,
+        "outlet_reference_pressure_Pa": 0.0,
+        "constraint_pressure_work_W": 1.3299425629487286e-13,
+        "pressure_scope": "Projection multiplier in Pa with zero exterior outlet reference; requires adapter-specific pressure/energy verification",
+        "model": "3D steady Stokes, projected symmetric stress",
+        "density_kg_m3": 995.7,
+        "iterations": 72,
+        "fixed_point_defect": 5.1405546486194e-12,
+        "defects": {
+          "momentum": 1.9540295086636799e-10,
+          "pressure_work": 2.1255885940263397e-11,
+          "wall_drag": 5.150102566631176e-12,
+          "outlet_mass": 2.220446049250313e-16
+        },
+        "wall_drag_N": [
+          3.7172125397600064e-10,
+          2.986894769239295e-10,
+          3.2690653951064967e-10,
+          3.269065395106496e-10
+        ],
+        "dissipation_W": 1.3299425629769979e-13,
+        "outlet_kg_s": 4.000000000000001e-07,
+        "mu_range_Pa_s": [
+          0.0003234103540593654,
+          0.0007565458779751279
+        ]
+      }
+    },
+    {
+      "n": 24,
+      "reference_Pa_m": 0.340112713572998,
+      "gradient_Pa_m": 0.33778020461464814,
+      "port_over_length_Pa_m": 0.3377802046152786,
+      "integrated_drag_over_volume_Pa_m": 0.33778020461312525,
+      "pressure_error": 0.006858046951100594,
+      "drag_error": 0.006858046955578234,
+      "transverse_over_bulk": 1.5096735963536274e-11,
+      "mass_per_slice_kg_s": [
+        3.999999999999998e-07,
+        3.999999999999999e-07,
+        3.999999999999999e-07,
+        3.999999999999999e-07,
+        3.999999999999999e-07,
+        3.999999999999999e-07,
+        3.9999999999999993e-07,
+        3.9999999999999993e-07,
+        3.9999999999999993e-07,
+        3.9999999999999993e-07,
+        3.999999999999999e-07,
+        3.999999999999999e-07,
+        3.999999999999999e-07
+      ],
+      "checks": {
+        "relative_local_mass_defect": 8.554864755154467e-16,
+        "relative_prescribed_flow_defect": 3.970466940254533e-16,
+        "max_wall_interpolation_residual_m_s": 0.0,
+        "physical_constraint_refinement_steps": 0,
+        "relative_all_cell_mass_defect": 8.554864755154467e-16,
+        "inlet_constraint_pressure_Pa": 0.0003377802046152786,
+        "outlet_reference_pressure_Pa": 0.0,
+        "constraint_pressure_work_W": 1.3569557280919096e-13,
+        "pressure_scope": "Projection multiplier in Pa with zero exterior outlet reference; requires adapter-specific pressure/energy verification",
+        "model": "3D steady Stokes, projected symmetric stress",
+        "density_kg_m3": 995.7,
+        "iterations": 164,
+        "fixed_point_defect": 6.335154623116068e-12,
+        "defects": {
+          "momentum": 1.6210215337939586e-09,
+          "pressure_work": 1.3176904012368595e-11,
+          "wall_drag": 6.374900607397649e-12,
+          "outlet_mass": 2.220446049250313e-16
+        },
+        "wall_drag_N": [
+          3.798982847508851e-10,
+          3.044946690713021e-10,
+          3.3336393231515695e-10,
+          3.3336393231515695e-10
+        ],
+        "dissipation_W": 1.356955728074029e-13,
+        "outlet_kg_s": 3.999999999999999e-07,
+        "mu_range_Pa_s": [
+          0.00031874730873878603,
+          0.0007764567621007927
+        ]
+      }
+    }
+  ],
+  "direct_comparison": {
+    "speed_error_over_bulk": 3.053566894375666e-11,
+    "pressure_error_over_drop": 3.3168555398705727e-12,
+    "cross_flow_over_bulk": 0.016278170623636137,
+    "mass_defect": 1.054664671605326e-15
+  },
+  "feedback": {
+    "shape": [
+      7,
+      11,
+      6
+    ],
+    "h_m": 0.0005,
+    "inlet_K": [
+      353.15,
+      298.15
+    ],
+    "prescribed_kg_s": [
+      4e-07,
+      3.2e-07
+    ],
+    "streams": {
+      "hot": {
+        "inlet_kg_s": 3.999999999999999e-07,
+        "outlet_kg_s": 4.000000000000002e-07,
+        "prescribed_port_net_kg_s": 3.999999999999999e-07,
+        "total_boundary_reverse_inflow_kg_s": 0.0,
+        "inlet_K": 353.15,
+        "outlet_K": 328.9986651942809,
+        "heat_gained_W": -0.04046835294916067
+      },
+      "cold": {
+        "inlet_kg_s": 3.199999999999999e-07,
+        "outlet_kg_s": 3.2000000000000006e-07,
+        "prescribed_port_net_kg_s": 3.199999999999999e-07,
+        "total_boundary_reverse_inflow_kg_s": 0.0,
+        "inlet_K": 298.15,
+        "outlet_K": 328.40389626060085,
+        "heat_gained_W": 0.04046835294916041
+      }
+    },
+    "thermal_range_K": [
+      321.3706335368705,
+      335.7173388536237
+    ],
+    "history": [
+      {
+        "iteration": 1,
+        "duty_W": 0.0404683559575661,
+        "drops_Pa": [
+          0.0007241437185327416,
+          0.0014561666821699343
+        ],
+        "mu_change": 0.44073849661397946,
+        "refreshed_momentum": 0.7319440682967974,
+        "mass_defect": 6.661338147750939e-16,
+        "heat_defect": 1.2002527945113884e-14,
+        "interface_defect": 5.311804474452615e-12,
+        "thermal_residual": 2.4235976421742642e-11
+      },
+      {
+        "iteration": 2,
+        "duty_W": 0.04046836678341349,
+        "drops_Pa": [
+          0.0010008802843327464,
+          0.0008343612764954125
+        ],
+        "mu_change": 0.0003790255569842138,
+        "refreshed_momentum": 0.00016320225097283438,
+        "mass_defect": 8.881784197001252e-16,
+        "heat_defect": 5.658333089013858e-15,
+        "interface_defect": 5.336836890774434e-12,
+        "thermal_residual": 2.3740535988810944e-11
+      },
+      {
+        "iteration": 3,
+        "duty_W": 0.04046835292749938,
+        "drops_Pa": [
+          0.0010008828569493368,
+          0.0008343612499651772
+        ],
+        "mu_change": 3.2148585797919793e-06,
+        "refreshed_momentum": 1.573715631952725e-06,
+        "mass_defect": 4.440892098500626e-16,
+        "heat_defect": 1.543182279917501e-14,
+        "interface_defect": 5.345240488238687e-12,
+        "thermal_residual": 2.3739226363155246e-11
+      },
+      {
+        "iteration": 4,
+        "duty_W": 0.04046835295091889,
+        "drops_Pa": [
+          0.0010008827349600403,
+          0.0008343614021164391
+        ],
+        "mu_change": 2.7697484528133032e-08,
+        "refreshed_momentum": 1.5402788050179768e-08,
+        "mass_defect": 8.881784197001252e-16,
+        "heat_defect": 1.097374065084051e-14,
+        "interface_defect": 5.330665985843448e-12,
+        "thermal_residual": 2.374818507846752e-11
+      },
+      {
+        "iteration": 5,
+        "duty_W": 0.04046835294916054,
+        "drops_Pa": [
+          0.0010008827346791207,
+          0.0008343614014206779
+        ],
+        "mu_change": 2.8015856301522035e-10,
+        "refreshed_momentum": 1.7618888992924442e-10,
+        "mass_defect": 4.440892098500626e-16,
+        "heat_defect": 6.5156585117196735e-15,
+        "interface_defect": 5.3382104327728575e-12,
+        "thermal_residual": 2.373876065223155e-11
+      }
+    ],
+    "final": [
+      {
+        "relative_local_mass_defect": 3.597564160430387e-15,
+        "relative_prescribed_flow_defect": 5.293955920339377e-16,
+        "max_wall_interpolation_residual_m_s": 0.0,
+        "physical_constraint_refinement_steps": 0,
+        "relative_all_cell_mass_defect": 3.597564160430387e-15,
+        "inlet_constraint_pressure_Pa": 0.0010008827346791207,
+        "outlet_reference_pressure_Pa": 0.0,
+        "constraint_pressure_work_W": 4.020820466723393e-13,
+        "pressure_scope": "Projection multiplier in Pa with zero exterior outlet reference; requires adapter-specific pressure/energy verification",
+        "model": "3D steady Stokes, projected symmetric stress",
+        "density_kg_m3": 995.7,
+        "iterations": 29,
+        "fixed_point_defect": 2.496669537777052e-12,
+        "defects": {
+          "momentum": 2.254252906107253e-11,
+          "pressure_work": 3.952393967665557e-14,
+          "wall_drag": 1.942890293094024e-13,
+          "outlet_mass": 4.440892098500626e-16
+        },
+        "wall_drag_N": [
+          9.994443062542133e-10,
+          1.0025587969594805e-09,
+          1.0007639177517833e-09,
+          1.0007639177517833e-09
+        ],
+        "dissipation_W": 4.020820466723552e-13,
+        "outlet_kg_s": 4.000000000000002e-07,
+        "mu_range_Pa_s": [
+          0.0004485365860907129,
+          0.0005008456465818136
+        ]
+      },
+      {
+        "relative_local_mass_defect": 2.266659133950011e-15,
+        "relative_prescribed_flow_defect": 3.3087224502121107e-16,
+        "max_wall_interpolation_residual_m_s": 0.0,
+        "physical_constraint_refinement_steps": 0,
+        "relative_all_cell_mass_defect": 2.266659133950011e-15,
+        "inlet_constraint_pressure_Pa": 0.0008343614014206779,
+        "outlet_reference_pressure_Pa": 0.0,
+        "constraint_pressure_work_W": 2.681486878122094e-13,
+        "pressure_scope": "Projection multiplier in Pa with zero exterior outlet reference; requires adapter-specific pressure/energy verification",
+        "model": "3D steady Stokes, projected symmetric stress",
+        "density_kg_m3": 995.7,
+        "iterations": 29,
+        "fixed_point_defect": 3.216649169246466e-12,
+        "defects": {
+          "momentum": 3.1283674485088136e-11,
+          "pressure_work": 1.6653345369377348e-15,
+          "wall_drag": 3.1308289294429414e-14,
+          "outlet_mass": 2.220446049250313e-16
+        },
+        "wall_drag_N": [
+          8.32930803664157e-10,
+          8.355990048448419e-10,
+          8.344578985869085e-10,
+          8.344578985869084e-10
+        ],
+        "dissipation_W": 2.6814868781220896e-13,
+        "outlet_kg_s": 3.2000000000000006e-07,
+        "mu_range_Pa_s": [
+          0.0004977588693885437,
+          0.0005632693842158793
+        ]
+      }
+    ]
+  },
+  "rejections": {
+    "outer_limit": "Duct coupling limit, mu change 0.440738, momentum defect 0.731944",
+    "partial_cell": "Expected full Cartesian fluid cells"
+  },
+  "source_sha256": {
+    "lica_thermal/water_200kPa.json": "64e47139f0578d670bd1b28efa65e68403ce81ab9b945f84b8fae004c989b0f0",
+    "lica_thermal/water_cht.py": "160a95d7638df953493e78bc310285f536db5140b219032a24fd5e709b3f64d8",
+    "lica_thermal/gyroid_cut_cht.py": "27d2bec4410136759adee5ba8fbd2abd78d97b449234140a6ba138da090afe00",
+    "lica_thermal/gyroid_exchanger.py": "861847300ae2532a403d7133c97c08298260618b8c5af66d04d0a7f9b6f50d50",
+    "lica_thermal/gyroid_ibm.py": "29af948be299fc6e105195d1ac6f8eae427f4690cb826f5de322a2f310822f4b",
+    "lica_thermal/pressure_direct.py": "608b77d1d47bfe77be0d6b7872e7d3f064756545565c67678fdb2532fec97074",
+    "lica_thermal/thermal_linear.py": "09787b1ca0d486f2f376322cf101bab1185f2c34432e84e34e214ffce7f9c911",
+    "lica_thermal/water_duct.py": "bbfb12d4bf5c68156ee1f387cf21ee260bc029cbf3ddee393f674ff9226248ba",
+    "lica_thermal/vof_flow.py": "8b94ed1dfba47039c93199a3f6325930b783b9dbee4aa7408b72b2c05f101ae4",
+    "lica_thermal/vof.py": "a9c4f36417ab850d87e681571cacbf5ea7ddf7cfd7bde19559689fe76d33ed37",
+    "lica_thermal/vof_momentum.py": "b9696048ea71efb96727dacf9feb46c6d62ed99c26fb6e1b295790f64cbdc66a",
+    "tools/species_checks/water_duct.py": "180b74774e7ffcfe43c64df2d89eca3fcbbf24bca840179fd502d82446adb0ff",
+    "tools/species_checks/test_water_duct.py": "fd15f65a416df70a7ce505485cfa1d13c06d1a63950443ab53df71e61b493f8b"
+  }
+}
