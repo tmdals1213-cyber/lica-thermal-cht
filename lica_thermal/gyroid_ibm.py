@@ -42,7 +42,7 @@ class StreamGeometry:
 
 
 class SurfaceProjection:
-    def __init__(self,g,rho,mass_flow,pressure_solver='direct',inlet_profile=None,projection_metric='full',physical_refinement=False,local_mass_basis=False,direct_backend='superlu',direct_threads=None):
+    def __init__(self,g,rho,mass_flow,pressure_solver='direct',inlet_profile=None,projection_metric='full',physical_refinement=False,local_mass_basis=False,direct_backend='superlu',direct_threads=None,developed_rectangular=False):
         if pressure_solver not in ('direct','amg_cg'):raise ValueError('Unsupported pressure solver')
         self.pressure_solver=pressure_solver;self.iterative=None
         self.physical_refinement=physical_refinement
@@ -141,6 +141,14 @@ class SurfaceProjection:
                 index=tuple(i+b for i,b in zip(indices,bits));w=np.prod([t if b else 1-t for t,b in zip(fraction,bits)],axis=0)
                 keep=abs(w)>1e-15;gr.append(ix[keep]+self.offset[d]);gc.append(np.ravel_multi_index(index,self.shapes[d],order='F')[keep]+self.offset[d]);gv.append(w[keep])
         self.G=coo_matrix((np.concatenate(gv),(np.concatenate(gr),np.concatenate(gc))),shape=(self.ndof,self.ndof)).tocsr()
+        if type(developed_rectangular) is not bool:
+            raise ValueError('Expected a boolean rectangular axial switch')
+        if developed_rectangular:
+            if (pressure_solver!='direct' or inlet_profile is not None or projection_metric!='full'
+                    or local_mass_basis or physical_refinement):
+                raise ValueError('Developed duct requires the direct total-flow pressure map')
+            from .water_aperture import rectangular_interpolation
+            self.G=rectangular_interpolation(g,self.G,self.sizes[0],self.free)
         aperture=np.concatenate([a.ravel(order='F') for a in g.areas]);self.F=diags(aperture)@self.G
         inlet_area=float(g.areas[0][0].sum())
         if inlet_area<=0:raise ValueError('Nonpositive inlet aperture integral')
@@ -194,6 +202,22 @@ class SurfaceProjection:
         self.pressure_defined=self.pressure_active.reshape(g.shape,order='F')
         if np.any(null):
             self.B=self.B[~null];self.target=self.target[~null];weighted=weighted[~null];norm=norm[~null]
+        self.plane_expansion=None
+        if developed_rectangular:
+            # Transverse momentum gives uniform pressure on each x plane
+            # for the fully developed axial subspace. Sum the mass equations
+            # in that basis, then check the original flux in EVERY cell.
+            if np.any(null):
+                raise ValueError('Unresolved pressure cells in developed duct')
+            nx=g.shape[0]
+            planes=np.r_[np.flatnonzero(active)%nx,nx]
+            self.plane_expansion=coo_matrix((np.ones(len(planes)),(np.arange(len(planes)),planes)),
+                                            shape=(len(planes),nx+1)).tocsr()
+            self.B=(self.plane_expansion.T @ self.B).tocsr()
+            self.target=self.plane_expansion.T @ self.target
+            weighted=self.B@diags(self.root)
+            norm=np.sqrt(np.asarray(weighted.multiply(weighted).sum(axis=1)).ravel())
+            if np.any(norm<=0):raise ValueError('Degenerate duct pressure basis')
         self.scale=1/norm;self.A=diags(self.scale)@weighted
         if local_mass_basis:
             from .pressure_basis import LocalMassBasis
@@ -227,6 +251,13 @@ class SurfaceProjection:
         self.audit.update(self.iterative.audit if self.iterative else dict(pressure_solver='Sparse direct LU',direct_backend=direct_backend,direct_threads=direct_threads))
         self.audit['projection_metric']=projection_metric
         self.audit['physical_constraint_refinement']=physical_refinement
+        if developed_rectangular:
+            self.audit.update(partial_face_centroid_flux=False,pressure_planes=g.shape[0],
+                              pressure_basis='One pressure per axial plane for developed flow',
+                              original_LICA_momentum_predictor=False,
+                              inlet_boundary='Prescribed mass rate in a fully developed rectangular passage',
+                              axial_flux='Integrated bilinear hats with no-slip endpoints',
+                              transverse_flux='Original aperture centroid interpolation')
         if self.basis is not None:self.audit['local_mass_basis']=self.basis.audit
         if inlet_profile is not None:self.audit['inlet_boundary']='Prescribed nonnegative velocity profile, normalized by actual aperture-integrated flux; open outlet'
 
@@ -239,6 +270,8 @@ class SurfaceProjection:
     def unpack(self,flat):return [flat[a:b].reshape(s,order='F').copy() for a,b,s in zip(self.offset[:-1],self.offset[1:],self.shapes)]
 
     def project(self,predictor,dt):
+        if self.plane_expansion is not None and (not np.isfinite(dt) or dt<=0):
+            raise ValueError('Positive projection increment required')
         u0=self.inverse_metric*(self.E.T@(self.pack(predictor)-self.constant))
         if self.projection_metric in ('fluid','fluid_cut_test'):u0=self.pack(predictor)[self.free]
         if self.basis is not None:
@@ -288,6 +321,10 @@ class SurfaceProjection:
         # currently use the same volume; boundary pressure is therefore an
         # approximate first-order outlet convention, explicitly recorded.
         multiplier=self.scale*(self.basis.expand_dual(lam) if self.basis is not None else lam)
+        if self.plane_expansion is not None:
+            if np.max(abs(full[self.sizes[0]:]))>1e-10*self.inlet_speed:
+                raise ProjectionFailure('Developed duct requires zero transverse velocity')
+            multiplier=self.plane_expansion@multiplier
         p=np.zeros(np.prod(self.g.shape));p[self.pressure_active]=self.rho*self.g.h**3/dt*(multiplier[:-1] if self.has_inlet_constraint else multiplier)
         drive=float(self.rho*self.g.h**3/dt*multiplier[-1]) if self.has_inlet_constraint else None
         return self.unpack(full),self.unpack(flux),p.reshape(self.g.shape,order='F'),dict(relative_local_mass_defect=mass_error,relative_prescribed_flow_defect=inlet_defect,max_wall_interpolation_residual_m_s=ghost,
