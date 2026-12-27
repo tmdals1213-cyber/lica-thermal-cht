@@ -1,0 +1,1873 @@
+{
+  "scope": "Single-layer steady developed flow. No axial temperature change.",
+  "density_kg_m3": 995.7,
+  "k_W_mK": 0.6144,
+  "solid_k_W_mK": 15.0,
+  "wall_mu_Pa_s": 0.0007972197998295068,
+  "pressure_for_table_Pa": 200000.0,
+  "references": {
+    "tube": {
+      "bulk_K": 303.1500001768108,
+      "bulk_mu_pressure_bias": -1.5046907053672953e-09,
+      "effective_mu_Pa_s": 0.0007972197980301526,
+      "radius_m": 0.001,
+      "mean_m_s": 0.012787381186453377,
+      "mass_kg_s": 4e-05,
+      "Re_wall": 31.941995043461226,
+      "uniform_W_m3": 0.0,
+      "rise_K": 2.1217298766400618e-07,
+      "q_W_m2": 0.0005214363338946114,
+      "gradient_Pa_m": 81.5548275743915,
+      "work_W_m": 3.2762811117562116e-06,
+      "added_W_m": 0.0,
+      "ratio_to_isothermal_pressure": 0.9999999977429636,
+      "wall_K": 303.15
+    },
+    "heated": {
+      "bulk_K": 320.1524392283933,
+      "bulk_mu_pressure_bias": -0.14419352397675278,
+      "effective_mu_Pa_s": 0.000672138887786045,
+      "radius_m": 0.001,
+      "mean_m_s": 0.012787381186453377,
+      "mass_kg_s": 4e-05,
+      "Re_wall": 31.941995043461226,
+      "uniform_W_m3": 61440000.0,
+      "rise_K": 25.00000019822814,
+      "q_W_m2": 30720.00043962485,
+      "gradient_Pa_m": 68.75916934687176,
+      "work_W_m": 2.762244424901949e-06,
+      "added_W_m": 193.01945263655688,
+      "ratio_to_isothermal_pressure": 0.843103605718007,
+      "wall_K": 303.15
+    },
+    "micro": {
+      "bulk_K": 304.1172650007405,
+      "bulk_mu_pressure_bias": -0.008135548134656667,
+      "effective_mu_Pa_s": 0.000787483820986869,
+      "radius_m": 5e-06,
+      "mean_m_s": 30.000000000000004,
+      "mass_kg_s": 2.3460628538845185e-06,
+      "Re_wall": 374.6896402521388,
+      "uniform_W_m3": 0.0,
+      "rise_K": 1.1606195840581552,
+      "q_W_m2": 566988.3511105459,
+      "gradient_Pa_m": 7559844681.473943,
+      "work_W_m": 17.812464385198812,
+      "added_W_m": 0.0,
+      "ratio_to_isothermal_pressure": 0.9877875852497393,
+      "wall_K": 303.15
+    }
+  },
+  "fixed_micro_reference": {
+    "bulk_K": 304.12316870096373,
+    "bulk_mu_pressure_bias": 0.0,
+    "effective_mu_Pa_s": 0.0007972197998295068,
+    "radius_m": 5e-06,
+    "mean_m_s": 30.000000000000004,
+    "mass_kg_s": 2.3460628538845185e-06,
+    "Re_wall": 374.6896402521388,
+    "uniform_W_m3": 0.0,
+    "rise_K": 1.1678024411565051,
+    "q_W_m2": 573998.255877245,
+    "gradient_Pa_m": 7653310078.363266,
+    "work_W_m": 18.032687038373073,
+    "added_W_m": 0.0,
+    "ratio_to_isothermal_pressure": 1.0,
+    "wall_K": 303.15
+  },
+  "fixed_micro": [
+    {
+      "diameter_cells": 8.37,
+      "shift_cells": [
+        0.21,
+        0.37
+      ],
+      "h_m": 1.1947431302270014e-06,
+      "iterations": 1,
+      "first_gradient_Pa_m": 7946121450.709568,
+      "ratio_to_frozen_pressure": 1.0,
+      "bulk_K": 304.1983675813399,
+      "bulk_mu_pressure_bias": 0.0,
+      "peak_cell_rise_K": 1.2375225398308771,
+      "relative_errors": {
+        "gradient": 0.038259441907902314,
+        "speed_max_over_bulk": 0.07369611645741968,
+        "water_rms_over_rise": 0.06147252697153406,
+        "wall_rms_over_rise": 0.006251092285120673,
+        "flux_rms": 0.04434934392324326,
+        "heating_L1": 0.07784687181394222,
+        "viscous": 0.0382594419079032
+      },
+      "worst_work_defect": 6.661338147750939e-16,
+      "worst_mass_defect": 2.220446049250313e-16,
+      "worst_heat_defect": 1.0602724041742089e-15,
+      "final": {
+        "iteration": 1,
+        "gradient_Pa_m": 7946121450.709568,
+        "pressure_work_W": 2.2368706786811345e-05,
+        "viscous_W": 2.2368706786811362e-05,
+        "extra_W": 0.0,
+        "wall_W": 2.236870678681137e-05,
+        "exterior_W": 2.236870678681133e-05,
+        "work_defect": 6.661338147750939e-16,
+        "heat_defect": 1.0602724041742089e-15,
+        "port_mass_kg_s": [
+          2.346062853884519e-06,
+          2.346062853884519e-06
+        ],
+        "mass_defect": 2.220446049250313e-16,
+        "flow_defects": {
+          "force": 5.658843681167708e-15,
+          "mass": 2.220446049250313e-16,
+          "work": 2.220446049250313e-16,
+          "reaction": 4.440892098500626e-16
+        },
+        "energy_defects": {
+          "cell": 2.7179834579661097e-16,
+          "wall": 3.0293497262120233e-16,
+          "outer": 1.5146748631060116e-15,
+          "trace_K": 3.3306690738754696e-16
+        },
+        "mu_change": 0.0,
+        "refreshed_force": 5.658843681167708e-15,
+        "refreshed_heat": 0.0
+      }
+    },
+    {
+      "diameter_cells": 16.37,
+      "shift_cells": [
+        0.21,
+        0.37
+      ],
+      "h_m": 6.108735491753207e-07,
+      "iterations": 1,
+      "first_gradient_Pa_m": 7728462851.390186,
+      "ratio_to_frozen_pressure": 1.0,
+      "bulk_K": 304.13366839637723,
+      "bulk_mu_pressure_bias": 0.0,
+      "peak_cell_rise_K": 1.1773521466794818,
+      "relative_errors": {
+        "gradient": 0.009819643037773274,
+        "speed_max_over_bulk": 0.019401212675325987,
+        "water_rms_over_rise": 0.009215054654443436,
+        "wall_rms_over_rise": 0.0010083160019262124,
+        "flux_rms": 0.012444650423764018,
+        "heating_L1": 0.020165028295507915,
+        "viscous": 0.00981964303777394
+      },
+      "worst_work_defect": 6.661338147750939e-16,
+      "worst_mass_defect": 0.0,
+      "worst_heat_defect": 3.045823368849127e-16,
+      "final": {
+        "iteration": 1,
+        "gradient_Pa_m": 7728462851.390186,
+        "pressure_work_W": 1.1123861690960158e-05,
+        "viscous_W": 1.1123861690960164e-05,
+        "extra_W": 0.0,
+        "wall_W": 1.1123861690960161e-05,
+        "exterior_W": 1.1123861690960161e-05,
+        "work_defect": 6.661338147750939e-16,
+        "heat_defect": 3.045823368849127e-16,
+        "port_mass_kg_s": [
+          2.3460628538845185e-06,
+          2.3460628538845185e-06
+        ],
+        "mass_defect": 0.0,
+        "flow_defects": {
+          "force": 2.1202819306619128e-14,
+          "mass": 0.0,
+          "work": 2.220446049250313e-16,
+          "reaction": 4.440892098500626e-16
+        },
+        "energy_defects": {
+          "cell": 1.4675127974667355e-16,
+          "wall": 3.045823368849125e-16,
+          "outer": 3.045823368849125e-16,
+          "trace_K": 1.3877787807814457e-16
+        },
+        "mu_change": 0.0,
+        "refreshed_force": 2.1202819306619128e-14,
+        "refreshed_heat": 0.0
+      }
+    },
+    {
+      "diameter_cells": 32.37,
+      "shift_cells": [
+        0.21,
+        0.37
+      ],
+      "h_m": 3.089280197713933e-07,
+      "iterations": 1,
+      "first_gradient_Pa_m": 7672717057.514383,
+      "ratio_to_frozen_pressure": 1.0,
+      "bulk_K": 304.1245078174863,
+      "bulk_mu_pressure_bias": 0.0,
+      "peak_cell_rise_K": 1.1690013033333457,
+      "relative_errors": {
+        "gradient": 0.0025357628205844307,
+        "speed_max_over_bulk": 0.00503352523331273,
+        "water_rms_over_rise": 0.0013747333341324612,
+        "wall_rms_over_rise": 0.00018067963027329254,
+        "flux_rms": 0.004159466754128882,
+        "heating_L1": 0.005577144735055097,
+        "viscous": 0.002535762820585763
+      },
+      "worst_work_defect": 1.5543122344752192e-15,
+      "worst_mass_defect": 2.220446049250313e-16,
+      "worst_heat_defect": 2.1232968685570856e-15,
+      "final": {
+        "iteration": 1,
+        "gradient_Pa_m": 7672717057.514383,
+        "pressure_work_W": 5.5849285312697604e-06,
+        "viscous_W": 5.584928531269769e-06,
+        "extra_W": 0.0,
+        "wall_W": 5.58492853126975e-06,
+        "exterior_W": 5.584928531269749e-06,
+        "work_defect": 1.5543122344752192e-15,
+        "heat_defect": 2.1232968685570856e-15,
+        "port_mass_kg_s": [
+          2.346062853884519e-06,
+          2.346062853884519e-06
+        ],
+        "mass_defect": 2.220446049250313e-16,
+        "flow_defects": {
+          "force": 9.935026020219231e-14,
+          "mass": 2.220446049250313e-16,
+          "work": 5.551115123125783e-16,
+          "reaction": 6.661338147750939e-16
+        },
+        "energy_defects": {
+          "cell": 1.1400723804211873e-16,
+          "wall": 3.336609364875415e-15,
+          "outer": 3.639937488954998e-15,
+          "trace_K": 6.938893903907228e-17
+        },
+        "mu_change": 0.0,
+        "refreshed_force": 9.935026020219231e-14,
+        "refreshed_heat": 0.0
+      }
+    }
+  ],
+  "variable": {
+    "tube": [
+      {
+        "diameter_cells": 8.37,
+        "shift_cells": [
+          0.0,
+          0.0
+        ],
+        "h_m": 0.00023894862604540026,
+        "iterations": 2,
+        "first_gradient_Pa_m": 84.6553861143859,
+        "ratio_to_frozen_pressure": 0.9999999973321793,
+        "bulk_K": 303.15000018845836,
+        "bulk_mu_pressure_bias": -1.3417132960213962e-09,
+        "peak_cell_rise_K": 2.2308284997052397e-07,
+        "relative_errors": {
+          "gradient": 0.03801808435338527,
+          "speed_max_over_bulk": 0.07461302449066724,
+          "water_rms_over_rise": 0.053590001906084615,
+          "wall_rms_over_rise": 0.006126770900182026,
+          "flux_rms": 0.04329918037566168,
+          "heating_L1": 0.07741297706520303,
+          "viscous": 0.03801808435338527
+        },
+        "worst_work_defect": 1.1102230246251565e-16,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 1.6541050800702257e-15,
+        "final": {
+          "iteration": 2,
+          "gradient_Pa_m": 84.65538588854051,
+          "pressure_work_W": 8.126258168287606e-10,
+          "viscous_W": 8.126258168287605e-10,
+          "extra_W": 0.0,
+          "wall_W": 8.126258168287602e-10,
+          "exterior_W": 8.126258168287612e-10,
+          "work_defect": 1.1102230246251565e-16,
+          "heat_defect": 7.634331159152683e-16,
+          "port_mass_kg_s": [
+            3.9999999999999996e-05,
+            3.9999999999999996e-05
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "flow_defects": {
+            "force": 4.906758300344919e-15,
+            "mass": 2.220446049250313e-16,
+            "work": 2.220446049250313e-16,
+            "reaction": 2.220446049250313e-16
+          },
+          "energy_defects": {
+            "cell": 2.59075202910699e-16,
+            "wall": 2.5447770530508945e-16,
+            "outer": 8.906719685678131e-16,
+            "trace_K": 3.639594695233322e-23
+          },
+          "mu_change": 0.0,
+          "refreshed_force": 4.906758300344919e-15,
+          "refreshed_heat": 0.0
+        }
+      },
+      {
+        "diameter_cells": 8.37,
+        "shift_cells": [
+          0.21,
+          0.37
+        ],
+        "h_m": 0.00023894862604540026,
+        "iterations": 2,
+        "first_gradient_Pa_m": 84.67506995339767,
+        "ratio_to_frozen_pressure": 0.999999997307425,
+        "bulk_K": 303.15000019047335,
+        "bulk_mu_pressure_bias": -1.3598285830696e-09,
+        "peak_cell_rise_K": 2.2484010742118699e-07,
+        "relative_errors": {
+          "gradient": 0.038259441455700705,
+          "speed_max_over_bulk": 0.07369611634624382,
+          "water_rms_over_rise": 0.06147251152861068,
+          "wall_rms_over_rise": 0.006251070636865126,
+          "flux_rms": 0.04434934401374885,
+          "heating_L1": 0.07784687113820556,
+          "viscous": 0.038259441455699816
+        },
+        "worst_work_defect": 7.771561172376096e-16,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 1.5265112875245904e-15,
+        "final": {
+          "iteration": 2,
+          "gradient_Pa_m": 84.67506972540369,
+          "pressure_work_W": 8.128147663426205e-10,
+          "viscous_W": 8.128147663426198e-10,
+          "extra_W": 0.0,
+          "wall_W": 8.128147663426197e-10,
+          "exterior_W": 8.128147663426205e-10,
+          "work_defect": 7.771561172376096e-16,
+          "heat_defect": 8.904649201203214e-16,
+          "port_mass_kg_s": [
+            3.9999999999999996e-05,
+            3.9999999999999996e-05
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "flow_defects": {
+            "force": 4.730417028953485e-15,
+            "mass": 2.220446049250313e-16,
+            "work": 2.220446049250313e-16,
+            "reaction": 6.661338147750939e-16
+          },
+          "energy_defects": {
+            "cell": 2.8895387893413353e-16,
+            "wall": 1.2720927430290315e-16,
+            "outer": 7.632556458174189e-16,
+            "trace_K": 4.632211430296955e-23
+          },
+          "mu_change": 0.0,
+          "refreshed_force": 4.730417028953485e-15,
+          "refreshed_heat": 0.0
+        }
+      },
+      {
+        "diameter_cells": 8.37,
+        "shift_cells": [
+          0.5,
+          0.5
+        ],
+        "h_m": 0.00023894862604540026,
+        "iterations": 2,
+        "first_gradient_Pa_m": 84.63933353526276,
+        "ratio_to_frozen_pressure": 0.9999999972978802,
+        "bulk_K": 303.1500001917035,
+        "bulk_mu_pressure_bias": -1.3764558381978986e-09,
+        "peak_cell_rise_K": 2.2586181103179115e-07,
+        "relative_errors": {
+          "gradient": 0.037821252572106445,
+          "speed_max_over_bulk": 0.07152322039140967,
+          "water_rms_over_rise": 0.0663374824135051,
+          "wall_rms_over_rise": 0.006245127990640845,
+          "flux_rms": 0.043086084425811716,
+          "heating_L1": 0.07690369525512654,
+          "viscous": 0.03782125257210667
+        },
+        "worst_work_defect": 2.220446049250313e-16,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 5.090519384080184e-16,
+        "final": {
+          "iteration": 2,
+          "gradient_Pa_m": 84.63933330655715,
+          "pressure_work_W": 8.124717245355234e-10,
+          "viscous_W": 8.124717245355235e-10,
+          "extra_W": 0.0,
+          "wall_W": 8.124717245355235e-10,
+          "exterior_W": 8.124717245355238e-10,
+          "work_defect": 2.220446049250313e-16,
+          "heat_defect": 5.090519384080184e-16,
+          "port_mass_kg_s": [
+            4e-05,
+            4e-05
+          ],
+          "mass_defect": 0.0,
+          "flow_defects": {
+            "force": 4.381865097782982e-15,
+            "mass": 0.0,
+            "work": 2.220446049250313e-16,
+            "reaction": 2.220446049250313e-16
+          },
+          "energy_defects": {
+            "cell": 1.8180648300747802e-16,
+            "wall": 0.0,
+            "outer": 3.8178895380601384e-16,
+            "trace_K": 4.301339185275744e-23
+          },
+          "mu_change": 0.0,
+          "refreshed_force": 4.381865097782982e-15,
+          "refreshed_heat": 0.0
+        }
+      },
+      {
+        "diameter_cells": 16.37,
+        "shift_cells": [
+          0.0,
+          0.0
+        ],
+        "h_m": 0.00012217470983506414,
+        "iterations": 2,
+        "first_gradient_Pa_m": 82.35451696754488,
+        "ratio_to_frozen_pressure": 0.9999999976537793,
+        "bulk_K": 303.1500001784855,
+        "bulk_mu_pressure_bias": -1.4511368773284516e-09,
+        "peak_cell_rise_K": 2.136979446731857e-07,
+        "relative_errors": {
+          "gradient": 0.009805540931369983,
+          "speed_max_over_bulk": 0.01950815704795211,
+          "water_rms_over_rise": 0.008280151149552557,
+          "wall_rms_over_rise": 0.0009930960576545985,
+          "flux_rms": 0.012439689655445008,
+          "heating_L1": 0.020074166655663812,
+          "viscous": 0.009805540931370427
+        },
+        "worst_work_defect": 6.661338147750939e-16,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 1.1511254319387228e-15,
+        "final": {
+          "iteration": 2,
+          "gradient_Pa_m": 82.35451677432302,
+          "pressure_work_W": 4.042036432865256e-10,
+          "viscous_W": 4.042036432865257e-10,
+          "extra_W": 0.0,
+          "wall_W": 4.0420364328652593e-10,
+          "exterior_W": 4.042036432865258e-10,
+          "work_defect": 2.220446049250313e-16,
+          "heat_defect": 7.674169564263446e-16,
+          "port_mass_kg_s": [
+            3.9999999999999996e-05,
+            3.9999999999999996e-05
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "flow_defects": {
+            "force": 1.8948853651493466e-14,
+            "mass": 2.220446049250313e-16,
+            "work": 2.220446049250313e-16,
+            "reaction": 0.0
+          },
+          "energy_defects": {
+            "cell": 1.4473378877913845e-16,
+            "wall": 5.116113042842296e-16,
+            "outer": 1.279028260710574e-16,
+            "trace_K": 1.6543612251060553e-23
+          },
+          "mu_change": 0.0,
+          "refreshed_force": 1.8948853651493466e-14,
+          "refreshed_heat": 0.0
+        }
+      },
+      {
+        "diameter_cells": 16.37,
+        "shift_cells": [
+          0.21,
+          0.37
+        ],
+        "h_m": 0.00012217470983506414,
+        "iterations": 2,
+        "first_gradient_Pa_m": 82.35566705505884,
+        "ratio_to_frozen_pressure": 0.9999999976508901,
+        "bulk_K": 303.1500001787184,
+        "bulk_mu_pressure_bias": -1.4532024472657668e-09,
+        "peak_cell_rise_K": 2.1390803794929525e-07,
+        "relative_errors": {
+          "gradient": 0.009819642944794982,
+          "speed_max_over_bulk": 0.01940121262905598,
+          "water_rms_over_rise": 0.009215073516081616,
+          "wall_rms_over_rise": 0.0010083233435167962,
+          "flux_rms": 0.012444651681165113,
+          "heating_L1": 0.020165028114153348,
+          "viscous": 0.00981964294479476
+        },
+        "worst_work_defect": 1.3322676295501878e-15,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 2.0464166339611113e-15,
+        "final": {
+          "iteration": 2,
+          "gradient_Pa_m": 82.35566686159633,
+          "pressure_work_W": 4.042092880220444e-10,
+          "viscous_W": 4.042092880220443e-10,
+          "extra_W": 0.0,
+          "wall_W": 4.042092880220444e-10,
+          "exterior_W": 4.0420928802204415e-10,
+          "work_defect": 2.220446049250313e-16,
+          "heat_defect": 6.395051996151153e-16,
+          "port_mass_kg_s": [
+            3.9999999999999996e-05,
+            3.9999999999999996e-05
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "flow_defects": {
+            "force": 2.842288354944654e-14,
+            "mass": 2.220446049250313e-16,
+            "work": 5.551115123125783e-16,
+            "reaction": 2.220446049250313e-16
+          },
+          "energy_defects": {
+            "cell": 1.4680828593703445e-16,
+            "wall": 2.558020798460462e-16,
+            "outer": 3.837031197690693e-16,
+            "trace_K": 1.9852334701272664e-23
+          },
+          "mu_change": 0.0,
+          "refreshed_force": 2.842288354944654e-14,
+          "refreshed_heat": 0.0
+        }
+      },
+      {
+        "diameter_cells": 16.37,
+        "shift_cells": [
+          0.5,
+          0.5
+        ],
+        "h_m": 0.00012217470983506414,
+        "iterations": 2,
+        "first_gradient_Pa_m": 82.35364943525076,
+        "ratio_to_frozen_pressure": 0.9999999976501035,
+        "bulk_K": 303.1500001788277,
+        "bulk_mu_pressure_bias": -1.4547413274001997e-09,
+        "peak_cell_rise_K": 2.1398022909124848e-07,
+        "relative_errors": {
+          "gradient": 0.009794903515773612,
+          "speed_max_over_bulk": 0.019277638182815922,
+          "water_rms_over_rise": 0.009614922218786166,
+          "wall_rms_over_rise": 0.0009986085156280947,
+          "flux_rms": 0.012305522923740715,
+          "heating_L1": 0.019956516635854755,
+          "viscous": 0.009794903515774278
+        },
+        "worst_work_defect": 1.3322676295501878e-15,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 1.023233385030148e-15,
+        "final": {
+          "iteration": 2,
+          "gradient_Pa_m": 82.3536492417282,
+          "pressure_work_W": 4.041993853557013e-10,
+          "viscous_W": 4.041993853557016e-10,
+          "extra_W": 0.0,
+          "wall_W": 4.0419938535570153e-10,
+          "exterior_W": 4.0419938535570096e-10,
+          "work_defect": 6.661338147750939e-16,
+          "heat_defect": 8.953292140053103e-16,
+          "port_mass_kg_s": [
+            4e-05,
+            4e-05
+          ],
+          "mass_defect": 0.0,
+          "flow_defects": {
+            "force": 2.5839618086110822e-14,
+            "mass": 0.0,
+            "work": 6.661338147750939e-16,
+            "reaction": 4.440892098500626e-16
+          },
+          "energy_defects": {
+            "cell": 1.5450924075398552e-16,
+            "wall": 1.2790417342932997e-16,
+            "outer": 1.5348500811519596e-15,
+            "trace_K": 2.3161057151484775e-23
+          },
+          "mu_change": 1.3322676295501878e-15,
+          "refreshed_force": 2.5839618086110822e-14,
+          "refreshed_heat": 3.6222861615728215e-18
+        }
+      },
+      {
+        "diameter_cells": 32.37,
+        "shift_cells": [
+          0.0,
+          0.0
+        ],
+        "h_m": 6.178560395427866e-05,
+        "iterations": 2,
+        "first_gradient_Pa_m": 81.76093747925094,
+        "ratio_to_frozen_pressure": 0.9999999977230629,
+        "bulk_K": 303.1500001770223,
+        "bulk_mu_pressure_bias": -1.489290135658905e-09,
+        "peak_cell_rise_K": 2.123625790773076e-07,
+        "relative_errors": {
+          "gradient": 0.002527253441948929,
+          "speed_max_over_bulk": 0.00503280199009567,
+          "water_rms_over_rise": 0.0012600183401140334,
+          "wall_rms_over_rise": 0.00017932655921284638,
+          "flux_rms": 0.004212498170187314,
+          "heating_L1": 0.005567076056274992,
+          "viscous": 0.002527253441949817
+        },
+        "worst_work_defect": 7.105427357601002e-15,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 4.45814069145132e-15,
+        "final": {
+          "iteration": 2,
+          "gradient_Pa_m": 81.76093729308643,
+          "pressure_work_W": 2.0293859156457772e-10,
+          "viscous_W": 2.0293859156457785e-10,
+          "extra_W": 0.0,
+          "wall_W": 2.0293859156457736e-10,
+          "exterior_W": 2.0293859156457715e-10,
+          "work_defect": 6.661338147750939e-16,
+          "heat_defect": 2.802259869578542e-15,
+          "port_mass_kg_s": [
+            4e-05,
+            4e-05
+          ],
+          "mass_defect": 0.0,
+          "flow_defects": {
+            "force": 1.1177515516970183e-13,
+            "mass": 0.0,
+            "work": 1.1102230246251565e-15,
+            "reaction": 4.440892098500626e-16
+          },
+          "energy_defects": {
+            "cell": 1.0162670070337656e-16,
+            "wall": 2.4201335237269208e-15,
+            "outer": 3.4391371126645716e-15,
+            "trace_K": 9.926167350636332e-24
+          },
+          "mu_change": 1.3322676295501878e-15,
+          "refreshed_force": 1.1177515516970183e-13,
+          "refreshed_heat": 4.0737753341928795e-18
+        }
+      },
+      {
+        "diameter_cells": 32.37,
+        "shift_cells": [
+          0.21,
+          0.37
+        ],
+        "h_m": 6.178560395427866e-05,
+        "iterations": 2,
+        "first_gradient_Pa_m": 81.76163145853246,
+        "ratio_to_frozen_pressure": 0.9999999977226317,
+        "bulk_K": 303.1500001770541,
+        "bulk_mu_pressure_bias": -1.4895349398358348e-09,
+        "peak_cell_rise_K": 2.1239083025648142e-07,
+        "relative_errors": {
+          "gradient": 0.002535762800196961,
+          "speed_max_over_bulk": 0.005033525218915681,
+          "water_rms_over_rise": 0.001374746607684395,
+          "wall_rms_over_rise": 0.00018068403178017763,
+          "flux_rms": 0.004159467568811337,
+          "heating_L1": 0.005577144682880579,
+          "viscous": 0.002535762800195851
+        },
+        "worst_work_defect": 5.329070518200751e-15,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 3.948605391737441e-15,
+        "final": {
+          "iteration": 2,
+          "gradient_Pa_m": 81.76163127233112,
+          "pressure_work_W": 2.0294031408850118e-10,
+          "viscous_W": 2.029403140885009e-10,
+          "extra_W": 0.0,
+          "wall_W": 2.0294031408850038e-10,
+          "exterior_W": 2.0294031408850038e-10,
+          "work_defect": 1.4432899320127035e-15,
+          "heat_defect": 3.948605391737441e-15,
+          "port_mass_kg_s": [
+            4.000000000000001e-05,
+            4.000000000000001e-05
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "flow_defects": {
+            "force": 1.5553406267988484e-13,
+            "mass": 2.220446049250313e-16,
+            "work": 1.5543122344752192e-15,
+            "reaction": 1.2212453270876722e-15
+          },
+          "energy_defects": {
+            "cell": 1.3720110090367955e-16,
+            "wall": 2.54748734950803e-15,
+            "outer": 2.54748734950803e-15,
+            "trace_K": 9.926167350636332e-24
+          },
+          "mu_change": 1.3322676295501878e-15,
+          "refreshed_force": 1.5553406267988484e-13,
+          "refreshed_heat": 3.731670922130904e-18
+        }
+      },
+      {
+        "diameter_cells": 32.37,
+        "shift_cells": [
+          0.5,
+          0.5
+        ],
+        "h_m": 6.178560395427866e-05,
+        "iterations": 2,
+        "first_gradient_Pa_m": 81.76084250709526,
+        "ratio_to_frozen_pressure": 0.999999997722604,
+        "bulk_K": 303.15000017706075,
+        "bulk_mu_pressure_bias": -1.4896486266735565e-09,
+        "peak_cell_rise_K": 2.1239526404315257e-07,
+        "relative_errors": {
+          "gradient": 0.0025260889223759353,
+          "speed_max_over_bulk": 0.005014375170905516,
+          "water_rms_over_rise": 0.0014007286314432024,
+          "wall_rms_over_rise": 0.00017883632223318475,
+          "flux_rms": 0.004171855392829994,
+          "heating_L1": 0.005480912442627293,
+          "viscous": 0.0025260889223759353
+        },
+        "worst_work_defect": 3.9968028886505635e-15,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 2.4201363349184604e-15,
+        "final": {
+          "iteration": 2,
+          "gradient_Pa_m": 81.76084232089345,
+          "pressure_work_W": 2.0293835583436572e-10,
+          "viscous_W": 2.029383558343657e-10,
+          "extra_W": 0.0,
+          "wall_W": 2.0293835583436536e-10,
+          "exterior_W": 2.0293835583436523e-10,
+          "work_defect": 1.1102230246251565e-16,
+          "heat_defect": 2.4201363349184604e-15,
+          "port_mass_kg_s": [
+            3.9999999999999996e-05,
+            3.9999999999999996e-05
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "flow_defects": {
+            "force": 1.207647995816823e-13,
+            "mass": 2.220446049250313e-16,
+            "work": 0.0,
+            "reaction": 4.440892098500626e-16
+          },
+          "energy_defects": {
+            "cell": 1.21575902052885e-16,
+            "wall": 1.6558827554705256e-15,
+            "outer": 2.2927607383438047e-15,
+            "trace_K": 9.926167350636332e-24
+          },
+          "mu_change": 1.3322676295501878e-15,
+          "refreshed_force": 1.207647995816823e-13,
+          "refreshed_heat": 8.707316172095613e-18
+        }
+      }
+    ],
+    "heated": [
+      {
+        "diameter_cells": 8.37,
+        "shift_cells": [
+          0.0,
+          0.0
+        ],
+        "h_m": 0.00023894862604540026,
+        "iterations": 2,
+        "first_gradient_Pa_m": 84.6553861143859,
+        "ratio_to_frozen_pressure": 0.8379803301187603,
+        "bulk_K": 319.7709479047654,
+        "bulk_mu_pressure_bias": -0.13323061279522086,
+        "peak_cell_rise_K": 24.026255203381083,
+        "relative_errors": {
+          "gradient": 0.031710375158737314,
+          "speed_max_over_bulk": 0.06417619641633383,
+          "water_rms_over_rise": 0.010754013568973039,
+          "wall_rms_over_rise": 0.000567707799801478,
+          "flux_rms": 0.014231362915713815,
+          "heating_L1": 0.05743743866040921,
+          "viscous": 0.031710375158737314
+        },
+        "worst_work_defect": 2.220446049250313e-16,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 1.214990091916078e-15,
+        "final": {
+          "iteration": 2,
+          "gradient_Pa_m": 70.93954840246421,
+          "pressure_work_W": 6.80964452065883e-10,
+          "viscous_W": 6.809644520658831e-10,
+          "extra_W": 0.045688562213992964,
+          "wall_W": 0.045688562894957416,
+          "exterior_W": 0.04568856289495747,
+          "work_defect": 2.220446049250313e-16,
+          "heat_defect": 1.214990091916078e-15,
+          "port_mass_kg_s": [
+            3.9999999999999996e-05,
+            3.9999999999999996e-05
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "flow_defects": {
+            "force": 4.809840166145196e-15,
+            "mass": 2.220446049250313e-16,
+            "work": 2.220446049250313e-16,
+            "reaction": 2.220446049250313e-16
+          },
+          "energy_defects": {
+            "cell": 2.418263360435993e-16,
+            "wall": 1.5187376148950979e-16,
+            "outer": 1.366863853405588e-15,
+            "trace_K": 1.9984014443252818e-15
+          },
+          "mu_change": 4.820466248389721e-10,
+          "refreshed_force": 5.007112623707359e-10,
+          "refreshed_heat": 3.9910416674054765e-10
+        }
+      },
+      {
+        "diameter_cells": 8.37,
+        "shift_cells": [
+          0.21,
+          0.37
+        ],
+        "h_m": 0.00023894862604540026,
+        "iterations": 2,
+        "first_gradient_Pa_m": 84.67506995339767,
+        "ratio_to_frozen_pressure": 0.8381704566965992,
+        "bulk_K": 319.80523283291075,
+        "bulk_mu_pressure_bias": -0.1339446670736255,
+        "peak_cell_rise_K": 24.602081272217845,
+        "relative_errors": {
+          "gradient": 0.03218440140863521,
+          "speed_max_over_bulk": 0.06430415385429232,
+          "water_rms_over_rise": 0.01042387024388044,
+          "wall_rms_over_rise": 0.0005754401249789701,
+          "flux_rms": 0.013781162303146556,
+          "heating_L1": 0.0586379611210835,
+          "viscous": 0.03218440140863499
+        },
+        "worst_work_defect": 4.440892098500626e-16,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 9.114341629740148e-16,
+        "final": {
+          "iteration": 2,
+          "gradient_Pa_m": 70.9721420536558,
+          "pressure_work_W": 6.812773257495241e-10,
+          "viscous_W": 6.81277325749524e-10,
+          "extra_W": 0.045678957947608685,
+          "wall_W": 0.04567895862888601,
+          "exterior_W": 0.04567895862888605,
+          "work_defect": 1.1102230246251565e-16,
+          "heat_defect": 9.114341629740148e-16,
+          "port_mass_kg_s": [
+            3.9999999999999996e-05,
+            3.9999999999999996e-05
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "flow_defects": {
+            "force": 3.5534665891859346e-15,
+            "mass": 2.220446049250313e-16,
+            "work": 0.0,
+            "reaction": 1.1102230246251565e-16
+          },
+          "energy_defects": {
+            "cell": 2.195511981122301e-16,
+            "wall": 0.0,
+            "outer": 9.114341629740148e-16,
+            "trace_K": 1.9984014443252818e-15
+          },
+          "mu_change": 4.967710687253657e-10,
+          "refreshed_force": 5.195341646170368e-10,
+          "refreshed_heat": 4.101314495030886e-10
+        }
+      },
+      {
+        "diameter_cells": 8.37,
+        "shift_cells": [
+          0.5,
+          0.5
+        ],
+        "h_m": 0.00023894862604540026,
+        "iterations": 2,
+        "first_gradient_Pa_m": 84.63933353526276,
+        "ratio_to_frozen_pressure": 0.8385315061718741,
+        "bulk_K": 319.8095330131864,
+        "bulk_mu_pressure_bias": -0.1343824040058652,
+        "peak_cell_rise_K": 24.74503804357414,
+        "relative_errors": {
+          "gradient": 0.03219321153617827,
+          "speed_max_over_bulk": 0.06271802365531509,
+          "water_rms_over_rise": 0.010462738988486627,
+          "wall_rms_over_rise": 0.0005868109609517526,
+          "flux_rms": 0.01337199216625119,
+          "heating_L1": 0.05846180664767417,
+          "viscous": 0.03219321153617849
+        },
+        "worst_work_defect": 2.220446049250313e-16,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 4.556711205643869e-16,
+        "final": {
+          "iteration": 2,
+          "gradient_Pa_m": 70.9727478307075,
+          "pressure_work_W": 6.812831407377412e-10,
+          "viscous_W": 6.812831407377413e-10,
+          "extra_W": 0.045683565321184776,
+          "wall_W": 0.045683566002467924,
+          "exterior_W": 0.04568356600246794,
+          "work_defect": 2.220446049250313e-16,
+          "heat_defect": 4.556711205643869e-16,
+          "port_mass_kg_s": [
+            4.000000000000001e-05,
+            4.000000000000001e-05
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "flow_defects": {
+            "force": 3.971487583716174e-15,
+            "mass": 2.220446049250313e-16,
+            "work": 4.440892098500626e-16,
+            "reaction": 2.220446049250313e-16
+          },
+          "energy_defects": {
+            "cell": 2.6061658816133716e-16,
+            "wall": 1.518903735214623e-16,
+            "outer": 4.556711205643869e-16,
+            "trace_K": 2.4424906541753444e-15
+          },
+          "mu_change": 4.996749680685753e-10,
+          "refreshed_force": 5.126856029517898e-10,
+          "refreshed_heat": 4.1350687083578455e-10
+        }
+      },
+      {
+        "diameter_cells": 16.37,
+        "shift_cells": [
+          0.0,
+          0.0
+        ],
+        "h_m": 0.00012217470983506414,
+        "iterations": 2,
+        "first_gradient_Pa_m": 82.35451696754488,
+        "ratio_to_frozen_pressure": 0.8416107872227078,
+        "bulk_K": 320.0457462378196,
+        "bulk_mu_pressure_bias": -0.1410859428667176,
+        "peak_cell_rise_K": 24.74673038289717,
+        "relative_errors": {
+          "gradient": 0.008017556273090864,
+          "speed_max_over_bulk": 0.016328448160389756,
+          "water_rms_over_rise": 0.0027196921995861242,
+          "wall_rms_over_rise": 0.00010196255497441554,
+          "flux_rms": 0.00650954877302934,
+          "heating_L1": 0.014323106506157332,
+          "viscous": 0.008017556273090864
+        },
+        "worst_work_defect": 6.661338147750939e-16,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 7.374023676665132e-16,
+        "final": {
+          "iteration": 2,
+          "gradient_Pa_m": 69.31044985640129,
+          "pressure_work_W": 3.4018214722280176e-10,
+          "viscous_W": 3.4018214722280165e-10,
+          "extra_W": 0.023524788188315333,
+          "wall_W": 0.023524788528497497,
+          "exterior_W": 0.023524788528497487,
+          "work_defect": 3.3306690738754696e-16,
+          "heat_defect": 7.374023676665132e-16,
+          "port_mass_kg_s": [
+            3.9999999999999996e-05,
+            3.9999999999999996e-05
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "flow_defects": {
+            "force": 1.944475911277411e-14,
+            "mass": 2.220446049250313e-16,
+            "work": 2.220446049250313e-16,
+            "reaction": 3.3306690738754696e-16
+          },
+          "energy_defects": {
+            "cell": 2.2122071029995397e-16,
+            "wall": 7.374023676665132e-16,
+            "outer": 2.949609470666053e-16,
+            "trace_K": 1.1102230246251565e-15
+          },
+          "mu_change": 3.5786218433031536e-10,
+          "refreshed_force": 5.082962372916588e-10,
+          "refreshed_heat": 2.8405181997232466e-10
+        }
+      },
+      {
+        "diameter_cells": 16.37,
+        "shift_cells": [
+          0.21,
+          0.37
+        ],
+        "h_m": 0.00012217470983506414,
+        "iterations": 2,
+        "first_gradient_Pa_m": 82.35566705505884,
+        "ratio_to_frozen_pressure": 0.8416669621866464,
+        "bulk_K": 320.04716563318897,
+        "bulk_mu_pressure_bias": -0.14116444620800628,
+        "peak_cell_rise_K": 24.89508879507798,
+        "relative_errors": {
+          "gradient": 0.008098916370051112,
+          "speed_max_over_bulk": 0.016324583827324015,
+          "water_rms_over_rise": 0.00273773278741808,
+          "wall_rms_over_rise": 9.984768069769039e-05,
+          "flux_rms": 0.006476910581186004,
+          "heating_L1": 0.014476233322608495,
+          "viscous": 0.008098916370051557
+        },
+        "worst_work_defect": 1.3322676295501878e-15,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 1.032392066150741e-15,
+        "final": {
+          "iteration": 2,
+          "gradient_Pa_m": 69.31604410908625,
+          "pressure_work_W": 3.4020960433633103e-10,
+          "viscous_W": 3.402096043363312e-10,
+          "extra_W": 0.023524132974910704,
+          "wall_W": 0.02352413331512033,
+          "exterior_W": 0.02352413331512031,
+          "work_defect": 4.440892098500626e-16,
+          "heat_defect": 8.849074876795402e-16,
+          "port_mass_kg_s": [
+            3.9999999999999996e-05,
+            3.9999999999999996e-05
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "flow_defects": {
+            "force": 2.210383681964744e-14,
+            "mass": 2.220446049250313e-16,
+            "work": 2.220446049250313e-16,
+            "reaction": 2.220446049250313e-16
+          },
+          "energy_defects": {
+            "cell": 1.8080903928152713e-16,
+            "wall": 7.374229063996168e-16,
+            "outer": 0.0,
+            "trace_K": 1.1102230246251565e-15
+          },
+          "mu_change": 3.5701153144884756e-10,
+          "refreshed_force": 4.659829569065984e-10,
+          "refreshed_heat": 2.8581267255473995e-10
+        }
+      },
+      {
+        "diameter_cells": 16.37,
+        "shift_cells": [
+          0.5,
+          0.5
+        ],
+        "h_m": 0.00012217470983506414,
+        "iterations": 2,
+        "first_gradient_Pa_m": 82.35364943525076,
+        "ratio_to_frozen_pressure": 0.8416705890801618,
+        "bulk_K": 320.04988392675654,
+        "bulk_mu_pressure_bias": -0.14120870123172036,
+        "peak_cell_rise_K": 24.933935106018907,
+        "relative_errors": {
+          "gradient": 0.008078563069816358,
+          "speed_max_over_bulk": 0.016273068362047453,
+          "water_rms_over_rise": 0.0026877066350132427,
+          "wall_rms_over_rise": 9.743598880934071e-05,
+          "flux_rms": 0.006180446773604429,
+          "heating_L1": 0.014453118273002427,
+          "viscous": 0.008078563069816136
+        },
+        "worst_work_defect": 1.3322676295501878e-15,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 1.6223110689977772e-15,
+        "final": {
+          "iteration": 2,
+          "gradient_Pa_m": 69.31464463306864,
+          "pressure_work_W": 3.4020273557761366e-10,
+          "viscous_W": 3.402027355776136e-10,
+          "extra_W": 0.023524413196016593,
+          "wall_W": 0.02352441353621932,
+          "exterior_W": 0.02352441353621929,
+          "work_defect": 1.1102230246251565e-16,
+          "heat_defect": 1.6223110689977772e-15,
+          "port_mass_kg_s": [
+            4e-05,
+            4e-05
+          ],
+          "mass_defect": 0.0,
+          "flow_defects": {
+            "force": 1.6373543037309353e-14,
+            "mass": 0.0,
+            "work": 4.440892098500626e-16,
+            "reaction": 1.1102230246251565e-16
+          },
+          "energy_defects": {
+            "cell": 2.1315876971916818e-16,
+            "wall": 2.9496564890868675e-16,
+            "outer": 1.6223110689977772e-15,
+            "trace_K": 1.1102230246251565e-15
+          },
+          "mu_change": 3.5645686402574484e-10,
+          "refreshed_force": 3.879998583040044e-10,
+          "refreshed_heat": 2.862202461228036e-10
+        }
+      },
+      {
+        "diameter_cells": 32.37,
+        "shift_cells": [
+          0.0,
+          0.0
+        ],
+        "h_m": 6.178560395427866e-05,
+        "iterations": 2,
+        "first_gradient_Pa_m": 81.76093747925094,
+        "ratio_to_frozen_pressure": 0.8427143060612752,
+        "bulk_K": 320.12302417363884,
+        "bulk_mu_pressure_bias": -0.14336098467717606,
+        "peak_cell_rise_K": 24.934642618203497,
+        "relative_errors": {
+          "gradient": 0.002064340585012703,
+          "speed_max_over_bulk": 0.004147065924521082,
+          "water_rms_over_rise": 0.0007202835283390567,
+          "wall_rms_over_rise": 2.500567805388651e-05,
+          "flux_rms": 0.0033244433537159405,
+          "heating_L1": 0.0036607621091558308,
+          "viscous": 0.002064340585013369
+        },
+        "worst_work_defect": 7.105427357601002e-15,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 5.094305092616644e-15,
+        "final": {
+          "iteration": 2,
+          "gradient_Pa_m": 68.90111169074626,
+          "pressure_work_W": 1.7101925475279574e-10,
+          "viscous_W": 1.7101925475279584e-10,
+          "extra_W": 0.01191827338255827,
+          "wall_W": 0.011918273553577479,
+          "exterior_W": 0.011918273553577463,
+          "work_defect": 6.661338147750939e-16,
+          "heat_defect": 5.094305092616644e-15,
+          "port_mass_kg_s": [
+            4e-05,
+            4e-05
+          ],
+          "mass_defect": 0.0,
+          "flow_defects": {
+            "force": 1.0928972390183086e-13,
+            "mass": 0.0,
+            "work": 1.3322676295501878e-15,
+            "reaction": 6.661338147750939e-16
+          },
+          "energy_defects": {
+            "cell": 1.816551871753368e-16,
+            "wall": 3.7843409259437925e-15,
+            "outer": 5.094305092616644e-15,
+            "trace_K": 4.440892098500626e-16
+          },
+          "mu_change": 3.181466201596095e-10,
+          "refreshed_force": 6.773490277386563e-10,
+          "refreshed_heat": 2.457727092252502e-10
+        }
+      },
+      {
+        "diameter_cells": 32.37,
+        "shift_cells": [
+          0.21,
+          0.37
+        ],
+        "h_m": 6.178560395427866e-05,
+        "iterations": 2,
+        "first_gradient_Pa_m": 81.76163145853246,
+        "ratio_to_frozen_pressure": 0.8427169377876663,
+        "bulk_K": 320.1232968581937,
+        "bulk_mu_pressure_bias": -0.14336771441333152,
+        "peak_cell_rise_K": 24.972717185304987,
+        "relative_errors": {
+          "gradient": 0.002075975404332686,
+          "speed_max_over_bulk": 0.00415798596721626,
+          "water_rms_over_rise": 0.0007199513264556662,
+          "wall_rms_over_rise": 2.4702506884229622e-05,
+          "flux_rms": 0.0032040065677928073,
+          "heating_L1": 0.0036869518177824637,
+          "viscous": 0.002075975404332464
+        },
+        "worst_work_defect": 5.329070518200751e-15,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 4.2210175338546865e-15,
+        "final": {
+          "iteration": 2,
+          "gradient_Pa_m": 68.9019116912582,
+          "pressure_work_W": 1.7102124043180727e-10,
+          "viscous_W": 1.7102124043180724e-10,
+          "extra_W": 0.01191821158712477,
+          "wall_W": 0.01191821175814596,
+          "exterior_W": 0.01191821175814596,
+          "work_defect": 1.1102230246251565e-16,
+          "heat_defect": 4.2210175338546865e-15,
+          "port_mass_kg_s": [
+            3.9999999999999996e-05,
+            3.9999999999999996e-05
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "flow_defects": {
+            "force": 1.0043266856350955e-13,
+            "mass": 2.220446049250313e-16,
+            "work": 0.0,
+            "reaction": 2.220446049250313e-16
+          },
+          "energy_defects": {
+            "cell": 1.997080291980683e-16,
+            "wall": 4.0754652051010775e-15,
+            "outer": 4.0754652051010775e-15,
+            "trace_K": 5.551115123125783e-16
+          },
+          "mu_change": 3.1754576745868235e-10,
+          "refreshed_force": 6.828816652360667e-10,
+          "refreshed_heat": 2.4607824913465565e-10
+        }
+      },
+      {
+        "diameter_cells": 32.37,
+        "shift_cells": [
+          0.5,
+          0.5
+        ],
+        "h_m": 6.178560395427866e-05,
+        "iterations": 2,
+        "first_gradient_Pa_m": 81.76084250709526,
+        "ratio_to_frozen_pressure": 0.8427170313166311,
+        "bulk_K": 320.12362269488455,
+        "bulk_mu_pressure_bias": -0.1433726542937751,
+        "peak_cell_rise_K": 24.98260729047479,
+        "relative_errors": {
+          "gradient": 0.002066417177575275,
+          "speed_max_over_bulk": 0.00414636349394018,
+          "water_rms_over_rise": 0.0007094296283443693,
+          "wall_rms_over_rise": 2.485971902859319e-05,
+          "flux_rms": 0.0032262064007540668,
+          "heating_L1": 0.003672487712998752,
+          "viscous": 0.0020664171775739426
+        },
+        "worst_work_defect": 3.9968028886505635e-15,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 3.4932421578402605e-15,
+        "final": {
+          "iteration": 2,
+          "gradient_Pa_m": 68.90125447552595,
+          "pressure_work_W": 1.7101960915849419e-10,
+          "viscous_W": 1.7101960915849393e-10,
+          "extra_W": 0.011918258406760692,
+          "wall_W": 0.01191825857778027,
+          "exterior_W": 0.011918258577780266,
+          "work_defect": 1.5543122344752192e-15,
+          "heat_defect": 3.056586896296191e-15,
+          "port_mass_kg_s": [
+            4.000000000000001e-05,
+            4.000000000000001e-05
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "flow_defects": {
+            "force": 9.439553276205706e-14,
+            "mass": 2.220446049250313e-16,
+            "work": 2.220446049250313e-16,
+            "reaction": 1.1102230246251565e-15
+          },
+          "energy_defects": {
+            "cell": 1.4924740704571244e-16,
+            "wall": 2.76548338236322e-15,
+            "outer": 3.2021386532626757e-15,
+            "trace_K": 4.440892098500626e-16
+          },
+          "mu_change": 3.1658964338987516e-10,
+          "refreshed_force": 6.833717295907844e-10,
+          "refreshed_heat": 2.461074379388491e-10
+        }
+      }
+    ],
+    "micro": [
+      {
+        "diameter_cells": 8.37,
+        "shift_cells": [
+          0.0,
+          0.0
+        ],
+        "h_m": 1.1947431302270014e-06,
+        "iterations": 6,
+        "first_gradient_Pa_m": 7944274269.7684765,
+        "ratio_to_frozen_pressure": 0.9856703755291625,
+        "bulk_K": 304.17593057417514,
+        "bulk_mu_pressure_bias": -0.007229672907191453,
+        "peak_cell_rise_K": 1.2147860660900278,
+        "relative_errors": {
+          "gradient": 0.035793211728082364,
+          "speed_max_over_bulk": 0.07384203208139486,
+          "water_rms_over_rise": 0.04991512252442859,
+          "wall_rms_over_rise": 0.005855725185863268,
+          "flux_rms": 0.04121343312776206,
+          "heating_L1": 0.0739198564506387,
+          "viscous": 0.035793211728082364
+        },
+        "worst_work_defect": 6.661338147750939e-16,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 6.148187761326515e-16,
+        "final": {
+          "iteration": 6,
+          "gradient_Pa_m": 7830435802.789357,
+          "pressure_work_W": 2.20430462297935e-05,
+          "viscous_W": 2.2043046229793504e-05,
+          "extra_W": 0.0,
+          "wall_W": 2.2043046229793497e-05,
+          "exterior_W": 2.204304622979349e-05,
+          "work_defect": 2.220446049250313e-16,
+          "heat_defect": 4.611157306068411e-16,
+          "port_mass_kg_s": [
+            2.346062853884519e-06,
+            2.346062853884519e-06
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "flow_defects": {
+            "force": 4.656037753640799e-15,
+            "mass": 2.220446049250313e-16,
+            "work": 4.440892098500626e-16,
+            "reaction": 2.220446049250313e-16
+          },
+          "energy_defects": {
+            "cell": 1.891670245759347e-16,
+            "wall": 3.0741048707122734e-16,
+            "outer": 6.148209741424547e-16,
+            "trace_K": 2.7755575615628914e-16
+          },
+          "mu_change": 2.1539880989962512e-11,
+          "refreshed_force": 2.1444468283201884e-11,
+          "refreshed_heat": 1.4524705525350733e-11
+        }
+      },
+      {
+        "diameter_cells": 8.37,
+        "shift_cells": [
+          0.21,
+          0.37
+        ],
+        "h_m": 1.1947431302270014e-06,
+        "iterations": 6,
+        "first_gradient_Pa_m": 7946121450.709568,
+        "ratio_to_frozen_pressure": 0.9855443449228072,
+        "bulk_K": 304.18659564317176,
+        "bulk_mu_pressure_bias": -0.0073251204325044394,
+        "peak_cell_rise_K": 1.2240066990811442,
+        "relative_errors": {
+          "gradient": 0.0359015812861605,
+          "speed_max_over_bulk": 0.07305926971665096,
+          "water_rms_over_rise": 0.05748980666043174,
+          "wall_rms_over_rise": 0.005962169573634894,
+          "flux_rms": 0.04218779014279602,
+          "heating_L1": 0.07428786023331405,
+          "viscous": 0.0359015812861605
+        },
+        "worst_work_defect": 6.661338147750939e-16,
+        "worst_mass_defect": 4.440892098500626e-16,
+        "worst_heat_defect": 1.5368916385235308e-15,
+        "final": {
+          "iteration": 6,
+          "gradient_Pa_m": 7831255059.8166275,
+          "pressure_work_W": 2.2045352476978336e-05,
+          "viscous_W": 2.2045352476978336e-05,
+          "extra_W": 0.0,
+          "wall_W": 2.204535247697834e-05,
+          "exterior_W": 2.2045352476978303e-05,
+          "work_defect": 0.0,
+          "heat_defect": 1.5368916385235308e-15,
+          "port_mass_kg_s": [
+            2.346062853884519e-06,
+            2.346062853884519e-06
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "flow_defects": {
+            "force": 3.569255512156845e-15,
+            "mass": 2.220446049250313e-16,
+            "work": 2.220446049250313e-16,
+            "reaction": 2.220446049250313e-16
+          },
+          "energy_defects": {
+            "cell": 1.5864203729681367e-16,
+            "wall": 1.5368916385235307e-16,
+            "outer": 1.5368916385235308e-15,
+            "trace_K": 2.498001805406602e-16
+          },
+          "mu_change": 2.4055646363763117e-11,
+          "refreshed_force": 2.4024038112238654e-11,
+          "refreshed_heat": 1.6333168244939925e-11
+        }
+      },
+      {
+        "diameter_cells": 8.37,
+        "shift_cells": [
+          0.5,
+          0.5
+        ],
+        "h_m": 1.1947431302270014e-06,
+        "iterations": 6,
+        "first_gradient_Pa_m": 7942767855.384877,
+        "ratio_to_frozen_pressure": 0.9854958105820508,
+        "bulk_K": 304.1931755017141,
+        "bulk_mu_pressure_bias": -0.007413411561329131,
+        "peak_cell_rise_K": 1.2294384432986476,
+        "relative_errors": {
+          "gradient": 0.03541339481348138,
+          "speed_max_over_bulk": 0.07097929674303079,
+          "water_rms_over_rise": 0.06221772491210884,
+          "wall_rms_over_rise": 0.0059483772287629725,
+          "flux_rms": 0.04085867828755237,
+          "heating_L1": 0.07332910974382548,
+          "viscous": 0.035413394813480936
+        },
+        "worst_work_defect": 1.1102230246251565e-15,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 1.3637829501935824e-15,
+        "final": {
+          "iteration": 6,
+          "gradient_Pa_m": 7827564445.907577,
+          "pressure_work_W": 2.2034963224698847e-05,
+          "viscous_W": 2.203496322469884e-05,
+          "extra_W": 0.0,
+          "wall_W": 2.2034963224698847e-05,
+          "exterior_W": 2.203496322469884e-05,
+          "work_defect": 3.3306690738754696e-16,
+          "heat_defect": 3.0752325333762905e-16,
+          "port_mass_kg_s": [
+            2.346062853884519e-06,
+            2.346062853884519e-06
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "flow_defects": {
+            "force": 5.278778472429854e-15,
+            "mass": 2.220446049250313e-16,
+            "work": 0.0,
+            "reaction": 0.0
+          },
+          "energy_defects": {
+            "cell": 2.0445866690715295e-16,
+            "wall": 3.0752325333762915e-16,
+            "outer": 0.0,
+            "trace_K": 2.498001805406602e-16
+          },
+          "mu_change": 2.4996005265620624e-11,
+          "refreshed_force": 2.4952164806414454e-11,
+          "refreshed_heat": 1.6966139605615695e-11
+        }
+      },
+      {
+        "diameter_cells": 16.37,
+        "shift_cells": [
+          0.0,
+          0.0
+        ],
+        "h_m": 6.108735491753207e-07,
+        "iterations": 5,
+        "first_gradient_Pa_m": 7728354924.286379,
+        "ratio_to_frozen_pressure": 0.9873299358262074,
+        "bulk_K": 304.125191992096,
+        "bulk_mu_pressure_bias": -0.007841134658007287,
+        "peak_cell_rise_K": 1.1676324521515085,
+        "relative_errors": {
+          "gradient": 0.00933769051325517,
+          "speed_max_over_bulk": 0.019236623255011406,
+          "water_rms_over_rise": 0.007414640271384512,
+          "wall_rms_over_rise": 0.0009587867617694244,
+          "flux_rms": 0.012052077595163144,
+          "heating_L1": 0.01914897348788466,
+          "viscous": 0.00933769051325406
+        },
+        "worst_work_defect": 8.881784197001252e-16,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 7.712381123820791e-16,
+        "final": {
+          "iteration": 5,
+          "gradient_Pa_m": 7630436171.437824,
+          "pressure_work_W": 1.098276827422491e-05,
+          "viscous_W": 1.0982768274224899e-05,
+          "extra_W": 0.0,
+          "wall_W": 1.0982768274224903e-05,
+          "exterior_W": 1.09827682742249e-05,
+          "work_defect": 8.881784197001252e-16,
+          "heat_defect": 7.712381123820791e-16,
+          "port_mass_kg_s": [
+            2.346062853884518e-06,
+            2.346062853884518e-06
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "flow_defects": {
+            "force": 1.8124466043487396e-14,
+            "mass": 2.220446049250313e-16,
+            "work": 7.771561172376096e-16,
+            "reaction": 2.220446049250313e-16
+          },
+          "energy_defects": {
+            "cell": 1.4439061193364207e-16,
+            "wall": 3.0849524495283194e-16,
+            "outer": 1.5424762247641597e-16,
+            "trace_K": 1.249000902703301e-16
+          },
+          "mu_change": 4.151171628663519e-10,
+          "refreshed_force": 4.15219332541309e-10,
+          "refreshed_heat": 2.6082287271946545e-10
+        }
+      },
+      {
+        "diameter_cells": 16.37,
+        "shift_cells": [
+          0.21,
+          0.37
+        ],
+        "h_m": 6.108735491753207e-07,
+        "iterations": 5,
+        "first_gradient_Pa_m": 7728462851.390186,
+        "ratio_to_frozen_pressure": 0.9873155238658146,
+        "bulk_K": 304.1264073596819,
+        "bulk_mu_pressure_bias": -0.007851998099585922,
+        "peak_cell_rise_K": 1.1687205808603949,
+        "relative_errors": {
+          "gradient": 0.009337052584800443,
+          "speed_max_over_bulk": 0.01914273708752508,
+          "water_rms_over_rise": 0.008299155614494194,
+          "wall_rms_over_rise": 0.0009723691247220164,
+          "flux_rms": 0.012054075341458827,
+          "heating_L1": 0.019206451604348765,
+          "viscous": 0.009337052584800887
+        },
+        "worst_work_defect": 1.3322676295501878e-15,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 1.542477233513615e-15,
+        "final": {
+          "iteration": 5,
+          "gradient_Pa_m": 7630431348.797789,
+          "pressure_work_W": 1.0982761332821194e-05,
+          "viscous_W": 1.0982761332821201e-05,
+          "extra_W": 0.0,
+          "wall_W": 1.0982761332821198e-05,
+          "exterior_W": 1.0982761332821196e-05,
+          "work_defect": 6.661338147750939e-16,
+          "heat_defect": 3.084954399302125e-16,
+          "port_mass_kg_s": [
+            2.3460628538845185e-06,
+            2.3460628538845185e-06
+          ],
+          "mass_defect": 0.0,
+          "flow_defects": {
+            "force": 2.2389060439499697e-14,
+            "mass": 0.0,
+            "work": 2.220446049250313e-16,
+            "reaction": 0.0
+          },
+          "energy_defects": {
+            "cell": 1.6209944106196276e-16,
+            "wall": 3.084954399302123e-16,
+            "outer": 4.627431598953185e-16,
+            "trace_K": 1.1102230246251565e-16
+          },
+          "mu_change": 4.24671742216276e-10,
+          "refreshed_force": 4.2464950169265066e-10,
+          "refreshed_heat": 2.682433694242201e-10
+        }
+      },
+      {
+        "diameter_cells": 16.37,
+        "shift_cells": [
+          0.5,
+          0.5
+        ],
+        "h_m": 6.108735491753207e-07,
+        "iterations": 5,
+        "first_gradient_Pa_m": 7728273512.87479,
+        "ratio_to_frozen_pressure": 0.9873113934166347,
+        "bulk_K": 304.12699522657243,
+        "bulk_mu_pressure_bias": -0.007860106872086825,
+        "peak_cell_rise_K": 1.169106168144765,
+        "relative_errors": {
+          "gradient": 0.00930810250636216,
+          "speed_max_over_bulk": 0.019029755888395998,
+          "water_rms_over_rise": 0.008689033208996525,
+          "wall_rms_over_rise": 0.0009623956149807854,
+          "flux_rms": 0.011911661788716103,
+          "heating_L1": 0.019070886947276017,
+          "viscous": 0.009308102506361715
+        },
+        "worst_work_defect": 8.881784197001252e-16,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 1.2340171813252106e-15,
+        "final": {
+          "iteration": 5,
+          "gradient_Pa_m": 7630212490.701279,
+          "pressure_work_W": 1.0982446322289044e-05,
+          "viscous_W": 1.0982446322289041e-05,
+          "extra_W": 0.0,
+          "wall_W": 1.0982446322289043e-05,
+          "exterior_W": 1.0982446322289041e-05,
+          "work_defect": 3.3306690738754696e-16,
+          "heat_defect": 3.0850428853368813e-16,
+          "port_mass_kg_s": [
+            2.346062853884519e-06,
+            2.346062853884519e-06
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "flow_defects": {
+            "force": 2.2694324431457514e-14,
+            "mass": 2.220446049250313e-16,
+            "work": 5.551115123125783e-16,
+            "reaction": 3.3306690738754696e-16
+          },
+          "energy_defects": {
+            "cell": 1.5873359084100292e-16,
+            "wall": 1.5425214426684411e-16,
+            "outer": 0.0,
+            "trace_K": 1.249000902703301e-16
+          },
+          "mu_change": 4.262998842818888e-10,
+          "refreshed_force": 4.2629780566560914e-10,
+          "refreshed_heat": 2.6950429216963057e-10
+        }
+      },
+      {
+        "diameter_cells": 32.37,
+        "shift_cells": [
+          0.0,
+          0.0
+        ],
+        "h_m": 3.089280197713933e-07,
+        "iterations": 5,
+        "first_gradient_Pa_m": 7672651932.753832,
+        "ratio_to_frozen_pressure": 0.9876858032090686,
+        "bulk_K": 304.11813230579196,
+        "bulk_mu_pressure_bias": -0.00805142098111633,
+        "peak_cell_rise_K": 1.161348663221645,
+        "relative_errors": {
+          "gradient": 0.0024239526397340505,
+          "speed_max_over_bulk": 0.004951699353989388,
+          "water_rms_over_rise": 0.0010690897950648474,
+          "wall_rms_over_rise": 0.00017505371143439059,
+          "flux_rms": 0.004155592841893099,
+          "heating_L1": 0.005286049882313996,
+          "viscous": 0.0024239526397342726
+        },
+        "worst_work_defect": 3.9968028886505635e-15,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 6.2958072171575e-15,
+        "final": {
+          "iteration": 5,
+          "gradient_Pa_m": 7578169386.945581,
+          "pressure_work_W": 5.516107802059156e-06,
+          "viscous_W": 5.5161078020591565e-06,
+          "extra_W": 0.0,
+          "wall_W": 5.516107802059137e-06,
+          "exterior_W": 5.516107802059134e-06,
+          "work_defect": 2.220446049250313e-16,
+          "heat_defect": 3.9924630588964755e-15,
+          "port_mass_kg_s": [
+            2.3460628538845185e-06,
+            2.3460628538845185e-06
+          ],
+          "mass_defect": 0.0,
+          "flow_defects": {
+            "force": 1.0598655533379065e-13,
+            "mass": 0.0,
+            "work": 1.1102230246251565e-15,
+            "reaction": 2.220446049250313e-16
+          },
+          "energy_defects": {
+            "cell": 1.0973125162813609e-16,
+            "wall": 3.53179424440842e-15,
+            "outer": 4.146019330392493e-15,
+            "trace_K": 5.551115123125783e-17
+          },
+          "mu_change": 2.3733492948707635e-10,
+          "refreshed_force": 3.5511057707545303e-10,
+          "refreshed_heat": 1.4447093575758396e-10
+        }
+      },
+      {
+        "diameter_cells": 32.37,
+        "shift_cells": [
+          0.21,
+          0.37
+        ],
+        "h_m": 3.089280197713933e-07,
+        "iterations": 5,
+        "first_gradient_Pa_m": 7672717057.514383,
+        "ratio_to_frozen_pressure": 0.9876836446224593,
+        "bulk_K": 304.11829722528717,
+        "bulk_mu_pressure_bias": -0.008052692009527629,
+        "peak_cell_rise_K": 1.1614936181554754,
+        "relative_errors": {
+          "gradient": 0.0024302703061873654,
+          "speed_max_over_bulk": 0.004953928015518727,
+          "water_rms_over_rise": 0.0011744493854403885,
+          "wall_rms_over_rise": 0.00017628904676928183,
+          "flux_rms": 0.004098900398509056,
+          "heating_L1": 0.0053002253273665275,
+          "viscous": 0.0024302703061873654
+        },
+        "worst_work_defect": 1.5543122344752192e-15,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 3.992913160978729e-15,
+        "final": {
+          "iteration": 5,
+          "gradient_Pa_m": 7578217147.522717,
+          "pressure_work_W": 5.516142566720476e-06,
+          "viscous_W": 5.516142566720477e-06,
+          "extra_W": 0.0,
+          "wall_W": 5.516142566720458e-06,
+          "exterior_W": 5.516142566720459e-06,
+          "work_defect": 2.220446049250313e-16,
+          "heat_defect": 3.2246613783435372e-15,
+          "port_mass_kg_s": [
+            2.346062853884519e-06,
+            2.346062853884519e-06
+          ],
+          "mass_defect": 2.220446049250313e-16,
+          "flow_defects": {
+            "force": 1.1048316689004549e-13,
+            "mass": 2.220446049250313e-16,
+            "work": 1.3322676295501878e-15,
+            "reaction": 2.220446049250313e-16
+          },
+          "energy_defects": {
+            "cell": 1.189153865804699e-16,
+            "wall": 3.3782166820741813e-15,
+            "outer": 3.2246613783435364e-15,
+            "trace_K": 6.938893903907228e-17
+          },
+          "mu_change": 2.382591901550768e-10,
+          "refreshed_force": 3.5681025952421595e-10,
+          "refreshed_heat": 1.453936877919701e-10
+        }
+      },
+      {
+        "diameter_cells": 32.37,
+        "shift_cells": [
+          0.5,
+          0.5
+        ],
+        "h_m": 3.089280197713933e-07,
+        "iterations": 5,
+        "first_gradient_Pa_m": 7672643020.327972,
+        "ratio_to_frozen_pressure": 0.9876835132326158,
+        "bulk_K": 304.1183339247691,
+        "bulk_mu_pressure_bias": -0.00805332531532088,
+        "peak_cell_rise_K": 1.1615177151196008,
+        "relative_errors": {
+          "gradient": 0.0024204640960598933,
+          "speed_max_over_bulk": 0.004935693972237705,
+          "water_rms_over_rise": 0.0011997433050170007,
+          "wall_rms_over_rise": 0.00017448724040173907,
+          "flux_rms": 0.004114188928622687,
+          "heating_L1": 0.005204477713037693,
+          "viscous": 0.0024204640960601154
+        },
+        "worst_work_defect": 4.440892098500626e-16,
+        "worst_mass_defect": 2.220446049250313e-16,
+        "worst_heat_defect": 4.453677532159025e-15,
+        "final": {
+          "iteration": 5,
+          "gradient_Pa_m": 7578143014.09724,
+          "pressure_work_W": 5.516088605407949e-06,
+          "viscous_W": 5.516088605407951e-06,
+          "extra_W": 0.0,
+          "wall_W": 5.516088605407933e-06,
+          "exterior_W": 5.516088605407931e-06,
+          "work_defect": 2.220446049250313e-16,
+          "heat_defect": 3.3782497295865052e-15,
+          "port_mass_kg_s": [
+            2.3460628538845185e-06,
+            2.3460628538845185e-06
+          ],
+          "mass_defect": 0.0,
+          "flow_defects": {
+            "force": 1.1633076826517367e-13,
+            "mass": 0.0,
+            "work": 9.992007221626409e-16,
+            "reaction": 0.0
+          },
+          "energy_defects": {
+            "cell": 1.3447467351769786e-16,
+            "wall": 3.2246929236962084e-15,
+            "outer": 3.685363341367096e-15,
+            "trace_K": 6.938893903907228e-17
+          },
+          "mu_change": 2.3810120541867263e-10,
+          "refreshed_force": 3.501496160468189e-10,
+          "refreshed_heat": 1.4544572634916385e-10
+        }
+      }
+    ]
+  },
+  "near_vertex": {
+    "diameter_cells": 8.000001,
+    "shift_cells": [
+      0.0,
+      0.0
+    ],
+    "h_m": 1.2499998437500198e-06,
+    "iterations": 6,
+    "first_gradient_Pa_m": 7972609426.2090845,
+    "ratio_to_frozen_pressure": 0.9853590551400404,
+    "bulk_K": 304.19018377401477,
+    "bulk_mu_pressure_bias": -0.007213275614494141,
+    "peak_cell_rise_K": 1.2289534399549211,
+    "relative_errors": {
+      "gradient": 0.03915929787042938,
+      "speed_max_over_bulk": 0.08056749406457062,
+      "water_rms_over_rise": 0.06099432796672024,
+      "wall_rms_over_rise": 0.007069322634732456,
+      "flux_rms": 0.0449674326490117,
+      "heating_L1": 0.08102957010223448,
+      "viscous": 0.03915929787042938
+    },
+    "worst_work_defect": 4.440892098500626e-16,
+    "worst_mass_defect": 2.220446049250313e-16,
+    "worst_heat_defect": 1.1543265859852407e-15,
+    "final": {
+      "iteration": 6,
+      "gradient_Pa_m": 7855882891.209963,
+      "pressure_work_W": 2.3137482087646278e-05,
+      "viscous_W": 2.3137482087646278e-05,
+      "extra_W": 0.0,
+      "wall_W": 2.313748208764628e-05,
+      "exterior_W": 2.3137482087646298e-05,
+      "work_defect": 0.0,
+      "heat_defect": 8.786085995484053e-16,
+      "port_mass_kg_s": [
+        2.346062853884518e-06,
+        2.346062853884518e-06
+      ],
+      "mass_defect": 2.220446049250313e-16,
+      "flow_defects": {
+        "force": 4.946333354817569e-15,
+        "mass": 2.220446049250313e-16,
+        "work": 0.0,
+        "reaction": 0.0
+      },
+      "energy_defects": {
+        "cell": 2.232272174308367e-16,
+        "wall": 1.4643476659140088e-16,
+        "outer": 8.786085995484053e-16,
+        "trace_K": 2.220446049250313e-16
+      },
+      "mu_change": 2.640843099754875e-11,
+      "refreshed_force": 2.6295556057071025e-11,
+      "refreshed_heat": 1.7955025974227217e-11
+    }
+  },
+  "rejected_single_pass": "Thermoviscous iteration limit at step 1, mu 0.0258209, force 0.025803, heat 0.0146464",
+  "source_sha256": {
+    "lica_thermal/water_200kPa.json": "64e47139f0578d670bd1b28efa65e68403ce81ab9b945f84b8fae004c989b0f0",
+    "lica_thermal/water_cht.py": "160a95d7638df953493e78bc310285f536db5140b219032a24fd5e709b3f64d8",
+    "lica_thermal/gyroid_cut_cht.py": "27d2bec4410136759adee5ba8fbd2abd78d97b449234140a6ba138da090afe00",
+    "lica_thermal/gyroid_exchanger.py": "861847300ae2532a403d7133c97c08298260618b8c5af66d04d0a7f9b6f50d50",
+    "lica_thermal/component_geometry.py": "4fc5f2c22a147f205d945e69045e76c3af5e19e0b8b694a879d9e0d69e0a87e2",
+    "lica_thermal/gyroid_cut.py": "a3d088e1757668e620b7f80d57a1cd9c2372a7c844707ae5f32ce93c63e26500",
+    "lica_thermal/thermal_linear.py": "09787b1ca0d486f2f376322cf101bab1185f2c34432e84e34e214ffce7f9c911",
+    "lica_thermal/water_bore.py": "f1f8b3bd8647dd2e86faed57ae921c49bfa8e6197ab06fe79a3c1a8dfece6000",
+    "lica_thermal/water_radial.py": "0ec808e2e3e0462a497d436522b570ffcf6575d0beb53fbb768347c0ad68ade6",
+    "lica_thermal/water_dissipation.py": "ba3c996ba69af300e8889d3147f5b6a6ae9f027613878f63ed7975bed5ce6d20",
+    "tools/species_checks/water_duct.py": "180b74774e7ffcfe43c64df2d89eca3fcbbf24bca840179fd502d82446adb0ff",
+    "tools/species_checks/water_bore.py": "a3500350599197524fb105908844026ad8d37389045eda39aa144d25043f56b2",
+    "tools/species_checks/water_radial.py": "348dfc321c6858c683064ac660aa8906c6ce9e3722792ea09d49a641b580ca3d",
+    "tools/species_checks/water_dissipation.py": "ac1e1a00f7e1950ce8e37d0869009addf5e75ec820afc9dbbffb9f685546c9e1",
+    "tools/species_checks/test_water_dissipation.py": "9b29121be25f65662f453e0e10695be98109fde81e2fd69b2b67589a812baf60"
+  }
+}
