@@ -1,0 +1,725 @@
+{
+  "scope": "Fully developed flow in straight round passages with cut walls",
+  "density_kg_m3": 995.7,
+  "flow_kg_s": 4e-07,
+  "mu_Pa_s": 0.0007972,
+  "constant": [
+    {
+      "diameter_cells": 8.37,
+      "shift_cells": [
+        0.0,
+        0.0
+      ],
+      "radius_m": 0.001,
+      "h_m": 0.00023894862604540026,
+      "radial_temperature": false,
+      "reference_gradient_Pa_m": 0.8155280225472503,
+      "reference_shear_Pa": 0.0004077640112736252,
+      "min_area_fraction": 0.005623383391685035,
+      "min_flow_fraction": 2.0176375153110515e-06,
+      "relative_errors": {
+        "area": -0.009391901936481428,
+        "perimeter": -0.002714497441109298,
+        "gradient": 0.03801808477978752,
+        "speed_max_over_centre": 0.03730651231338811,
+        "shear": -0.014930814872161857,
+        "shear_mean_abs": 0.04499540398211078,
+        "shear_max_abs": 0.12807192856307104
+      },
+      "gradient_Pa_m": 0.8465328360487441,
+      "drop_Pa": 0.00020227785807616348,
+      "shear_Pa": 0.0004016757623097686,
+      "reaction_N_m": 2.634483938655832e-06,
+      "defects": {
+        "force": 4.244232276937006e-15,
+        "mass": 0.0,
+        "work": 0.0,
+        "reaction": 1.1102230246251565e-16
+      }
+    },
+    {
+      "diameter_cells": 8.37,
+      "shift_cells": [
+        0.21,
+        0.37
+      ],
+      "radius_m": 0.001,
+      "h_m": 0.00023894862604540026,
+      "radial_temperature": false,
+      "reference_gradient_Pa_m": 0.8155280225472503,
+      "reference_shear_Pa": 0.0004077640112736252,
+      "min_area_fraction": 0.0010922638620510664,
+      "min_flow_fraction": 1.852140382994963e-07,
+      "relative_errors": {
+        "area": -0.009600139263181817,
+        "perimeter": -0.00269974309489196,
+        "gradient": 0.03825944190790276,
+        "speed_max_over_centre": 0.03684805822870918,
+        "shear": -0.029943313663406412,
+        "shear_mean_abs": 0.051095887935324436,
+        "shear_max_abs": 0.23736677126247385
+      },
+      "gradient_Pa_m": 0.8467296695501637,
+      "drop_Pa": 0.0002023248911708874,
+      "shear_Pa": 0.0003955542055834102,
+      "reaction_N_m": 2.634542573773564e-06,
+      "defects": {
+        "force": 5.88579235191597e-15,
+        "mass": 1.1102230246251565e-16,
+        "work": 1.1102230246251565e-16,
+        "reaction": 0.0
+      }
+    },
+    {
+      "diameter_cells": 8.37,
+      "shift_cells": [
+        0.5,
+        0.5
+      ],
+      "radius_m": 0.001,
+      "h_m": 0.00023894862604540026,
+      "radial_temperature": false,
+      "reference_gradient_Pa_m": 0.8155280225472503,
+      "reference_shear_Pa": 0.0004077640112736252,
+      "min_area_fraction": 0.1540871049210117,
+      "min_flow_fraction": 0.0003287121533622582,
+      "relative_errors": {
+        "area": -0.009500243329624403,
+        "perimeter": -0.0026951941255027867,
+        "gradient": 0.037821253034023616,
+        "speed_max_over_centre": 0.03576161024284106,
+        "shear": -0.024645703418810783,
+        "shear_mean_abs": 0.04389341328204256,
+        "shear_max_abs": 0.11796406358831202
+      },
+      "gradient_Pa_m": 0.8463723142443468,
+      "drop_Pa": 0.00020223950161155242,
+      "shear_Pa": 0.0003977143803869108,
+      "reaction_N_m": 2.6336963057048105e-06,
+      "defects": {
+        "force": 4.518910601987373e-15,
+        "mass": 0.0,
+        "work": 1.1102230246251565e-16,
+        "reaction": 2.220446049250313e-16
+      }
+    },
+    {
+      "diameter_cells": 16.37,
+      "shift_cells": [
+        0.0,
+        0.0
+      ],
+      "radius_m": 0.001,
+      "h_m": 0.00012217470983506414,
+      "radial_temperature": false,
+      "reference_gradient_Pa_m": 0.8155280225472503,
+      "reference_shear_Pa": 0.0004077640112736252,
+      "min_area_fraction": 0.015813738759095423,
+      "min_flow_fraction": 1.4894453015455385e-06,
+      "relative_errors": {
+        "area": -0.0024301245744335898,
+        "perimeter": -0.0007025500902151371,
+        "gradient": 0.009805541021430386,
+        "speed_max_over_centre": 0.009754078548332023,
+        "shear": -0.01761218347990534,
+        "shear_mean_abs": 0.026005056866921943,
+        "shear_max_abs": 0.06174423371591231
+      },
+      "gradient_Pa_m": 0.8235247160264634,
+      "drop_Pa": 0.00010061389322253675,
+      "shear_Pa": 0.0004005823966905719,
+      "reaction_N_m": 2.5808920301710323e-06,
+      "defects": {
+        "force": 2.3552072024189357e-14,
+        "mass": 0.0,
+        "work": 2.220446049250313e-16,
+        "reaction": 3.3306690738754696e-16
+      }
+    },
+    {
+      "diameter_cells": 16.37,
+      "shift_cells": [
+        0.21,
+        0.37
+      ],
+      "radius_m": 0.001,
+      "h_m": 0.00012217470983506414,
+      "radial_temperature": false,
+      "reference_gradient_Pa_m": 0.8155280225472503,
+      "reference_shear_Pa": 0.0004077640112736252,
+      "min_area_fraction": 3.260164283822976e-05,
+      "min_flow_fraction": 1.4681895245331473e-10,
+      "relative_errors": {
+        "area": -0.002457908933178987,
+        "perimeter": -0.0007019124046444558,
+        "gradient": 0.009819643037775494,
+        "speed_max_over_centre": 0.009700606337663094,
+        "shear": -0.019062782658961996,
+        "shear_mean_abs": 0.028393621101773677,
+        "shear_max_abs": 0.0730047050201067
+      },
+      "gradient_Pa_m": 0.8235362166159673,
+      "drop_Pa": 0.00010061529830372234,
+      "shear_Pa": 0.00039999089455056955,
+      "reaction_N_m": 2.5808561884188934e-06,
+      "defects": {
+        "force": 2.4493812847072384e-14,
+        "mass": 0.0,
+        "work": 3.3306690738754696e-16,
+        "reaction": 7.771561172376096e-16
+      }
+    },
+    {
+      "diameter_cells": 16.37,
+      "shift_cells": [
+        0.5,
+        0.5
+      ],
+      "radius_m": 0.001,
+      "h_m": 0.00012217470983506414,
+      "radial_temperature": false,
+      "reference_gradient_Pa_m": 0.8155280225472503,
+      "reference_shear_Pa": 0.0004077640112736252,
+      "min_area_fraction": 0.07618246353877688,
+      "min_flow_fraction": 1.650698874560787e-05,
+      "relative_errors": {
+        "area": -0.002446026142504887,
+        "perimeter": -0.000701540528728728,
+        "gradient": 0.009794903609545269,
+        "speed_max_over_centre": 0.009638819113563134,
+        "shear": -0.020636532945629504,
+        "shear_mean_abs": 0.028188803526073936,
+        "shear_max_abs": 0.0667976359019431
+      },
+      "gradient_Pa_m": 0.8235160409189837,
+      "drop_Pa": 0.00010061283334379763,
+      "shear_Pa": 0.000399349175820935,
+      "reaction_N_m": 2.580823702974126e-06,
+      "defects": {
+        "force": 2.1264380457642593e-14,
+        "mass": 0.0,
+        "work": 2.220446049250313e-16,
+        "reaction": 4.440892098500626e-16
+      }
+    },
+    {
+      "diameter_cells": 32.37,
+      "shift_cells": [
+        0.0,
+        0.0
+      ],
+      "radius_m": 0.001,
+      "h_m": 6.178560395427866e-05,
+      "radial_temperature": false,
+      "reference_gradient_Pa_m": 0.8155280225472503,
+      "reference_shear_Pa": 0.0004077640112736252,
+      "min_area_fraction": 0.0011744643108406296,
+      "min_flow_fraction": 3.4277376777087846e-09,
+      "relative_errors": {
+        "area": -0.000633086138120964,
+        "perimeter": -0.0001790932358339825,
+        "gradient": 0.0025272534619023013,
+        "speed_max_over_centre": 0.002516401002388693,
+        "shear": -0.010720492316140473,
+        "shear_mean_abs": 0.01413490998132152,
+        "shear_max_abs": 0.0384296269275769
+      },
+      "gradient_Pa_m": 0.8175890685655113,
+      "drop_Pa": 5.051523438773626e-05,
+      "shear_Pa": 0.0004033925803239677,
+      "reaction_N_m": 2.5669057095755832e-06,
+      "defects": {
+        "force": 1.2244263121638575e-13,
+        "mass": 0.0,
+        "work": 1.4432899320127035e-15,
+        "reaction": 3.9968028886505635e-15
+      }
+    },
+    {
+      "diameter_cells": 32.37,
+      "shift_cells": [
+        0.21,
+        0.37
+      ],
+      "radius_m": 0.001,
+      "h_m": 6.178560395427866e-05,
+      "radial_temperature": false,
+      "reference_gradient_Pa_m": 0.8155280225472503,
+      "reference_shear_Pa": 0.0004077640112736252,
+      "min_area_fraction": 0.0009799785127785142,
+      "min_flow_fraction": 3.149730002161736e-09,
+      "relative_errors": {
+        "area": -0.0006382677873150167,
+        "perimeter": -0.00017906087487307154,
+        "gradient": 0.002535762820580212,
+        "speed_max_over_centre": 0.002516762616656841,
+        "shear": -0.012445652068218571,
+        "shear_mean_abs": 0.015447452801909857,
+        "shear_max_abs": 0.041508936588600664
+      },
+      "gradient_Pa_m": 0.8175960081859669,
+      "drop_Pa": 5.051566315637732e-05,
+      "shear_Pa": 0.00040268912226337246,
+      "reaction_N_m": 2.5669141878902653e-06,
+      "defects": {
+        "force": 1.1846621558166797e-13,
+        "mass": 2.220446049250313e-16,
+        "work": 0.0,
+        "reaction": 4.218847493575595e-15
+      }
+    },
+    {
+      "diameter_cells": 32.37,
+      "shift_cells": [
+        0.5,
+        0.5
+      ],
+      "radius_m": 0.001,
+      "h_m": 6.178560395427866e-05,
+      "radial_temperature": false,
+      "reference_gradient_Pa_m": 0.8155280225472503,
+      "reference_shear_Pa": 0.0004077640112736252,
+      "min_area_fraction": 0.0034256611074557158,
+      "min_flow_fraction": 1.5240618381382545e-08,
+      "relative_errors": {
+        "area": -0.0006343418834897641,
+        "perimeter": -0.00017905475635027202,
+        "gradient": 0.002526088942784499,
+        "speed_max_over_centre": 0.002507187592566743,
+        "shear": -0.011978984388691827,
+        "shear_mean_abs": 0.015086720261536428,
+        "shear_max_abs": 0.03967686447617502
+      },
+      "gradient_Pa_m": 0.8175881188675378,
+      "drop_Pa": 5.051517571007339e-05,
+      "shear_Pa": 0.00040287941254830805,
+      "reaction_N_m": 2.5668995024820804e-06,
+      "defects": {
+        "force": 1.1528702694392367e-13,
+        "mass": 2.220446049250313e-16,
+        "work": 1.1102230246251565e-16,
+        "reaction": 4.218847493575595e-15
+      }
+    }
+  ],
+  "fixed_spacing": [
+    {
+      "diameter_cells": 12.8,
+      "shift_cells": [
+        0.21,
+        0.37
+      ],
+      "radius_m": 0.0008,
+      "h_m": 0.000125,
+      "radial_temperature": false,
+      "reference_gradient_Pa_m": 1.9910352112969978,
+      "reference_shear_Pa": 0.0007964140845187991,
+      "min_area_fraction": 0.001970419711046772,
+      "min_flow_fraction": 1.32316156218955e-07,
+      "relative_errors": {
+        "area": -0.004120114412459408,
+        "perimeter": -0.0011492877218813868,
+        "gradient": 0.01630020521410147,
+        "speed_max_over_centre": 0.01591294157966,
+        "shear": -0.022972784986491246,
+        "shear_mean_abs": 0.03256283372472846,
+        "shear_max_abs": 0.08783022496013015
+      },
+      "gradient_Pa_m": 2.023489493829641,
+      "drop_Pa": 0.00025293618672870514,
+      "shear_Pa": 0.0007781182349949355,
+      "reaction_N_m": 4.051704476564807e-06,
+      "defects": {
+        "force": 2.2813706602444956e-14,
+        "mass": 1.1102230246251565e-16,
+        "work": 0.0,
+        "reaction": 6.661338147750939e-16
+      }
+    },
+    {
+      "diameter_cells": 16.0,
+      "shift_cells": [
+        0.21,
+        0.37
+      ],
+      "radius_m": 0.001,
+      "h_m": 0.000125,
+      "radial_temperature": false,
+      "reference_gradient_Pa_m": 0.8155280225472503,
+      "reference_shear_Pa": 0.0004077640112736252,
+      "min_area_fraction": 0.0008597366494769321,
+      "min_flow_fraction": 2.1321566440075962e-08,
+      "relative_errors": {
+        "area": -0.002632680178193847,
+        "perimeter": -0.0007342931316751677,
+        "gradient": 0.010405314436206847,
+        "speed_max_over_centre": 0.010211952973014436,
+        "shear": -0.019165269830109244,
+        "shear_mean_abs": 0.025372032018055397,
+        "shear_max_abs": 0.07532404517932934
+      },
+      "gradient_Pa_m": 0.8240138480533924,
+      "drop_Pa": 0.00010300173100667406,
+      "shear_Pa": 0.00039994910397055843,
+      "reaction_N_m": 2.5819005905915738e-06,
+      "defects": {
+        "force": 3.122353566463634e-14,
+        "mass": 0.0,
+        "work": 1.1102230246251565e-15,
+        "reaction": 1.1102230246251565e-15
+      }
+    },
+    {
+      "diameter_cells": 19.2,
+      "shift_cells": [
+        0.21,
+        0.37
+      ],
+      "radius_m": 0.0012,
+      "h_m": 0.000125,
+      "radial_temperature": false,
+      "reference_gradient_Pa_m": 0.39329090593520966,
+      "reference_shear_Pa": 0.00023597454356112578,
+      "min_area_fraction": 0.0004766297137444663,
+      "min_flow_fraction": 5.073088374562258e-09,
+      "relative_errors": {
+        "area": -0.001787059014571657,
+        "perimeter": -0.0005099064238318629,
+        "gradient": 0.007144810609339247,
+        "speed_max_over_centre": 0.007078145222393966,
+        "shear": -0.01776654723307214,
+        "shear_mean_abs": 0.02431709005142841,
+        "shear_max_abs": 0.0645145856660494
+      },
+      "gradient_Pa_m": 0.3961008949724922,
+      "drop_Pa": 4.9512611871561525e-05,
+      "shear_Pa": 0.0002317820906871444,
+      "reaction_N_m": 1.7887159692538781e-06,
+      "defects": {
+        "force": 3.4081184284632544e-14,
+        "mass": 0.0,
+        "work": 3.3306690738754696e-16,
+        "reaction": 8.881784197001252e-16
+      }
+    }
+  ],
+  "radial": [
+    {
+      "diameter_cells": 8.37,
+      "shift_cells": [
+        0.21,
+        0.37
+      ],
+      "radius_m": 0.001,
+      "h_m": 0.00023894862604540026,
+      "radial_temperature": true,
+      "reference_gradient_Pa_m": 0.4104146661876887,
+      "reference_shear_Pa": 0.00020520733309384434,
+      "min_area_fraction": 0.0010922638620510664,
+      "min_flow_fraction": 2.6573859731731944e-07,
+      "relative_errors": {
+        "area": -0.009600139263181817,
+        "perimeter": -0.00269974309489196,
+        "gradient": 0.06515664192305803,
+        "speed_max_over_centre": 0.04870081682873193,
+        "shear": -0.018612148306755394,
+        "shear_mean_abs": 0.04429981611612464,
+        "shear_max_abs": 0.11953913427668428
+      },
+      "gradient_Pa_m": 0.43715590763245127,
+      "drop_Pa": 0.00010445780349640413,
+      "shear_Pa": 0.00020138798377666796,
+      "reaction_N_m": 1.3601812850684393e-06,
+      "defects": {
+        "force": 9.014130140251087e-15,
+        "mass": 0.0,
+        "work": 1.1102230246251565e-16,
+        "reaction": 0.0
+      }
+    },
+    {
+      "diameter_cells": 16.37,
+      "shift_cells": [
+        0.21,
+        0.37
+      ],
+      "radius_m": 0.001,
+      "h_m": 0.00012217470983506414,
+      "radial_temperature": true,
+      "reference_gradient_Pa_m": 0.4104146661876887,
+      "reference_shear_Pa": 0.00020520733309384434,
+      "min_area_fraction": 3.260164283822976e-05,
+      "min_flow_fraction": 1.900492986579059e-10,
+      "relative_errors": {
+        "area": -0.002457908933178987,
+        "perimeter": -0.0007019124046444558,
+        "gradient": 0.0174754181975616,
+        "speed_max_over_centre": 0.013486687039573396,
+        "shear": -0.018961155780298444,
+        "shear_mean_abs": 0.028405562486834516,
+        "shear_max_abs": 0.07510444462500976
+      },
+      "gradient_Pa_m": 0.41758683411373115,
+      "drop_Pa": 5.101855028878817e-05,
+      "shear_Pa": 0.00020131636488379237,
+      "reaction_N_m": 1.3086632297159156e-06,
+      "defects": {
+        "force": 3.967912669708073e-14,
+        "mass": 1.1102230246251565e-16,
+        "work": 1.1102230246251565e-15,
+        "reaction": 1.1102230246251565e-16
+      }
+    },
+    {
+      "diameter_cells": 32.37,
+      "shift_cells": [
+        0.21,
+        0.37
+      ],
+      "radius_m": 0.001,
+      "h_m": 6.178560395427866e-05,
+      "radial_temperature": true,
+      "reference_gradient_Pa_m": 0.4104146661876887,
+      "reference_shear_Pa": 0.00020520733309384434,
+      "min_area_fraction": 0.0009799785127785142,
+      "min_flow_fraction": 3.997394023643876e-09,
+      "relative_errors": {
+        "area": -0.0006382677873150167,
+        "perimeter": -0.00017906087487307154,
+        "gradient": 0.004617289830281646,
+        "speed_max_over_centre": 0.003599346996757909,
+        "shear": -0.014688084428238435,
+        "shear_mean_abs": 0.01610997036619072,
+        "shear_max_abs": 0.0442561078698398
+      },
+      "gradient_Pa_m": 0.41230966965207555,
+      "drop_Pa": 2.5474801955642607e-05,
+      "shear_Pa": 0.0002021932304600683,
+      "reaction_N_m": 1.2944822751550484e-06,
+      "defects": {
+        "force": 2.106084370614917e-13,
+        "mass": 1.1102230246251565e-16,
+        "work": 1.5543122344752192e-15,
+        "reaction": 6.661338147750939e-16
+      }
+    }
+  ],
+  "vertex": [
+    {
+      "diameter_cells": 8.0,
+      "shift_cells": [
+        0.0,
+        0.0
+      ],
+      "radius_m": 0.001,
+      "h_m": 0.00025,
+      "radial_temperature": false,
+      "reference_gradient_Pa_m": 0.8155280225472503,
+      "reference_shear_Pa": 0.0004077640112736252,
+      "min_area_fraction": 0.14090932109975904,
+      "min_flow_fraction": 0.0003679054791742584,
+      "relative_errors": {
+        "area": -0.0103060824325516,
+        "perimeter": -0.002994039191050679,
+        "gradient": 0.0417204362502952,
+        "speed_max_over_centre": 0.04065598839371913,
+        "shear": -0.045237872817427194,
+        "shear_mean_abs": 0.06571681877327074,
+        "shear_max_abs": 0.1088977349036917
+      },
+      "gradient_Pa_m": 0.8495522074222621,
+      "drop_Pa": 0.00021238805185556554,
+      "shear_Pa": 0.000389317634792105,
+      "reaction_N_m": 2.641440586159928e-06,
+      "defects": {
+        "force": 3.738879758598327e-15,
+        "mass": 0.0,
+        "work": 2.220446049250313e-16,
+        "reaction": 0.0
+      }
+    },
+    {
+      "diameter_cells": 8.000001,
+      "shift_cells": [
+        0.0,
+        0.0
+      ],
+      "radius_m": 0.001,
+      "h_m": 0.0002499999687500039,
+      "radial_temperature": false,
+      "reference_gradient_Pa_m": 0.8155280225472503,
+      "reference_shear_Pa": 0.0004077640112736252,
+      "min_area_fraction": 1.0153882006761621e-12,
+      "min_flow_fraction": 2.68135799285852e-21,
+      "relative_errors": {
+        "area": -0.010306078911001437,
+        "perimeter": -0.0029940384158843036,
+        "gradient": 0.041720424832716096,
+        "speed_max_over_centre": 0.040655979737073494,
+        "shear": -0.04523805304196793,
+        "shear_mean_abs": 0.06571700388133637,
+        "shear_max_abs": 0.21660000686025038
+      },
+      "gradient_Pa_m": 0.8495521981109064,
+      "drop_Pa": 0.00021238802297922376,
+      "shear_Pa": 0.0003893175613030233,
+      "reaction_N_m": 2.64144056660775e-06,
+      "defects": {
+        "force": 3.489622018677779e-15,
+        "mass": 2.220446049250313e-16,
+        "work": 3.3306690738754696e-16,
+        "reaction": 1.1102230246251565e-16
+      }
+    }
+  ],
+  "unresolved": {
+    "diameter_cells": 8.00000001,
+    "shift_cells": [
+      0.0,
+      0.0
+    ],
+    "rejected": "Unresolved cut triangle, change grid or shift"
+  },
+  "feedback": {
+    "shape": [
+      4,
+      26,
+      13
+    ],
+    "diameter_cells": 6.37,
+    "shift_cells": [
+      0.21,
+      0.37
+    ],
+    "radius_m": 0.001,
+    "inlet_K": [
+      353.15,
+      298.15
+    ],
+    "mass_kg_s": [
+      4e-07,
+      3.2e-07
+    ],
+    "thermal_range_K": [
+      317.51701919335295,
+      338.76621647390994
+    ],
+    "history": [
+      {
+        "iteration": 1,
+        "mu_change": 0.42862603390641707,
+        "refreshed_force": 0.4245890160861403,
+        "drops_Pa": [
+          0.0004852986118610118,
+          0.0009758776488832822
+        ],
+        "mass_defect": 1.1102230246251565e-16,
+        "heat_W": 0.036894448580760277,
+        "heat_defect": 5.378922122046035e-14,
+        "interface_defect": 8.2940722231549e-13,
+        "thermal_residual": 3.802551114103442e-11
+      },
+      {
+        "iteration": 2,
+        "mu_change": 0.00028694344324353693,
+        "refreshed_force": 0.00031986083353927926,
+        "drops_Pa": [
+          0.0006575548652543998,
+          0.0005763564961102349
+        ],
+        "mass_defect": 1.1102230246251565e-16,
+        "heat_W": 0.03689478952797809,
+        "heat_defect": 5.13437821438207e-14,
+        "interface_defect": 8.371105286525493e-13,
+        "thermal_residual": 3.6703291390876114e-11
+      },
+      {
+        "iteration": 3,
+        "mu_change": 1.677214932715998e-06,
+        "refreshed_force": 1.1029472113052043e-06,
+        "drops_Pa": [
+          0.000657649143746938,
+          0.0005764430741300707
+        ],
+        "mass_defect": 2.220446049250313e-16,
+        "heat_W": 0.03689473677886246,
+        "heat_defect": 5.22842192057952e-14,
+        "interface_defect": 8.333502708664696e-13,
+        "thermal_residual": 3.670096868353378e-11
+      },
+      {
+        "iteration": 4,
+        "mu_change": 4.097092443089423e-09,
+        "refreshed_force": 4.5524575589739e-09,
+        "drops_Pa": [
+          0.0006576491276993961,
+          0.0005764431457246274
+        ],
+        "mass_defect": 0.0,
+        "heat_W": 0.03689473678989449,
+        "heat_defect": 5.717411019355777e-14,
+        "interface_defect": 8.243227795340911e-13,
+        "thermal_residual": 3.669814670281549e-11
+      }
+    ],
+    "streams": {
+      "hot": {
+        "inlet_kg_s": 4e-07,
+        "outlet_kg_s": 4e-07,
+        "prescribed_port_net_kg_s": 4e-07,
+        "total_boundary_reverse_inflow_kg_s": 0.0,
+        "inlet_K": 353.15,
+        "outlet_K": 331.1342289569063,
+        "heat_gained_W": -0.03689473678989343
+      },
+      "cold": {
+        "inlet_kg_s": 3.2e-07,
+        "outlet_kg_s": 3.2e-07,
+        "prescribed_port_net_kg_s": 3.2e-07,
+        "total_boundary_reverse_inflow_kg_s": 0.0,
+        "inlet_K": 298.15,
+        "outlet_K": 325.73373839440563,
+        "heat_gained_W": 0.03689473678989554
+      }
+    },
+    "final": [
+      {
+        "gradient_Pa_m": 0.5236531179306442,
+        "drop_Pa": 0.0006576491276993961,
+        "shear_Pa": 0.0002394752381843021,
+        "reaction_N_m": 1.6179295739367304e-06,
+        "defects": {
+          "force": 3.4612205824872297e-15,
+          "mass": 0.0,
+          "work": 0.0,
+          "reaction": 2.220446049250313e-16
+        }
+      },
+      {
+        "gradient_Pa_m": 0.4589928547832346,
+        "drop_Pa": 0.0005764431457246274,
+        "shear_Pa": 0.0002089589874423732,
+        "reaction_N_m": 1.4181489397295992e-06,
+        "defects": {
+          "force": 2.6325449019914493e-15,
+          "mass": 0.0,
+          "work": 3.3306690738754696e-16,
+          "reaction": 3.3306690738754696e-16
+        }
+      }
+    ]
+  },
+  "source_sha256": {
+    "lica_thermal/water_200kPa.json": "64e47139f0578d670bd1b28efa65e68403ce81ab9b945f84b8fae004c989b0f0",
+    "lica_thermal/water_cht.py": "160a95d7638df953493e78bc310285f536db5140b219032a24fd5e709b3f64d8",
+    "lica_thermal/gyroid_cut_cht.py": "27d2bec4410136759adee5ba8fbd2abd78d97b449234140a6ba138da090afe00",
+    "lica_thermal/gyroid_exchanger.py": "861847300ae2532a403d7133c97c08298260618b8c5af66d04d0a7f9b6f50d50",
+    "lica_thermal/component_geometry.py": "4fc5f2c22a147f205d945e69045e76c3af5e19e0b8b694a879d9e0d69e0a87e2",
+    "lica_thermal/gyroid_cut.py": "a3d088e1757668e620b7f80d57a1cd9c2372a7c844707ae5f32ce93c63e26500",
+    "lica_thermal/thermal_linear.py": "09787b1ca0d486f2f376322cf101bab1185f2c34432e84e34e214ffce7f9c911",
+    "lica_thermal/water_bore.py": "f1f8b3bd8647dd2e86faed57ae921c49bfa8e6197ab06fe79a3c1a8dfece6000",
+    "tools/species_checks/water_duct.py": "180b74774e7ffcfe43c64df2d89eca3fcbbf24bca840179fd502d82446adb0ff",
+    "tools/species_checks/water_bore.py": "a3500350599197524fb105908844026ad8d37389045eda39aa144d25043f56b2",
+    "tools/species_checks/test_water_bore.py": "b0d35824b4054225db093db3de2e990727d81cc2961ce98f1baf2d1f478e4b5a"
+  }
+}

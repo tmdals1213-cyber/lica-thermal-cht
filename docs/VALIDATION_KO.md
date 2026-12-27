@@ -21,6 +21,7 @@
 | 계면 수송 · vof gyroid_vof | [절단 평면의 기하학적 체적](../tools/vof_checks/test_plic.py) · [역전 유동 복귀 오차](../tools/vof_checks/return_flow.py) | 실제 유로의 절단 셀, 누적 계면 변형과 작은 방울 보존 |
 | 자유표면과 젖음 · vof_flow vof_momentum vof_surface vof_wetting | [투영 행렬 비교](../tools/vof_checks/test_vof_flow.py) · [액적 Laplace 압력](../tools/vof_checks/two_phase.py) · [접촉각](../tools/vof_checks/test_wetting.py) | 정적 각도 기준이다. 액막 파단과 분열·합체는 추가 검증이 필요하다. |
 | 꼭짓점 부근의 절단 체적과 PLIC 역산 · vof_vertex vof vof_wetting | [모서리 비율과 국소 좌표 확대](VERTEX_CUT.md) · [기본·국소·반올림 처리 비교](../evidence/vertex_cut.json) | 선택 경로에서 단일 꼭짓점과 양쪽 미소 변위를 비교했다. 원래 입력은 국소 좌표에서 역산해도 벽 삼각형 생성이 중단된다. 반올림 모드에서는 노드 하나를 0으로 바꾼다. |
+| 원형 관 절단셀의 압력·벽 전단 · water_bore component_geometry | [세 격자와 중심 이동, 반지름 변화](WATER_BORE.md) · [수치표와 미세 절단 실패](../evidence/water_bore.json) | 원관의 완전 발달 층류와 반지름 방향 점도 분포를 독립 적분해 비교했다. 3차원 압력 보정과 벽면 열유속은 검증 범위 밖이다. |
 | 정사각 관 절단셀의 압력과 벽 전단 · water_aperture gyroid_ibm | [격자 위치 5종과 점도 구배](WATER_APERTURE.md) · [수치표와 압력 실패 기록](../evidence/water_aperture.json) | 실제 벽에서 속도가 0인 보간과 완전 발달 단면 압력 가정을 적용했다. 각 셀의 질량을 검사했다. 곡면·횡류에는 적용할 수 없다. |
 | 물의 직선 유로 압력 보정 · water_duct gyroid_ibm vof_flow | [정사각 관 급수와 온도별 점도 사인 전개](WATER_DUCT.md) · [격자·벽 전단·압력 수치표](../evidence/water_duct.json) | 완전 발달 직선 유로의 고정 밀도 Stokes 해를 검증했다. 압력구배와 네 벽면의 적분 전단을 대조했다. 부분 개구면과 입구 발달은 범위 밖이다. |
 | 층류 점성 응력 · water_shear vof_flow | [평판 압력 구동 적분해와 3차원 제조해](WATER_SHEAR.md) · [오차와 반복 기록](../evidence/water_shear.json) | 물의 점도 구배와 4배 점도 단차에서 속도·유량·전단을 대조했다. 3차원은 절단면 없는 직교격자의 대칭 응력 연산만 확인했다. |
@@ -51,6 +52,7 @@
 | 기능과 코드 | 현재 예제 | 다른 작업에서 특히 유의할 점 |
 |---|---|---|
 | 작은 절단 셀로 들어가는 VOF 유량 · vof_vertex vof | [네 셀 순환 수송](../tools/vof_checks/vertex_cut.py) · [수지와 거절 검사](../tools/vof_checks/test_vertex_cut.py) | 작은 셀 체적에 맞춰 순환 유량을 정한 한 단계 검사다. 실유속에서 허용 시간 간격과 장시간 안정성은 미검증이다. |
+| 두 원형 관의 온도 되먹임 · water_bore water_cht | [압력강하와 열수지](WATER_BORE.md) · [회귀 검사](../tools/species_checks/test_water_bore.py) | 고정 밀도에서 온수와 냉수의 국소 점도를 각각 축방향 평균한다. 입구 발달과 가변 밀도는 포함하지 않는다. |
 | 위치가 어긋난 두 유로의 온도 되먹임 · water_aperture water_cht | [두 유로 열수지와 압손](WATER_APERTURE.md) · [회귀 검사](../tools/species_checks/test_water_aperture.py) | 고정 질량유량에서 국소 점도의 축방향 평균을 운동량에 반영한다. 절단면 열저항과 열유속의 독립 검증이 남아 있다. |
 | 직선 유로의 원래 예측기와 온도 연성 · water_duct gyroid_native gyroid_steady water_cht | [예측기 24건의 오차와 경계 처리 비교](../evidence/native_duct.json) · [두 유로 기능 검사](WATER_DUCT.md) | 원래 예측기의 유체 면 증분과 입출구 가중치를 분리해 대조했다. 두 유로 온도 연성은 별도 3차원 Stokes 경로다. 자이로이드 압손과 가변 밀도는 추가 검증이 필요하다. |
 | 평판 두 유로의 온도–점도–유량 되먹임 · water_shear water_cht | [압력 구동과 지정 질량유량의 교차 확인](WATER_SHEAR.md) · [기능 검사](../tools/species_checks/test_water_shear.py) | 고정 밀도와 완전 발달 유동 가정으로 각 유로의 행별 평균 점도를 갱신한다. 실제 3차원 유로의 압력 보정과 곡면의 벽 전단 검증이 남아 있다. |
