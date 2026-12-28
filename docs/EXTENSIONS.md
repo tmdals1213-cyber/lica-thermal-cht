@@ -21,7 +21,8 @@ python tools/check_extensions.py --compiler gfortran
 
 The core command builds PLIC, the transient mass projection and its
 moving-aperture variant. It regenerates the acoustic test histories, then
-runs 353 tests in tools/species_checks and tools/vof_checks, including
+runs 365 tests in tools/species_checks and tools/vof_checks, including
+12 [pressure-driven counterflow checks](WATER_COUNTERFLOW.md),
 12 [pressure-controlled flow and multiple-branch checks](WATER_OPERATING.md),
 12 [heated-line mass, pressure and enthalpy checks](WATER_MASSLINE.md),
 12 [viscous heating and water feedback checks](WATER_DISSIPATION.md),
@@ -97,6 +98,7 @@ python -m unittest tools.laminar.test_flame
 | Heat and material properties | thermal_cavity, density_law, rheology | Boussinesq cavity, prescribed isobaric density table and viscosity tests are separate paths |
 | Lagrangian particles and sound | particles, contact_precision, fwh | Contact location, subsonic free-space surface terms and synthetic histories. The acoustic fixture does not predict a complete fan spectrum. |
 | Reacting flow | reacting_column, laminar_reference | One-dimensional chemistry and diffusion. No turbulent combustion closure. |
+| Counterflow | water_counterflow, water_massline, transient_mass | [Two pressure drops and one shared heat duty](WATER_COUNTERFLOW.md) with specified conductance. |
 | Heated line | water_massline, transient_mass, water_cht | [Mass and volume controls](WATER_MASSLINE.md) in a steady bulk model with specified heat. |
 | CPU loop and exchanger | cartesian_plate, component_geometry, cpu_stack, cooling_loop, cpu_system_analysis, steady_globalized | Component CFD and algebraic system coupling. A smoke run cannot be accepted as a converged operating point. |
 
