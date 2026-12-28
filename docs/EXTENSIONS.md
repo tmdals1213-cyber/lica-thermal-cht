@@ -21,7 +21,8 @@ python tools/check_extensions.py --compiler gfortran
 
 The core command builds PLIC, the transient mass projection and its
 moving-aperture variant. It regenerates the acoustic test histories, then
-runs 341 tests in tools/species_checks and tools/vof_checks, including
+runs 353 tests in tools/species_checks and tools/vof_checks, including
+12 [pressure-controlled flow and multiple-branch checks](WATER_OPERATING.md),
 12 [heated-line mass, pressure and enthalpy checks](WATER_MASSLINE.md),
 12 [viscous heating and water feedback checks](WATER_DISSIPATION.md),
 11 [radial wall flux and developed heat transfer checks](WATER_RADIAL.md),

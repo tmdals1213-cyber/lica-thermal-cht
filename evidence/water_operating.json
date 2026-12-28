@@ -1,0 +1,746 @@
+{
+  "scope": "Pressure-controlled steady bulk tube, no stability or radial solution",
+  "length_m": 0.1,
+  "diameter_m": 0.0005,
+  "property_pressure_Pa": 200000.0,
+  "pseudo_s": 0.001,
+  "cases": {
+    "heat": {
+      "inlet_K": 293.15,
+      "heat_W": 1.0,
+      "drop_Pa": 155.0,
+      "fixed_rho": null,
+      "bracket_mg_s": [
+        3.1,
+        5.0
+      ],
+      "reference_bracket_C": [
+        40.0,
+        95.0
+      ],
+      "reference": {
+        "outlet_K": 352.95404983490596,
+        "flow_kg_s": 3.99662050489523e-06,
+        "pressure_Pa": 155.0,
+        "friction_Pa": 154.98502857467636,
+        "acceleration_Pa": 0.014971425323635585,
+        "in_m3_s": 4.003617435782367e-09,
+        "out_m3_s": 4.1119331030958625e-09
+      },
+      "quadrature_change_rel": 0.0,
+      "grids": [
+        {
+          "cells": 8,
+          "flow_kg_s": 3.999873453179919e-06,
+          "outlet_K": 352.9055585157475,
+          "in_m3_s": 4.006876079042173e-09,
+          "out_m3_s": 4.11515224888837e-09,
+          "mass_error": 4.235298727168006e-16,
+          "max_cell_W": 6.661338147750939e-16,
+          "power_error_W": -1.1102230246251565e-16,
+          "momentum_error": 2.0636483952475558e-15,
+          "pressure_error_Pa": 1.9895196601282805e-13,
+          "max_Re": 28.678825108259236,
+          "evaluations": 8,
+          "flow_error_rel": 0.0008139247348364353,
+          "temperature_error_K": -0.04849131915847238
+        },
+        {
+          "cells": 16,
+          "flow_kg_s": 3.997498580020258e-06,
+          "outlet_K": 352.940952736889,
+          "in_m3_s": 4.004497048163924e-09,
+          "out_m3_s": 4.1128020486409645e-09,
+          "mass_error": 4.237814874971177e-16,
+          "max_cell_W": 8.881784197001252e-16,
+          "power_error_W": -1.1102230246251565e-16,
+          "momentum_error": 1.5434577732764459e-15,
+          "pressure_error_Pa": 2.842170943040401e-14,
+          "max_Re": 28.674494231354085,
+          "evaluations": 8,
+          "flow_error_rel": 0.00021970440374641242,
+          "temperature_error_K": -0.013097098016942255
+        },
+        {
+          "cells": 32,
+          "flow_kg_s": 3.996848209972182e-06,
+          "outlet_K": 352.95065290641327,
+          "in_m3_s": 4.003845539505297e-09,
+          "out_m3_s": 4.1121584402932215e-09,
+          "mass_error": 1.2715513365870788e-15,
+          "max_cell_W": 9.992007221626409e-16,
+          "power_error_W": 0.0,
+          "momentum_error": 6.707848048345797e-15,
+          "pressure_error_Pa": -2.2737367544323206e-13,
+          "max_Re": 28.673308428164674,
+          "evaluations": 9,
+          "flow_error_rel": 5.697440541929666e-05,
+          "temperature_error_K": -0.0033969284926911314
+        },
+        {
+          "cells": 64,
+          "flow_kg_s": 3.996678499732888e-06,
+          "outlet_K": 352.95318462522334,
+          "in_m3_s": 4.003675532152275e-09,
+          "out_m3_s": 4.1119904948271385e-09,
+          "mass_error": 4.0267502124344754e-15,
+          "max_cell_W": 8.881784197001252e-16,
+          "power_error_W": 4.440892098500626e-16,
+          "momentum_error": 1.4567111784878632e-14,
+          "pressure_error_Pa": 1.7053025658242404e-13,
+          "max_Re": 28.67299901588821,
+          "evaluations": 8,
+          "flow_error_rel": 1.451096935189966e-05,
+          "temperature_error_K": -0.0008652096826153866
+        },
+        {
+          "cells": 128,
+          "flow_kg_s": 3.996635134699282e-06,
+          "outlet_K": 352.9538315743634,
+          "in_m3_s": 4.003632091198991e-09,
+          "out_m3_s": 4.111947580758442e-09,
+          "mass_error": 1.5471366053087666e-14,
+          "max_cell_W": 1.1102230246251565e-15,
+          "power_error_W": 0.0,
+          "momentum_error": 6.443627240256211e-14,
+          "pressure_error_Pa": -1.7053025658242404e-13,
+          "max_Re": 28.672919954704135,
+          "evaluations": 9,
+          "flow_error_rel": 3.6605437105929894e-06,
+          "temperature_error_K": -0.00021826054256735006
+        }
+      ]
+    },
+    "cool": {
+      "inlet_K": 353.15,
+      "heat_W": -1.0,
+      "drop_Pa": 155.0,
+      "fixed_rho": null,
+      "bracket_mg_s": [
+        3.6,
+        5.0
+      ],
+      "reference_bracket_C": [
+        14.0,
+        45.0
+      ],
+      "reference": {
+        "outlet_K": 294.03118408303817,
+        "flow_kg_s": 4.04289833475447e-06,
+        "pressure_Pa": 155.00000000000023,
+        "friction_Pa": 155.01528878969077,
+        "acceleration_Pa": -0.015288789690553606,
+        "in_m3_s": 4.1600681261310945e-09,
+        "out_m3_s": 4.050722521677089e-09
+      },
+      "quadrature_change_rel": 8.881784197001252e-16,
+      "grids": [
+        {
+          "cells": 8,
+          "flow_kg_s": 4.056019252157225e-06,
+          "outlet_K": 294.22246532051474,
+          "in_m3_s": 4.173569309132302e-09,
+          "out_m3_s": 4.064037184727156e-09,
+          "mass_error": 2.0883356182389898e-16,
+          "max_cell_W": 6.661338147750939e-16,
+          "power_error_W": 4.440892098500626e-16,
+          "momentum_error": 1.6886485390961981e-15,
+          "pressure_error_Pa": 8.526512829121202e-14,
+          "max_Re": 29.170386286332985,
+          "evaluations": 10,
+          "flow_error_rel": 0.00324542353438928,
+          "temperature_error_K": 0.19128123747657355
+        },
+        {
+          "cells": 16,
+          "flow_kg_s": 4.046469849005694e-06,
+          "outlet_K": 294.0833731711513,
+          "in_m3_s": 4.163743148693699e-09,
+          "out_m3_s": 4.054346575764973e-09,
+          "mass_error": 2.0932639531774462e-16,
+          "max_cell_W": 6.661338147750939e-16,
+          "power_error_W": -2.220446049250313e-16,
+          "momentum_error": 3.1121684964262267e-15,
+          "pressure_error_Pa": 3.979039320256561e-13,
+          "max_Re": 29.101708165886212,
+          "evaluations": 10,
+          "flow_error_rel": 0.0008834044181922351,
+          "temperature_error_K": 0.05218908811315259
+        },
+        {
+          "cells": 32,
+          "flow_kg_s": 4.043827140163013e-06,
+          "outlet_K": 294.04476516952417,
+          "in_m3_s": 4.161023849836101e-09,
+          "out_m3_s": 4.051664976161807e-09,
+          "mass_error": 2.3040951298975915e-15,
+          "max_cell_W": 1.0824674490095276e-15,
+          "power_error_W": 6.661338147750939e-16,
+          "momentum_error": 1.009392713342379e-14,
+          "pressure_error_Pa": -2.2737367544323206e-13,
+          "max_Re": 29.08270213238617,
+          "evaluations": 10,
+          "flow_error_rel": 0.00022973751295163325,
+          "temperature_error_K": 0.013581086485999094
+        },
+        {
+          "cells": 64,
+          "flow_kg_s": 4.043134934342478e-06,
+          "outlet_K": 294.03464425575595,
+          "in_m3_s": 4.160311582761271e-09,
+          "out_m3_s": 4.050962597204e-09,
+          "mass_error": 7.541965973518472e-15,
+          "max_cell_W": 8.881784197001252e-16,
+          "power_error_W": -2.220446049250313e-16,
+          "momentum_error": 3.2099763648861996e-14,
+          "pressure_error_Pa": -5.115907697472721e-13,
+          "max_Re": 29.07772387416811,
+          "evaluations": 10,
+          "flow_error_rel": 5.852227001934551e-05,
+          "temperature_error_K": 0.0034601727177800967
+        },
+        {
+          "cells": 128,
+          "flow_kg_s": 4.042958029791151e-06,
+          "outlet_K": 294.0320571366924,
+          "in_m3_s": 4.160129551227355e-09,
+          "out_m3_s": 4.050783093645085e-09,
+          "mass_error": 1.8436723510144607e-14,
+          "max_cell_W": 1.1102230246251565e-15,
+          "power_error_W": 0.0,
+          "momentum_error": 7.221348910404621e-14,
+          "pressure_error_Pa": -1.5631940186722204e-12,
+          "max_Re": 29.07645159862473,
+          "evaluations": 10,
+          "flow_error_rel": 1.4765406334271702e-05,
+          "temperature_error_K": 0.0008730536542316258
+        }
+      ]
+    },
+    "heat_fixed": {
+      "inlet_K": 293.15,
+      "heat_W": 1.0,
+      "drop_Pa": 155.0,
+      "fixed_rho": 995.7,
+      "bracket_mg_s": [
+        3.1,
+        5.0
+      ],
+      "reference_bracket_C": [
+        40.0,
+        95.0
+      ],
+      "reference": {
+        "outlet_K": 352.67470168119945,
+        "flow_kg_s": 4.01543255524995e-06,
+        "pressure_Pa": 154.99999999999991,
+        "friction_Pa": 154.99999999999991,
+        "acceleration_Pa": 0.0,
+        "in_m3_s": 4.032773481219193e-09,
+        "out_m3_s": 4.032773481219193e-09
+      },
+      "quadrature_change_rel": 1.1102230246251565e-15,
+      "grids": [
+        {
+          "cells": 8,
+          "flow_kg_s": 4.018699990182336e-06,
+          "outlet_K": 352.62644731937087,
+          "in_m3_s": 4.0360550267975655e-09,
+          "out_m3_s": 4.0360550267975655e-09,
+          "mass_error": 2.1077287414427492e-16,
+          "max_cell_W": 5.551115123125783e-16,
+          "power_error_W": -2.220446049250313e-16,
+          "momentum_error": 1.6664219736397541e-15,
+          "pressure_error_Pa": 0.0,
+          "max_Re": 28.713203914079706,
+          "evaluations": 8,
+          "flow_error_rel": 0.0008137192911168434,
+          "temperature_error_K": -0.048254361828583114
+        },
+        {
+          "cells": 16,
+          "flow_kg_s": 4.016314279022722e-06,
+          "outlet_K": 352.6616724521103,
+          "in_m3_s": 4.033659012777666e-09,
+          "out_m3_s": 4.033659012777666e-09,
+          "mass_error": 4.2179614861235726e-16,
+          "max_cell_W": 4.440892098500626e-16,
+          "power_error_W": -1.1102230246251565e-16,
+          "momentum_error": 2.240576993756211e-15,
+          "pressure_error_Pa": -1.1368683772161603e-13,
+          "max_Re": 28.708842853483127,
+          "evaluations": 9,
+          "flow_error_rel": 0.00021958375857145107,
+          "temperature_error_K": -0.013029229089170258
+        },
+        {
+          "cells": 32,
+          "flow_kg_s": 4.015661082427011e-06,
+          "outlet_K": 352.6713241894948,
+          "in_m3_s": 4.03300299530683e-09,
+          "out_m3_s": 4.03300299530683e-09,
+          "mass_error": 6.327971384046921e-16,
+          "max_cell_W": 7.91033905045424e-16,
+          "power_error_W": 2.220446049250313e-16,
+          "momentum_error": 3.838454823025726e-15,
+          "pressure_error_Pa": 5.684341886080802e-14,
+          "max_Re": 28.707649046342148,
+          "evaluations": 8,
+          "flow_error_rel": 5.691221902393018e-05,
+          "temperature_error_K": -0.0033774917046685005
+        },
+        {
+          "cells": 64,
+          "flow_kg_s": 4.015490754168488e-06,
+          "outlet_K": 352.67384150053664,
+          "in_m3_s": 4.032831931473825e-09,
+          "out_m3_s": 4.032831931473825e-09,
+          "mass_error": 2.9531785745615068e-15,
+          "max_cell_W": 8.881784197001252e-16,
+          "power_error_W": 2.220446049250313e-16,
+          "momentum_error": 1.611962708259799e-14,
+          "pressure_error_Pa": -4.547473508864641e-13,
+          "max_Re": 28.707337764199597,
+          "evaluations": 9,
+          "flow_error_rel": 1.4493810501559068e-05,
+          "temperature_error_K": -0.0008601806628121267
+        },
+        {
+          "cells": 128,
+          "flow_kg_s": 4.015447234431732e-06,
+          "outlet_K": 352.6744847203906,
+          "in_m3_s": 4.0327882237940455e-09,
+          "out_m3_s": 4.032788223794043e-09,
+          "mass_error": 6.96113922745836e-15,
+          "max_cell_W": 9.992007221626409e-16,
+          "power_error_W": 2.220446049250313e-16,
+          "momentum_error": 3.384336938642321e-14,
+          "pressure_error_Pa": 1.4210854715202004e-13,
+          "max_Re": 28.707258231110462,
+          "evaluations": 8,
+          "flow_error_rel": 3.655691280801676e-06,
+          "temperature_error_K": -0.00021696080887068092
+        }
+      ]
+    },
+    "cool_fixed": {
+      "inlet_K": 353.15,
+      "heat_W": -1.0,
+      "drop_Pa": 155.0,
+      "fixed_rho": 995.7,
+      "bracket_mg_s": [
+        3.6,
+        5.0
+      ],
+      "reference_bracket_C": [
+        14.0,
+        45.0
+      ],
+      "reference": {
+        "outlet_K": 295.2161492479939,
+        "flow_kg_s": 4.125568661305422e-06,
+        "pressure_Pa": 154.99999999999997,
+        "friction_Pa": 154.99999999999997,
+        "acceleration_Pa": 0.0,
+        "in_m3_s": 4.143385217741711e-09,
+        "out_m3_s": 4.143385217741711e-09
+      },
+      "quadrature_change_rel": 0.0,
+      "grids": [
+        {
+          "cells": 8,
+          "flow_kg_s": 4.1380262734811045e-06,
+          "outlet_K": 295.3906238144937,
+          "in_m3_s": 4.155896628985743e-09,
+          "out_m3_s": 4.155896628985743e-09,
+          "mass_error": 2.046949176428829e-16,
+          "max_cell_W": 6.106226635438361e-16,
+          "power_error_W": 1.1102230246251565e-16,
+          "momentum_error": 1.040793467171249e-15,
+          "pressure_error_Pa": -1.1368683772161603e-13,
+          "max_Re": 29.76017058997918,
+          "evaluations": 10,
+          "flow_error_rel": 0.003019610918738369,
+          "temperature_error_K": 0.17447456649983906
+        },
+        {
+          "cells": 16,
+          "flow_kg_s": 4.128943226612051e-06,
+          "outlet_K": 295.2635151402777,
+          "in_m3_s": 4.146774356344331e-09,
+          "out_m3_s": 4.146774356344331e-09,
+          "mass_error": 6.154356459504932e-16,
+          "max_cell_W": 7.771561172376096e-16,
+          "power_error_W": 0.0,
+          "momentum_error": 4.684332290549954e-15,
+          "pressure_error_Pa": -3.126388037344441e-13,
+          "max_Re": 29.694846445946517,
+          "evaluations": 10,
+          "flow_error_rel": 0.0008179636757181807,
+          "temperature_error_K": 0.047365892283835365
+        },
+        {
+          "cells": 32,
+          "flow_kg_s": 4.126446627987156e-06,
+          "outlet_K": 295.2284799429997,
+          "in_m3_s": 4.144266975983886e-09,
+          "out_m3_s": 4.144266975983885e-09,
+          "mass_error": 1.847423997582947e-15,
+          "max_cell_W": 8.881784197001252e-16,
+          "power_error_W": 0.0,
+          "momentum_error": 9.79435110805867e-15,
+          "pressure_error_Pa": 2.842170943040401e-14,
+          "max_Re": 29.67689121897086,
+          "evaluations": 10,
+          "flow_error_rel": 0.00021281107013648715,
+          "temperature_error_K": 0.012330695005800862
+        },
+        {
+          "cells": 64,
+          "flow_kg_s": 4.125792308730287e-06,
+          "outlet_K": 295.21929078383516,
+          "in_m3_s": 4.143609831003602e-09,
+          "out_m3_s": 4.143609831003603e-09,
+          "mass_error": 7.801471714306686e-15,
+          "max_cell_W": 8.881784197001252e-16,
+          "power_error_W": 2.220446049250313e-16,
+          "momentum_error": 3.525511199742474e-14,
+          "pressure_error_Pa": 8.526512829121202e-14,
+          "max_Re": 29.672185436209283,
+          "evaluations": 10,
+          "flow_error_rel": 5.421008428796448e-05,
+          "temperature_error_K": 0.0031415358412800742
+        },
+        {
+          "cells": 128,
+          "flow_kg_s": 4.125625065689817e-06,
+          "outlet_K": 295.2169415824006,
+          "in_m3_s": 4.143441865712381e-09,
+          "out_m3_s": 4.14344186571238e-09,
+          "mass_error": 2.094164138628354e-14,
+          "max_cell_W": 1.1102230246251565e-15,
+          "power_error_W": 3.3306690738754696e-16,
+          "momentum_error": 8.6504785822249e-14,
+          "pressure_error_Pa": -8.810729923425242e-13,
+          "max_Re": 29.670982645051026,
+          "evaluations": 10,
+          "flow_error_rel": 1.367190538470453e-05,
+          "temperature_error_K": 0.000792334406696682
+        }
+      ]
+    },
+    "cool_lower": {
+      "inlet_K": 353.15,
+      "heat_W": -1.0,
+      "drop_Pa": 149.7,
+      "fixed_rho": null,
+      "bracket_mg_s": [
+        3.19,
+        3.325
+      ],
+      "reference_bracket_C": [
+        5.0,
+        8.0
+      ],
+      "reference": {
+        "outlet_K": 279.4246954725896,
+        "flow_kg_s": 3.240881984460851e-06,
+        "pressure_Pa": 149.69999999999996,
+        "friction_Pa": 149.71051891370925,
+        "acceleration_Pa": -0.010518913709294957,
+        "in_m3_s": 3.334808033189603e-09,
+        "out_m3_s": 3.240959234186347e-09
+      },
+      "quadrature_change_rel": -6.661338147750939e-16,
+      "grids": [
+        {
+          "cells": 8,
+          "rejected": "No endpoint sign change (-0.16669478, -0.41981085 Pa). Subdivide the mass interval to test for multiple roots."
+        },
+        {
+          "cells": 16,
+          "flow_kg_s": 3.2115923514056773e-06,
+          "outlet_K": 278.75508728787844,
+          "in_m3_s": 3.304669538770523e-09,
+          "out_m3_s": 3.211592302436879e-09,
+          "mass_error": 3.956135405308664e-16,
+          "max_cell_W": 5.551115123125783e-16,
+          "power_error_W": -2.220446049250313e-16,
+          "momentum_error": 1.4128094665882173e-15,
+          "pressure_error_Pa": -2.842170943040401e-14,
+          "max_Re": 23.09737298088756,
+          "evaluations": 10,
+          "flow_error_rel": -0.009037550023607732,
+          "temperature_error_K": -0.6696081847111373
+        },
+        {
+          "cells": 32,
+          "flow_kg_s": 3.2324772810082603e-06,
+          "outlet_K": 279.2337682154242,
+          "in_m3_s": 3.3261597477152584e-09,
+          "out_m3_s": 3.232530052276161e-09,
+          "mass_error": 2.096306636970633e-15,
+          "max_cell_W": 6.661338147750939e-16,
+          "power_error_W": -2.220446049250313e-16,
+          "momentum_error": 6.10684646719052e-15,
+          "pressure_error_Pa": -3.126388037344441e-13,
+          "max_Re": 23.247574798530856,
+          "evaluations": 11,
+          "flow_error_rel": -0.002593338323607308,
+          "temperature_error_K": -0.19092725716535597
+        },
+        {
+          "cells": 64,
+          "flow_kg_s": 3.2386511027261447e-06,
+          "outlet_K": 279.3741119584797,
+          "in_m3_s": 3.3325124968616326e-09,
+          "out_m3_s": 3.2387216836365922e-09,
+          "mass_error": 8.761550050616385e-15,
+          "max_cell_W": 6.973588373426765e-16,
+          "power_error_W": -4.440892098500626e-16,
+          "momentum_error": 2.4412827284978898e-14,
+          "pressure_error_Pa": 1.9895196601282805e-13,
+          "max_Re": 23.291976156901594,
+          "evaluations": 11,
+          "flow_error_rel": -0.0006883563626823852,
+          "temperature_error_K": -0.05058351410986006
+        },
+        {
+          "cells": 128,
+          "flow_kg_s": 3.2403148195217725e-06,
+          "outlet_K": 279.4118419264481,
+          "in_m3_s": 3.3342244308850293e-09,
+          "out_m3_s": 3.2403903622382554e-09,
+          "mass_error": 4.090980772814606e-14,
+          "max_cell_W": 8.881784197001252e-16,
+          "power_error_W": -6.661338147750939e-16,
+          "momentum_error": 1.2251315160995757e-13,
+          "pressure_error_Pa": 5.115907697472721e-13,
+          "max_Re": 23.303941401290835,
+          "evaluations": 11,
+          "flow_error_rel": -0.00017500326818375989,
+          "temperature_error_K": -0.012853546141457173
+        }
+      ]
+    },
+    "cool_upper": {
+      "inlet_K": 353.15,
+      "heat_W": -1.0,
+      "drop_Pa": 149.7,
+      "fixed_rho": null,
+      "bracket_mg_s": [
+        3.325,
+        3.7
+      ],
+      "reference_bracket_C": [
+        8.5,
+        18.0
+      ],
+      "reference": {
+        "outlet_K": 283.0976449034134,
+        "flow_kg_s": 3.4113586406807917e-06,
+        "pressure_Pa": 149.69999999999996,
+        "friction_Pa": 149.71156500069614,
+        "acceleration_Pa": -0.011565000696170566,
+        "in_m3_s": 3.510225381108903e-09,
+        "out_m3_s": 3.412199822251604e-09
+      },
+      "quadrature_change_rel": 0.0,
+      "grids": [
+        {
+          "cells": 8,
+          "flow_kg_s": 3.4873985102588725e-06,
+          "outlet_K": 284.62175378959637,
+          "in_m3_s": 3.588469010197377e-09,
+          "out_m3_s": 3.4887448684620236e-09,
+          "mass_error": 0.0,
+          "max_cell_W": 5.551115123125783e-16,
+          "power_error_W": 0.0,
+          "momentum_error": 9.976060392363716e-16,
+          "pressure_error_Pa": 1.9895196601282805e-13,
+          "max_Re": 25.080936591838974,
+          "evaluations": 11,
+          "flow_error_rel": 0.022290200939677707,
+          "temperature_error_K": 1.524108886182944
+        },
+        {
+          "cells": 16,
+          "flow_kg_s": 3.4378400110271206e-06,
+          "outlet_K": 283.63598047328736,
+          "in_m3_s": 3.53747422478301e-09,
+          "out_m3_s": 3.43883501179366e-09,
+          "mass_error": 6.159630353196927e-16,
+          "max_cell_W": 5.551115123125783e-16,
+          "power_error_W": 0.0,
+          "momentum_error": 2.5502226521725748e-15,
+          "pressure_error_Pa": -1.4210854715202004e-13,
+          "max_Re": 24.724518025632147,
+          "evaluations": 12,
+          "flow_error_rel": 0.0077627048738107,
+          "temperature_error_K": 0.5383355698739365
+        },
+        {
+          "cells": 32,
+          "flow_kg_s": 3.4190595714021217e-06,
+          "outlet_K": 283.2550445849507,
+          "in_m3_s": 3.5181494973697424e-09,
+          "out_m3_s": 3.4199428185288124e-09,
+          "mass_error": 2.8489936165194742e-15,
+          "max_cell_W": 7.771561172376096e-16,
+          "power_error_W": -6.661338147750939e-16,
+          "momentum_error": 8.380769778980992e-15,
+          "pressure_error_Pa": -2.842170943040401e-14,
+          "max_Re": 24.58945143831332,
+          "evaluations": 13,
+          "flow_error_rel": 0.0022574380276221273,
+          "temperature_error_K": 0.15739968153729933
+        },
+        {
+          "cells": 64,
+          "flow_kg_s": 3.413395331977453e-06,
+          "outlet_K": 283.13934109698164,
+          "in_m3_s": 3.5123210990430327e-09,
+          "out_m3_s": 3.4142474909418047e-09,
+          "mass_error": 1.067043608770468e-14,
+          "max_cell_W": 9.992007221626409e-16,
+          "power_error_W": -4.440892098500626e-16,
+          "momentum_error": 3.1664077203907726e-14,
+          "pressure_error_Pa": 1.7053025658242404e-13,
+          "max_Re": 24.548714932452803,
+          "evaluations": 13,
+          "flow_error_rel": 0.0005970323003783307,
+          "temperature_error_K": 0.04169619356821386
+        },
+        {
+          "cells": 128,
+          "flow_kg_s": 3.4118784358142317e-06,
+          "outlet_K": 283.10829108551667,
+          "in_m3_s": 3.5107602407535676e-09,
+          "out_m3_s": 3.4127224171934794e-09,
+          "mass_error": 2.780512022253273e-14,
+          "max_cell_W": 8.881784197001252e-16,
+          "power_error_W": 2.220446049250313e-16,
+          "momentum_error": 8.769018194728572e-14,
+          "pressure_error_Pa": -1.4210854715202004e-13,
+          "max_Re": 24.53780560380159,
+          "evaluations": 13,
+          "flow_error_rel": 0.00015237188117400713,
+          "temperature_error_K": 0.010646182103243973
+        }
+      ]
+    }
+  },
+  "analytic": {
+    "exact_kg_s": 2.2407769454627687e-06,
+    "flow_kg_s": 2.2407769454627696e-06,
+    "relative_error": 4.440892098500626e-16,
+    "frozen_mu_kg_s": 1.840776945462769e-06
+  },
+  "rejected": {
+    "mass_limit": "Mass bracket leaves liquid enthalpy table",
+    "paired_roots": "No endpoint sign change (0.18212537, 20.539967 Pa). Subdivide the mass interval to test for multiple roots.",
+    "one_pressure_iteration": "Failed to converge after 1 iterations.",
+    "one_momentum_pass": "Refreshed momentum residual 0.750438 at iteration limit"
+  },
+  "near_minimum": {
+    "outlet_K": 281.2584155590761,
+    "flow_kg_s": 3.323843350889124e-06,
+    "pressure_Pa": 149.58772140063422,
+    "friction_Pa": 149.59874900374768,
+    "acceleration_Pa": -0.011027603113467881,
+    "in_m3_s": 3.420173755402229e-09,
+    "out_m3_s": 3.3242421697378404e-09
+  },
+  "below_minimum": {
+    "drop_Pa": 149.55,
+    "scans": {
+      "cool_lower": [
+        {
+          "cells": 8,
+          "rejected": "No endpoint sign change (-0.016694776, -0.26981085 Pa). Subdivide the mass interval to test for multiple roots."
+        },
+        {
+          "cells": 16,
+          "flow_kg_s": 3.266917955594157e-06,
+          "outlet_K": 280.0100268299228,
+          "in_m3_s": 3.361598569254644e-09,
+          "out_m3_s": 3.2670816127649647e-09,
+          "mass_error": 9.074654936814519e-16,
+          "max_cell_W": 7.771561172376096e-16,
+          "power_error_W": -2.220446049250313e-16,
+          "momentum_error": 2.1805355669759133e-15,
+          "pressure_error_Pa": 0.0,
+          "max_Re": 23.495267849074978,
+          "evaluations": 11
+        },
+        {
+          "cells": 32,
+          "rejected": "No endpoint sign change (0.3128191, 0.015579309 Pa). Subdivide the mass interval to test for multiple roots."
+        },
+        {
+          "cells": 64,
+          "rejected": "No endpoint sign change (0.33212537, 0.032049194 Pa). Subdivide the mass interval to test for multiple roots."
+        },
+        {
+          "cells": 128,
+          "rejected": "No endpoint sign change (0.33704449, 0.03629723 Pa). Subdivide the mass interval to test for multiple roots."
+        }
+      ],
+      "cool_upper": [
+        {
+          "cells": 8,
+          "flow_kg_s": 3.451462974497676e-06,
+          "outlet_K": 283.90974271391076,
+          "in_m3_s": 3.551492003966356e-09,
+          "out_m3_s": 3.4525468739519546e-09,
+          "mass_error": 2.454127288958031e-16,
+          "max_cell_W": 4.440892098500626e-16,
+          "power_error_W": -4.440892098500626e-16,
+          "momentum_error": 1.6752894559604503e-15,
+          "pressure_error_Pa": -8.526512829121202e-14,
+          "max_Re": 24.822492685537757,
+          "evaluations": 12
+        },
+        {
+          "cells": 16,
+          "flow_kg_s": 3.376842642498275e-06,
+          "outlet_K": 282.38347194343265,
+          "in_m3_s": 3.4747090529721464e-09,
+          "out_m3_s": 3.3775013727785543e-09,
+          "mass_error": 6.270894419199554e-16,
+          "max_cell_W": 7.771561172376096e-16,
+          "power_error_W": -2.220446049250313e-16,
+          "momentum_error": 2.1879832963037543e-15,
+          "pressure_error_Pa": 2.2737367544323206e-13,
+          "max_Re": 24.285832533325898,
+          "evaluations": 13
+        },
+        {
+          "cells": 32,
+          "rejected": "No endpoint sign change (0.015579309, 1.771109 Pa). Subdivide the mass interval to test for multiple roots."
+        },
+        {
+          "cells": 64,
+          "rejected": "No endpoint sign change (0.032049194, 1.7825077 Pa). Subdivide the mass interval to test for multiple roots."
+        },
+        {
+          "cells": 128,
+          "rejected": "No endpoint sign change (0.03629723, 1.7854257 Pa). Subdivide the mass interval to test for multiple roots."
+        }
+      ]
+    }
+  },
+  "source_sha256": {
+    "lica_thermal/water_operating.py": "279e2d9d6b3ae33826b6dca54f12026e65c51a5679ad33a270b6a8a380a20f0f",
+    "lica_thermal/water_massline.py": "f14e99e8616495c0073afc936eb6ae1ae3a72810d516aa35b9c253d1d1e0d902",
+    "lica_thermal/water_cht.py": "160a95d7638df953493e78bc310285f536db5140b219032a24fd5e709b3f64d8",
+    "lica_thermal/transient_mass.py": "4b65fe1f1a4b434a246ef42f7c592fd7df6ee58cd34fa85836c090ef6d47acda",
+    "lica_thermal/water_200kPa.json": "64e47139f0578d670bd1b28efa65e68403ce81ab9b945f84b8fae004c989b0f0",
+    "src/pressure_projection.f90": "600d4ced7e0db68b44ca5994744417aff855be0c56d0f69ec88a753e870e4462",
+    "src/transient_mass_bridge.f90": "8aa82cb7980fb2a5e947016159c62bd0ef76dca64ffc27e478ec8384b2ada9a2",
+    "tools/build_transient_mass.py": "8964b73b35dc725d0b2f3417234b1389700dc354574e90099aab415468d24669",
+    "tools/species_checks/water_operating.py": "a45764278d61f789b1818bb866f84efa7f12d495666d14af055c8161d19984a8",
+    "tools/species_checks/water_duct.py": "180b74774e7ffcfe43c64df2d89eca3fcbbf24bca840179fd502d82446adb0ff",
+    "tools/species_checks/test_water_operating.py": "138446d053f7f25aa61d7732edc3fa038b22d2ce0618f11b5abeac2479c7b3ac"
+  }
+}
