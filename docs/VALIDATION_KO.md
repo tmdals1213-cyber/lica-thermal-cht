@@ -16,6 +16,7 @@
 
 | 기능과 코드 | 비교 기준과 예제 | 아직 별도로 확인할 사항 |
 |---|---|---|
+| 원통 고체벽과 두 물 유로 · water_cylwall water_annular_mu water_annulus | [직렬 열저항과 두 유로의 압손 기준해](WATER_CYLWALL.md) · [격자·계면 열유속·실패 사례](../evidence/water_cylwall.json) | 양쪽 계면 온도를 함께 구하고 온도별 점도를 적용했다. 질량유량과 밀도는 고정이다. 국소 열유속은 평균보다 오차가 크다. 축방향 온도 발달과 유동에서 온도로 돌아오는 되먹임은 별도 과제다. |
 | 두 벽 온도와 국소 점도 · water_annular_mu water_annulus water_cht | [환상 유로의 로그 온도 해와 전단 적분](WATER_ANNULAR_MU.md) · [격자·위치별 비교](../evidence/water_annular_mu.json) | 축방향으로 일정한 두 벽 온도에서 압손과 전단 분배를 비교했다. 밀도와 열전도율은 고정이다. 축방향 온도 발달, 고체벽 및 반대편 유로와의 연성은 다루지 않았다. |
 | 희석 종수송 · species | [가우스 펄스의 이류·확산 해석해](../tools/species_checks/test_species.py) | 실제 챔버 퍼지의 체류시간, 다성분 확산 및 반응 |
 | 습윤면 · wet_surface | [환상 유로](../tools/species_checks/wet_annulus.py) · [전도와 습윤 외벽](../tools/species_checks/coupled_tube.py) | 이동하는 팬에서의 응축수 분포와 배출 |
