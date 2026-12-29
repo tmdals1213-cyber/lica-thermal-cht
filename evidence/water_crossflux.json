@@ -1,0 +1,1033 @@
+{
+  "scope": "Prescribed axial stations, constant density, kinematic cross-flow",
+  "length_m": 0.04,
+  "outer_m": 0.001,
+  "mass_kg_s": 0.0001,
+  "rho_kg_m3": 995.7,
+  "inlet_outlet_wall_K": [
+    [
+      353.15,
+      293.15
+    ],
+    [
+      293.15,
+      353.15
+    ]
+  ],
+  "cases": [
+    {
+      "radius_ratio": 0.5,
+      "reference_drop_Pa": 45.32721114275467,
+      "relative_quadrature_change": -7.28891251799979e-08,
+      "peak_net_radial_fraction": 0.12457688919069088,
+      "peak_mean_radial_m_s": 6.696162004076824e-05,
+      "samples": [
+        {
+          "diameter_cells": 16.37,
+          "gap_cells": 4.0925,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "slabs": 2,
+          "drop_Pa": 45.63999182319522,
+          "relative_drop": 0.0069005057349649235,
+          "relative_drop_matched": -0.003926620845334572,
+          "relative_velocity_L2": 0.2070400863770386,
+          "relative_aperture_L2": 0.028848748588071394,
+          "relative_swirl_L2": 0.14484397332073634,
+          "scalar_rms": 0.03874271195208405,
+          "inlet_label_mean": 0.49595907708687126,
+          "scalar_balance": 5.551115123125783e-17,
+          "uniform_error": 9.2148511043888e-15,
+          "max_uncorrected_L1": 0.12429561722947786,
+          "worst_defects": {
+            "mass": 0.0,
+            "triangles": 1.0957103723884852e-16,
+            "cells": 1.4708248948600778e-16,
+            "local": 5.039388416087961e-15,
+            "optimality": 4.336808689942018e-19
+          }
+        },
+        {
+          "diameter_cells": 16.37,
+          "gap_cells": 4.0925,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "slabs": 2,
+          "drop_Pa": 45.64082647823449,
+          "relative_drop": 0.00691891972996328,
+          "relative_drop_matched": -0.003908404854661041,
+          "relative_velocity_L2": 0.2048567273744197,
+          "relative_aperture_L2": 0.027672678856193657,
+          "relative_swirl_L2": 0.14378536079353804,
+          "scalar_rms": 0.03874004254610437,
+          "inlet_label_mean": 0.4959350830927207,
+          "scalar_balance": 1.1102230246251565e-16,
+          "uniform_error": 1.3322676295501878e-14,
+          "max_uncorrected_L1": 0.12191431370401966,
+          "worst_defects": {
+            "mass": 2.220446049250313e-16,
+            "triangles": 1.520756117111102e-16,
+            "cells": 2.0097639460757663e-16,
+            "local": 6.563242329759818e-15,
+            "optimality": 4.336808689942018e-19
+          }
+        },
+        {
+          "diameter_cells": 16.37,
+          "gap_cells": 4.0925,
+          "shift": [
+            0.5,
+            0.5
+          ],
+          "slabs": 2,
+          "drop_Pa": 45.64675092497518,
+          "relative_drop": 0.007049623706478325,
+          "relative_drop_matched": -0.003779106328327231,
+          "relative_velocity_L2": 0.20275256263500552,
+          "relative_aperture_L2": 0.02632098874317564,
+          "relative_swirl_L2": 0.1427403334413867,
+          "scalar_rms": 0.038718518069176595,
+          "inlet_label_mean": 0.4959875327164198,
+          "scalar_balance": 0.0,
+          "uniform_error": 6.439293542825908e-15,
+          "max_uncorrected_L1": 0.1217138531979971,
+          "worst_defects": {
+            "mass": 0.0,
+            "triangles": 2.0231043131990062e-16,
+            "cells": 2.499788713032972e-16,
+            "local": 9.023862950536597e-15,
+            "optimality": 4.336808689942018e-19
+          }
+        },
+        {
+          "diameter_cells": 32.37,
+          "gap_cells": 8.0925,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "slabs": 2,
+          "drop_Pa": 45.76737579668206,
+          "relative_drop": 0.009710825855602012,
+          "relative_drop_matched": -0.0011465198888593875,
+          "relative_velocity_L2": 0.10752356213594005,
+          "relative_aperture_L2": 0.008424830442962015,
+          "relative_swirl_L2": 0.07571477646464841,
+          "scalar_rms": 0.026314772381946162,
+          "inlet_label_mean": 0.4989088164756782,
+          "scalar_balance": 5.551115123125783e-17,
+          "uniform_error": 6.616929226765933e-14,
+          "max_uncorrected_L1": 0.12659747497009133,
+          "worst_defects": {
+            "mass": 1.1102230246251565e-16,
+            "triangles": 1.128763306118313e-16,
+            "cells": 1.487531502119355e-16,
+            "local": 1.389404501923984e-13,
+            "optimality": 4.336808689942018e-19
+          }
+        },
+        {
+          "diameter_cells": 32.37,
+          "gap_cells": 8.0925,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "slabs": 2,
+          "drop_Pa": 45.76740059444829,
+          "relative_drop": 0.009711372939033902,
+          "relative_drop_matched": -0.00114597868817512,
+          "relative_velocity_L2": 0.10739245714383658,
+          "relative_aperture_L2": 0.00823291199887711,
+          "relative_swirl_L2": 0.07569716377059713,
+          "scalar_rms": 0.02631517414764034,
+          "inlet_label_mean": 0.4989027455701704,
+          "scalar_balance": 1.1102230246251565e-16,
+          "uniform_error": 4.3298697960381105e-14,
+          "max_uncorrected_L1": 0.12634146299688204,
+          "worst_defects": {
+            "mass": 1.1102230246251565e-16,
+            "triangles": 8.781171084081906e-17,
+            "cells": 1.27742927960469e-16,
+            "local": 5.838476949250292e-14,
+            "optimality": 4.336808689942018e-19
+          }
+        },
+        {
+          "diameter_cells": 32.37,
+          "gap_cells": 8.0925,
+          "shift": [
+            0.5,
+            0.5
+          ],
+          "slabs": 2,
+          "drop_Pa": 45.767442970271134,
+          "relative_drop": 0.009712307826086786,
+          "relative_drop_matched": -0.0011450538538934074,
+          "relative_velocity_L2": 0.10722642846975869,
+          "relative_aperture_L2": 0.008053380204566104,
+          "relative_swirl_L2": 0.07565273013296092,
+          "scalar_rms": 0.026315558829715084,
+          "inlet_label_mean": 0.4989078756972379,
+          "scalar_balance": 0.0,
+          "uniform_error": 1.4277468096679513e-13,
+          "max_uncorrected_L1": 0.12591269268253447,
+          "worst_defects": {
+            "mass": 2.220446049250313e-16,
+            "triangles": 1.0875935302789106e-16,
+            "cells": 1.397653920110963e-16,
+            "local": 7.685354341689665e-14,
+            "optimality": 4.336808689942018e-19
+          }
+        },
+        {
+          "diameter_cells": 64.37,
+          "gap_cells": 16.0925,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "slabs": 2,
+          "drop_Pa": 45.80606527543026,
+          "relative_drop": 0.010564385511552254,
+          "relative_drop_matched": -0.000302138496686033,
+          "relative_velocity_L2": 0.05447144538450975,
+          "relative_aperture_L2": 0.00224099236850161,
+          "relative_swirl_L2": 0.038458542904286394,
+          "scalar_rms": 0.01788390360834428,
+          "inlet_label_mean": 0.49972219791441747,
+          "scalar_balance": 0.0,
+          "uniform_error": 5.034861416675085e-13,
+          "max_uncorrected_L1": 0.12739996937675124,
+          "worst_defects": {
+            "mass": 2.220446049250313e-16,
+            "triangles": 2.9781705407058806e-16,
+            "cells": 3.1060644141836913e-16,
+            "local": 4.147341462448449e-13,
+            "optimality": 4.336808689942018e-19
+          }
+        },
+        {
+          "diameter_cells": 64.37,
+          "gap_cells": 16.0925,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "slabs": 2,
+          "drop_Pa": 45.805877275675755,
+          "relative_drop": 0.010560237898015856,
+          "relative_drop_matched": -0.0003062415112411454,
+          "relative_velocity_L2": 0.054463325839415135,
+          "relative_aperture_L2": 0.002217172213226292,
+          "relative_swirl_L2": 0.038458897603941826,
+          "scalar_rms": 0.01788373391313189,
+          "inlet_label_mean": 0.49972064867538624,
+          "scalar_balance": 0.0,
+          "uniform_error": 5.564437799421285e-13,
+          "max_uncorrected_L1": 0.12735524663933326,
+          "worst_defects": {
+            "mass": 2.220446049250313e-16,
+            "triangles": 2.297420210252108e-16,
+            "cells": 2.4236878782826914e-16,
+            "local": 4.625246707520919e-13,
+            "optimality": 4.336808689942018e-19
+          }
+        },
+        {
+          "diameter_cells": 64.37,
+          "gap_cells": 16.0925,
+          "shift": [
+            0.5,
+            0.5
+          ],
+          "slabs": 2,
+          "drop_Pa": 45.806099869039976,
+          "relative_drop": 0.010565148708952865,
+          "relative_drop_matched": -0.0003013835058905956,
+          "relative_velocity_L2": 0.05445804830341043,
+          "relative_aperture_L2": 0.0021997832476174386,
+          "relative_swirl_L2": 0.038458028463990435,
+          "scalar_rms": 0.0178839214055901,
+          "inlet_label_mean": 0.49972245693829886,
+          "scalar_balance": 0.0,
+          "uniform_error": 7.37854222165879e-13,
+          "max_uncorrected_L1": 0.12727456478629368,
+          "worst_defects": {
+            "mass": 2.220446049250313e-16,
+            "triangles": 2.6687387162847833e-16,
+            "cells": 2.8465508750247473e-16,
+            "local": 6.573643518149504e-13,
+            "optimality": 4.472333961502706e-19
+          }
+        },
+        {
+          "diameter_cells": 96.37,
+          "gap_cells": 24.0925,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "slabs": 2,
+          "drop_Pa": 45.813264033013496,
+          "relative_drop": 0.010723203082758426,
+          "relative_drop_matched": -0.00014502867906307504,
+          "relative_velocity_L2": 0.03642782076663566,
+          "relative_aperture_L2": 0.0010201038016655038,
+          "relative_swirl_L2": 0.02573799641585573,
+          "scalar_rms": 0.014776057627346165,
+          "inlet_label_mean": 0.4998718852673746,
+          "scalar_balance": 0.0,
+          "uniform_error": 6.636913241209186e-13,
+          "max_uncorrected_L1": 0.12755747400740716,
+          "worst_defects": {
+            "mass": 4.440892098500626e-16,
+            "triangles": 5.112986288668586e-16,
+            "cells": 4.942056537375347e-16,
+            "local": 1.317578247075107e-11,
+            "optimality": 4.404571325722362e-19
+          }
+        },
+        {
+          "diameter_cells": 96.37,
+          "gap_cells": 24.0925,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "slabs": 2,
+          "drop_Pa": 45.813433125291745,
+          "relative_drop": 0.010726933563279584,
+          "relative_drop_matched": -0.00014133831212270742,
+          "relative_velocity_L2": 0.03642571841093443,
+          "relative_aperture_L2": 0.0010098863552387358,
+          "relative_swirl_L2": 0.02573745372357158,
+          "scalar_rms": 0.014776198177370359,
+          "inlet_label_mean": 0.49987325660839876,
+          "scalar_balance": 5.551115123125783e-17,
+          "uniform_error": 1.652677994457008e-12,
+          "max_uncorrected_L1": 0.12754418683948224,
+          "worst_defects": {
+            "mass": 1.1102230246251565e-16,
+            "triangles": 3.6745852465836996e-16,
+            "cells": 3.509809619398517e-16,
+            "local": 4.994397583523011e-12,
+            "optimality": 4.336808689942018e-19
+          }
+        },
+        {
+          "diameter_cells": 96.37,
+          "gap_cells": 24.0925,
+          "shift": [
+            0.5,
+            0.5
+          ],
+          "slabs": 2,
+          "drop_Pa": 45.81327736883753,
+          "relative_drop": 0.010723497295080264,
+          "relative_drop_matched": -0.00014473763038447274,
+          "relative_velocity_L2": 0.03642633757130794,
+          "relative_aperture_L2": 0.0010092215089283745,
+          "relative_swirl_L2": 0.025738025448912565,
+          "scalar_rms": 0.014776051948516663,
+          "inlet_label_mean": 0.4998719295760442,
+          "scalar_balance": 5.551115123125783e-17,
+          "uniform_error": 4.697353617189037e-12,
+          "max_uncorrected_L1": 0.1275242083158473,
+          "worst_defects": {
+            "mass": 1.1102230246251565e-16,
+            "triangles": 2.6022057831650615e-16,
+            "cells": 2.3998633281817507e-16,
+            "local": 2.8825170714337736e-12,
+            "optimality": 4.336808689942018e-19
+          }
+        }
+      ],
+      "additional_axial_samples": [
+        {
+          "diameter_cells": 32.37,
+          "gap_cells": 8.0925,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "slabs": 1,
+          "drop_Pa": 47.20782510575503,
+          "relative_drop": 0.04148973465580097,
+          "relative_drop_matched": -0.0011268528421225499,
+          "relative_velocity_L2": 0.10735850987283027,
+          "relative_aperture_L2": 0.008220469258073874,
+          "relative_swirl_L2": 0.07567331133696466,
+          "scalar_rms": 0.03199187812130947,
+          "inlet_label_mean": 0.4989027455701704,
+          "scalar_balance": 0.0,
+          "uniform_error": 4.285460875053104e-14,
+          "max_uncorrected_L1": 0.2465193917192771,
+          "worst_defects": {
+            "mass": 0.0,
+            "triangles": 9.383255958265523e-17,
+            "cells": 1.0428342546771127e-16,
+            "local": 2.1398289477350296e-14,
+            "optimality": 9.215718466126788e-19
+          }
+        },
+        {
+          "diameter_cells": 32.37,
+          "gap_cells": 8.0925,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "slabs": 4,
+          "drop_Pa": 45.39867042083701,
+          "relative_drop": 0.0015765205112063807,
+          "relative_drop_matched": -0.0011513093386928963,
+          "relative_velocity_L2": 0.10740272308668275,
+          "relative_aperture_L2": 0.008236348278936104,
+          "relative_swirl_L2": 0.07570437495694421,
+          "scalar_rms": 0.023244787222356355,
+          "inlet_label_mean": 0.4989027455701704,
+          "scalar_balance": 0.0,
+          "uniform_error": 4.263256414560601e-14,
+          "max_uncorrected_L1": 0.06565864870499022,
+          "worst_defects": {
+            "mass": 1.1102230246251565e-16,
+            "triangles": 9.456128688395551e-17,
+            "cells": 1.4101976998063594e-16,
+            "local": 7.842686852468238e-14,
+            "optimality": 2.236166980751353e-19
+          }
+        },
+        {
+          "diameter_cells": 32.37,
+          "gap_cells": 8.0925,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "slabs": 8,
+          "drop_Pa": 45.30591044943994,
+          "relative_drop": -0.00046993169837084015,
+          "relative_drop_matched": -0.0011526810284828715,
+          "relative_velocity_L2": 0.10740543492702542,
+          "relative_aperture_L2": 0.008237234293214,
+          "relative_swirl_L2": 0.07570628021909942,
+          "scalar_rms": 0.02164836539737007,
+          "inlet_label_mean": 0.4989027455701704,
+          "scalar_balance": 5.551115123125783e-17,
+          "uniform_error": 4.4853010194856324e-14,
+          "max_uncorrected_L1": 0.033714929541701105,
+          "worst_defects": {
+            "mass": 1.1102230246251565e-16,
+            "triangles": 1.2968281579507994e-16,
+            "cells": 1.870215202070004e-16,
+            "local": 1.3045676922192536e-13,
+            "optimality": 2.0731131384049e-19
+          }
+        },
+        {
+          "diameter_cells": 32.37,
+          "gap_cells": 8.0925,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "slabs": 16,
+          "drop_Pa": 45.282686590099935,
+          "relative_drop": -0.0009822919066101443,
+          "relative_drop_matched": -0.0011530316612874403,
+          "relative_velocity_L2": 0.10740612528633367,
+          "relative_aperture_L2": 0.008237466051619225,
+          "relative_swirl_L2": 0.07570676580489506,
+          "scalar_rms": 0.0208352656812404,
+          "inlet_label_mean": 0.4989027455701704,
+          "scalar_balance": 1.1102230246251565e-16,
+          "uniform_error": 4.39648317751562e-14,
+          "max_uncorrected_L1": 0.01711538702093286,
+          "worst_defects": {
+            "mass": 1.1102230246251565e-16,
+            "triangles": 1.9887177575265898e-16,
+            "cells": 2.513381780866015e-16,
+            "local": 2.2085479873050693e-13,
+            "optimality": 1.0503208545953324e-19
+          }
+        },
+        {
+          "diameter_cells": 64.37,
+          "gap_cells": 16.0925,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "slabs": 8,
+          "drop_Pa": 45.34426042704722,
+          "relative_drop": 0.00037613795031088415,
+          "relative_drop_matched": -0.0003071893048722796,
+          "relative_velocity_L2": 0.054470015847661965,
+          "relative_aperture_L2": 0.002217904327050403,
+          "relative_swirl_L2": 0.03846361376175933,
+          "scalar_rms": 0.012505364345083581,
+          "inlet_label_mean": 0.49972064867538624,
+          "scalar_balance": 5.551115123125783e-17,
+          "uniform_error": 6.676881270095691e-13,
+          "max_uncorrected_L1": 0.033982026162640365,
+          "worst_defects": {
+            "mass": 2.220446049250313e-16,
+            "triangles": 2.1973787660122088e-16,
+            "cells": 2.6906180703873197e-16,
+            "local": 5.102720848711575e-13,
+            "optimality": 1.0842021724855044e-19
+          }
+        }
+      ]
+    },
+    {
+      "radius_ratio": 0.8,
+      "reference_drop_Pa": 593.3517757803036,
+      "relative_quadrature_change": -6.516950945556488e-08,
+      "peak_net_radial_fraction": 0.12973931677156858,
+      "peak_mean_radial_m_s": 5.766027264423698e-05,
+      "samples": [
+        {
+          "diameter_cells": 16.37,
+          "gap_cells": 1.6369999999999998,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "slabs": 2,
+          "drop_Pa": 634.532821933075,
+          "relative_drop": 0.0694041002887622,
+          "relative_drop_matched": 0.0589261602615454,
+          "relative_velocity_L2": 0.49780424051267197,
+          "relative_aperture_L2": 0.20307788649602132,
+          "relative_swirl_L2": 0.33789528727218915,
+          "scalar_rms": 0.04243835853319035,
+          "inlet_label_mean": 0.4965794590176082,
+          "scalar_balance": 5.551115123125783e-17,
+          "uniform_error": 4.107825191113079e-15,
+          "max_uncorrected_L1": 0.10192933747213644,
+          "worst_defects": {
+            "mass": 2.220446049250313e-16,
+            "triangles": 1.2235136813204192e-16,
+            "cells": 1.6871417465466783e-16,
+            "local": 3.847195377125314e-15,
+            "optimality": 3.2526065174565133e-19
+          }
+        },
+        {
+          "diameter_cells": 16.37,
+          "gap_cells": 1.6369999999999998,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "slabs": 2,
+          "drop_Pa": 625.0577408483782,
+          "relative_drop": 0.05343535885837514,
+          "relative_drop_matched": 0.04311387934498323,
+          "relative_velocity_L2": 0.5039321244814754,
+          "relative_aperture_L2": 0.22277615479760593,
+          "relative_swirl_L2": 0.353699316981105,
+          "scalar_rms": 0.05231012974592144,
+          "inlet_label_mean": 0.496004390954804,
+          "scalar_balance": 0.0,
+          "uniform_error": 3.774758283725532e-15,
+          "max_uncorrected_L1": 0.09771630879041523,
+          "worst_defects": {
+            "mass": 2.220446049250313e-16,
+            "triangles": 7.186625398380122e-17,
+            "cells": 1.2951438789792787e-16,
+            "local": 2.3559643060122574e-15,
+            "optimality": 8.131516293641283e-19
+          }
+        },
+        {
+          "diameter_cells": 16.37,
+          "gap_cells": 1.6369999999999998,
+          "shift": [
+            0.5,
+            0.5
+          ],
+          "slabs": 2,
+          "drop_Pa": 627.3422705890433,
+          "relative_drop": 0.05728557020671188,
+          "relative_drop_matched": 0.04692636661540672,
+          "relative_velocity_L2": 0.4790436337695013,
+          "relative_aperture_L2": 0.19706117820955363,
+          "relative_swirl_L2": 0.321648019148196,
+          "scalar_rms": 0.056510021175748715,
+          "inlet_label_mean": 0.4947191616408603,
+          "scalar_balance": 5.551115123125783e-17,
+          "uniform_error": 5.440092820663267e-15,
+          "max_uncorrected_L1": 0.10123731576887698,
+          "worst_defects": {
+            "mass": 1.1102230246251565e-16,
+            "triangles": 1.8549852138279727e-16,
+            "cells": 2.31588784467222e-16,
+            "local": 6.99375816014851e-15,
+            "optimality": 3.7947076036992655e-19
+          }
+        },
+        {
+          "diameter_cells": 32.37,
+          "gap_cells": 3.236999999999999,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "slabs": 2,
+          "drop_Pa": 598.9830614762158,
+          "relative_drop": 0.009490635952857263,
+          "relative_drop_matched": -0.00040027650829288497,
+          "relative_velocity_L2": 0.2535478494618172,
+          "relative_aperture_L2": 0.04349183928384716,
+          "relative_swirl_L2": 0.17952559515561975,
+          "scalar_rms": 0.045846403973763376,
+          "inlet_label_mean": 0.4980146153179415,
+          "scalar_balance": 5.551115123125783e-17,
+          "uniform_error": 4.3076653355456074e-14,
+          "max_uncorrected_L1": 0.12055485191828204,
+          "worst_defects": {
+            "mass": 1.1102230246251565e-16,
+            "triangles": 1.3888158336590157e-16,
+            "cells": 1.9154521766686637e-16,
+            "local": 4.5012908045744986e-14,
+            "optimality": 2.1006417091906648e-19
+          }
+        },
+        {
+          "diameter_cells": 32.37,
+          "gap_cells": 3.236999999999999,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "slabs": 2,
+          "drop_Pa": 599.0192245386348,
+          "relative_drop": 0.009551583040057654,
+          "relative_drop_matched": -0.0003399265760165582,
+          "relative_velocity_L2": 0.2489348401672002,
+          "relative_aperture_L2": 0.04237941839001128,
+          "relative_swirl_L2": 0.17575538802911003,
+          "scalar_rms": 0.045805591088593695,
+          "inlet_label_mean": 0.49801493350221004,
+          "scalar_balance": 0.0,
+          "uniform_error": 7.815970093361102e-14,
+          "max_uncorrected_L1": 0.12262650756894762,
+          "worst_defects": {
+            "mass": 2.220446049250313e-16,
+            "triangles": 2.468766450824411e-16,
+            "cells": 2.986572871348285e-16,
+            "local": 4.377826712000846e-14,
+            "optimality": 4.54009659728305e-19
+          }
+        },
+        {
+          "diameter_cells": 32.37,
+          "gap_cells": 3.236999999999999,
+          "shift": [
+            0.5,
+            0.5
+          ],
+          "slabs": 2,
+          "drop_Pa": 599.003648937517,
+          "relative_drop": 0.00952533284286683,
+          "relative_drop_matched": -0.00036591957577225553,
+          "relative_velocity_L2": 0.24597938876075298,
+          "relative_aperture_L2": 0.04130643673138671,
+          "relative_swirl_L2": 0.17366585777534121,
+          "scalar_rms": 0.04576512599133218,
+          "inlet_label_mean": 0.4980689193681047,
+          "scalar_balance": 1.6653345369377348e-16,
+          "uniform_error": 8.43769498715119e-15,
+          "max_uncorrected_L1": 0.12435880367644533,
+          "worst_defects": {
+            "mass": 1.1102230246251565e-16,
+            "triangles": 1.0678258161543021e-16,
+            "cells": 1.5805932175626802e-16,
+            "local": 2.3560334449994602e-14,
+            "optimality": 2.168404344971009e-19
+          }
+        },
+        {
+          "diameter_cells": 64.37,
+          "gap_cells": 6.436999999999999,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "slabs": 2,
+          "drop_Pa": 599.1242594159921,
+          "relative_drop": 0.009728602611995818,
+          "relative_drop_matched": -0.00016464142837890883,
+          "relative_velocity_L2": 0.13237314975501574,
+          "relative_aperture_L2": 0.011698102053193014,
+          "relative_swirl_L2": 0.0934912582203158,
+          "scalar_rms": 0.031854413161841184,
+          "inlet_label_mean": 0.4994588496367467,
+          "scalar_balance": 0.0,
+          "uniform_error": 8.482103908136196e-14,
+          "max_uncorrected_L1": 0.12882950706035587,
+          "worst_defects": {
+            "mass": 0.0,
+            "triangles": 1.4863539067870992e-16,
+            "cells": 1.9109936004636097e-16,
+            "local": 4.8733764837173267e-14,
+            "optimality": 2.1133472033994793e-19
+          }
+        },
+        {
+          "diameter_cells": 64.37,
+          "gap_cells": 6.436999999999999,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "slabs": 2,
+          "drop_Pa": 599.1259065150464,
+          "relative_drop": 0.00973137853535433,
+          "relative_drop_matched": -0.0001618927033062434,
+          "relative_velocity_L2": 0.13227877744239147,
+          "relative_aperture_L2": 0.011628572570182233,
+          "relative_swirl_L2": 0.09342474427416453,
+          "scalar_rms": 0.03185564037364686,
+          "inlet_label_mean": 0.49945747304188387,
+          "scalar_balance": 0.0,
+          "uniform_error": 3.197442310920451e-14,
+          "max_uncorrected_L1": 0.12870845675385256,
+          "worst_defects": {
+            "mass": 1.1102230246251565e-16,
+            "triangles": 2.0890145546816966e-16,
+            "cells": 2.539860479145203e-16,
+            "local": 1.0183785876284692e-13,
+            "optimality": 2.2721658810096607e-19
+          }
+        },
+        {
+          "diameter_cells": 64.37,
+          "gap_cells": 6.436999999999999,
+          "shift": [
+            0.5,
+            0.5
+          ],
+          "slabs": 2,
+          "drop_Pa": 599.1258694914754,
+          "relative_drop": 0.009731316138017032,
+          "relative_drop_matched": -0.00016195448927924794,
+          "relative_velocity_L2": 0.1321566874485077,
+          "relative_aperture_L2": 0.01161718478856268,
+          "relative_swirl_L2": 0.09331668234135493,
+          "scalar_rms": 0.03186013631914496,
+          "inlet_label_mean": 0.4994613137656382,
+          "scalar_balance": 1.1102230246251565e-16,
+          "uniform_error": 1.7985612998927536e-14,
+          "max_uncorrected_L1": 0.12873283381975179,
+          "worst_defects": {
+            "mass": 1.1102230246251565e-16,
+            "triangles": 8.764885629730144e-17,
+            "cells": 1.3091198432172243e-16,
+            "local": 4.665363302054799e-14,
+            "optimality": 2.303929616531697e-19
+          }
+        },
+        {
+          "diameter_cells": 96.37,
+          "gap_cells": 9.636999999999999,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "slabs": 2,
+          "drop_Pa": 599.1830548449122,
+          "relative_drop": 0.009827692951521305,
+          "relative_drop_matched": -6.652196846246294e-05,
+          "relative_velocity_L2": 0.08936811821066387,
+          "relative_aperture_L2": 0.005521081414411673,
+          "relative_swirl_L2": 0.06310490702356547,
+          "scalar_rms": 0.025068706097304164,
+          "inlet_label_mean": 0.49975502076350237,
+          "scalar_balance": 5.551115123125783e-17,
+          "uniform_error": 4.363176486776865e-13,
+          "max_uncorrected_L1": 0.12994126897806407,
+          "worst_defects": {
+            "mass": 0.0,
+            "triangles": 1.453339393787267e-16,
+            "cells": 1.6467953019939232e-16,
+            "local": 4.888694981440856e-13,
+            "optimality": 2.303929616531697e-19
+          }
+        },
+        {
+          "diameter_cells": 96.37,
+          "gap_cells": 9.636999999999999,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "slabs": 2,
+          "drop_Pa": 599.179859323122,
+          "relative_drop": 0.009822307408036357,
+          "relative_drop_matched": -7.185474480198017e-05,
+          "relative_velocity_L2": 0.08937882879582791,
+          "relative_aperture_L2": 0.0055086146589673375,
+          "relative_swirl_L2": 0.06310730008868021,
+          "scalar_rms": 0.025069255334077604,
+          "inlet_label_mean": 0.49975555385391623,
+          "scalar_balance": 0.0,
+          "uniform_error": 5.861977570020827e-14,
+          "max_uncorrected_L1": 0.12990314867249936,
+          "worst_defects": {
+            "mass": 1.1102230246251565e-16,
+            "triangles": 5.637046662980446e-17,
+            "cells": 7.999131156134418e-17,
+            "local": 5.205641793331792e-14,
+            "optimality": 2.168404344971009e-19
+          }
+        },
+        {
+          "diameter_cells": 96.37,
+          "gap_cells": 9.636999999999999,
+          "shift": [
+            0.5,
+            0.5
+          ],
+          "slabs": 2,
+          "drop_Pa": 599.1829946941043,
+          "relative_drop": 0.009827591576905936,
+          "relative_drop_matched": -6.662234981691384e-05,
+          "relative_velocity_L2": 0.08940041745345358,
+          "relative_aperture_L2": 0.005523851557848418,
+          "relative_swirl_L2": 0.0631188761869319,
+          "scalar_rms": 0.025068486841787703,
+          "inlet_label_mean": 0.4997542147982443,
+          "scalar_balance": 0.0,
+          "uniform_error": 1.687538997430238e-13,
+          "max_uncorrected_L1": 0.12987640759574912,
+          "worst_defects": {
+            "mass": 1.1102230246251565e-16,
+            "triangles": 7.97811178197396e-17,
+            "cells": 1.023581103556464e-16,
+            "local": 1.3378556063889198e-13,
+            "optimality": 2.168404344971009e-19
+          }
+        }
+      ],
+      "additional_axial_samples": [
+        {
+          "diameter_cells": 32.37,
+          "gap_cells": 3.236999999999999,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "slabs": 1,
+          "drop_Pa": 616.5096404719353,
+          "relative_drop": 0.03902889590441916,
+          "relative_drop_matched": -3.4247588749591884e-05,
+          "relative_velocity_L2": 0.24764902244258272,
+          "relative_aperture_L2": 0.035183597007174425,
+          "relative_swirl_L2": 0.1740075861565464,
+          "scalar_rms": 0.04917606564889355,
+          "inlet_label_mean": 0.49801493350221004,
+          "scalar_balance": 0.0,
+          "uniform_error": 7.682743330406083e-14,
+          "max_uncorrected_L1": 0.24327795135531613,
+          "worst_defects": {
+            "mass": 1.1102230246251565e-16,
+            "triangles": 2.3468666301456064e-16,
+            "cells": 2.77613077648242e-16,
+            "local": 3.828718900984034e-14,
+            "optimality": 4.87890977618477e-19
+          }
+        },
+        {
+          "diameter_cells": 32.37,
+          "gap_cells": 3.236999999999999,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "slabs": 4,
+          "drop_Pa": 594.5726558351495,
+          "relative_drop": 0.002057599057895043,
+          "relative_drop_matched": -0.0004230889544041272,
+          "relative_velocity_L2": 0.24926495653535344,
+          "relative_aperture_L2": 0.04402694672616322,
+          "relative_swirl_L2": 0.1762014688364993,
+          "scalar_rms": 0.04398493505072248,
+          "inlet_label_mean": 0.49801493350221004,
+          "scalar_balance": 0.0,
+          "uniform_error": 7.72715225139109e-14,
+          "max_uncorrected_L1": 0.06320879288137249,
+          "worst_defects": {
+            "mass": 2.220446049250313e-16,
+            "triangles": 2.431891135129515e-16,
+            "cells": 2.9908494347948877e-16,
+            "local": 4.9724979492416016e-14,
+            "optimality": 2.168404344971009e-19
+          }
+        },
+        {
+          "diameter_cells": 32.37,
+          "gap_cells": 3.236999999999999,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "slabs": 8,
+          "drop_Pa": 593.45634303784,
+          "relative_drop": 0.00017623147314083099,
+          "relative_drop_matched": -0.0004443721304966397,
+          "relative_velocity_L2": 0.24934814891562265,
+          "relative_aperture_L2": 0.044431670905429814,
+          "relative_swirl_L2": 0.17631368570058067,
+          "scalar_rms": 0.043037406204618676,
+          "inlet_label_mean": 0.49801493350221004,
+          "scalar_balance": 0.0,
+          "uniform_error": 7.793765632868599e-14,
+          "max_uncorrected_L1": 0.032301366195713846,
+          "worst_defects": {
+            "mass": 2.220446049250313e-16,
+            "triangles": 2.478629369360472e-16,
+            "cells": 3.0941360296589827e-16,
+            "local": 5.1792538525960945e-14,
+            "optimality": 1.0842021724855044e-19
+          }
+        },
+        {
+          "diameter_cells": 32.37,
+          "gap_cells": 3.236999999999999,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "slabs": 16,
+          "drop_Pa": 593.1770227252796,
+          "relative_drop": -0.00029451846637551515,
+          "relative_drop_matched": -0.0004496982522349535,
+          "relative_velocity_L2": 0.24936892874357358,
+          "relative_aperture_L2": 0.04453203314546367,
+          "relative_swirl_L2": 0.17634168965582236,
+          "scalar_rms": 0.04255416742712375,
+          "inlet_label_mean": 0.49801493350221004,
+          "scalar_balance": 1.1102230246251565e-16,
+          "uniform_error": 7.749356711883593e-14,
+          "max_uncorrected_L1": 0.016353999528511905,
+          "worst_defects": {
+            "mass": 2.220446049250313e-16,
+            "triangles": 1.991977349261202e-16,
+            "cells": 2.6440162786962415e-16,
+            "local": 4.515202151061481e-14,
+            "optimality": 5.251604272976662e-20
+          }
+        },
+        {
+          "diameter_cells": 64.37,
+          "gap_cells": 6.436999999999999,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "slabs": 8,
+          "drop_Pa": 593.6193261285541,
+          "relative_drop": 0.00045091353758697217,
+          "relative_drop_matched": -0.00016986050469292024,
+          "relative_velocity_L2": 0.1323003377839216,
+          "relative_aperture_L2": 0.011679705764179567,
+          "relative_swirl_L2": 0.0934426807506428,
+          "scalar_rms": 0.027171546013846117,
+          "inlet_label_mean": 0.49945747304188387,
+          "scalar_balance": 0.0,
+          "uniform_error": 3.863576125695545e-14,
+          "max_uncorrected_L1": 0.03387883534854429,
+          "worst_defects": {
+            "mass": 2.220446049250313e-16,
+            "triangles": 2.207551477999357e-16,
+            "cells": 2.77984745285683e-16,
+            "local": 1.3241778798672222e-13,
+            "optimality": 8.152692117322641e-20
+          }
+        }
+      ]
+    }
+  ],
+  "stress_probes": [
+    {
+      "diameter_cells": 12.0,
+      "gap_cells": 1.1999999999999997,
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "slabs": 2,
+      "rejected": "An aperture diagonal can span both walls"
+    },
+    {
+      "diameter_cells": 16.00000001,
+      "gap_cells": 4.0000000025,
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "slabs": 2,
+      "rejected": "Unresolved cut triangle, change grid or shift"
+    },
+    {
+      "diameter_cells": 16.000001,
+      "gap_cells": 4.00000025,
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "slabs": 2,
+      "rejected": "Imbalanced quadratic momentum {'force': 6.843272169173412e-09, 'mass': 2.220446049250313e-16, 'work': 1.7437162824762709e-12, 'reaction': 1.8524071165870737e-11}"
+    },
+    {
+      "diameter_cells": 16.001,
+      "gap_cells": 4.00025,
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "slabs": 2,
+      "drop_Pa": 45.6451945615876,
+      "relative_drop": 0.007015287524120284,
+      "relative_drop_matched": -0.0038130732962589065,
+      "relative_velocity_L2": 0.21084614358326395,
+      "relative_aperture_L2": 0.029258637533344907,
+      "relative_swirl_L2": 0.14757174686172464,
+      "scalar_rms": 0.03912950525187954,
+      "inlet_label_mean": 0.4956583271595371,
+      "scalar_balance": 0.0,
+      "uniform_error": 2.886579864025407e-15,
+      "max_uncorrected_L1": 0.12326971787703553,
+      "worst_defects": {
+        "mass": 1.1102230246251565e-16,
+        "triangles": 9.892566700592597e-17,
+        "cells": 1.5212073774057424e-16,
+        "local": 4.112189103931451e-15,
+        "optimality": 8.876905287225068e-18
+      }
+    }
+  ],
+  "source_sha256": {
+    "lica_thermal/component_geometry.py": "4fc5f2c22a147f205d945e69045e76c3af5e19e0b8b694a879d9e0d69e0a87e2",
+    "lica_thermal/gyroid_cut.py": "a3d088e1757668e620b7f80d57a1cd9c2372a7c844707ae5f32ce93c63e26500",
+    "lica_thermal/gyroid_exchanger.py": "861847300ae2532a403d7133c97c08298260618b8c5af66d04d0a7f9b6f50d50",
+    "lica_thermal/water_200kPa.json": "64e47139f0578d670bd1b28efa65e68403ce81ab9b945f84b8fae004c989b0f0",
+    "lica_thermal/water_cht.py": "160a95d7638df953493e78bc310285f536db5140b219032a24fd5e709b3f64d8",
+    "lica_thermal/water_bore.py": "f1f8b3bd8647dd2e86faed57ae921c49bfa8e6197ab06fe79a3c1a8dfece6000",
+    "lica_thermal/water_annulus.py": "66aea0f7d15e098469eb937ec83b007a5b16073edb71be9468a97d43601b38d2",
+    "lica_thermal/water_annular_mu.py": "be5f48e0456b8ff044715be28b04e596f990fbfc830c7a6ebdf48fe9a1c39f6d",
+    "lica_thermal/water_crossflux.py": "ff899e8ff5530b85b59ef34bda831ab880175a19ed3aaae67d729e0b370daed7",
+    "tools/species_checks/water_duct.py": "180b74774e7ffcfe43c64df2d89eca3fcbbf24bca840179fd502d82446adb0ff",
+    "tools/species_checks/water_annulus.py": "1d055caa7132bee0e0e1408301c6d9ddf7ca75dfe3cbcc78fa34e824ce7346b2",
+    "tools/species_checks/water_crossflux.py": "544ed8215176410266b4a68dd95bff38a806c369376d4440ad1ffdca9012c828",
+    "tools/species_checks/test_water_crossflux.py": "36e9421a38a03c01d0c60a763ef230d706277cc1a4c1550c2791a22c2ee07aa7"
+  }
+}
