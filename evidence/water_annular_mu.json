@@ -1,0 +1,1745 @@
+{
+  "scope": "Steady transverse conduction and axial laminar flow, fixed density",
+  "outer_m": 0.001,
+  "mass_kg_s": 0.0001,
+  "rho_kg_m3": 995.7,
+  "k_W_mK": 0.6144,
+  "inner_outer_frozen_K": {
+    "hot_inside": [
+      353.15,
+      293.15,
+      null
+    ],
+    "hot_outside": [
+      293.15,
+      353.15,
+      null
+    ],
+    "fixed_midpoint": [
+      353.15,
+      293.15,
+      323.15
+    ]
+  },
+  "cases": [
+    {
+      "radius_ratio": 0.5,
+      "reference": {
+        "hot_inside": {
+          "drop_100mm_Pa": 129.22949183519637,
+          "heat_inner_W_m": 334.1618485366353,
+          "inner_shear_Pa": 0.29943688021573633,
+          "outer_shear_Pa": 0.33489215427411817,
+          "inner_drag_fraction": 0.30894586672996893
+        },
+        "hot_outside": {
+          "drop_100mm_Pa": 107.07591511300721,
+          "heat_inner_W_m": -334.1618485366353,
+          "inner_shear_Pa": 0.37614058758721075,
+          "outer_shear_Pa": 0.21346438788017166,
+          "inner_drag_fraction": 0.4683787039506622
+        },
+        "fixed_midpoint": {
+          "drop_100mm_Pa": 110.94684269552036,
+          "heat_inner_W_m": 334.1618485366353,
+          "inner_shear_Pa": 0.3228671173578809,
+          "outer_shear_Pa": 0.2546171014292609,
+          "inner_drag_fraction": 0.3880141871111484
+        }
+      },
+      "relative_quadrature_change": 2.2085511197644792e-10,
+      "samples": [
+        {
+          "diameter_cells": 16.37,
+          "gap_cells": 4.0925,
+          "shift_cells": [
+            0.0,
+            0.0
+          ],
+          "responses": {
+            "hot_inside": {
+              "values": {
+                "drop_100mm_Pa": 128.82073008113048,
+                "heat_inner_W_m": 332.52784040003587,
+                "inner_shear_Pa": 0.2990041804790125,
+                "outer_shear_Pa": 0.33424110822608927,
+                "inner_drag_fraction": 0.308592572917072
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.003163068648348255,
+                "heat_inner_W_m": -0.004889870413858133,
+                "inner_shear_Pa": -0.0014450449003211574,
+                "outer_shear_Pa": -0.0019440468811222633,
+                "inner_drag_fraction": -0.0011435460090027938
+              },
+              "max_node_error_K": 0.877222218514305,
+              "defects": {
+                "mass": 0.0,
+                "force": 1.850125569255212e-14,
+                "work": 2.220446049250313e-16,
+                "drag": 0.0,
+                "heat": 7.912806835049403e-16,
+                "thermal": 7.612320499541198e-16,
+                "conduction": 3.3306690738754696e-16
+              }
+            },
+            "hot_outside": {
+              "values": {
+                "drop_100mm_Pa": 106.60080693920985,
+                "heat_inner_W_m": -332.52784040003587,
+                "inner_shear_Pa": 0.37516040217791347,
+                "outer_shear_Pa": 0.21286099375789733,
+                "inner_drag_fraction": 0.4678972209815568
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0044371152307775,
+                "heat_inner_W_m": -0.004889870413858133,
+                "inner_shear_Pa": -0.0026059017336703683,
+                "outer_shear_Pa": -0.0028266734712352193,
+                "inner_drag_fraction": -0.0010279779269302125
+              },
+              "max_node_error_K": 0.877222218514305,
+              "defects": {
+                "mass": 0.0,
+                "force": 1.8365225865202916e-14,
+                "work": 1.1102230246251565e-16,
+                "drag": 2.220446049250313e-16,
+                "heat": 7.912806835049403e-16,
+                "thermal": 7.612320499541198e-16,
+                "conduction": 3.3306690738754696e-16
+              }
+            },
+            "fixed_midpoint": {
+              "values": {
+                "drop_100mm_Pa": 110.48919060580593,
+                "heat_inner_W_m": 332.52784040003587,
+                "inner_shear_Pa": 0.3220866244243448,
+                "outer_shear_Pa": 0.25393256337867565,
+                "inner_drag_fraction": 0.3875670639432157
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0041249672239019874,
+                "heat_inner_W_m": -0.004889870413858133,
+                "inner_shear_Pa": -0.0024173813051110438,
+                "outer_shear_Pa": -0.0026884998955007955,
+                "inner_drag_fraction": -0.0011523371639103885
+              },
+              "max_node_error_K": 0.877222218514305,
+              "defects": {
+                "mass": 0.0,
+                "force": 1.9105606060414255e-14,
+                "work": 3.3306690738754696e-16,
+                "drag": 1.3322676295501878e-15,
+                "heat": 7.912806835049403e-16,
+                "thermal": 7.612320499541198e-16,
+                "conduction": 3.3306690738754696e-16
+              }
+            }
+          }
+        },
+        {
+          "diameter_cells": 16.37,
+          "gap_cells": 4.0925,
+          "shift_cells": [
+            0.21,
+            0.37
+          ],
+          "responses": {
+            "hot_inside": {
+              "values": {
+                "drop_100mm_Pa": 128.8203034808807,
+                "heat_inner_W_m": 332.52149838643294,
+                "inner_shear_Pa": 0.29898792053906376,
+                "outer_shear_Pa": 0.33423586374780456,
+                "inner_drag_fraction": 0.30858981934306606
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.003166369754339704,
+                "heat_inner_W_m": -0.004908849281825001,
+                "inner_shear_Pa": -0.0014993466280743828,
+                "outer_shear_Pa": -0.001959707081630846,
+                "inner_drag_fraction": -0.0011524588131618385
+              },
+              "max_node_error_K": 1.0952879977901944,
+              "defects": {
+                "mass": 0.0,
+                "force": 6.340004865796545e-14,
+                "work": 0.0,
+                "drag": 3.3306690738754696e-16,
+                "heat": 1.7428539858822466e-15,
+                "thermal": 8.814433951588374e-16,
+                "conduction": 0.0
+              }
+            },
+            "hot_outside": {
+              "values": {
+                "drop_100mm_Pa": 106.60311399573318,
+                "heat_inner_W_m": -332.52149838643294,
+                "inner_shear_Pa": 0.3751515244808639,
+                "outer_shear_Pa": 0.212862708890154,
+                "inner_drag_fraction": 0.46789574306229503
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0044155692414586944,
+                "heat_inner_W_m": -0.004908849281825001,
+                "inner_shear_Pa": -0.00262950380518967,
+                "outer_shear_Pa": -0.0028186387246730282,
+                "inner_drag_fraction": -0.001031133320737121
+              },
+              "max_node_error_K": 1.0952879977901944,
+              "defects": {
+                "mass": 2.220446049250313e-16,
+                "force": 4.287788199097331e-14,
+                "work": 2.220446049250313e-16,
+                "drag": 2.220446049250313e-16,
+                "heat": 1.7428539858822466e-15,
+                "thermal": 8.814433951588374e-16,
+                "conduction": 0.0
+              }
+            },
+            "fixed_midpoint": {
+              "values": {
+                "drop_100mm_Pa": 110.49242365286545,
+                "heat_inner_W_m": 332.52149838643294,
+                "inner_shear_Pa": 0.3220820958115785,
+                "outer_shear_Pa": 0.2539360275244441,
+                "inner_drag_fraction": 0.38756660895697026
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.00409582671858455,
+                "heat_inner_W_m": -0.004908849281825001,
+                "inner_shear_Pa": -0.0024314075484875852,
+                "outer_shear_Pa": -0.0026748945808968694,
+                "inner_drag_fraction": -0.0011535097659970406
+              },
+              "max_node_error_K": 1.0952879977901944,
+              "defects": {
+                "mass": 0.0,
+                "force": 5.115222267630898e-14,
+                "work": 3.3306690738754696e-16,
+                "drag": 6.661338147750939e-16,
+                "heat": 1.7428539858822466e-15,
+                "thermal": 8.814433951588374e-16,
+                "conduction": 0.0
+              }
+            }
+          }
+        },
+        {
+          "diameter_cells": 16.37,
+          "gap_cells": 4.0925,
+          "shift_cells": [
+            0.5,
+            0.5
+          ],
+          "responses": {
+            "hot_inside": {
+              "values": {
+                "drop_100mm_Pa": 128.83190431736622,
+                "heat_inner_W_m": 332.5508099314361,
+                "inner_shear_Pa": 0.2989962506875214,
+                "outer_shear_Pa": 0.3342518506695412,
+                "inner_drag_fraction": 0.3085857227735776
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.003076600489439252,
+                "heat_inner_W_m": -0.004821132670453809,
+                "inner_shear_Pa": -0.0014715272477374697,
+                "outer_shear_Pa": -0.001911969559169946,
+                "inner_drag_fraction": -0.001165718642567648
+              },
+              "max_node_error_K": 0.9252757563922955,
+              "defects": {
+                "mass": 0.0,
+                "force": 1.942463353529359e-14,
+                "work": 4.440892098500626e-16,
+                "drag": 3.3306690738754696e-16,
+                "heat": 3.605586968326381e-16,
+                "thermal": 8.513191452992843e-16,
+                "conduction": 2.7755575615628914e-15
+              }
+            },
+            "hot_outside": {
+              "values": {
+                "drop_100mm_Pa": 106.6195431368934,
+                "heat_inner_W_m": -332.5508099314361,
+                "inner_shear_Pa": 0.3751946159684559,
+                "outer_shear_Pa": 0.21288345460158695,
+                "inner_drag_fraction": 0.467900267098608
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.004262134725929401,
+                "heat_inner_W_m": -0.004821132670453809,
+                "inner_shear_Pa": -0.002514941620160971,
+                "outer_shear_Pa": -0.0027214529053475323,
+                "inner_drag_fraction": -0.001021474392449373
+              },
+              "max_node_error_K": 0.9252757563922955,
+              "defects": {
+                "mass": 0.0,
+                "force": 1.6924972579721993e-14,
+                "work": 1.1102230246251565e-16,
+                "drag": 4.440892098500626e-16,
+                "heat": 3.605586968326381e-16,
+                "thermal": 8.513191452992843e-16,
+                "conduction": 2.7755575615628914e-15
+              }
+            },
+            "fixed_midpoint": {
+              "values": {
+                "drop_100mm_Pa": 110.50803089774611,
+                "heat_inner_W_m": 332.5508099314361,
+                "inner_shear_Pa": 0.3221138635474226,
+                "outer_shear_Pa": 0.25395865667132234,
+                "inner_drag_fraction": 0.3875690507050699
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.003955153541219003,
+                "heat_inner_W_m": -0.004821132670453809,
+                "inner_shear_Pa": -0.002333014946280021,
+                "outer_shear_Pa": -0.0025860193767131,
+                "inner_drag_fraction": -0.0011472168308911401
+              },
+              "max_node_error_K": 0.9252757563922955,
+              "defects": {
+                "mass": 0.0,
+                "force": 1.6175375986503385e-14,
+                "work": 3.3306690738754696e-16,
+                "drag": 1.1102230246251565e-15,
+                "heat": 3.605586968326381e-16,
+                "thermal": 8.513191452992843e-16,
+                "conduction": 2.7755575615628914e-15
+              }
+            }
+          }
+        },
+        {
+          "diameter_cells": 32.37,
+          "gap_cells": 8.0925,
+          "shift_cells": [
+            0.0,
+            0.0
+          ],
+          "responses": {
+            "hot_inside": {
+              "values": {
+                "drop_100mm_Pa": 129.09948599072473,
+                "heat_inner_W_m": 333.72238047156435,
+                "inner_shear_Pa": 0.29923919849667313,
+                "outer_shear_Pa": 0.3346708487712931,
+                "inner_drag_fraction": 0.3088307742295776
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0010060075500214483,
+                "heat_inner_W_m": -0.0013151353662768095,
+                "inner_shear_Pa": -0.0006601782616783014,
+                "outer_shear_Pa": -0.0006608261794150971,
+                "inner_drag_fraction": -0.0003725329023156476
+              },
+              "max_node_error_K": 0.2570641751724452,
+              "defects": {
+                "mass": 0.0,
+                "force": 1.2323110805558314e-13,
+                "work": 6.661338147750939e-16,
+                "drag": 5.551115123125783e-16,
+                "heat": 1.2884643122517862e-14,
+                "thermal": 1.427191298621266e-15,
+                "conduction": 0.0
+              }
+            },
+            "hot_outside": {
+              "values": {
+                "drop_100mm_Pa": 106.93958506294626,
+                "heat_inner_W_m": -333.72238047156435,
+                "inner_shear_Pa": 0.3758221672271497,
+                "outer_shear_Pa": 0.21328552852653138,
+                "inner_drag_fraction": 0.46824214271474496
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0012732092919034432,
+                "heat_inner_W_m": -0.0013151353662768095,
+                "inner_shear_Pa": -0.0008465461334646873,
+                "outer_shear_Pa": -0.0008378884900496208,
+                "inner_drag_fraction": -0.0002915615820390238
+              },
+              "max_node_error_K": 0.2570641751724452,
+              "defects": {
+                "mass": 0.0,
+                "force": 1.8805943823986667e-13,
+                "work": 2.220446049250313e-16,
+                "drag": 5.551115123125783e-16,
+                "heat": 1.2884643122517862e-14,
+                "thermal": 1.427191298621266e-15,
+                "conduction": 0.0
+              }
+            },
+            "fixed_midpoint": {
+              "values": {
+                "drop_100mm_Pa": 110.81734345657479,
+                "heat_inner_W_m": 333.72238047156435,
+                "inner_shear_Pa": 0.3226150885868853,
+                "outer_shear_Pa": 0.25441890781764276,
+                "inner_drag_fraction": 0.38788549630196106
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0011672187851344829,
+                "heat_inner_W_m": -0.0013151353662768095,
+                "inner_shear_Pa": -0.0007805959710545096,
+                "outer_shear_Pa": -0.0007783986641337615,
+                "inner_drag_fraction": -0.00033166521602068233
+              },
+              "max_node_error_K": 0.2570641751724452,
+              "defects": {
+                "mass": 1.1102230246251565e-16,
+                "force": 1.2096083725414543e-13,
+                "work": 2.220446049250313e-15,
+                "drag": 4.218847493575595e-15,
+                "heat": 1.2884643122517862e-14,
+                "thermal": 1.427191298621266e-15,
+                "conduction": 0.0
+              }
+            }
+          }
+        },
+        {
+          "diameter_cells": 32.37,
+          "gap_cells": 8.0925,
+          "shift_cells": [
+            0.21,
+            0.37
+          ],
+          "responses": {
+            "hot_inside": {
+              "values": {
+                "drop_100mm_Pa": 129.09948497430648,
+                "heat_inner_W_m": 333.7205097363429,
+                "inner_shear_Pa": 0.29923575670356506,
+                "outer_shear_Pa": 0.33467024862311623,
+                "inner_drag_fraction": 0.30882887867280573
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0010060154152403689,
+                "heat_inner_W_m": -0.0013207336571340322,
+                "inner_shear_Pa": -0.0006716724807791508,
+                "outer_shear_Pa": -0.0006626182434250616,
+                "inner_drag_fraction": -0.0003786684651310157
+              },
+              "max_node_error_K": 0.29849756343787703,
+              "defects": {
+                "mass": 0.0,
+                "force": 1.0038882195519317e-12,
+                "work": 6.661338147750939e-16,
+                "drag": 1.1102230246251565e-16,
+                "heat": 2.6098784384170706e-14,
+                "thermal": 2.834437768682402e-15,
+                "conduction": 0.0
+              }
+            },
+            "hot_outside": {
+              "values": {
+                "drop_100mm_Pa": 106.93964055446868,
+                "heat_inner_W_m": -333.7205097363429,
+                "inner_shear_Pa": 0.37581914093590524,
+                "outer_shear_Pa": 0.21328527731829375,
+                "inner_drag_fraction": 0.46824063719885634
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0012726910472322661,
+                "heat_inner_W_m": -0.0013207336571340322,
+                "inner_shear_Pa": -0.000854591772101676,
+                "outer_shear_Pa": -0.0008390653057241959,
+                "inner_drag_fraction": -0.0002947758953200097
+              },
+              "max_node_error_K": 0.29849756343787703,
+              "defects": {
+                "mass": 0.0,
+                "force": 1.3802948710042956e-13,
+                "work": 1.6653345369377348e-15,
+                "drag": 8.881784197001252e-16,
+                "heat": 2.6098784384170706e-14,
+                "thermal": 2.834437768682402e-15,
+                "conduction": 0.0
+              }
+            },
+            "fixed_midpoint": {
+              "values": {
+                "drop_100mm_Pa": 110.81744020785389,
+                "heat_inner_W_m": 333.7205097363429,
+                "inner_shear_Pa": 0.32261228681070414,
+                "outer_shear_Pa": 0.2544186553306579,
+                "inner_drag_fraction": 0.3878838665855135
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0011663467343689948,
+                "heat_inner_W_m": -0.0013207336571340322,
+                "inner_shear_Pa": -0.0007892737707763109,
+                "outer_shear_Pa": -0.0007793902981735323,
+                "inner_drag_fraction": -0.00033586536256613453
+              },
+              "max_node_error_K": 0.29849756343787703,
+              "defects": {
+                "mass": 1.1102230246251565e-16,
+                "force": 4.0104845931419027e-13,
+                "work": 7.771561172376096e-16,
+                "drag": 4.884981308350689e-15,
+                "heat": 2.6098784384170706e-14,
+                "thermal": 2.834437768682402e-15,
+                "conduction": 0.0
+              }
+            }
+          }
+        },
+        {
+          "diameter_cells": 32.37,
+          "gap_cells": 8.0925,
+          "shift_cells": [
+            0.5,
+            0.5
+          ],
+          "responses": {
+            "hot_inside": {
+              "values": {
+                "drop_100mm_Pa": 129.09942775810745,
+                "heat_inner_W_m": 333.72216651720754,
+                "inner_shear_Pa": 0.2992353069324581,
+                "outer_shear_Pa": 0.33467023601622864,
+                "inner_drag_fraction": 0.3088286014013448
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0010064581640140124,
+                "heat_inner_W_m": -0.0013157756379228447,
+                "inner_shear_Pa": -0.0006731745372614562,
+                "outer_shear_Pa": -0.0006626558880441502,
+                "inner_drag_fraction": -0.0003795659410021912
+              },
+              "max_node_error_K": 0.30881272126259773,
+              "defects": {
+                "mass": 0.0,
+                "force": 1.0338011845212745e-13,
+                "work": 6.661338147750939e-16,
+                "drag": 9.992007221626409e-16,
+                "heat": 2.267538957576221e-14,
+                "thermal": 4.441262482928778e-16,
+                "conduction": 2.4424906541753444e-15
+              }
+            },
+            "hot_outside": {
+              "values": {
+                "drop_100mm_Pa": 106.93983126003087,
+                "heat_inner_W_m": -333.72216651720754,
+                "inner_shear_Pa": 0.3758198807892544,
+                "outer_shear_Pa": 0.21328559335662556,
+                "inner_drag_fraction": 0.46824079986423767
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0012709100158772024,
+                "heat_inner_W_m": -0.0013157756379228447,
+                "inner_shear_Pa": -0.00085262481247661,
+                "outer_shear_Pa": -0.0008375847855544016,
+                "inner_drag_fraction": -0.0002944286007484642
+              },
+              "max_node_error_K": 0.30881272126259773,
+              "defects": {
+                "mass": 0.0,
+                "force": 1.0231592550894643e-13,
+                "work": 6.661338147750939e-16,
+                "drag": 2.220446049250313e-16,
+                "heat": 2.267538957576221e-14,
+                "thermal": 4.441262482928778e-16,
+                "conduction": 2.4424906541753444e-15
+              }
+            },
+            "fixed_midpoint": {
+              "values": {
+                "drop_100mm_Pa": 110.81758534228652,
+                "heat_inner_W_m": 333.72216651720754,
+                "inner_shear_Pa": 0.322612670402034,
+                "outer_shear_Pa": 0.25441898297091575,
+                "inner_drag_fraction": 0.3878838826444634
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0011650385904947713,
+                "heat_inner_W_m": -0.0013157756379228447,
+                "inner_shear_Pa": -0.0007880856927428015,
+                "outer_shear_Pa": -0.0007781035022119687,
+                "inner_drag_fraction": -0.0003358239750332892
+              },
+              "max_node_error_K": 0.30881272126259773,
+              "defects": {
+                "mass": 2.220446049250313e-16,
+                "force": 1.1097438065272505e-13,
+                "work": 1.5543122344752192e-15,
+                "drag": 4.884981308350689e-15,
+                "heat": 2.267538957576221e-14,
+                "thermal": 4.441262482928778e-16,
+                "conduction": 2.4424906541753444e-15
+              }
+            }
+          }
+        },
+        {
+          "diameter_cells": 64.37,
+          "gap_cells": 16.0925,
+          "shift_cells": [
+            0.0,
+            0.0
+          ],
+          "responses": {
+            "hot_inside": {
+              "values": {
+                "drop_100mm_Pa": 129.19443865930523,
+                "heat_inner_W_m": 334.049607954301,
+                "inner_shear_Pa": 0.2993787399095825,
+                "outer_shear_Pa": 0.3348314780723049,
+                "inner_drag_fraction": 0.3089140723774127
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0002712474946185983,
+                "heat_inner_W_m": -0.0003358868848309937,
+                "inner_shear_Pa": -0.0001941654819269667,
+                "outer_shear_Pa": -0.00018118131774325086,
+                "inner_drag_fraction": -0.0001029123739144655
+              },
+              "max_node_error_K": 0.0671676494492317,
+              "defects": {
+                "mass": 0.0,
+                "force": 5.744306575841551e-13,
+                "work": 2.55351295663786e-15,
+                "drag": 8.43769498715119e-15,
+                "heat": 7.735177668180587e-14,
+                "thermal": 1.9143517817616302e-15,
+                "conduction": 1.8207657603852567e-14
+              }
+            },
+            "hot_outside": {
+              "values": {
+                "drop_100mm_Pa": 107.04019791013546,
+                "heat_inner_W_m": -334.049607954301,
+                "inner_shear_Pa": 0.3760539754558306,
+                "outer_shear_Pa": 0.21341700658908064,
+                "inner_drag_fraction": 0.46834278778293
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.00033356897145409015,
+                "heat_inner_W_m": -0.0003358868848309937,
+                "inner_shear_Pa": -0.00023026531631631375,
+                "outer_shear_Pa": -0.00022196344580727168,
+                "inner_drag_fraction": -7.668189742471299e-05
+              },
+              "max_node_error_K": 0.0671676494492317,
+              "defects": {
+                "mass": 2.220446049250313e-16,
+                "force": 5.992595092596189e-13,
+                "work": 0.0,
+                "drag": 7.105427357601002e-15,
+                "heat": 7.735177668180587e-14,
+                "thermal": 1.9143517817616302e-15,
+                "conduction": 1.8207657603852567e-14
+              }
+            },
+            "fixed_midpoint": {
+              "values": {
+                "drop_100mm_Pa": 110.91300809243091,
+                "heat_inner_W_m": 334.049607954301,
+                "inner_shear_Pa": 0.32279831178369756,
+                "outer_shear_Pa": 0.254564897284451,
+                "inner_drag_fraction": 0.38797998921775395
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0003049622888530168,
+                "heat_inner_W_m": -0.0003358868848309937,
+                "inner_shear_Pa": -0.00021310802644247673,
+                "outer_shear_Pa": -0.000205030001979023,
+                "inner_drag_fraction": -8.813567784471399e-05
+              },
+              "max_node_error_K": 0.0671676494492317,
+              "defects": {
+                "mass": 1.1102230246251565e-16,
+                "force": 6.646065535148055e-13,
+                "work": 4.440892098500626e-16,
+                "drag": 4.218847493575595e-15,
+                "heat": 7.735177668180587e-14,
+                "thermal": 1.9143517817616302e-15,
+                "conduction": 1.8207657603852567e-14
+              }
+            }
+          }
+        },
+        {
+          "diameter_cells": 64.37,
+          "gap_cells": 16.0925,
+          "shift_cells": [
+            0.21,
+            0.37
+          ],
+          "responses": {
+            "hot_inside": {
+              "values": {
+                "drop_100mm_Pa": 129.1939387862736,
+                "heat_inner_W_m": 334.0486764692571,
+                "inner_shear_Pa": 0.2993774810365791,
+                "outer_shear_Pa": 0.33483056960535745,
+                "inner_drag_fraction": 0.30891376355474137
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0002751155979789921,
+                "heat_inner_W_m": -0.0003386744114382001,
+                "inner_shear_Pa": -0.00019836961671004794,
+                "outer_shear_Pa": -0.00018389403267504711,
+                "inner_drag_fraction": -0.00010391197515391415
+              },
+              "max_node_error_K": 0.07634000468641489,
+              "defects": {
+                "mass": 0.0,
+                "force": 2.371270644594304e-12,
+                "work": 3.1086244689504383e-15,
+                "drag": 7.882583474838611e-15,
+                "heat": 6.484884743580086e-14,
+                "thermal": 4.746010359692683e-15,
+                "conduction": 2.3647750424515834e-14
+              }
+            },
+            "hot_outside": {
+              "values": {
+                "drop_100mm_Pa": 107.03973024967632,
+                "heat_inner_W_m": -334.0486764692571,
+                "inner_shear_Pa": 0.37605231836760444,
+                "outer_shear_Pa": 0.21341635736118492,
+                "inner_drag_fraction": 0.46834245928512575
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0003379365312236038,
+                "heat_inner_W_m": -0.0003386744114382001,
+                "inner_shear_Pa": -0.00023467081862271755,
+                "outer_shear_Pa": -0.00022500483318887987,
+                "inner_drag_fraction": -7.738324827910592e-05
+              },
+              "max_node_error_K": 0.07634000468641489,
+              "defects": {
+                "mass": 2.220446049250313e-16,
+                "force": 2.560350897681779e-12,
+                "work": 1.6653345369377348e-15,
+                "drag": 6.217248937900877e-15,
+                "heat": 6.484884743580086e-14,
+                "thermal": 4.746010359692683e-15,
+                "conduction": 2.3647750424515834e-14
+              }
+            },
+            "fixed_midpoint": {
+              "values": {
+                "drop_100mm_Pa": 110.91255186040381,
+                "heat_inner_W_m": 334.0486764692571,
+                "inner_shear_Pa": 0.32279693280996385,
+                "outer_shear_Pa": 0.25456416337813237,
+                "inner_drag_fraction": 0.38797967013561985
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0003090744565904524,
+                "heat_inner_W_m": -0.0003386744114382001,
+                "inner_shear_Pa": -0.00021737905207364072,
+                "outer_shear_Pa": -0.00020791239406692252,
+                "inner_drag_fraction": -8.895802441022393e-05
+              },
+              "max_node_error_K": 0.07634000468641489,
+              "defects": {
+                "mass": 1.1102230246251565e-16,
+                "force": 1.3107147498957608e-12,
+                "work": 4.440892098500626e-16,
+                "drag": 4.6629367034256575e-15,
+                "heat": 6.484884743580086e-14,
+                "thermal": 4.746010359692683e-15,
+                "conduction": 2.3647750424515834e-14
+              }
+            }
+          }
+        },
+        {
+          "diameter_cells": 64.37,
+          "gap_cells": 16.0925,
+          "shift_cells": [
+            0.5,
+            0.5
+          ],
+          "responses": {
+            "hot_inside": {
+              "values": {
+                "drop_100mm_Pa": 129.19452633373325,
+                "heat_inner_W_m": 334.04975909906864,
+                "inner_shear_Pa": 0.29937872038554286,
+                "outer_shear_Pa": 0.33483160233355913,
+                "inner_drag_fraction": 0.30891398950742016
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0002705690548385764,
+                "heat_inner_W_m": -0.00033543457476536975,
+                "inner_shear_Pa": -0.00019423068444868186,
+                "outer_shear_Pa": -0.0001808102691753799,
+                "inner_drag_fraction": -0.00010318060858416356
+              },
+              "max_node_error_K": 0.07299493519178668,
+              "defects": {
+                "mass": 0.0,
+                "force": 5.852541588637739e-13,
+                "work": 2.55351295663786e-15,
+                "drag": 7.105427357601002e-15,
+                "heat": 6.273487479633055e-14,
+                "thermal": 9.97057768536722e-16,
+                "conduction": 1.532107773982716e-14
+              }
+            },
+            "hot_outside": {
+              "values": {
+                "drop_100mm_Pa": 107.04028456557565,
+                "heat_inner_W_m": -334.04975909906864,
+                "inner_shear_Pa": 0.37605407640668653,
+                "outer_shear_Pa": 0.21341710046474746,
+                "inner_drag_fraction": 0.4683427570899842
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0003327596817077616,
+                "heat_inner_W_m": -0.00033543457476536975,
+                "inner_shear_Pa": -0.00022999693034764235,
+                "outer_shear_Pa": -0.00022152367377903381,
+                "inner_drag_fraction": -7.674742761543119e-05
+              },
+              "max_node_error_K": 0.07299493519178668,
+              "defects": {
+                "mass": 0.0,
+                "force": 7.458845970946073e-13,
+                "work": 2.886579864025407e-15,
+                "drag": 7.105427357601002e-15,
+                "heat": 6.273487479633055e-14,
+                "thermal": 9.97057768536722e-16,
+                "conduction": 1.532107773982716e-14
+              }
+            },
+            "fixed_midpoint": {
+              "values": {
+                "drop_100mm_Pa": 110.91309389554543,
+                "heat_inner_W_m": 334.04975909906864,
+                "inner_shear_Pa": 0.3227983639157632,
+                "outer_shear_Pa": 0.25456500744423033,
+                "inner_drag_fraction": 0.38797993624680943
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0003041889174579815,
+                "heat_inner_W_m": -0.00033543457476536975,
+                "inner_shear_Pa": -0.00021294656043102655,
+                "outer_shear_Pa": -0.0002045973531948908,
+                "inner_drag_fraction": -8.827219590590296e-05
+              },
+              "max_node_error_K": 0.07299493519178668,
+              "defects": {
+                "mass": 2.220446049250313e-16,
+                "force": 6.449834396995081e-13,
+                "work": 1.9984014443252818e-15,
+                "drag": 4.218847493575595e-15,
+                "heat": 6.273487479633055e-14,
+                "thermal": 9.97057768536722e-16,
+                "conduction": 1.532107773982716e-14
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "radius_ratio": 0.8,
+      "reference": {
+        "hot_inside": {
+          "drop_100mm_Pa": 1588.9918625190685,
+          "heat_inner_W_m": 1038.0015097891762,
+          "inner_shear_Pa": 1.3628140408858895,
+          "outer_shear_Pa": 1.7699341198256113,
+          "inner_drag_fraction": 0.3811820208584292
+        },
+        "hot_outside": {
+          "drop_100mm_Pa": 1493.661913299414,
+          "heat_inner_W_m": -1038.0015097891762,
+          "inner_shear_Pa": 1.8319955269481154,
+          "outer_shear_Pa": 1.222995022380452,
+          "inner_drag_fraction": 0.54511682124946
+        },
+        "fixed_midpoint": {
+          "drop_100mm_Pa": 1454.7876937549963,
+          "heat_inner_W_m": 1038.0015097891762,
+          "inner_shear_Pa": 1.5153034175182238,
+          "outer_shear_Pa": 1.4063751147444132,
+          "inner_drag_fraction": 0.46293228108449735
+        }
+      },
+      "relative_quadrature_change": 3.9968028886505635e-15,
+      "samples": [
+        {
+          "diameter_cells": 16.37,
+          "gap_cells": 1.6369999999999998,
+          "shift_cells": [
+            0.0,
+            0.0
+          ],
+          "responses": {
+            "hot_inside": {
+              "values": {
+                "drop_100mm_Pa": 1687.4205485704615,
+                "heat_inner_W_m": 1060.9122688199304,
+                "inner_shear_Pa": 1.3984913454314656,
+                "outer_shear_Pa": 1.8326756484035478,
+                "inner_drag_fraction": 0.3855095017115468
+              },
+              "errors": {
+                "drop_100mm_Pa": 0.06194410957860508,
+                "heat_inner_W_m": 0.022071990083528448,
+                "inner_shear_Pa": 0.0261791436507246,
+                "outer_shear_Pa": 0.03544851069604693,
+                "inner_drag_fraction": 0.011352793721414178
+              },
+              "max_node_error_K": 9.961886124050864,
+              "defects": {
+                "mass": 2.220446049250313e-16,
+                "force": 2.582709485807217e-15,
+                "work": 0.0,
+                "drag": 3.3306690738754696e-16,
+                "heat": 5.399834628586196e-16,
+                "thermal": 1.389768440860961e-16,
+                "conduction": 0.0
+              }
+            },
+            "hot_outside": {
+              "values": {
+                "drop_100mm_Pa": 1584.724893149279,
+                "heat_inner_W_m": -1060.9122688199304,
+                "inner_shear_Pa": 1.8651239291100903,
+                "outer_shear_Pa": 1.2675289469786644,
+                "inner_drag_fraction": 0.5474600730806909
+              },
+              "errors": {
+                "drop_100mm_Pa": 0.06096625952569967,
+                "heat_inner_W_m": 0.022071990083528448,
+                "inner_shear_Pa": 0.018083233105466556,
+                "outer_shear_Pa": 0.03641382326440801,
+                "inner_drag_fraction": 0.00429862323063146
+              },
+              "max_node_error_K": 9.961886124050864,
+              "defects": {
+                "mass": 2.220446049250313e-16,
+                "force": 3.695417306256427e-15,
+                "work": 2.220446049250313e-16,
+                "drag": 2.220446049250313e-16,
+                "heat": 5.399834628586196e-16,
+                "thermal": 1.389768440860961e-16,
+                "conduction": 0.0
+              }
+            },
+            "fixed_midpoint": {
+              "values": {
+                "drop_100mm_Pa": 1536.5913888055047,
+                "heat_inner_W_m": 1060.9122688199304,
+                "inner_shear_Pa": 1.539705026442239,
+                "outer_shear_Pa": 1.4499952645226013,
+                "inner_drag_fraction": 0.4660985689179358
+              },
+              "errors": {
+                "drop_100mm_Pa": 0.05623067572104801,
+                "heat_inner_W_m": 0.022071990083528448,
+                "inner_shear_Pa": 0.016103447429677287,
+                "outer_shear_Pa": 0.031016013665824405,
+                "inner_drag_fraction": 0.006839635002382716
+              },
+              "max_node_error_K": 9.961886124050864,
+              "defects": {
+                "mass": 0.0,
+                "force": 2.83622379318864e-15,
+                "work": 1.1102230246251565e-16,
+                "drag": 0.0,
+                "heat": 5.399834628586196e-16,
+                "thermal": 1.389768440860961e-16,
+                "conduction": 0.0
+              }
+            }
+          }
+        },
+        {
+          "diameter_cells": 16.37,
+          "gap_cells": 1.6369999999999998,
+          "shift_cells": [
+            0.21,
+            0.37
+          ],
+          "responses": {
+            "hot_inside": {
+              "values": {
+                "drop_100mm_Pa": 1662.4908155846533,
+                "heat_inner_W_m": 1052.6265068583273,
+                "inner_shear_Pa": 1.4000859115906483,
+                "outer_shear_Pa": 1.8071292508147487,
+                "inner_drag_fraction": 0.3824680934823647
+              },
+              "errors": {
+                "drop_100mm_Pa": 0.04625508462268968,
+                "heat_inner_W_m": 0.014089572058639366,
+                "inner_shear_Pa": 0.02734919775300404,
+                "outer_shear_Pa": 0.021014980485715595,
+                "inner_drag_fraction": 0.0033739068307556686
+              },
+              "max_node_error_K": 7.488847262230081,
+              "defects": {
+                "mass": 2.220446049250313e-16,
+                "force": 8.929274127352256e-15,
+                "work": 1.1102230246251565e-16,
+                "drag": 2.220446049250313e-16,
+                "heat": 9.492452599781653e-17,
+                "thermal": 2.41561257417857e-16,
+                "conduction": 4.440892098500626e-16
+              }
+            },
+            "hot_outside": {
+              "values": {
+                "drop_100mm_Pa": 1561.682263129959,
+                "heat_inner_W_m": -1052.6265068583273,
+                "inner_shear_Pa": 1.873896590964622,
+                "outer_shear_Pa": 1.2509128858788174,
+                "inner_drag_fraction": 0.544945064396326
+              },
+              "errors": {
+                "drop_100mm_Pa": 0.04553932133162042,
+                "heat_inner_W_m": 0.014089572058639366,
+                "inner_shear_Pa": 0.022871815678670693,
+                "outer_shear_Pa": 0.02282745472179082,
+                "inner_drag_fraction": -0.0003150826509819016
+              },
+              "max_node_error_K": 7.488847262230081,
+              "defects": {
+                "mass": 0.0,
+                "force": 5.406894858158186e-15,
+                "work": 2.220446049250313e-16,
+                "drag": 2.220446049250313e-16,
+                "heat": 9.492452599781653e-17,
+                "thermal": 2.41561257417857e-16,
+                "conduction": 4.440892098500626e-16
+              }
+            },
+            "fixed_midpoint": {
+              "values": {
+                "drop_100mm_Pa": 1513.202164884585,
+                "heat_inner_W_m": 1052.6265068583273,
+                "inner_shear_Pa": 1.543867230943471,
+                "outer_shear_Pa": 1.4294057725037568,
+                "inner_drag_fraction": 0.4633538495627899
+              },
+              "errors": {
+                "drop_100mm_Pa": 0.040153261799193096,
+                "heat_inner_W_m": 0.014089572058639366,
+                "inner_shear_Pa": 0.01885022702055883,
+                "outer_shear_Pa": 0.016375899657133042,
+                "inner_drag_fraction": 0.0009106482643745917
+              },
+              "max_node_error_K": 7.488847262230081,
+              "defects": {
+                "mass": 2.220446049250313e-16,
+                "force": 3.330072454616465e-14,
+                "work": 2.220446049250313e-16,
+                "drag": 0.0,
+                "heat": 9.492452599781653e-17,
+                "thermal": 2.41561257417857e-16,
+                "conduction": 4.440892098500626e-16
+              }
+            }
+          }
+        },
+        {
+          "diameter_cells": 16.37,
+          "gap_cells": 1.6369999999999998,
+          "shift_cells": [
+            0.5,
+            0.5
+          ],
+          "responses": {
+            "hot_inside": {
+              "values": {
+                "drop_100mm_Pa": 1670.6460917974903,
+                "heat_inner_W_m": 1054.9986150871946,
+                "inner_shear_Pa": 1.3919683231126185,
+                "outer_shear_Pa": 1.813012422282914,
+                "inner_drag_fraction": 0.38363177019570965
+              },
+              "errors": {
+                "drop_100mm_Pa": 0.05138744332458267,
+                "heat_inner_W_m": 0.01637483677790663,
+                "inner_shear_Pa": 0.021392707553686163,
+                "outer_shear_Pa": 0.024338929892795846,
+                "inner_drag_fraction": 0.006426717954229666
+              },
+              "max_node_error_K": 10.329881441953773,
+              "defects": {
+                "mass": 1.1102230246251565e-16,
+                "force": 1.5896410346003077e-14,
+                "work": 3.3306690738754696e-16,
+                "drag": 0.0,
+                "heat": 1.5027493462952951e-15,
+                "thermal": 3.1570364417968387e-16,
+                "conduction": 2.220446049250313e-16
+              }
+            },
+            "hot_outside": {
+              "values": {
+                "drop_100mm_Pa": 1565.756761523954,
+                "heat_inner_W_m": -1054.9986150871946,
+                "inner_shear_Pa": 1.8545314644662354,
+                "outer_shear_Pa": 1.2533502449542113,
+                "inner_drag_fraction": 0.5453553562164243
+              },
+              "errors": {
+                "drop_100mm_Pa": 0.04826717986353857,
+                "heat_inner_W_m": 0.01637483677790663,
+                "inner_shear_Pa": 0.012301305972980181,
+                "outer_shear_Pa": 0.024820397481811085,
+                "inner_drag_fraction": 0.00043758504171176327
+              },
+              "max_node_error_K": 10.329881441953773,
+              "defects": {
+                "mass": 0.0,
+                "force": 1.0242017951638002e-14,
+                "work": 0.0,
+                "drag": 0.0,
+                "heat": 1.5027493462952951e-15,
+                "thermal": 3.1570364417968387e-16,
+                "conduction": 2.220446049250313e-16
+              }
+            },
+            "fixed_midpoint": {
+              "values": {
+                "drop_100mm_Pa": 1518.5099262844947,
+                "heat_inner_W_m": 1054.9986150871946,
+                "inner_shear_Pa": 1.5305860689421957,
+                "outer_shear_Pa": 1.4327783307571984,
+                "inner_drag_fraction": 0.46409810342090596
+              },
+              "errors": {
+                "drop_100mm_Pa": 0.04380174014602978,
+                "heat_inner_W_m": 0.01637483677790663,
+                "inner_shear_Pa": 0.010085538808459749,
+                "outer_shear_Pa": 0.018773949948327706,
+                "inner_drag_fraction": 0.0025183431444388837
+              },
+              "max_node_error_K": 10.329881441953773,
+              "defects": {
+                "mass": 0.0,
+                "force": 9.506860971108741e-15,
+                "work": 0.0,
+                "drag": 0.0,
+                "heat": 1.5027493462952951e-15,
+                "thermal": 3.1570364417968387e-16,
+                "conduction": 2.220446049250313e-16
+              }
+            }
+          }
+        },
+        {
+          "diameter_cells": 32.37,
+          "gap_cells": 3.236999999999999,
+          "shift_cells": [
+            0.0,
+            0.0
+          ],
+          "responses": {
+            "hot_inside": {
+              "values": {
+                "drop_100mm_Pa": 1589.097091140563,
+                "heat_inner_W_m": 1037.1881897884978,
+                "inner_shear_Pa": 1.363366371329757,
+                "outer_shear_Pa": 1.7703910628110269,
+                "inner_drag_fraction": 0.3811929181919803
+              },
+              "errors": {
+                "drop_100mm_Pa": 6.622351188600994e-05,
+                "heat_inner_W_m": -0.0007835441403584165,
+                "inner_shear_Pa": 0.00040528672826734,
+                "outer_shear_Pa": 0.00025816948794710193,
+                "inner_drag_fraction": 2.858826742802023e-05
+              },
+              "max_node_error_K": 0.37158286771295934,
+              "defects": {
+                "mass": 0.0,
+                "force": 1.763512851366486e-14,
+                "work": 1.1102230246251565e-16,
+                "drag": 2.220446049250313e-16,
+                "heat": 1.8625241608677594e-15,
+                "thermal": 3.082798611091464e-16,
+                "conduction": 1.9984014443252818e-15
+              }
+            },
+            "hot_outside": {
+              "values": {
+                "drop_100mm_Pa": 1493.290801721343,
+                "heat_inner_W_m": -1037.1881897884978,
+                "inner_shear_Pa": 1.832029398490975,
+                "outer_shear_Pa": 1.2230110010125563,
+                "inner_drag_fraction": 0.5450931537086492
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.00024845754903879413,
+                "heat_inner_W_m": -0.0007835441403584165,
+                "inner_shear_Pa": 1.8488878581468526e-05,
+                "outer_shear_Pa": 1.3065165280323754e-05,
+                "inner_drag_fraction": -4.341737383295463e-05
+              },
+              "max_node_error_K": 0.37158286771295934,
+              "defects": {
+                "mass": 1.1102230246251565e-16,
+                "force": 1.2659627171139378e-14,
+                "work": 0.0,
+                "drag": 0.0,
+                "heat": 1.8625241608677594e-15,
+                "thermal": 3.082798611091464e-16,
+                "conduction": 1.9984014443252818e-15
+              }
+            },
+            "fixed_midpoint": {
+              "values": {
+                "drop_100mm_Pa": 1453.721360950126,
+                "heat_inner_W_m": 1037.1881897884978,
+                "inner_shear_Pa": 1.514584251936113,
+                "outer_shear_Pa": 1.405701584499301,
+                "inner_drag_fraction": 0.4629082743582521
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0007329817329688737,
+                "heat_inner_W_m": -0.0007835441403584165,
+                "inner_shear_Pa": -0.0004746017027327243,
+                "outer_shear_Pa": -0.00047891223191520726,
+                "inner_drag_fraction": -5.185796546525179e-05
+              },
+              "max_node_error_K": 0.37158286771295934,
+              "defects": {
+                "mass": 1.1102230246251565e-16,
+                "force": 2.2391059955484726e-14,
+                "work": 1.1102230246251565e-16,
+                "drag": 6.661338147750939e-16,
+                "heat": 1.8625241608677594e-15,
+                "thermal": 3.082798611091464e-16,
+                "conduction": 1.9984014443252818e-15
+              }
+            }
+          }
+        },
+        {
+          "diameter_cells": 32.37,
+          "gap_cells": 3.236999999999999,
+          "shift_cells": [
+            0.21,
+            0.37
+          ],
+          "responses": {
+            "hot_inside": {
+              "values": {
+                "drop_100mm_Pa": 1589.1715501140386,
+                "heat_inner_W_m": 1037.2115331430946,
+                "inner_shear_Pa": 1.3634003474364567,
+                "outer_shear_Pa": 1.7704325170875193,
+                "inner_drag_fraction": 0.38119327866990993
+              },
+              "errors": {
+                "drop_100mm_Pa": 0.00011308276600319189,
+                "heat_inner_W_m": -0.000761055392146881,
+                "inner_shear_Pa": 0.00043021757406158656,
+                "outer_shear_Pa": 0.0002815908548940982,
+                "inner_drag_fraction": 2.9533951930282853e-05
+              },
+              "max_node_error_K": 0.36767631596705996,
+              "defects": {
+                "mass": 0.0,
+                "force": 1.94949881519929e-13,
+                "work": 0.0,
+                "drag": 6.661338147750939e-16,
+                "heat": 4.084616229759095e-15,
+                "thermal": 8.220611280018304e-16,
+                "conduction": 1.6653345369377348e-15
+              }
+            },
+            "hot_outside": {
+              "values": {
+                "drop_100mm_Pa": 1493.376652245638,
+                "heat_inner_W_m": -1037.2115331430946,
+                "inner_shear_Pa": 1.8320952217309996,
+                "outer_shear_Pa": 1.2230514228026503,
+                "inner_drag_fraction": 0.5450938730108592
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.00019098100529713058,
+                "heat_inner_W_m": -0.000761055392146881,
+                "inner_shear_Pa": 5.441868247912929e-05,
+                "outer_shear_Pa": 4.6116640841642464e-05,
+                "inner_drag_fraction": -4.2097836108312414e-05
+              },
+              "max_node_error_K": 0.36767631596705996,
+              "defects": {
+                "mass": 1.1102230246251565e-16,
+                "force": 2.403637775094493e-13,
+                "work": 1.1102230246251565e-16,
+                "drag": 6.661338147750939e-16,
+                "heat": 4.084616229759095e-15,
+                "thermal": 8.220611280018304e-16,
+                "conduction": 1.6653345369377348e-15
+              }
+            },
+            "fixed_midpoint": {
+              "values": {
+                "drop_100mm_Pa": 1453.822021513336,
+                "heat_inner_W_m": 1037.2115331430946,
+                "inner_shear_Pa": 1.5146577942849873,
+                "outer_shear_Pa": 1.405764128808616,
+                "inner_drag_fraction": 0.4629092900981389
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0006637891190622858,
+                "heat_inner_W_m": -0.000761055392146881,
+                "inner_shear_Pa": -0.00042606861818739183,
+                "outer_shear_Pa": -0.00043444023531957754,
+                "inner_drag_fraction": -4.966382189763863e-05
+              },
+              "max_node_error_K": 0.36767631596705996,
+              "defects": {
+                "mass": 2.220446049250313e-16,
+                "force": 2.7390305619299e-13,
+                "work": 0.0,
+                "drag": 6.661338147750939e-16,
+                "heat": 4.084616229759095e-15,
+                "thermal": 8.220611280018304e-16,
+                "conduction": 1.6653345369377348e-15
+              }
+            }
+          }
+        },
+        {
+          "diameter_cells": 32.37,
+          "gap_cells": 3.236999999999999,
+          "shift_cells": [
+            0.5,
+            0.5
+          ],
+          "responses": {
+            "hot_inside": {
+              "values": {
+                "drop_100mm_Pa": 1589.1150630518976,
+                "heat_inner_W_m": 1037.2064114171133,
+                "inner_shear_Pa": 1.363360722471461,
+                "outer_shear_Pa": 1.77038176651248,
+                "inner_drag_fraction": 0.38119318835837107
+              },
+              "errors": {
+                "drop_100mm_Pa": 7.753377203179035e-05,
+                "heat_inner_W_m": -0.0007659896103855424,
+                "inner_shear_Pa": 0.00040114173259908625,
+                "outer_shear_Pa": 0.00025291714638098206,
+                "inner_drag_fraction": 2.9297026960195538e-05
+              },
+              "max_node_error_K": 0.33127493987092294,
+              "defects": {
+                "mass": 0.0,
+                "force": 3.1227647559637355e-14,
+                "work": 0.0,
+                "drag": 0.0,
+                "heat": 4.508513761819197e-15,
+                "thermal": 4.110325936701263e-16,
+                "conduction": 2.220446049250313e-16
+              }
+            },
+            "hot_outside": {
+              "values": {
+                "drop_100mm_Pa": 1493.334150347913,
+                "heat_inner_W_m": -1037.2064114171133,
+                "inner_shear_Pa": 1.8320564451193964,
+                "outer_shear_Pa": 1.2230240049074361,
+                "inner_drag_fraction": 0.5450941872636278
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.00021943583657224597,
+                "heat_inner_W_m": -0.0007659896103855424,
+                "inner_shear_Pa": 3.325235808970817e-05,
+                "outer_shear_Pa": 2.3697992594939876e-05,
+                "inner_drag_fraction": -4.152134909429783e-05
+              },
+              "max_node_error_K": 0.33127493987092294,
+              "defects": {
+                "mass": 0.0,
+                "force": 2.906280744915184e-14,
+                "work": 2.220446049250313e-16,
+                "drag": 2.220446049250313e-16,
+                "heat": 4.508513761819197e-15,
+                "thermal": 4.110325936701263e-16,
+                "conduction": 2.220446049250313e-16
+              }
+            },
+            "fixed_midpoint": {
+              "values": {
+                "drop_100mm_Pa": 1453.79363798768,
+                "heat_inner_W_m": 1037.2064114171133,
+                "inner_shear_Pa": 1.5146399805469875,
+                "outer_shear_Pa": 1.4057448845481393,
+                "inner_drag_fraction": 0.4629097733025943
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0006832995436952816,
+                "heat_inner_W_m": -0.0007659896103855424,
+                "inner_shear_Pa": -0.00043782450667406714,
+                "outer_shear_Pa": -0.00044812382533410133,
+                "inner_drag_fraction": -4.862003109895596e-05
+              },
+              "max_node_error_K": 0.33127493987092294,
+              "defects": {
+                "mass": 1.1102230246251565e-16,
+                "force": 3.6812918595907416e-14,
+                "work": 1.1102230246251565e-16,
+                "drag": 6.661338147750939e-16,
+                "heat": 4.508513761819197e-15,
+                "thermal": 4.110325936701263e-16,
+                "conduction": 2.220446049250313e-16
+              }
+            }
+          }
+        },
+        {
+          "diameter_cells": 64.37,
+          "gap_cells": 6.436999999999999,
+          "shift_cells": [
+            0.0,
+            0.0
+          ],
+          "responses": {
+            "hot_inside": {
+              "values": {
+                "drop_100mm_Pa": 1588.7916864350243,
+                "heat_inner_W_m": 1037.7958869175745,
+                "inner_shear_Pa": 1.3627286259996376,
+                "outer_shear_Pa": 1.7698073748490648,
+                "inner_drag_fraction": 0.3811781218309757
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.00012597678362358256,
+                "heat_inner_W_m": -0.00019809496389211478,
+                "inner_shear_Pa": -6.26753788040002e-05,
+                "outer_shear_Pa": -7.160999673760937e-05,
+                "inner_drag_fraction": -1.022878110756853e-05
+              },
+              "max_node_error_K": 0.09378130649065497,
+              "defects": {
+                "mass": 0.0,
+                "force": 2.2043294627398554e-13,
+                "work": 0.0,
+                "drag": 7.771561172376096e-16,
+                "heat": 1.2834263263452183e-14,
+                "thermal": 3.040646985287089e-16,
+                "conduction": 4.440892098500626e-16
+              }
+            },
+            "hot_outside": {
+              "values": {
+                "drop_100mm_Pa": 1493.4266460615954,
+                "heat_inner_W_m": -1037.7958869175745,
+                "inner_shear_Pa": 1.8318180650050349,
+                "outer_shear_Pa": 1.2228800550688237,
+                "inner_drag_fraction": 0.5451097967901639
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.00015751036812527985,
+                "heat_inner_W_m": -0.00019809496389211478,
+                "inner_shear_Pa": -9.686810937592494e-05,
+                "outer_shear_Pa": -9.400472571385876e-05,
+                "inner_drag_fraction": -1.2886153980762316e-05
+              },
+              "max_node_error_K": 0.09378130649065497,
+              "defects": {
+                "mass": 0.0,
+                "force": 9.76900633229596e-14,
+                "work": 2.220446049250313e-16,
+                "drag": 4.440892098500626e-16,
+                "heat": 1.2834263263452183e-14,
+                "thermal": 3.040646985287089e-16,
+                "conduction": 4.440892098500626e-16
+              }
+            },
+            "fixed_midpoint": {
+              "values": {
+                "drop_100mm_Pa": 1454.512130831651,
+                "heat_inner_W_m": 1037.7958869175745,
+                "inner_shear_Pa": 1.515105621063453,
+                "outer_shear_Pa": 1.4061940635784989,
+                "inner_drag_fraction": 0.46292550315863557
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0001894179642351057,
+                "heat_inner_W_m": -0.00019809496389211478,
+                "inner_shear_Pa": -0.00013053257353223824,
+                "outer_shear_Pa": -0.00012873604205321243,
+                "inner_drag_fraction": -1.4641290181582889e-05
+              },
+              "max_node_error_K": 0.09378130649065497,
+              "defects": {
+                "mass": 0.0,
+                "force": 2.360778932778082e-13,
+                "work": 4.440892098500626e-16,
+                "drag": 1.9984014443252818e-15,
+                "heat": 1.2834263263452183e-14,
+                "thermal": 3.040646985287089e-16,
+                "conduction": 4.440892098500626e-16
+              }
+            }
+          }
+        },
+        {
+          "diameter_cells": 64.37,
+          "gap_cells": 6.436999999999999,
+          "shift_cells": [
+            0.21,
+            0.37
+          ],
+          "responses": {
+            "hot_inside": {
+              "values": {
+                "drop_100mm_Pa": 1588.796153394138,
+                "heat_inner_W_m": 1037.7965828364336,
+                "inner_shear_Pa": 1.3627318223646425,
+                "outer_shear_Pa": 1.7698103900515276,
+                "inner_drag_fraction": 0.38117827238684493
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.00012316559294411888,
+                "heat_inner_W_m": -0.0001974245228065774,
+                "inner_shear_Pa": -6.032996342886232e-05,
+                "outer_shear_Pa": -6.990642911386402e-05,
+                "inner_drag_fraction": -9.833810041381952e-06
+              },
+              "max_node_error_K": 0.09792618453542445,
+              "defects": {
+                "mass": 0.0,
+                "force": 7.322064389695547e-13,
+                "work": 4.440892098500626e-16,
+                "drag": 5.551115123125783e-16,
+                "heat": 4.8718175967821906e-15,
+                "thermal": 1.1657019089138545e-15,
+                "conduction": 0.0
+              }
+            },
+            "hot_outside": {
+              "values": {
+                "drop_100mm_Pa": 1493.4308516309723,
+                "heat_inner_W_m": -1037.7965828364336,
+                "inner_shear_Pa": 1.8318220543768649,
+                "outer_shear_Pa": 1.222882115124584,
+                "inner_drag_fraction": 0.545109918199956
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.0001546947581539948,
+                "heat_inner_W_m": -0.0001974245228065774,
+                "inner_shear_Pa": -9.469049934829332e-05,
+                "outer_shear_Pa": -9.232029059969005e-05,
+                "inner_drag_fraction": -1.2663431460779861e-05
+              },
+              "max_node_error_K": 0.09792618453542445,
+              "defects": {
+                "mass": 0.0,
+                "force": 4.85584784041777e-13,
+                "work": 1.1102230246251565e-16,
+                "drag": 6.661338147750939e-16,
+                "heat": 4.8718175967821906e-15,
+                "thermal": 1.1657019089138545e-15,
+                "conduction": 0.0
+              }
+            },
+            "fixed_midpoint": {
+              "values": {
+                "drop_100mm_Pa": 1454.5160300626774,
+                "heat_inner_W_m": 1037.7965828364336,
+                "inner_shear_Pa": 1.5151087904397784,
+                "outer_shear_Pa": 1.406196287828116,
+                "inner_drag_fraction": 0.4629256290867527
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.00018673768927601753,
+                "heat_inner_W_m": -0.0001974245228065774,
+                "inner_shear_Pa": -0.0001284409948498766,
+                "outer_shear_Pa": -0.00012715449414768543,
+                "inner_drag_fraction": -1.4369267420821785e-05
+              },
+              "max_node_error_K": 0.09792618453542445,
+              "defects": {
+                "mass": 1.1102230246251565e-16,
+                "force": 3.853334662471393e-13,
+                "work": 2.220446049250313e-16,
+                "drag": 1.7763568394002505e-15,
+                "heat": 4.8718175967821906e-15,
+                "thermal": 1.1657019089138545e-15,
+                "conduction": 0.0
+              }
+            }
+          }
+        },
+        {
+          "diameter_cells": 64.37,
+          "gap_cells": 6.436999999999999,
+          "shift_cells": [
+            0.5,
+            0.5
+          ],
+          "responses": {
+            "hot_inside": {
+              "values": {
+                "drop_100mm_Pa": 1588.7960444870466,
+                "heat_inner_W_m": 1037.7970581742259,
+                "inner_shear_Pa": 1.3627328018692109,
+                "outer_shear_Pa": 1.769810200674828,
+                "inner_drag_fraction": 0.3811784669862017
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.000123234131426897,
+                "heat_inner_W_m": -0.00019696658725654181,
+                "inner_shear_Pa": -5.961122665409935e-05,
+                "outer_shear_Pa": -7.001342558199397e-05,
+                "inner_drag_fraction": -9.323294471008658e-06
+              },
+              "max_node_error_K": 0.08641935313545446,
+              "defects": {
+                "mass": 1.1102230246251565e-16,
+                "force": 1.7255188561153993e-13,
+                "work": 1.1102230246251565e-16,
+                "drag": 0.0,
+                "heat": 8.254485586111155e-15,
+                "thermal": 1.6431946423362797e-15,
+                "conduction": 3.4416913763379853e-15
+              }
+            },
+            "hot_outside": {
+              "values": {
+                "drop_100mm_Pa": 1493.4307353987497,
+                "heat_inner_W_m": -1037.7970581742259,
+                "inner_shear_Pa": 1.8318228632370763,
+                "outer_shear_Pa": 1.2228820019911095,
+                "inner_drag_fraction": 0.5451100504343851
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.00015477257510942977,
+                "heat_inner_W_m": -0.00019696658725654181,
+                "inner_shear_Pa": -9.424898068755017e-05,
+                "outer_shear_Pa": -9.241279586114093e-05,
+                "inner_drag_fraction": -1.2420851478123218e-05
+              },
+              "max_node_error_K": 0.08641935313545446,
+              "defects": {
+                "mass": 0.0,
+                "force": 3.092849241792507e-13,
+                "work": 5.551115123125783e-16,
+                "drag": 9.992007221626409e-16,
+                "heat": 8.254485586111155e-15,
+                "thermal": 1.6431946423362797e-15,
+                "conduction": 3.4416913763379853e-15
+              }
+            },
+            "fixed_midpoint": {
+              "values": {
+                "drop_100mm_Pa": 1454.5159575144792,
+                "heat_inner_W_m": 1037.7970581742259,
+                "inner_shear_Pa": 1.5151096827810318,
+                "outer_shear_Pa": 1.4061961670103293,
+                "inner_drag_fraction": 0.46292579668123457
+              },
+              "errors": {
+                "drop_100mm_Pa": -0.00018678755785717094,
+                "heat_inner_W_m": -0.00019696658725654181,
+                "inner_shear_Pa": -0.00012785210866173013,
+                "outer_shear_Pa": -0.00012724040137501724,
+                "inner_drag_fraction": -1.4007239347413325e-05
+              },
+              "max_node_error_K": 0.08641935313545446,
+              "defects": {
+                "mass": 0.0,
+                "force": 2.333089743481941e-13,
+                "work": 2.220446049250313e-16,
+                "drag": 1.9984014443252818e-15,
+                "heat": 8.254485586111155e-15,
+                "thermal": 1.6431946423362797e-15,
+                "conduction": 3.4416913763379853e-15
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "stress_probes": [
+    {
+      "radius_ratio": 0.8,
+      "diameter_cells": 12.0,
+      "shift_cells": [
+        0.0,
+        0.0
+      ],
+      "rejected": "An aperture diagonal can span both walls"
+    },
+    {
+      "radius_ratio": 0.5,
+      "diameter_cells": 16.00000001,
+      "shift_cells": [
+        0.0,
+        0.0
+      ],
+      "rejected": "Unresolved cut triangle, change grid or shift"
+    },
+    {
+      "radius_ratio": 0.5,
+      "diameter_cells": 16.000001,
+      "shift_cells": [
+        0.0,
+        0.0
+      ],
+      "rejected": "Imbalanced quadratic momentum {'force': 6.843272169173412e-09, 'mass': 2.220446049250313e-16, 'work': 1.7437162824762709e-12, 'reaction': 1.8524071165870737e-11}"
+    },
+    {
+      "radius_ratio": 0.5,
+      "diameter_cells": 16.001,
+      "shift_cells": [
+        0.0,
+        0.0
+      ],
+      "accepted": {
+        "values": {
+          "drop_100mm_Pa": 128.84027352107978,
+          "heat_inner_W_m": 332.458723347415,
+          "inner_shear_Pa": 0.29903777672274845,
+          "outer_shear_Pa": 0.33427431270253555,
+          "inner_drag_fraction": 0.30857239540966375
+        },
+        "errors": {
+          "drop_100mm_Pa": -0.0030118381538863925,
+          "heat_inner_W_m": -0.005096707468786876,
+          "inner_shear_Pa": -0.0013328468180016095,
+          "outer_shear_Pa": -0.0018448971219460208,
+          "inner_drag_fraction": -0.0012088568274377653
+        },
+        "max_node_error_K": 0.975550594790775,
+        "defects": {
+          "mass": 0.0,
+          "force": 3.4968504422662735e-12,
+          "work": 9.2148511043888e-15,
+          "drag": 1.176836406102666e-14,
+          "heat": 2.5344278947630985e-13,
+          "thermal": 1.2264645384877673e-13,
+          "conduction": 3.7636560534792807e-13
+        }
+      }
+    }
+  ],
+  "source_sha256": {
+    "lica_thermal/component_geometry.py": "4fc5f2c22a147f205d945e69045e76c3af5e19e0b8b694a879d9e0d69e0a87e2",
+    "lica_thermal/gyroid_cut.py": "a3d088e1757668e620b7f80d57a1cd9c2372a7c844707ae5f32ce93c63e26500",
+    "lica_thermal/gyroid_exchanger.py": "861847300ae2532a403d7133c97c08298260618b8c5af66d04d0a7f9b6f50d50",
+    "lica_thermal/water_200kPa.json": "64e47139f0578d670bd1b28efa65e68403ce81ab9b945f84b8fae004c989b0f0",
+    "lica_thermal/water_cht.py": "160a95d7638df953493e78bc310285f536db5140b219032a24fd5e709b3f64d8",
+    "lica_thermal/water_bore.py": "f1f8b3bd8647dd2e86faed57ae921c49bfa8e6197ab06fe79a3c1a8dfece6000",
+    "lica_thermal/water_annulus.py": "66aea0f7d15e098469eb937ec83b007a5b16073edb71be9468a97d43601b38d2",
+    "lica_thermal/water_annular_mu.py": "be5f48e0456b8ff044715be28b04e596f990fbfc830c7a6ebdf48fe9a1c39f6d",
+    "tools/species_checks/water_duct.py": "180b74774e7ffcfe43c64df2d89eca3fcbbf24bca840179fd502d82446adb0ff",
+    "tools/species_checks/water_annulus.py": "1d055caa7132bee0e0e1408301c6d9ddf7ca75dfe3cbcc78fa34e824ce7346b2",
+    "tools/species_checks/water_annular_mu.py": "22655d445163f056365a02c1783251c317a613a05459b71ae05d20c140ecc02a",
+    "tools/species_checks/test_water_annular_mu.py": "356350a397469d4187f9f62aa0b47407c556811dced3e873ce7b29a6223fc565"
+  }
+}
