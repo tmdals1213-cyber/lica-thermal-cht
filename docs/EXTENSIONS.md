@@ -21,7 +21,8 @@ python tools/check_extensions.py --compiler gfortran
 
 The core command builds PLIC, the transient mass projection and its
 moving-aperture variant. It regenerates the acoustic test histories, then
-runs 404 tests in tools/species_checks and tools/vof_checks, including
+runs 418 tests in tools/species_checks and tools/vof_checks, including
+14 [axial heat transfer and pressure feedback checks](WATER_AXWALL.md),
 13 [two-stream cylindrical wall checks](WATER_CYLWALL.md),
 13 [two-temperature annular viscosity checks](WATER_ANNULAR_MU.md),
 13 [annular cut, wall shear and heat-transfer checks](WATER_ANNULUS.md),
@@ -101,6 +102,7 @@ python -m unittest tools.laminar.test_flame
 | Heat and material properties | thermal_cavity, density_law, rheology | Boussinesq cavity, prescribed isobaric density table and viscosity tests are separate paths |
 | Lagrangian particles and sound | particles, contact_precision, fwh | Contact location, subsonic free-space surface terms and synthetic histories. The acoustic fixture does not predict a complete fan spectrum. |
 | Reacting flow | reacting_column, laminar_reference | One-dimensional chemistry and diffusion. No turbulent combustion closure. |
+| Axial heat exchange | water_axwall, water_cylwall, water_annulus | [Co-current development and pressure feedback](WATER_AXWALL.md) with separate bulk viscosities and resolved transverse conduction. |
 | Cylindrical wall | water_cylwall, water_annular_mu, water_annulus | [Two annular streams and a solid wall](WATER_CYLWALL.md) with shared interface temperatures and separate pressure gradients. |
 | Annular viscosity | water_annular_mu, water_annulus, water_cht | [Two prescribed wall temperatures](WATER_ANNULAR_MU.md), transverse conduction and local viscosity at fixed mass flow. |
 | Annular flow | water_annulus, water_bore, component_geometry | [Linear and quadratic sections](WATER_ANNULUS.md) with one thermally active wall and one insulated wall. |
