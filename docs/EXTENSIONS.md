@@ -21,7 +21,8 @@ python tools/check_extensions.py --compiler gfortran
 
 The core command builds PLIC, the transient mass projection and its
 moving-aperture variant. It regenerates the acoustic test histories, then
-runs 432 tests in tools/species_checks and tools/vof_checks, including
+runs 446 tests in tools/species_checks and tools/vof_checks, including
+14 [transverse energy checks](WATER_CROSSHEAT.md),
 14 [transverse flux and scalar transport checks](WATER_CROSSFLUX.md),
 14 [axial heat transfer and pressure feedback checks](WATER_AXWALL.md),
 13 [two-stream cylindrical wall checks](WATER_CYLWALL.md),
@@ -103,6 +104,7 @@ python -m unittest tools.laminar.test_flame
 | Heat and material properties | thermal_cavity, density_law, rheology | Boussinesq cavity, prescribed isobaric density table and viscosity tests are separate paths |
 | Lagrangian particles and sound | particles, contact_precision, fwh | Contact location, subsonic free-space surface terms and synthetic histories. The acoustic fixture does not predict a complete fan spectrum. |
 | Reacting flow | reacting_column, laminar_reference | One-dimensional chemistry and diffusion. No turbulent combustion closure. |
+| Transverse energy | water_crossheat, water_crossflux | [Annular advection and conduction](WATER_CROSSHEAT.md) with an independent source and wall duty check. |
 | Transverse flux | water_crossflux, water_annular_mu, water_annulus | [Conservative face recovery](WATER_CROSSFLUX.md) for axially changing viscosity profiles, with radial and passive scalar checks. |
 | Axial heat exchange | water_axwall, water_cylwall, water_annulus | [Co-current development and pressure feedback](WATER_AXWALL.md) with separate bulk viscosities and resolved transverse conduction. |
 | Cylindrical wall | water_cylwall, water_annular_mu, water_annulus | [Two annular streams and a solid wall](WATER_CYLWALL.md) with shared interface temperatures and separate pressure gradients. |
