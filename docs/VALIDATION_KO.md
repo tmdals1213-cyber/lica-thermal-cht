@@ -16,7 +16,8 @@
 
 | 기능과 코드 | 비교 기준과 예제 | 아직 별도로 확인할 사항 |
 |---|---|---|
-| 횡방향 이류와 전도 · water_crossheat water_crossflux water_annular_mu | [환상 유로의 온도 제조해와 벽 열량](WATER_CROSSHEAT.md) · [삼각형 열수지와 오차](../evidence/water_crossheat.json) | 고정 밀도·비열·열전도율에서 축방향 유속과 복원 유량에 따라 온도를 전진시킨다. 주어진 온도장의 점도만 운동량에 반영한다. 계산한 온도의 되먹임, 횡방향 운동량과 가변 밀도는 미검증이다. |
+| 계산 온도와 국소 점도의 되먹임 · water_crossmu water_crossheat | [고정 질량유량에서 환상 유로 한 구간](WATER_CROSSMU.md) · [점도 고정 대조군과 독립 반경 계산](../evidence/water_crossmu.json) | 삼각형 온도를 축방향 운동량에 반영하고 횡방향 면 유량과 열량을 반복 갱신한다. 같은 축방향 이산화에서 단면 해를 비교했다. 다구간 축방향 오차, 횡방향 운동량, 가변 밀도 및 실제 열교환기 성능은 미검증이다. |
+| 횡방향 이류와 전도 · water_crossheat water_crossflux water_annular_mu | [환상 유로의 온도 제조해와 벽 열량](WATER_CROSSHEAT.md) · [삼각형 열수지와 오차](../evidence/water_crossheat.json) | 고정 밀도·비열·열전도율에서 축방향 유속과 복원 유량에 따라 온도를 전진시킨다. 주어진 온도장의 점도만 운동량에 반영한다. 계산한 온도와의 연성은 위의 별도 예제를 참조한다. |
 | 국소 점도와 횡방향 유량 재분배 · water_crossflux water_annular_mu water_annulus | [원형 환상 유로 반경 적분과 절단면 유량](WATER_CROSSFLUX.md) · [격자·보존·스칼라 및 거절 사례](../evidence/water_crossflux.json) | 주어진 벽 온도에서 축방향 유속 분포를 구하고 연속식으로 횡방향 면 유량을 복원했다. 고정 밀도에서 수동 스칼라의 이류만 확인했다. 횡방향 운동량과 압력 보정, 에너지 되먹임은 별도로 검증해야 한다. |
 | 병류 환상 유로의 축방향 온도 발달 · water_axwall water_cylwall water_annulus | [단열 외벽과 유량·압손 되먹임](WATER_AXWALL.md) · [반경 기준해와 격자별 실패 사례](../evidence/water_axwall.json) | 고정 밀도에서 양쪽 유체의 엔탈피 변화와 고체벽 전달 열량을 비교했다. 각 단면의 혼합평균 온도로 점도를 평가한다. 단면 내 점도 변화와 횡방향 유동, 3차원 압력 보정은 범위 밖이다. 입구가 미분해되면 절점 온도 범위를 벗어날 수 있다. |
 | 원통 고체벽과 두 물 유로 · water_cylwall water_annular_mu water_annulus | [직렬 열저항과 두 유로의 압손 기준해](WATER_CYLWALL.md) · [격자·계면 열유속·실패 사례](../evidence/water_cylwall.json) | 양쪽 계면 온도를 함께 구하고 온도별 점도를 적용했다. 질량유량과 밀도는 고정이다. 국소 열유속은 평균보다 오차가 크다. 축방향 온도 발달과 유동에서 온도로 돌아오는 되먹임은 별도 과제다. |

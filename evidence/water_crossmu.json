@@ -1,0 +1,1337 @@
+{
+  "scope": "One backward slab with local viscosity feedback and fixed mass",
+  "source_sha256": {
+    "lica_thermal/component_geometry.py": "4fc5f2c22a147f205d945e69045e76c3af5e19e0b8b694a879d9e0d69e0a87e2",
+    "lica_thermal/gyroid_cut.py": "a3d088e1757668e620b7f80d57a1cd9c2372a7c844707ae5f32ce93c63e26500",
+    "lica_thermal/gyroid_exchanger.py": "861847300ae2532a403d7133c97c08298260618b8c5af66d04d0a7f9b6f50d50",
+    "lica_thermal/water_200kPa.json": "64e47139f0578d670bd1b28efa65e68403ce81ab9b945f84b8fae004c989b0f0",
+    "lica_thermal/water_cht.py": "160a95d7638df953493e78bc310285f536db5140b219032a24fd5e709b3f64d8",
+    "lica_thermal/water_bore.py": "f1f8b3bd8647dd2e86faed57ae921c49bfa8e6197ab06fe79a3c1a8dfece6000",
+    "lica_thermal/water_annulus.py": "66aea0f7d15e098469eb937ec83b007a5b16073edb71be9468a97d43601b38d2",
+    "lica_thermal/water_annular_mu.py": "be5f48e0456b8ff044715be28b04e596f990fbfc830c7a6ebdf48fe9a1c39f6d",
+    "lica_thermal/water_crossflux.py": "ff899e8ff5530b85b59ef34bda831ab880175a19ed3aaae67d729e0b370daed7",
+    "lica_thermal/water_crossheat.py": "17892e22499e4fac0546e3896811c1eb49a8e79395dd82d1f24c936eb5ac608f",
+    "lica_thermal/water_crossmu.py": "708668f3e3efbd4947cde02a606574430bba4de0d6898bd0f3173c8299f8ae8a",
+    "tools/species_checks/water_duct.py": "180b74774e7ffcfe43c64df2d89eca3fcbbf24bca840179fd502d82446adb0ff",
+    "tools/species_checks/water_annulus.py": "1d055caa7132bee0e0e1408301c6d9ddf7ca75dfe3cbcc78fa34e824ce7346b2",
+    "tools/species_checks/water_crossmu.py": "a9132892f2db57839cb9f906fc42ffec9d29f57af953be0fbd1865e24b33989b",
+    "tools/species_checks/test_water_crossmu.py": "6690826811423524c7f48e9207d21199f6a9d0a82adde46af35832c9a9561e8c"
+  },
+  "dx_m": 0.01,
+  "outer_m": 0.001,
+  "mass_kg_s": 0.0001,
+  "volume_m3_s": 1.0043185698503565e-07,
+  "rho_kg_m3": 995.7,
+  "cp_J_kgK": 4180.0,
+  "k_W_mK": 0.6144,
+  "inlet_K": 303.15,
+  "wall_K": [
+    353.15,
+    303.15
+  ],
+  "cases": [
+    {
+      "radius_ratio": 0.5,
+      "isothermal_Pa_m": 1618.3563426399494,
+      "radial": [
+        {
+          "rings": 256,
+          "gradient_Pa_m": 1237.980222494026,
+          "bulk_K": 314.6805740845775,
+          "inner_W": 5.62311796658245,
+          "outer_W": -0.8033379992285473,
+          "gain_W": 4.8197799673533845,
+          "imbalance_W": -5.186961971048731e-13
+        },
+        {
+          "rings": 512,
+          "gradient_Pa_m": 1237.979578781314,
+          "bulk_K": 314.67999915701756,
+          "inner_W": 5.622587069166836,
+          "outer_W": -0.8030474215317833,
+          "gain_W": 4.819539647633356,
+          "imbalance_W": -1.6973089600469393e-12
+        },
+        {
+          "rings": 1024,
+          "gradient_Pa_m": 1237.980537148477,
+          "bulk_K": 314.67971365654216,
+          "inner_W": 5.622325759132236,
+          "outer_W": -0.8029054507005535,
+          "gain_W": 4.8194203084346405,
+          "imbalance_W": 2.957634137601417e-12
+        },
+        {
+          "rings": 2048,
+          "gradient_Pa_m": 1237.9813362770367,
+          "bulk_K": 314.679571403557,
+          "inner_W": 5.62219614269417,
+          "outer_W": -0.8028352960135807,
+          "gain_W": 4.819360846686839,
+          "imbalance_W": 6.250111539429781e-12
+        }
+      ],
+      "frozen_radial": {
+        "rings": 2048,
+        "gradient_Pa_m": 1618.3563426399505,
+        "bulk_K": 314.12319724217934,
+        "inner_W": 5.470769487021376,
+        "outer_W": -0.8839730398011736,
+        "gain_W": 4.586796447230971,
+        "imbalance_W": 1.0769163338864018e-11
+      },
+      "samples": [
+        {
+          "diameter_cells": 16.37,
+          "radius_ratio": 0.5,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "relaxation": 1.0,
+          "triangles": 500,
+          "frozen": {
+            "gradient_Pa_m": 1611.6806757699708,
+            "inlet_Pa_m": 1611.6806757699708,
+            "bulk_K": 313.931297640767,
+            "gain_W": 4.506582413840652,
+            "inner_W": 5.378523173555847,
+            "outer_W": -0.8719407597151944,
+            "iterations": 1,
+            "raw_step_K": 49.59600865808807,
+            "coupled_force": 2.4717001528983044e-14,
+            "relative_mu": 0.0,
+            "max_mass": 0.0,
+            "max_heat": 2.8653222506614997e-16,
+            "max_momentum": 2.4717001528983044e-14,
+            "max_imbalance_W": 8.881784197001252e-16
+          },
+          "local": {
+            "gradient_Pa_m": 1252.2111214043757,
+            "inlet_Pa_m": 1611.6806757699708,
+            "bulk_K": 314.4259762097619,
+            "gain_W": 4.713358055680542,
+            "inner_W": 5.527984851520332,
+            "outer_W": -0.814626795839788,
+            "iterations": 6,
+            "raw_step_K": 2.4567725631641224e-10,
+            "coupled_force": 8.224675977957205e-12,
+            "relative_mu": 4.390487973182644e-12,
+            "max_mass": 1.1704390031459962e-14,
+            "max_heat": 4.2989444173843354e-16,
+            "max_momentum": 2.4717001528983044e-14,
+            "max_imbalance_W": 8.881784197001252e-16
+          },
+          "relative_drive_change": -0.22304018393337166
+        },
+        {
+          "diameter_cells": 16.37,
+          "radius_ratio": 0.5,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "relaxation": 1.0,
+          "triangles": 476,
+          "frozen": {
+            "gradient_Pa_m": 1611.7278354915793,
+            "inlet_Pa_m": 1611.7278354915793,
+            "bulk_K": 313.9191752557365,
+            "gain_W": 4.501515256897808,
+            "inner_W": 5.373222261276529,
+            "outer_W": -0.8717070043787191,
+            "iterations": 1,
+            "raw_step_K": 49.58522636634592,
+            "coupled_force": 7.145539431848719e-14,
+            "relative_mu": 0.0,
+            "max_mass": 2.220446049250313e-16,
+            "max_heat": 4.970623904100324e-16,
+            "max_momentum": 7.145539431848719e-14,
+            "max_imbalance_W": 8.881784197001252e-16
+          },
+          "local": {
+            "gradient_Pa_m": 1249.3155488206105,
+            "inlet_Pa_m": 1611.7278354915793,
+            "bulk_K": 314.4251938479306,
+            "gain_W": 4.713031028434954,
+            "inner_W": 5.526556130340639,
+            "outer_W": -0.8135251019056855,
+            "iterations": 6,
+            "raw_step_K": 1.718149178486783e-09,
+            "coupled_force": 2.5937440211129678e-11,
+            "relative_mu": 2.3681723249069364e-11,
+            "max_mass": 5.921313432763118e-15,
+            "max_heat": 4.970623904100324e-16,
+            "max_momentum": 1.233545899730496e-13,
+            "max_imbalance_W": 8.881784197001252e-16
+          },
+          "relative_drive_change": -0.2248594822837644
+        },
+        {
+          "diameter_cells": 16.37,
+          "radius_ratio": 0.5,
+          "shift": [
+            0.5,
+            0.5
+          ],
+          "relaxation": 1.0,
+          "triangles": 476,
+          "frozen": {
+            "gradient_Pa_m": 1611.9554948204075,
+            "inlet_Pa_m": 1611.9554948204075,
+            "bulk_K": 313.91644342078223,
+            "gain_W": 4.500373349886947,
+            "inner_W": 5.372236744029018,
+            "outer_W": -0.8718633941420725,
+            "iterations": 1,
+            "raw_step_K": 47.387257554099165,
+            "coupled_force": 2.1966922290757174e-14,
+            "relative_mu": 0.0,
+            "max_mass": 2.220446049250313e-16,
+            "max_heat": 1.8742979981193165e-16,
+            "max_momentum": 2.1966922290757174e-14,
+            "max_imbalance_W": 8.881784197001252e-16
+          },
+          "local": {
+            "gradient_Pa_m": 1247.5366488543266,
+            "inlet_Pa_m": 1611.9554948204075,
+            "bulk_K": 314.4298152411114,
+            "gain_W": 4.714962770784579,
+            "inner_W": 5.528043353868474,
+            "outer_W": -0.8130805830838949,
+            "iterations": 6,
+            "raw_step_K": 1.8775381249724887e-10,
+            "coupled_force": 3.2598947869080478e-12,
+            "relative_mu": 3.4167113582839193e-12,
+            "max_mass": 1.6005187568052577e-14,
+            "max_heat": 3.004208185335414e-16,
+            "max_momentum": 2.1966922290757174e-14,
+            "max_imbalance_W": 8.881784197001252e-16
+          },
+          "relative_drive_change": -0.22607252317886217
+        },
+        {
+          "diameter_cells": 32.37,
+          "radius_ratio": 0.5,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "relaxation": 1.0,
+          "triangles": 1568,
+          "frozen": {
+            "gradient_Pa_m": 1616.4673667157879,
+            "inlet_Pa_m": 1616.4673667157879,
+            "bulk_K": 314.0857813503107,
+            "gain_W": 4.57115660442985,
+            "inner_W": 5.452848025485629,
+            "outer_W": -0.8816914210557781,
+            "iterations": 1,
+            "raw_step_K": 49.07036588084122,
+            "coupled_force": 1.1880257166518231e-13,
+            "relative_mu": 0.0,
+            "max_mass": 0.0,
+            "max_heat": 2.1720117315373038e-16,
+            "max_momentum": 1.1880257166518231e-13,
+            "max_imbalance_W": 8.881784197001252e-16
+          },
+          "local": {
+            "gradient_Pa_m": 1242.0273507585835,
+            "inlet_Pa_m": 1616.4673667157879,
+            "bulk_K": 314.63466460079786,
+            "gain_W": 4.800589803133549,
+            "inner_W": 5.612595583200409,
+            "outer_W": -0.812005780066859,
+            "iterations": 6,
+            "raw_step_K": 8.15703060652595e-11,
+            "coupled_force": 2.7555331892427507e-12,
+            "relative_mu": 1.3213874439088613e-12,
+            "max_mass": 4.590819857497654e-13,
+            "max_heat": 2.535394138169305e-16,
+            "max_momentum": 1.379374413267243e-13,
+            "max_imbalance_W": 8.881784197001252e-16
+          },
+          "relative_drive_change": -0.2316409373100815
+        },
+        {
+          "diameter_cells": 32.37,
+          "radius_ratio": 0.5,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "relaxation": 1.0,
+          "triangles": 1558,
+          "frozen": {
+            "gradient_Pa_m": 1616.4687780046775,
+            "inlet_Pa_m": 1616.4687780046775,
+            "bulk_K": 314.0827157542459,
+            "gain_W": 4.569875185274793,
+            "inner_W": 5.451436626172706,
+            "outer_W": -0.8815614408979128,
+            "iterations": 1,
+            "raw_step_K": 49.80708464735028,
+            "coupled_force": 2.7339800774637825e-13,
+            "relative_mu": 0.0,
+            "max_mass": 1.1102230246251565e-16,
+            "max_heat": 1.9615608273151843e-16,
+            "max_momentum": 2.7339800774637825e-13,
+            "max_imbalance_W": 0.0
+          },
+          "local": {
+            "gradient_Pa_m": 1241.690340486778,
+            "inlet_Pa_m": 1616.4687780046775,
+            "bulk_K": 314.6328316372141,
+            "gain_W": 4.799823624355533,
+            "inner_W": 5.611561260305178,
+            "outer_W": -0.811737635949646,
+            "iterations": 6,
+            "raw_step_K": 1.1141310096718371e-10,
+            "coupled_force": 5.4927940160362564e-12,
+            "relative_mu": 1.4654943925052066e-12,
+            "max_mass": 2.0725410377891671e-13,
+            "max_heat": 4.2802731827239374e-16,
+            "max_momentum": 6.072502811894655e-13,
+            "max_imbalance_W": 8.881784197001252e-16,
+            "trace": [
+              {
+                "iteration": 1,
+                "gradient_Pa_m": 1616.4687780046775,
+                "raw_step_K": 49.80708464735028,
+                "relative_mu": 0.5547879147778872,
+                "coupled_force": 0.9839382765564008,
+                "momentum": 2.7339800774637825e-13,
+                "mass": {
+                  "mass": 1.1102230246251565e-16,
+                  "triangles": 0.0,
+                  "cells": 0.0,
+                  "local": 0.0,
+                  "optimality": 0.0
+                },
+                "heat": {
+                  "triangle_L1": 3.893107091775672e-17,
+                  "closure": 0.0,
+                  "fourier": 1.9615608273151843e-16
+                },
+                "imbalance_W": 0.0
+              },
+              {
+                "iteration": 2,
+                "gradient_Pa_m": 1236.9890657189535,
+                "raw_step_K": 0.7281070605546347,
+                "relative_mu": 0.012883121741972703,
+                "coupled_force": 0.021247080499521342,
+                "momentum": 4.667434436062418e-13,
+                "mass": {
+                  "mass": 2.220446049250313e-16,
+                  "triangles": 2.0737395519430288e-16,
+                  "cells": 2.507732964146557e-16,
+                  "local": 2.0725410377891671e-13,
+                  "optimality": 4.2012834183813297e-19
+                },
+                "heat": {
+                  "triangle_L1": 3.8054750176839817e-17,
+                  "closure": 7.91419088953563e-17,
+                  "fourier": 3.4777214628826605e-16
+                },
+                "imbalance_W": -8.881784197001252e-16
+              },
+              {
+                "iteration": 3,
+                "gradient_Pa_m": 1241.7010555616873,
+                "raw_step_K": 0.002021794677489197,
+                "relative_mu": 3.924487674733523e-05,
+                "coupled_force": 5.443641056647735e-05,
+                "momentum": 3.739160673140417e-13,
+                "mass": {
+                  "mass": 1.1102230246251565e-16,
+                  "triangles": 4.2820038798163475e-17,
+                  "cells": 8.446991599358805e-17,
+                  "local": 2.005700863417042e-14,
+                  "optimality": 4.336808689942018e-19
+                },
+                "heat": {
+                  "triangle_L1": 3.768832299892976e-17,
+                  "closure": 7.913823263115442e-17,
+                  "fourier": 2.9426878243339265e-16
+                },
+                "imbalance_W": 8.881784197001252e-16
+              },
+              {
+                "iteration": 4,
+                "gradient_Pa_m": 1241.6903672909793,
+                "raw_step_K": 9.488860257533815e-06,
+                "relative_mu": 1.5597503066899776e-07,
+                "coupled_force": 3.212552826778784e-07,
+                "momentum": 6.072502811894655e-13,
+                "mass": {
+                  "mass": 1.1102230246251565e-16,
+                  "triangles": 3.521299099523746e-17,
+                  "cells": 7.801685383905807e-17,
+                  "local": 1.0982498198720773e-14,
+                  "optimality": 4.0657581468206416e-19
+                },
+                "heat": {
+                  "triangle_L1": 3.725608881209746e-17,
+                  "closure": 0.0,
+                  "fourier": 4.2802731827239374e-16
+                },
+                "imbalance_W": 0.0
+              },
+              {
+                "iteration": 5,
+                "gradient_Pa_m": 1241.6903403222268,
+                "raw_step_K": 3.071687615374685e-08,
+                "relative_mu": 5.783054035646273e-10,
+                "coupled_force": 1.8476713974668883e-09,
+                "momentum": 2.1999588572553989e-13,
+                "mass": {
+                  "mass": 2.220446049250313e-16,
+                  "triangles": 1.9806145928484438e-16,
+                  "cells": 2.4546294409356816e-16,
+                  "local": 1.967811699968689e-13,
+                  "optimality": 4.2012834183813297e-19
+                },
+                "heat": {
+                  "triangle_L1": 3.800940239217396e-17,
+                  "closure": 7.91382628205941e-17,
+                  "fourier": 3.8344113928071147e-16
+                },
+                "imbalance_W": -8.881784197001252e-16
+              },
+              {
+                "iteration": 6,
+                "gradient_Pa_m": 1241.690340486778,
+                "raw_step_K": 1.1141310096718371e-10,
+                "relative_mu": 1.4654943925052066e-12,
+                "coupled_force": 5.4927940160362564e-12,
+                "momentum": 5.327271487164994e-13,
+                "mass": {
+                  "mass": 1.1102230246251565e-16,
+                  "triangles": 2.981343719789956e-17,
+                  "cells": 7.322217553305978e-17,
+                  "local": 4.436819699322749e-15,
+                  "optimality": 4.239399901007773e-19
+                },
+                "heat": {
+                  "triangle_L1": 3.71278197322576e-17,
+                  "closure": 0.0,
+                  "fourier": 3.0318601710568307e-16
+                },
+                "imbalance_W": 0.0
+              }
+            ]
+          },
+          "relative_drive_change": -0.2318500936222938
+        },
+        {
+          "diameter_cells": 32.37,
+          "radius_ratio": 0.5,
+          "shift": [
+            0.5,
+            0.5
+          ],
+          "relaxation": 1.0,
+          "triangles": 1552,
+          "frozen": {
+            "gradient_Pa_m": 1616.470895047613,
+            "inlet_Pa_m": 1616.470895047613,
+            "bulk_K": 314.0814467396395,
+            "gain_W": 4.569344737169332,
+            "inner_W": 5.450855084046757,
+            "outer_W": -0.8815103468774259,
+            "iterations": 1,
+            "raw_step_K": 48.89944870000858,
+            "coupled_force": 8.956500151195512e-14,
+            "relative_mu": 0.0,
+            "max_mass": 1.1102230246251565e-16,
+            "max_heat": 1.9979698905480016e-16,
+            "max_momentum": 8.956500151195512e-14,
+            "max_imbalance_W": 8.881784197001252e-16
+          },
+          "local": {
+            "gradient_Pa_m": 1241.4660857219076,
+            "inlet_Pa_m": 1616.470895047613,
+            "bulk_K": 314.63238195802074,
+            "gain_W": 4.799635658452649,
+            "inner_W": 5.61123303102405,
+            "outer_W": -0.8115973725714019,
+            "iterations": 6,
+            "raw_step_K": 9.038103598868474e-11,
+            "coupled_force": 3.044976704136762e-12,
+            "relative_mu": 1.4628298572461063e-12,
+            "max_mass": 4.9924873630109e-13,
+            "max_heat": 2.090175807621925e-16,
+            "max_momentum": 1.16255369475951e-13,
+            "max_imbalance_W": 8.881784197001252e-16
+          },
+          "relative_drive_change": -0.23198983073225066
+        },
+        {
+          "diameter_cells": 64.37,
+          "radius_ratio": 0.5,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "relaxation": 1.0,
+          "triangles": 5552,
+          "frozen": {
+            "gradient_Pa_m": 1617.8628049855345,
+            "inlet_Pa_m": 1617.8628049855345,
+            "bulk_K": 314.1158714419728,
+            "gain_W": 4.583734262744661,
+            "inner_W": 5.467276236582826,
+            "outer_W": -0.8835419738381638,
+            "iterations": 1,
+            "raw_step_K": 49.90479029391054,
+            "coupled_force": 6.772377233468226e-13,
+            "relative_mu": 0.0,
+            "max_mass": 0.0,
+            "max_heat": 2.5806314403495823e-16,
+            "max_momentum": 6.772377233468226e-13,
+            "max_imbalance_W": 8.881784197001252e-16
+          },
+          "local": {
+            "gradient_Pa_m": 1239.0541865160612,
+            "inlet_Pa_m": 1617.8628049855345,
+            "bulk_K": 314.6751063566341,
+            "gain_W": 4.817494457073055,
+            "inner_W": 5.625281285031883,
+            "outer_W": -0.807786827958829,
+            "iterations": 6,
+            "raw_step_K": 9.617906471248716e-11,
+            "coupled_force": 4.5897872626893105e-12,
+            "relative_mu": 1.5547563236850692e-12,
+            "max_mass": 4.832007001622205e-13,
+            "max_heat": 2.8477519852792416e-16,
+            "max_momentum": 7.34930009864656e-13,
+            "max_imbalance_W": 8.881784197001252e-16
+          },
+          "relative_drive_change": -0.23414137299043736
+        },
+        {
+          "diameter_cells": 64.37,
+          "radius_ratio": 0.5,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "relaxation": 1.0,
+          "triangles": 5532,
+          "frozen": {
+            "gradient_Pa_m": 1617.8561500327983,
+            "inlet_Pa_m": 1617.8561500327983,
+            "bulk_K": 314.11544966008455,
+            "gain_W": 4.583557957915338,
+            "inner_W": 5.467077481933823,
+            "outer_W": -0.8835195240184839,
+            "iterations": 1,
+            "raw_step_K": 49.97966031173246,
+            "coupled_force": 1.228439034603573e-12,
+            "relative_mu": 0.0,
+            "max_mass": 0.0,
+            "max_heat": 4.931396290601184e-16,
+            "max_momentum": 1.228439034603573e-12,
+            "max_imbalance_W": 8.881784197001252e-16
+          },
+          "local": {
+            "gradient_Pa_m": 1239.0183219311816,
+            "inlet_Pa_m": 1617.8561500327983,
+            "bulk_K": 314.6747996959783,
+            "gain_W": 4.81736627291894,
+            "inner_W": 5.625116676285837,
+            "outer_W": -0.8077504033668973,
+            "iterations": 6,
+            "raw_step_K": 9.72022462519817e-11,
+            "coupled_force": 7.824427584600033e-12,
+            "relative_mu": 1.5727419366839968e-12,
+            "max_mass": 6.614378092339291e-13,
+            "max_heat": 4.931396290601184e-16,
+            "max_momentum": 3.6042982418871076e-12,
+            "max_imbalance_W": 8.881784197001252e-16
+          },
+          "relative_drive_change": -0.23416039064655814
+        },
+        {
+          "diameter_cells": 64.37,
+          "radius_ratio": 0.5,
+          "shift": [
+            0.5,
+            0.5
+          ],
+          "relaxation": 1.0,
+          "triangles": 5552,
+          "frozen": {
+            "gradient_Pa_m": 1617.8640565760393,
+            "inlet_Pa_m": 1617.8640565760393,
+            "bulk_K": 314.1152967036093,
+            "gain_W": 4.583494022108724,
+            "inner_W": 5.467010100673635,
+            "outer_W": -0.883516078564911,
+            "iterations": 1,
+            "raw_step_K": 49.856864074078544,
+            "coupled_force": 6.623908584226183e-13,
+            "relative_mu": 0.0,
+            "max_mass": 0.0,
+            "max_heat": 1.8705294807540857e-16,
+            "max_momentum": 6.623908584226183e-13,
+            "max_imbalance_W": 0.0
+          },
+          "local": {
+            "gradient_Pa_m": 1239.0046358786121,
+            "inlet_Pa_m": 1617.8640565760393,
+            "bulk_K": 314.6747189026131,
+            "gain_W": 4.8173325012923005,
+            "inner_W": 5.6250705864113515,
+            "outer_W": -0.8077380851190507,
+            "iterations": 6,
+            "raw_step_K": 9.680434231995605e-11,
+            "coupled_force": 4.6096223948684325e-12,
+            "relative_mu": 1.566746732351021e-12,
+            "max_mass": 4.4331385239431443e-13,
+            "max_heat": 1.9597657370578315e-16,
+            "max_momentum": 7.92702071343257e-13,
+            "max_imbalance_W": 1.7763568394002505e-15
+          },
+          "relative_drive_change": -0.2341725926585111
+        }
+      ],
+      "damped": {
+        "diameter_cells": 32.37,
+        "radius_ratio": 0.5,
+        "shift": [
+          0.21,
+          0.37
+        ],
+        "relaxation": 0.5,
+        "triangles": 1558,
+        "frozen": {
+          "gradient_Pa_m": 1616.4687780046775,
+          "inlet_Pa_m": 1616.4687780046775,
+          "bulk_K": 314.0827157542459,
+          "gain_W": 4.569875185274793,
+          "inner_W": 5.451436626172706,
+          "outer_W": -0.8815614408979128,
+          "iterations": 1,
+          "raw_step_K": 49.80708464735028,
+          "coupled_force": 2.7339800774637825e-13,
+          "relative_mu": 0.0,
+          "max_mass": 1.1102230246251565e-16,
+          "max_heat": 1.9615608273151843e-16,
+          "max_momentum": 2.7339800774637825e-13,
+          "max_imbalance_W": 0.0
+        },
+        "local": {
+          "gradient_Pa_m": 1241.690340503813,
+          "inlet_Pa_m": 1616.4687780046775,
+          "bulk_K": 314.6328316371647,
+          "gain_W": 4.799823624334881,
+          "inner_W": 5.611561260289571,
+          "outer_W": -0.8117376359546908,
+          "iterations": 34,
+          "raw_step_K": 5.7796682995103765e-09,
+          "coupled_force": 1.8278166847495736e-10,
+          "relative_mu": 7.230205323338623e-11,
+          "max_mass": 2.8852109007958363e-13,
+          "max_heat": 5.707030910094235e-16,
+          "max_momentum": 1.3501347084840033e-12,
+          "max_imbalance_W": 2.6645352591003757e-15
+        },
+        "relative_drive_change": -0.23185009361175546
+      }
+    },
+    {
+      "radius_ratio": 0.8,
+      "isothermal_Pa_m": 21220.65697573845,
+      "radial": [
+        {
+          "rings": 256,
+          "gradient_Pa_m": 14881.501856539497,
+          "bulk_K": 322.3766511460317,
+          "inner_W": 13.44606273621569,
+          "outer_W": -5.409322557172545,
+          "gain_W": 8.036740179041256,
+          "imbalance_W": -1.8900436771218665e-12
+        },
+        {
+          "rings": 512,
+          "gradient_Pa_m": 14881.508729711417,
+          "bulk_K": 322.37651183252115,
+          "inner_W": 13.445514327828452,
+          "outer_W": -5.408832381841975,
+          "gain_W": 8.036681945993854,
+          "imbalance_W": 7.37720995402924e-12
+        },
+        {
+          "rings": 1024,
+          "gradient_Pa_m": 14881.51794036556,
+          "bulk_K": 322.37643718164105,
+          "inner_W": 13.445243530605152,
+          "outer_W": -5.4085927887266285,
+          "gain_W": 8.036650741925964,
+          "imbalance_W": 4.743938575302309e-11
+        },
+        {
+          "rings": 2048,
+          "gradient_Pa_m": 14881.523989300746,
+          "bulk_K": 322.3763986091291,
+          "inner_W": 13.4451089860689,
+          "outer_W": -5.4084743675085845,
+          "gain_W": 8.036634618615977,
+          "imbalance_W": 5.566036520576745e-11
+        }
+      ],
+      "frozen_radial": {
+        "rings": 2048,
+        "gradient_Pa_m": 21220.656975741236,
+        "bulk_K": 321.40003050874475,
+        "inner_W": 13.21651412167799,
+        "outer_W": -5.588001368986315,
+        "gain_W": 7.628512752655317,
+        "imbalance_W": -3.6358471788844327e-11
+      },
+      "samples": [
+        {
+          "diameter_cells": 16.37,
+          "radius_ratio": 0.8,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "relaxation": 1.0,
+          "triangles": 356,
+          "frozen": {
+            "gradient_Pa_m": 22413.908856729686,
+            "inlet_Pa_m": 22413.908856729686,
+            "bulk_K": 320.9358648958469,
+            "gain_W": 7.434491526463971,
+            "inner_W": 13.108132287331967,
+            "outer_W": -5.673640760867997,
+            "iterations": 1,
+            "raw_step_K": 47.25419233994819,
+            "coupled_force": 2.8558090732329854e-15,
+            "relative_mu": 0.0,
+            "max_mass": 2.220446049250313e-16,
+            "max_heat": 2.2554911021918426e-16,
+            "max_momentum": 2.8558090732329854e-15,
+            "max_imbalance_W": 0.0
+          },
+          "local": {
+            "gradient_Pa_m": 15914.16136548875,
+            "inlet_Pa_m": 22413.908856729686,
+            "bulk_K": 321.6098567038958,
+            "gain_W": 7.7162201022283945,
+            "inner_W": 13.30783594251604,
+            "outer_W": -5.591615840287645,
+            "iterations": 6,
+            "raw_step_K": 4.2177816794719547e-10,
+            "coupled_force": 5.229451243664236e-12,
+            "relative_mu": 6.090572490791146e-12,
+            "max_mass": 7.11375645415513e-15,
+            "max_heat": 2.351315241999039e-16,
+            "max_momentum": 4.792401356458399e-15,
+            "max_imbalance_W": 2.6645352591003757e-15
+          },
+          "relative_drive_change": -0.289987236621131
+        },
+        {
+          "diameter_cells": 16.37,
+          "radius_ratio": 0.8,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "relaxation": 1.0,
+          "triangles": 350,
+          "frozen": {
+            "gradient_Pa_m": 22072.73557083703,
+            "inlet_Pa_m": 22072.73557083703,
+            "bulk_K": 320.89734571648756,
+            "gain_W": 7.418390509491748,
+            "inner_W": 13.044639394357025,
+            "outer_W": -5.62624888486528,
+            "iterations": 1,
+            "raw_step_K": 49.533268996130005,
+            "coupled_force": 1.8078415871108327e-14,
+            "relative_mu": 0.0,
+            "max_mass": 0.0,
+            "max_heat": 7.441342993218356e-16,
+            "max_momentum": 1.8078415871108327e-14,
+            "max_imbalance_W": 2.6645352591003757e-15
+          },
+          "local": {
+            "gradient_Pa_m": 15722.267935622662,
+            "inlet_Pa_m": 22072.73557083703,
+            "bulk_K": 321.5536242465164,
+            "gain_W": 7.692714935043926,
+            "inner_W": 13.241145244030529,
+            "outer_W": -5.548430308986602,
+            "iterations": 6,
+            "raw_step_K": 1.359296675218502e-09,
+            "coupled_force": 2.5065693199062577e-11,
+            "relative_mu": 1.8299362025686605e-11,
+            "max_mass": 6.253640679198454e-15,
+            "max_heat": 9.690536799878856e-16,
+            "max_momentum": 3.9629880237297584e-14,
+            "max_imbalance_W": 2.6645352591003757e-15
+          },
+          "relative_drive_change": -0.2877064156744007
+        },
+        {
+          "diameter_cells": 16.37,
+          "radius_ratio": 0.8,
+          "shift": [
+            0.5,
+            0.5
+          ],
+          "relaxation": 1.0,
+          "triangles": 340,
+          "frozen": {
+            "gradient_Pa_m": 22150.15867831866,
+            "inlet_Pa_m": 22150.15867831866,
+            "bulk_K": 320.95970988978104,
+            "gain_W": 7.444458733928432,
+            "inner_W": 13.057964552604886,
+            "outer_W": -5.6135058186764555,
+            "iterations": 1,
+            "raw_step_K": 47.736836248838245,
+            "coupled_force": 8.362015714054685e-15,
+            "relative_mu": 0.0,
+            "max_mass": 0.0,
+            "max_heat": 3.1629731505865336e-16,
+            "max_momentum": 8.362015714054685e-15,
+            "max_imbalance_W": 8.881784197001252e-16
+          },
+          "local": {
+            "gradient_Pa_m": 15947.947825491377,
+            "inlet_Pa_m": 22150.15867831866,
+            "bulk_K": 321.5901493463905,
+            "gain_W": 7.70798242679123,
+            "inner_W": 13.241890254358363,
+            "outer_W": -5.533907827567134,
+            "iterations": 6,
+            "raw_step_K": 6.601226232305635e-10,
+            "coupled_force": 3.4425356936566127e-12,
+            "relative_mu": 9.550249480128059e-12,
+            "max_mass": 7.531388096305362e-15,
+            "max_heat": 3.1629731505865336e-16,
+            "max_momentum": 8.362015714054685e-15,
+            "max_imbalance_W": 3.552713678800501e-15
+          },
+          "relative_drive_change": -0.2800075133952977
+        },
+        {
+          "diameter_cells": 32.37,
+          "radius_ratio": 0.8,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "relaxation": 1.0,
+          "triangles": 1020,
+          "frozen": {
+            "gradient_Pa_m": 21205.102621814505,
+            "inlet_Pa_m": 21205.102621814505,
+            "bulk_K": 321.32042608587125,
+            "gain_W": 7.5952381038941805,
+            "inner_W": 13.188811657599224,
+            "outer_W": -5.593573553705042,
+            "iterations": 1,
+            "raw_step_K": 49.5309673956815,
+            "coupled_force": 2.191099046067404e-14,
+            "relative_mu": 0.0,
+            "max_mass": 2.220446049250313e-16,
+            "max_heat": 3.5863560370418444e-16,
+            "max_momentum": 2.191099046067404e-14,
+            "max_imbalance_W": 1.7763568394002505e-15
+          },
+          "local": {
+            "gradient_Pa_m": 14971.753212622098,
+            "inlet_Pa_m": 21205.102621814505,
+            "bulk_K": 322.1783810075475,
+            "gain_W": 7.953863261154821,
+            "inner_W": 13.420403145258163,
+            "outer_W": -5.466539884103341,
+            "iterations": 5,
+            "raw_step_K": 5.204867647989886e-09,
+            "coupled_force": 1.9993493916564898e-10,
+            "relative_mu": 7.503553334231583e-11,
+            "max_mass": 9.179618631540844e-14,
+            "max_heat": 3.58696935983591e-16,
+            "max_momentum": 2.5564707286916876e-14,
+            "max_imbalance_W": 1.7763568394002505e-15
+          },
+          "relative_drive_change": -0.29395516354539686
+        },
+        {
+          "diameter_cells": 32.37,
+          "radius_ratio": 0.8,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "relaxation": 1.0,
+          "triangles": 986,
+          "frozen": {
+            "gradient_Pa_m": 21206.570934539468,
+            "inlet_Pa_m": 21206.570934539468,
+            "bulk_K": 321.3249421833379,
+            "gain_W": 7.597125832635223,
+            "inner_W": 13.189586801204317,
+            "outer_W": -5.592460968569095,
+            "iterations": 1,
+            "raw_step_K": 49.9339072542204,
+            "coupled_force": 1.5506131586279683e-13,
+            "relative_mu": 0.0,
+            "max_mass": 0.0,
+            "max_heat": 7.648444543437454e-16,
+            "max_momentum": 1.5506131586279683e-13,
+            "max_imbalance_W": 8.881784197001252e-16
+          },
+          "local": {
+            "gradient_Pa_m": 14967.318795973182,
+            "inlet_Pa_m": 21206.570934539468,
+            "bulk_K": 322.18737877081315,
+            "gain_W": 7.9576243261998645,
+            "inner_W": 13.422781028148448,
+            "outer_W": -5.465156701948585,
+            "iterations": 6,
+            "raw_step_K": 4.4531134335557e-10,
+            "coupled_force": 3.638479785231294e-12,
+            "relative_mu": 6.043832101454427e-12,
+            "max_mass": 2.1348265894530532e-14,
+            "max_heat": 2.7570839822520286e-15,
+            "max_momentum": 2.6750929525475875e-13,
+            "max_imbalance_W": 3.552713678800501e-15,
+            "trace": [
+              {
+                "iteration": 1,
+                "gradient_Pa_m": 21206.570934539468,
+                "raw_step_K": 49.9339072542204,
+                "relative_mu": 0.5554932301635651,
+                "coupled_force": 0.6380867576228768,
+                "momentum": 1.5506131586279683e-13,
+                "mass": {
+                  "mass": 0.0,
+                  "triangles": 0.0,
+                  "cells": 0.0,
+                  "local": 0.0,
+                  "optimality": 0.0
+                },
+                "heat": {
+                  "triangle_L1": 3.870681446391996e-17,
+                  "closure": 3.3669683254180006e-17,
+                  "fourier": 7.648444543437454e-16
+                },
+                "imbalance_W": 8.881784197001252e-16
+              },
+              {
+                "iteration": 2,
+                "gradient_Pa_m": 14933.288696199037,
+                "raw_step_K": 0.3716050414420238,
+                "relative_mu": 0.006272645492865658,
+                "coupled_force": 0.006218036635522897,
+                "momentum": 2.6750929525475875e-13,
+                "mass": {
+                  "mass": 0.0,
+                  "triangles": 1.0299029935698574e-16,
+                  "cells": 1.574887886362823e-16,
+                  "local": 2.1348265894530532e-14,
+                  "optimality": 2.1006417091906648e-19
+                },
+                "heat": {
+                  "triangle_L1": 4.000709981348435e-17,
+                  "closure": 1.3233896002275143e-16,
+                  "fourier": 1.9744282305162984e-15
+                },
+                "imbalance_W": -3.552713678800501e-15
+              },
+              {
+                "iteration": 3,
+                "gradient_Pa_m": 14967.365678914966,
+                "raw_step_K": 0.0014280908408181858,
+                "relative_mu": 1.9382531934675207e-05,
+                "coupled_force": 4.9283765225503984e-05,
+                "momentum": 1.6983398534122998e-13,
+                "mass": {
+                  "mass": 0.0,
+                  "triangles": 3.807839920519218e-17,
+                  "cells": 9.521077379860831e-17,
+                  "local": 6.017375198163156e-15,
+                  "optimality": 2.0328790734103208e-19
+                },
+                "heat": {
+                  "triangle_L1": 3.8724587606612804e-17,
+                  "closure": 6.616947385418956e-17,
+                  "fourier": 1.654250383320694e-15
+                },
+                "imbalance_W": -1.7763568394002505e-15
+              },
+              {
+                "iteration": 4,
+                "gradient_Pa_m": 14967.318849872696,
+                "raw_step_K": 1.9210596349239495e-05,
+                "relative_mu": 2.607334638193848e-07,
+                "coupled_force": 5.775283740884078e-07,
+                "momentum": 1.0616212135509646e-13,
+                "mass": {
+                  "mass": 0.0,
+                  "triangles": 9.371670738024744e-17,
+                  "cells": 1.5128908337160996e-16,
+                  "local": 1.9321763922773147e-14,
+                  "optimality": 1.9015889665859043e-19
+                },
+                "heat": {
+                  "triangle_L1": 3.6945652581770013e-17,
+                  "closure": 3.308473921795234e-17,
+                  "fourier": 1.796551498128751e-15
+                },
+                "imbalance_W": -8.881784197001252e-16
+              },
+              {
+                "iteration": 5,
+                "gradient_Pa_m": 14967.318795708947,
+                "raw_step_K": 1.6943204173003323e-07,
+                "relative_mu": 2.29959562503268e-09,
+                "coupled_force": 2.825892311489598e-09,
+                "momentum": 1.3384350601191627e-13,
+                "mass": {
+                  "mass": 0.0,
+                  "triangles": 8.641729254492447e-17,
+                  "cells": 1.4544563533737532e-16,
+                  "local": 1.730845396373148e-14,
+                  "optimality": 2.439454888092385e-19
+                },
+                "heat": {
+                  "triangle_L1": 3.869240729532265e-17,
+                  "closure": 3.308473921453853e-17,
+                  "fourier": 2.7570839822520286e-15
+                },
+                "imbalance_W": -8.881784197001252e-16
+              },
+              {
+                "iteration": 6,
+                "gradient_Pa_m": 14967.318795973182,
+                "raw_step_K": 4.4531134335557e-10,
+                "relative_mu": 6.043832101454427e-12,
+                "coupled_force": 3.638479785231294e-12,
+                "momentum": 1.9466194288373365e-13,
+                "mass": {
+                  "mass": 0.0,
+                  "triangles": 1.5074557370947123e-17,
+                  "cells": 6.601280903186883e-17,
+                  "local": 8.188461293465615e-16,
+                  "optimality": 2.0328790734103208e-19
+                },
+                "heat": {
+                  "triangle_L1": 3.546585955209907e-17,
+                  "closure": 6.616947842906452e-17,
+                  "fourier": 1.2807099788524482e-15
+                },
+                "imbalance_W": 1.7763568394002505e-15
+              }
+            ]
+          },
+          "relative_drive_change": -0.2942131548672171
+        },
+        {
+          "diameter_cells": 32.37,
+          "radius_ratio": 0.8,
+          "shift": [
+            0.5,
+            0.5
+          ],
+          "relaxation": 1.0,
+          "triangles": 972,
+          "frozen": {
+            "gradient_Pa_m": 21206.156910510887,
+            "inlet_Pa_m": 21206.156910510887,
+            "bulk_K": 321.3282651777864,
+            "gain_W": 7.598514844314734,
+            "inner_W": 13.18995960531396,
+            "outer_W": -5.591444760999226,
+            "iterations": 1,
+            "raw_step_K": 49.69934844159127,
+            "coupled_force": 2.8438926109034474e-14,
+            "relative_mu": 0.0,
+            "max_mass": 0.0,
+            "max_heat": 2.8593643902400824e-16,
+            "max_momentum": 2.8438926109034474e-14,
+            "max_imbalance_W": 0.0
+          },
+          "local": {
+            "gradient_Pa_m": 14965.174951826553,
+            "inlet_Pa_m": 21206.156910510887,
+            "bulk_K": 322.1933916060664,
+            "gain_W": 7.960137691335786,
+            "inner_W": 13.424000384171835,
+            "outer_W": -5.4638626928360505,
+            "iterations": 6,
+            "raw_step_K": 4.411049303598702e-11,
+            "coupled_force": 6.863270143936099e-13,
+            "relative_mu": 5.880851361439454e-13,
+            "max_mass": 3.580360388863886e-14,
+            "max_heat": 3.663965290165547e-16,
+            "max_momentum": 3.0869049553418804e-14,
+            "max_imbalance_W": 3.552713678800501e-15
+          },
+          "relative_drive_change": -0.29430047061431364
+        },
+        {
+          "diameter_cells": 64.37,
+          "radius_ratio": 0.8,
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "relaxation": 1.0,
+          "triangles": 3120,
+          "frozen": {
+            "gradient_Pa_m": 21216.637402095246,
+            "inlet_Pa_m": 21216.637402095246,
+            "bulk_K": 321.3949046090823,
+            "gain_W": 7.626370126596465,
+            "inner_W": 13.219875851883474,
+            "outer_W": -5.5935057252870095,
+            "iterations": 1,
+            "raw_step_K": 49.736503749351755,
+            "coupled_force": 1.1327206252296727e-13,
+            "relative_mu": 0.0,
+            "max_mass": 2.220446049250313e-16,
+            "max_heat": 2.3214980116595187e-16,
+            "max_momentum": 1.1327206252296727e-13,
+            "max_imbalance_W": 8.881784197001252e-16
+          },
+          "local": {
+            "gradient_Pa_m": 14908.62369064949,
+            "inlet_Pa_m": 21216.637402095246,
+            "bulk_K": 322.3412216269792,
+            "gain_W": 8.021930640077343,
+            "inner_W": 13.460822622207797,
+            "outer_W": -5.438891982130452,
+            "iterations": 5,
+            "raw_step_K": 2.6320208235119935e-09,
+            "coupled_force": 5.994326644967326e-11,
+            "relative_mu": 4.7874371134071225e-11,
+            "max_mass": 1.30180008077835e-13,
+            "max_heat": 2.3663745446045444e-16,
+            "max_momentum": 1.8265039014517909e-13,
+            "max_imbalance_W": 1.7763568394002505e-15
+          },
+          "relative_drive_change": -0.2973144891858692
+        },
+        {
+          "diameter_cells": 64.37,
+          "radius_ratio": 0.8,
+          "shift": [
+            0.21,
+            0.37
+          ],
+          "relaxation": 1.0,
+          "triangles": 3124,
+          "frozen": {
+            "gradient_Pa_m": 21216.694279290747,
+            "inlet_Pa_m": 21216.694279290747,
+            "bulk_K": 321.39806538315156,
+            "gain_W": 7.627691330157381,
+            "inner_W": 13.221208623534299,
+            "outer_W": -5.593517293376917,
+            "iterations": 1,
+            "raw_step_K": 49.94768483392863,
+            "coupled_force": 3.880147052063361e-13,
+            "relative_mu": 0.0,
+            "max_mass": 0.0,
+            "max_heat": 9.591260069782791e-16,
+            "max_momentum": 3.880147052063361e-13,
+            "max_imbalance_W": 8.881784197001252e-16
+          },
+          "local": {
+            "gradient_Pa_m": 14910.034053870551,
+            "inlet_Pa_m": 21216.694279290747,
+            "bulk_K": 322.3440530554825,
+            "gain_W": 8.023114177191706,
+            "inner_W": 13.462104244357825,
+            "outer_W": -5.438990067166121,
+            "iterations": 5,
+            "raw_step_K": 3.1433842195838224e-09,
+            "coupled_force": 6.81636069435583e-11,
+            "relative_mu": 5.625189203328773e-11,
+            "max_mass": 1.1478187450167933e-13,
+            "max_heat": 2.0938947401162388e-15,
+            "max_momentum": 1.5042327178989734e-12,
+            "max_imbalance_W": 3.552713678800501e-15
+          },
+          "relative_drive_change": -0.29724989870717133
+        },
+        {
+          "diameter_cells": 64.37,
+          "radius_ratio": 0.8,
+          "shift": [
+            0.5,
+            0.5
+          ],
+          "relaxation": 1.0,
+          "triangles": 3104,
+          "frozen": {
+            "gradient_Pa_m": 21216.69322104669,
+            "inlet_Pa_m": 21216.69322104669,
+            "bulk_K": 321.3996662853555,
+            "gain_W": 7.628360507278627,
+            "inner_W": 13.221823753890538,
+            "outer_W": -5.5934632466119085,
+            "iterations": 1,
+            "raw_step_K": 49.34365175771683,
+            "coupled_force": 2.901891097506392e-13,
+            "relative_mu": 0.0,
+            "max_mass": 2.220446049250313e-16,
+            "max_heat": 4.319964435844447e-16,
+            "max_momentum": 2.901891097506392e-13,
+            "max_imbalance_W": 2.6645352591003757e-15
+          },
+          "local": {
+            "gradient_Pa_m": 14910.680354527572,
+            "inlet_Pa_m": 21216.69322104669,
+            "bulk_K": 322.3455374043016,
+            "gain_W": 8.023734634998066,
+            "inner_W": 13.462715631519778,
+            "outer_W": -5.438980996521711,
+            "iterations": 5,
+            "raw_step_K": 6.270454377954593e-09,
+            "coupled_force": 1.296931612076459e-10,
+            "relative_mu": 8.162337472583658e-11,
+            "max_mass": 2.913384840731264e-13,
+            "max_heat": 4.771097450753316e-16,
+            "max_momentum": 2.901891097506392e-13,
+            "max_imbalance_W": 3.552713678800501e-15
+          },
+          "relative_drive_change": -0.29721940176161066
+        }
+      ],
+      "damped": {
+        "diameter_cells": 32.37,
+        "radius_ratio": 0.8,
+        "shift": [
+          0.21,
+          0.37
+        ],
+        "relaxation": 0.5,
+        "triangles": 986,
+        "frozen": {
+          "gradient_Pa_m": 21206.570934539468,
+          "inlet_Pa_m": 21206.570934539468,
+          "bulk_K": 321.3249421833379,
+          "gain_W": 7.597125832635223,
+          "inner_W": 13.189586801204317,
+          "outer_W": -5.592460968569095,
+          "iterations": 1,
+          "raw_step_K": 49.9339072542204,
+          "coupled_force": 1.5506131586279683e-13,
+          "relative_mu": 0.0,
+          "max_mass": 0.0,
+          "max_heat": 7.648444543437454e-16,
+          "max_momentum": 1.5506131586279683e-13,
+          "max_imbalance_W": 8.881784197001252e-16
+        },
+        "local": {
+          "gradient_Pa_m": 14967.318796367279,
+          "inlet_Pa_m": 21206.570934539468,
+          "bulk_K": 322.1873787707366,
+          "gain_W": 7.957624326167891,
+          "inner_W": 13.422781028127025,
+          "outer_W": -5.465156701959132,
+          "iterations": 34,
+          "raw_step_K": 5.8089995036425535e-09,
+          "coupled_force": 8.341926041385911e-11,
+          "relative_mu": 7.257916490033267e-11,
+          "max_mass": 4.110006582797472e-14,
+          "max_heat": 2.365755932794935e-15,
+          "max_momentum": 3.8066868517385395e-13,
+          "max_imbalance_W": 3.552713678800501e-15
+        },
+        "relative_drive_change": -0.2942131548486334
+      }
+    }
+  ],
+  "stress": [
+    {
+      "diameter_cells": 12.0,
+      "radius_ratio": 0.8,
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "relaxation": 1.0,
+      "rejected": "An aperture diagonal can span both walls"
+    },
+    {
+      "diameter_cells": 16.00000001,
+      "radius_ratio": 0.5,
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "relaxation": 1.0,
+      "rejected": "Unresolved cut triangle, change grid or shift"
+    },
+    {
+      "diameter_cells": 16.000001,
+      "radius_ratio": 0.5,
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "relaxation": 1.0,
+      "rejected": "Imbalanced quadratic momentum {'force': 6.843272169173412e-09, 'mass': 2.220446049250313e-16, 'work': 1.7437162824762709e-12, 'reaction': 1.8524071165870737e-11}"
+    }
+  ],
+  "iteration_cap_one": {
+    "diameter_cells": 16.37,
+    "radius_ratio": 0.5,
+    "shift": [
+      0.21,
+      0.37
+    ],
+    "relaxation": 1.0,
+    "triangles": 476,
+    "frozen": {
+      "gradient_Pa_m": 1611.7278354915793,
+      "inlet_Pa_m": 1611.7278354915793,
+      "bulk_K": 313.9191752557365,
+      "gain_W": 4.501515256897808,
+      "inner_W": 5.373222261276529,
+      "outer_W": -0.8717070043787191,
+      "iterations": 1,
+      "raw_step_K": 49.58522636634592,
+      "coupled_force": 7.145539431848719e-14,
+      "relative_mu": 0.0,
+      "max_mass": 2.220446049250313e-16,
+      "max_heat": 4.970623904100324e-16,
+      "max_momentum": 7.145539431848719e-14,
+      "max_imbalance_W": 8.881784197001252e-16
+    },
+    "rejected": "Local viscosity iteration limit",
+    "iterations_before_failure": 1,
+    "last": {
+      "iteration": 1,
+      "gradient_Pa_m": 1611.7278354915793,
+      "raw_step_K": 49.58522636634592,
+      "relative_mu": 0.5535493344651612,
+      "coupled_force": 0.7514642806418468,
+      "momentum": 7.145539431848719e-14,
+      "mass": {
+        "mass": 2.220446049250313e-16,
+        "triangles": 0.0,
+        "cells": 0.0,
+        "local": 0.0,
+        "optimality": 0.0
+      },
+      "heat": {
+        "triangle_L1": 3.883495245944987e-17,
+        "closure": 8.264858370935124e-17,
+        "fourier": 4.970623904100324e-16
+      },
+      "imbalance_W": -8.881784197001252e-16
+    }
+  }
+}
