@@ -21,7 +21,8 @@ python tools/check_extensions.py --compiler gfortran
 
 The core command builds PLIC, the transient mass projection and its
 moving-aperture variant. It regenerates the acoustic test histories, then
-runs 460 tests in tools/species_checks and tools/vof_checks, including
+runs 475 tests in tools/species_checks and tools/vof_checks, including
+15 [conservative annular march checks](WATER_CROSSMARCH.md),
 14 [local annular viscosity feedback checks](WATER_CROSSMU.md),
 14 [transverse energy checks](WATER_CROSSHEAT.md),
 14 [transverse flux and scalar transport checks](WATER_CROSSFLUX.md),
@@ -105,6 +106,7 @@ python -m unittest tools.laminar.test_flame
 | Heat and material properties | thermal_cavity, density_law, rheology | Boussinesq cavity, prescribed isobaric density table and viscosity tests are separate paths |
 | Lagrangian particles and sound | particles, contact_precision, fwh | Contact location, subsonic free-space surface terms and synthetic histories. The acoustic fixture does not predict a complete fan spectrum. |
 | Reacting flow | reacting_column, laminar_reference | One-dimensional chemistry and diffusion. No turbulent combustion closure. |
+| Axial integration | water_crossmarch, water_crossmu | [Axial and transverse sensitivity](WATER_CROSSMARCH.md) of pressure drop, temperature and wall duties. |
 | Local viscosity feedback | water_crossmu, water_crossheat | [One heated annular slab](WATER_CROSSMU.md) with an independent radial calculation at fixed mass flow. |
 | Transverse energy | water_crossheat, water_crossflux | [Annular advection and conduction](WATER_CROSSHEAT.md) with an independent source and wall duty check. |
 | Transverse flux | water_crossflux, water_annular_mu, water_annulus | [Conservative face recovery](WATER_CROSSFLUX.md) for axially changing viscosity profiles, with radial and passive scalar checks. |
