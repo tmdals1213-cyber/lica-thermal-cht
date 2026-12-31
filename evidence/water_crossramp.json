@@ -1,0 +1,1807 @@
+{
+  "scope": "Fixed density, temperature-dependent viscosity, two-wall schedules",
+  "source_sha256": {
+    "lica_thermal/component_geometry.py": "4fc5f2c22a147f205d945e69045e76c3af5e19e0b8b694a879d9e0d69e0a87e2",
+    "lica_thermal/gyroid_cut.py": "a3d088e1757668e620b7f80d57a1cd9c2372a7c844707ae5f32ce93c63e26500",
+    "lica_thermal/gyroid_exchanger.py": "861847300ae2532a403d7133c97c08298260618b8c5af66d04d0a7f9b6f50d50",
+    "lica_thermal/water_200kPa.json": "64e47139f0578d670bd1b28efa65e68403ce81ab9b945f84b8fae004c989b0f0",
+    "lica_thermal/water_cht.py": "160a95d7638df953493e78bc310285f536db5140b219032a24fd5e709b3f64d8",
+    "lica_thermal/water_bore.py": "f1f8b3bd8647dd2e86faed57ae921c49bfa8e6197ab06fe79a3c1a8dfece6000",
+    "lica_thermal/water_annulus.py": "66aea0f7d15e098469eb937ec83b007a5b16073edb71be9468a97d43601b38d2",
+    "lica_thermal/water_annular_mu.py": "be5f48e0456b8ff044715be28b04e596f990fbfc830c7a6ebdf48fe9a1c39f6d",
+    "lica_thermal/water_crossflux.py": "ff899e8ff5530b85b59ef34bda831ab880175a19ed3aaae67d729e0b370daed7",
+    "lica_thermal/water_crossheat.py": "17892e22499e4fac0546e3896811c1eb49a8e79395dd82d1f24c936eb5ac608f",
+    "lica_thermal/water_crossmu.py": "708668f3e3efbd4947cde02a606574430bba4de0d6898bd0f3173c8299f8ae8a",
+    "lica_thermal/water_crossmarch.py": "5d16668390a38f9918b6bb8b0fa9d1427d95d2e595a0774387db9b6c26830826",
+    "lica_thermal/water_crossbound.py": "601da587cf5a3e96404967fa1eafa30687b277cda3569d7b7f63cfff27df7cf3",
+    "lica_thermal/water_crossramp.py": "1d92f82e777a53823f7f322177b8b3af84f15af9ee952f81cdab551f6c6d05d7",
+    "tools/species_checks/water_duct.py": "180b74774e7ffcfe43c64df2d89eca3fcbbf24bca840179fd502d82446adb0ff",
+    "tools/species_checks/water_annulus.py": "1d055caa7132bee0e0e1408301c6d9ddf7ca75dfe3cbcc78fa34e824ce7346b2",
+    "tools/species_checks/water_crossmu.py": "a9132892f2db57839cb9f906fc42ffec9d29f57af953be0fbd1865e24b33989b",
+    "tools/species_checks/water_crossmarch.py": "db92837fe643527debd8e83324eb6655948e7822d03d11e44037f86652de70a3",
+    "tools/species_checks/water_crossramp.py": "fad2bdf0b847190a22dbce27c6b19db50fa680f9b7ee348ce75417f7dca8a7a7",
+    "tools/species_checks/test_water_crossramp.py": "fdb518d307280bb5c5e8a17dfa3cffca6c26a59ac60ffcbbc3b0499e0d9a7d8a"
+  },
+  "length_m": 0.01,
+  "outer_m": 0.001,
+  "mass_kg_s": 0.0001,
+  "volume_m3_s": 1.0043185698503565e-07,
+  "rho_kg_m3": 995.7,
+  "cp_J_kgK": 4180.0,
+  "k_W_mK": 0.6144,
+  "inlet_K": 303.15,
+  "hot_K": 353.15,
+  "ramp_end_m": 0.0025,
+  "cases": [
+    {
+      "ratio": 0.5,
+      "kind": "step",
+      "steps": 16,
+      "first_dx_m": 0.000625,
+      "first_inner_K": 353.15,
+      "entrance": {
+        "reference": {
+          "steps": 1,
+          "rings": 512,
+          "frozen": false,
+          "gain_W": 0.8945512791482869,
+          "bulk_K": 305.29007483049827,
+          "imbalance_W": -2.298161660974074e-14,
+          "inner_W": 0.8945666805946363,
+          "outer_W": -1.5401446326339257e-05,
+          "max_local_W": 2.298161660974074e-14,
+          "drop_Pa": 0.9315694985378703,
+          "right_Pa": 0.8516662829257458,
+          "end_gradient_Pa": 0.8516662829257458
+        },
+        "finer_reference": {
+          "steps": 1,
+          "rings": 1024,
+          "frozen": false,
+          "gain_W": 0.8942920751093426,
+          "bulk_K": 305.2894547251419,
+          "imbalance_W": -2.942091015256665e-13,
+          "inner_W": 0.8943073215376853,
+          "outer_W": -1.5246428048522815e-05,
+          "max_local_W": 2.942091015256665e-13,
+          "drop_Pa": 0.93156511260912,
+          "right_Pa": 0.8516575110682781,
+          "end_gradient_Pa": 0.8516575110682781
+        },
+        "cut": [
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.0,
+              0.0
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 1.1320773202187463e-14,
+              "max_heat": 1.160871518829171e-15,
+              "coupled_force": 2.3487364108313393e-11,
+              "relative_mu": 9.641398790449784e-12,
+              "raw_outside": 48,
+              "raw_excursion_K": 0.015018859140980112,
+              "retries": 1,
+              "area": 0.13695646071008521,
+              "volume_flow": 0.14325586687354436
+            },
+            "solves": 8,
+            "corrected_calls": 8,
+            "bulk_error_K": -0.12938863362097663,
+            "inner_error_W": -0.05401370867640176,
+            "outer_error_W": -7.074017719422838e-05,
+            "drop_relative": 0.014029208619181999,
+            "imbalance_W": -5.551115123125783e-16,
+            "gain_W": 0.8404668302947134
+          },
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 1.3868771405791103e-14,
+              "max_heat": 1.3091065668242175e-15,
+              "coupled_force": 5.019243679576668e-11,
+              "relative_mu": 3.982347784869944e-11,
+              "raw_outside": 48,
+              "raw_excursion_K": 0.03119367069001555,
+              "retries": 2,
+              "area": 0.1796157714130612,
+              "volume_flow": 0.1925101650199921
+            },
+            "solves": 9,
+            "corrected_calls": 9,
+            "bulk_error_K": -0.09806692450655419,
+            "inner_error_W": -0.04090421908536057,
+            "outer_error_W": -8.775535842083417e-05,
+            "drop_relative": 0.01100310512049929,
+            "imbalance_W": 1.1102230246251565e-16,
+            "gain_W": 0.8535593047045287
+          },
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.5,
+              0.5
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 1.7757356761471356e-14,
+              "max_heat": 4.973318424107017e-16,
+              "coupled_force": 1.666878111793068e-11,
+              "relative_mu": 4.407141318552021e-12,
+              "raw_outside": 48,
+              "raw_excursion_K": 0.013577980391232813,
+              "retries": 2,
+              "area": 0.19772127521830524,
+              "volume_flow": 0.21534837262985831
+            },
+            "solves": 8,
+            "corrected_calls": 8,
+            "bulk_error_K": -0.06973650512270524,
+            "inner_error_W": -0.02906041920623681,
+            "outer_error_W": -8.943993503835791e-05,
+            "drop_relative": 0.0090794481782841,
+            "imbalance_W": -8.881784197001252e-16,
+            "gain_W": 0.8654014200070339
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.0,
+              0.0
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 3.5125592973429127e-13,
+              "max_heat": 5.231467676319791e-16,
+              "coupled_force": 5.163868293816358e-11,
+              "relative_mu": 2.5772828315950846e-11,
+              "raw_outside": 0,
+              "raw_excursion_K": 0.0,
+              "retries": 0,
+              "area": 0.0,
+              "volume_flow": 0.0
+            },
+            "solves": 8,
+            "corrected_calls": 0,
+            "bulk_error_K": 0.0073371707352976046,
+            "inner_error_W": 0.0030808945010730726,
+            "outer_error_W": -1.3957133700635428e-05,
+            "drop_relative": 0.004825630172930362,
+            "imbalance_W": -8.881784197001252e-16,
+            "gain_W": 0.8976182165156815
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 1.6857886072296222e-13,
+              "max_heat": 1.0053731249581121e-15,
+              "coupled_force": 4.5068542561553535e-11,
+              "relative_mu": 9.371392550860946e-12,
+              "raw_outside": 0,
+              "raw_excursion_K": 0.0,
+              "retries": 0,
+              "area": 0.0,
+              "volume_flow": 0.0
+            },
+            "solves": 9,
+            "corrected_calls": 0,
+            "bulk_error_K": 0.004257961594419157,
+            "inner_error_W": 0.001793459046122159,
+            "outer_error_W": -1.3631099677611294e-05,
+            "drop_relative": 0.0042462730565746565,
+            "imbalance_W": 1.1102230246251565e-16,
+            "gain_W": 0.8963311070947546
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.5,
+              0.5
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 5.33526922806215e-13,
+              "max_heat": 3.018684996114236e-16,
+              "coupled_force": 5.046660182629942e-10,
+              "relative_mu": 9.121647881471517e-11,
+              "raw_outside": 0,
+              "raw_excursion_K": 0.0,
+              "retries": 0,
+              "area": 0.0,
+              "volume_flow": 0.0
+            },
+            "solves": 7,
+            "corrected_calls": 0,
+            "bulk_error_K": 0.0048374056012221445,
+            "inner_error_W": 0.0020354884499358405,
+            "outer_error_W": -1.3452908635343405e-05,
+            "drop_relative": 0.003857008114235505,
+            "imbalance_W": 4.440892098500626e-16,
+            "gain_W": 0.8965733146896109
+          }
+        ]
+      },
+      "full": {
+        "reference": {
+          "steps": 16,
+          "rings": 512,
+          "frozen": false,
+          "gain_W": 5.942180017848062,
+          "bulk_K": 317.36574166949293,
+          "imbalance_W": -2.6290081223123707e-13,
+          "inner_W": 6.332033312680963,
+          "outer_W": -0.3898532948326378,
+          "max_local_W": 2.437494650564531e-13,
+          "drop_Pa": 12.75318379656153,
+          "right_Pa": 12.626524277402128,
+          "end_gradient_Pa": 12.130458813299136
+        },
+        "finer_reference": {
+          "steps": 16,
+          "rings": 1024,
+          "frozen": false,
+          "gain_W": 5.942041891123728,
+          "bulk_K": 317.365411222784,
+          "imbalance_W": 2.90700796767851e-12,
+          "inner_W": 6.331821569476188,
+          "outer_W": -0.38977967835536664,
+          "max_local_W": 7.612799279854698e-13,
+          "drop_Pa": 12.753201075488871,
+          "right_Pa": 12.626542384279245,
+          "end_gradient_Pa": 12.13048530769139
+        },
+        "cut": [
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": false,
+            "peak": {
+              "interface_W": 2.6645352591003757e-15,
+              "max_mass": 2.856899262610434e-14,
+              "max_heat": 1.3091065668242175e-15,
+              "coupled_force": 4.1207830284174365e-10,
+              "relative_mu": 9.720624305487036e-11,
+              "raw_outside": 48,
+              "raw_excursion_K": 0.03119367069001555,
+              "retries": 2,
+              "area": 0.1796157714130612,
+              "volume_flow": 0.1925101650199921
+            },
+            "solves": 129,
+            "corrected_calls": 9,
+            "bulk_error_K": -0.34963646408562,
+            "inner_error_W": -0.14522086909532295,
+            "outer_error_W": -0.000927172892744188,
+            "drop_relative": 0.011869350996015937,
+            "imbalance_W": -2.6645352591003757e-15,
+            "gain_W": 5.796031975860255
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": false,
+            "peak": {
+              "interface_W": 1.7763568394002505e-15,
+              "max_mass": 5.942151742986342e-13,
+              "max_heat": 1.2879051274891543e-15,
+              "coupled_force": 3.750497596070065e-10,
+              "relative_mu": 8.252032390743125e-11,
+              "raw_outside": 0,
+              "raw_excursion_K": 0.0,
+              "retries": 0,
+              "area": 0.0,
+              "volume_flow": 0.0
+            },
+            "solves": 121,
+            "corrected_calls": 0,
+            "bulk_error_K": -0.07813781870055436,
+            "inner_error_W": -0.029874369679262713,
+            "outer_error_W": -0.002787238537785397,
+            "drop_relative": 0.0038805439623510463,
+            "imbalance_W": -1.7763568394002505e-15,
+            "gain_W": 5.909518409631275
+          }
+        ]
+      }
+    },
+    {
+      "ratio": 0.5,
+      "kind": "ramp",
+      "steps": 16,
+      "first_dx_m": 0.000625,
+      "first_inner_K": 309.4,
+      "entrance": {
+        "reference": {
+          "steps": 1,
+          "rings": 512,
+          "frozen": false,
+          "gain_W": 0.1060170621806889,
+          "bulk_K": 303.40362933536045,
+          "imbalance_W": 1.2656542480726785e-14,
+          "inner_W": 0.10602320573139679,
+          "outer_W": -6.143550720534256e-06,
+          "max_local_W": 1.2656542480726785e-14,
+          "drop_Pa": 0.9990602313054379,
+          "right_Pa": 0.9866477484608808,
+          "end_gradient_Pa": 0.9866477484608808
+        },
+        "finer_reference": {
+          "steps": 1,
+          "rings": 1024,
+          "frozen": false,
+          "gain_W": 0.10601150890326023,
+          "bulk_K": 303.40361605000777,
+          "imbalance_W": -2.9976021664879227e-15,
+          "inner_W": 0.10601764429900475,
+          "outer_W": -6.135395741515457e-06,
+          "max_local_W": 2.9976021664879227e-15,
+          "drop_Pa": 0.9990598500264869,
+          "right_Pa": 0.9866469859030121,
+          "end_gradient_Pa": 0.9866469859030121
+        },
+        "cut": [
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.0,
+              0.0
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 1.502598498995045e-14,
+              "max_heat": 1.3050567327836296e-15,
+              "coupled_force": 1.2409006502177642e-10,
+              "relative_mu": 6.541889252531519e-11,
+              "raw_outside": 44,
+              "raw_excursion_K": 0.0014227313096739636,
+              "retries": 1,
+              "area": 0.1366987980497771,
+              "volume_flow": 0.1438025957200615
+            },
+            "solves": 5,
+            "corrected_calls": 5,
+            "bulk_error_K": -0.012441500060901944,
+            "inner_error_W": -0.00519172854688657,
+            "outer_error_W": -8.818478583990084e-06,
+            "drop_relative": -0.0012963474842782041,
+            "imbalance_W": -1.0130785099704553e-15,
+            "gain_W": 0.10081651515520468
+          },
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 2.0505147685344468e-14,
+              "max_heat": 1.1607580291323093e-15,
+              "coupled_force": 3.332036927127163e-12,
+              "relative_mu": 1.2058132270453825e-12,
+              "raw_outside": 39,
+              "raw_excursion_K": 0.0017318361385605385,
+              "retries": 2,
+              "area": 0.15109909939786942,
+              "volume_flow": 0.16435476005496805
+            },
+            "solves": 6,
+            "corrected_calls": 6,
+            "bulk_error_K": -0.010151396152821235,
+            "inner_error_W": -0.004233901828952752,
+            "outer_error_W": -9.381762914614665e-06,
+            "drop_relative": -0.0017567167349049617,
+            "imbalance_W": 8.326672684688674e-17,
+            "gain_W": 0.10177377858880897
+          },
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.5,
+              0.5
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 1.0127235141542472e-14,
+              "max_heat": 3.281116777305482e-16,
+              "coupled_force": 4.862458751229599e-11,
+              "relative_mu": 2.619182648544438e-11,
+              "raw_outside": 36,
+              "raw_excursion_K": 0.0013861768613310232,
+              "retries": 2,
+              "area": 0.15970874786943826,
+              "volume_flow": 0.16947017802239073
+            },
+            "solves": 5,
+            "corrected_calls": 5,
+            "bulk_error_K": -0.007453232228385787,
+            "inner_error_W": -0.0031065134182482607,
+            "outer_error_W": -8.937653182082738e-06,
+            "drop_relative": -0.001943927960899483,
+            "imbalance_W": -2.0816681711721685e-16,
+            "gain_W": 0.1029016111092457
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.0,
+              0.0
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 2.8703045429975394e-13,
+              "max_heat": 4.472204850907184e-16,
+              "coupled_force": 2.300130584498747e-12,
+              "relative_mu": 9.264811140496931e-13,
+              "raw_outside": 0,
+              "raw_excursion_K": 0.0,
+              "retries": 0,
+              "area": 0.0,
+              "volume_flow": 0.0
+            },
+            "solves": 6,
+            "corrected_calls": 0,
+            "bulk_error_K": 0.00039162307092510673,
+            "inner_error_W": 0.00016468483034290382,
+            "outer_error_W": -9.86386688840086e-07,
+            "drop_relative": -0.00026594325981299516,
+            "imbalance_W": -6.938893903907228e-16,
+            "gain_W": 0.10618076062432961
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 1.3892979109644602e-13,
+              "max_heat": 1.0045486915538224e-15,
+              "coupled_force": 1.174753424635013e-11,
+              "relative_mu": 2.104982854689297e-12,
+              "raw_outside": 0,
+              "raw_excursion_K": 0.0,
+              "retries": 0,
+              "area": 0.0,
+              "volume_flow": 0.0
+            },
+            "solves": 6,
+            "corrected_calls": 0,
+            "bulk_error_K": -0.00028916820718905,
+            "inner_error_W": -0.00011990433401425082,
+            "outer_error_W": -9.679765940208297e-07,
+            "drop_relative": -0.000343141617199616,
+            "imbalance_W": -2.7755575615628914e-16,
+            "gain_W": 0.1058961898700677
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.5,
+              0.5
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 3.798712477487515e-13,
+              "max_heat": 2.25587449590416e-16,
+              "coupled_force": 9.627307187401961e-11,
+              "relative_mu": 2.0901946840012897e-11,
+              "raw_outside": 0,
+              "raw_excursion_K": 0.0,
+              "retries": 0,
+              "area": 0.0,
+              "volume_flow": 0.0
+            },
+            "solves": 5,
+            "corrected_calls": 0,
+            "bulk_error_K": -0.0004354518684408504,
+            "inner_error_W": -0.0001810583978263114,
+            "outer_error_W": -9.604831953679127e-07,
+            "drop_relative": -0.00039707442037595353,
+            "imbalance_W": -6.245004513516506e-16,
+            "gain_W": 0.10583504329965394
+          }
+        ]
+      },
+      "full": {
+        "reference": {
+          "steps": 16,
+          "rings": 512,
+          "frozen": false,
+          "gain_W": 5.515788473436294,
+          "bulk_K": 316.345666204393,
+          "imbalance_W": 4.2810199829546036e-13,
+          "inner_W": 5.784605091843549,
+          "outer_W": -0.2688166184076829,
+          "max_local_W": 1.336153410136376e-13,
+          "drop_Pa": 13.218398772993515,
+          "right_Pa": 13.094770095327561,
+          "end_gradient_Pa": 12.2274457410894
+        },
+        "finer_reference": {
+          "steps": 16,
+          "rings": 1024,
+          "frozen": false,
+          "gain_W": 5.515682034006404,
+          "bulk_K": 316.3454115646086,
+          "imbalance_W": 5.719869022868806e-13,
+          "inner_W": 5.784443313959709,
+          "outer_W": -0.2687612799538774,
+          "max_local_W": 7.586153927263695e-13,
+          "drop_Pa": 13.218395994776799,
+          "right_Pa": 13.094767895765777,
+          "end_gradient_Pa": 12.227464258046698
+        },
+        "cut": [
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": false,
+            "peak": {
+              "interface_W": 1.7763568394002505e-15,
+              "max_mass": 2.0505147685344468e-14,
+              "max_heat": 1.4238450502727196e-15,
+              "coupled_force": 2.9126606267344137e-10,
+              "relative_mu": 8.764378112147142e-11,
+              "raw_outside": 39,
+              "raw_excursion_K": 0.0017318361385605385,
+              "retries": 2,
+              "area": 0.15109909939786942,
+              "volume_flow": 0.16435476005496805
+            },
+            "solves": 129,
+            "corrected_calls": 6,
+            "bulk_error_K": -0.3362417573095513,
+            "inner_error_W": -0.13867519135459894,
+            "outer_error_W": -0.0018738632004073885,
+            "drop_relative": 0.010597910034111147,
+            "imbalance_W": 0.0,
+            "gain_W": 5.375239418880859
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": false,
+            "peak": {
+              "interface_W": 1.7763568394002505e-15,
+              "max_mass": 4.467622238828912e-13,
+              "max_heat": 1.2606172147412979e-15,
+              "coupled_force": 4.3702979841253967e-10,
+              "relative_mu": 9.311695858826852e-11,
+              "raw_outside": 0,
+              "raw_excursion_K": 0.0,
+              "retries": 0,
+              "area": 0.0,
+              "volume_flow": 0.0
+            },
+            "solves": 121,
+            "corrected_calls": 0,
+            "bulk_error_K": -0.07457691992345872,
+            "inner_error_W": -0.02843401583943095,
+            "outer_error_W": -0.0027391366881486245,
+            "drop_relative": 0.0035222765544751233,
+            "imbalance_W": -8.881784197001252e-16,
+            "gain_W": 5.4846153209082855
+          }
+        ]
+      }
+    },
+    {
+      "ratio": 0.5,
+      "kind": "split",
+      "steps": 17,
+      "first_dx_m": 0.0003125,
+      "first_inner_K": 306.275,
+      "entrance": {
+        "reference": {
+          "steps": 1,
+          "rings": 512,
+          "frozen": false,
+          "gain_W": 0.03309469629621771,
+          "bulk_K": 303.22917391458424,
+          "imbalance_W": -5.065392549852277e-16,
+          "inner_W": 0.033094723049412446,
+          "outer_W": -2.675319422690552e-08,
+          "max_local_W": 5.065392549852277e-16,
+          "drop_Pa": 0.5030349991412914,
+          "right_Pa": 0.5003336412075854,
+          "end_gradient_Pa": 0.5003336412075854
+        },
+        "finer_reference": {
+          "steps": 1,
+          "rings": 1024,
+          "frozen": false,
+          "gain_W": 0.03309318931424775,
+          "bulk_K": 303.2291703093642,
+          "imbalance_W": 1.4432899320127035e-15,
+          "inner_W": 0.0330932160155632,
+          "outer_W": -2.6701316893594726e-08,
+          "max_local_W": 1.4432899320127035e-15,
+          "drop_Pa": 0.503034894494991,
+          "right_Pa": 0.5003334319150009,
+          "end_gradient_Pa": 0.5003334319150009
+        },
+        "cut": [
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.0,
+              0.0
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 6.248610119715465e-15,
+              "max_heat": 1.3108489856724674e-15,
+              "coupled_force": 1.930583261127014e-11,
+              "relative_mu": 6.228129123542203e-12,
+              "raw_outside": 56,
+              "raw_excursion_K": 0.009344887763404586,
+              "retries": 2,
+              "area": 0.3281769763051477,
+              "volume_flow": 0.37052499124009447
+            },
+            "solves": 5,
+            "corrected_calls": 5,
+            "bulk_error_K": -0.0058771958319994155,
+            "inner_error_W": -0.0024561931303296314,
+            "outer_error_W": -4.747274437314527e-07,
+            "drop_relative": -0.0025597137076950327,
+            "imbalance_W": -1.5959455978986625e-16,
+            "gain_W": 0.030638028438444695
+          },
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 2.3586558925661763e-14,
+              "max_heat": 1.1674773707346743e-15,
+              "coupled_force": 8.526565016431057e-11,
+              "relative_mu": 6.063261004385367e-11,
+              "raw_outside": 57,
+              "raw_excursion_K": 0.010845973789855634,
+              "retries": 2,
+              "area": 0.32239649430251954,
+              "volume_flow": 0.36251322080673176
+            },
+            "solves": 5,
+            "corrected_calls": 5,
+            "bulk_error_K": -0.004431870707890084,
+            "inner_error_W": -0.0018521389293758989,
+            "outer_error_W": -3.830264994414556e-07,
+            "drop_relative": -0.002783007961694728,
+            "imbalance_W": 4.163336342344337e-17,
+            "gain_W": 0.03124217434034292
+          },
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.5,
+              0.5
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 1.1978351823528744e-14,
+              "max_heat": 5.11591297938798e-16,
+              "coupled_force": 1.0843170229859988e-11,
+              "relative_mu": 4.927058760983982e-12,
+              "raw_outside": 56,
+              "raw_excursion_K": 0.009332177417718412,
+              "retries": 2,
+              "area": 0.3512081520121435,
+              "volume_flow": 0.39168506670842
+            },
+            "solves": 5,
+            "corrected_calls": 5,
+            "bulk_error_K": -0.0028468880516356876,
+            "inner_error_W": -0.0011895666788357476,
+            "outer_error_W": -4.3252674269905694e-07,
+            "drop_relative": -0.0028020051545767366,
+            "imbalance_W": 4.926614671774132e-16,
+            "gain_W": 0.03190469709064026
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.0,
+              0.0
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 3.0386047834967127e-13,
+              "max_heat": 4.527275052784773e-16,
+              "coupled_force": 3.861758166092152e-11,
+              "relative_mu": 1.6914025735559335e-11,
+              "raw_outside": 0,
+              "raw_excursion_K": 0.0,
+              "retries": 0,
+              "area": 0.0,
+              "volume_flow": 0.0
+            },
+            "solves": 5,
+            "corrected_calls": 0,
+            "bulk_error_K": 5.768455559973518e-05,
+            "inner_error_W": 2.4126319225707682e-05,
+            "outer_error_W": -1.4174992159479625e-08,
+            "drop_relative": -0.0006267474518871774,
+            "imbalance_W": 2.636779683484747e-16,
+            "gain_W": 0.03311880844045203
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 2.854657020494454e-13,
+              "max_heat": 1.2228648544288566e-15,
+              "coupled_force": 2.4145095836620793e-10,
+              "relative_mu": 4.253630780937101e-11,
+              "raw_outside": 0,
+              "raw_excursion_K": 0.0,
+              "retries": 0,
+              "area": 0.0,
+              "volume_flow": 0.0
+            },
+            "solves": 5,
+            "corrected_calls": 0,
+            "bulk_error_K": -0.0002062762740706603,
+            "inner_error_W": -8.620939397825655e-05,
+            "outer_error_W": -1.4088604470363524e-08,
+            "drop_relative": -0.0006852132246698561,
+            "imbalance_W": -1.0408340855860843e-16,
+            "gain_W": 0.033008472813635385
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.5,
+              0.5
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 3.6891968752555014e-13,
+              "max_heat": 3.052467379274513e-16,
+              "coupled_force": 1.2077110508592362e-11,
+              "relative_mu": 2.2765123119938835e-12,
+              "raw_outside": 0,
+              "raw_excursion_K": 0.0,
+              "retries": 0,
+              "area": 0.0,
+              "volume_flow": 0.0
+            },
+            "solves": 5,
+            "corrected_calls": 0,
+            "bulk_error_K": -0.0001972385471731286,
+            "inner_error_W": -8.24316483075821e-05,
+            "outer_error_W": -1.4064402757569481e-08,
+            "drop_relative": -0.0007249513331520907,
+            "imbalance_W": -2.42861286636753e-16,
+            "gain_W": 0.03301225058350764
+          }
+        ]
+      },
+      "full": {
+        "reference": {
+          "steps": 17,
+          "rings": 512,
+          "frozen": false,
+          "gain_W": 5.5168919500543065,
+          "bulk_K": 316.34830610060834,
+          "imbalance_W": 3.3573144264664734e-13,
+          "inner_W": 5.785680650506682,
+          "outer_W": -0.2687887004527107,
+          "max_local_W": 2.1266322036694874e-13,
+          "drop_Pa": 13.210813418550636,
+          "right_Pa": 13.095631330808365,
+          "end_gradient_Pa": 12.227206848702338
+        },
+        "finer_reference": {
+          "steps": 17,
+          "rings": 1024,
+          "frozen": false,
+          "gain_W": 5.516787487565121,
+          "bulk_K": 316.34805619034717,
+          "imbalance_W": -2.104982854689297e-12,
+          "inner_W": 5.785521846496833,
+          "outer_W": -0.2687343589296072,
+          "max_local_W": 5.716538353794931e-13,
+          "drop_Pa": 13.21080998151535,
+          "right_Pa": 13.095628797797644,
+          "end_gradient_Pa": 12.227224899286568
+        },
+        "cut": [
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": false,
+            "peak": {
+              "interface_W": 1.7763568394002505e-15,
+              "max_mass": 2.3586558925661763e-14,
+              "max_heat": 1.8459795613370105e-15,
+              "coupled_force": 4.394666020797032e-10,
+              "relative_mu": 9.554645963305575e-11,
+              "raw_outside": 57,
+              "raw_excursion_K": 0.010845973789855634,
+              "retries": 2,
+              "area": 0.32239649430251954,
+              "volume_flow": 0.36251322080673176
+            },
+            "solves": 135,
+            "corrected_calls": 12,
+            "bulk_error_K": -0.3367401716455447,
+            "inner_error_W": -0.13894313746913944,
+            "outer_error_W": -0.0018142542783205484,
+            "drop_relative": 0.010748445559839892,
+            "imbalance_W": -8.881784197001252e-16,
+            "gain_W": 5.37613455830651
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": false,
+            "peak": {
+              "interface_W": 1.7763568394002505e-15,
+              "max_mass": 6.713537703311427e-13,
+              "max_heat": 1.4845638997552134e-15,
+              "coupled_force": 4.927058090590109e-10,
+              "relative_mu": 9.677414425368625e-11,
+              "raw_outside": 0,
+              "raw_excursion_K": 0.0,
+              "retries": 0,
+              "area": 0.0,
+              "volume_flow": 0.0
+            },
+            "solves": 128,
+            "corrected_calls": 0,
+            "bulk_error_K": -0.07497919573967238,
+            "inner_error_W": -0.02868383952752218,
+            "outer_error_W": -0.0026574642913111957,
+            "drop_relative": 0.0035772951933938923,
+            "imbalance_W": 0.0,
+            "gain_W": 5.485550646235137
+          }
+        ]
+      }
+    },
+    {
+      "ratio": 0.8,
+      "kind": "step",
+      "steps": 16,
+      "first_dx_m": 0.000625,
+      "first_inner_K": 353.15,
+      "entrance": {
+        "reference": {
+          "steps": 1,
+          "rings": 512,
+          "frozen": false,
+          "gain_W": 2.22898246884808,
+          "bulk_K": 308.4824939446126,
+          "imbalance_W": -3.2374103398069565e-13,
+          "inner_W": 2.235425664529962,
+          "outer_W": -0.006443195681557992,
+          "max_local_W": 3.2374103398069565e-13,
+          "drop_Pa": 11.855325117934424,
+          "right_Pa": 10.44773962603076,
+          "end_gradient_Pa": 10.44773962603076
+        },
+        "finer_reference": {
+          "steps": 1,
+          "rings": 1024,
+          "frozen": false,
+          "gain_W": 2.2286677305040588,
+          "bulk_K": 308.4817409820671,
+          "imbalance_W": -1.006750238730092e-12,
+          "inner_W": 2.23509772396938,
+          "outer_W": -0.00642999346431443,
+          "max_local_W": 1.006750238730092e-12,
+          "drop_Pa": 11.855298020340465,
+          "right_Pa": 10.447685430844327,
+          "end_gradient_Pa": 10.447685430844327
+        },
+        "cut": [
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.0,
+              0.0
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 7.712473291825882e-15,
+              "max_heat": 4.1950746223685957e-16,
+              "coupled_force": 1.3619906017851657e-11,
+              "relative_mu": 4.4374282026637957e-11,
+              "raw_outside": 24,
+              "raw_excursion_K": 0.5225541205668378,
+              "retries": 1,
+              "area": 0.17795131697903555,
+              "volume_flow": 0.19533541844115074
+            },
+            "solves": 8,
+            "corrected_calls": 8,
+            "bulk_error_K": -0.3183136555423971,
+            "inner_error_W": -0.1218669008777975,
+            "outer_error_W": -0.011188207139291844,
+            "drop_relative": 0.09319816747308929,
+            "imbalance_W": -4.440892098500626e-16,
+            "gain_W": 2.0959273608313143
+          },
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 7.044976161391615e-15,
+              "max_heat": 2.625853521923167e-15,
+              "coupled_force": 2.5462539939501727e-11,
+              "relative_mu": 3.734279552247699e-11,
+              "raw_outside": 33,
+              "raw_excursion_K": 0.5335825681614779,
+              "retries": 1,
+              "area": 0.19976188938595743,
+              "volume_flow": 0.2128279339768053
+            },
+            "solves": 9,
+            "corrected_calls": 9,
+            "bulk_error_K": -0.4925072763209073,
+            "inner_error_W": -0.19095419177509987,
+            "outer_error_W": -0.014913849727393309,
+            "drop_relative": 0.07481576760526099,
+            "imbalance_W": 4.440892098500626e-16,
+            "gain_W": 2.023114427345911
+          },
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.5,
+              0.5
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 8.003764283669779e-15,
+              "max_heat": 6.51987260573036e-16,
+              "coupled_force": 2.292346345181065e-12,
+              "relative_mu": 6.357137039003646e-12,
+              "raw_outside": 28,
+              "raw_excursion_K": 0.40325218670659524,
+              "retries": 1,
+              "area": 0.17763535179799855,
+              "volume_flow": 0.18206955994843663
+            },
+            "solves": 9,
+            "corrected_calls": 9,
+            "bulk_error_K": -0.6132553576052828,
+            "inner_error_W": -0.24290764241324458,
+            "outer_error_W": -0.013433097066115205,
+            "drop_relative": 0.08475126010272027,
+            "imbalance_W": 6.661338147750939e-16,
+            "gain_W": 1.9726417293690448
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.0,
+              0.0
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 6.51790658746748e-14,
+              "max_heat": 1.022076437919999e-15,
+              "coupled_force": 2.3030079663736758e-11,
+              "relative_mu": 7.855938122247608e-12,
+              "raw_outside": 0,
+              "raw_excursion_K": 0.0,
+              "retries": 0,
+              "area": 0.0,
+              "volume_flow": 0.0
+            },
+            "solves": 8,
+            "corrected_calls": 0,
+            "bulk_error_K": -0.08902337977553998,
+            "inner_error_W": -0.03438333485422307,
+            "outer_error_W": -0.0028284378923429066,
+            "drop_relative": 0.014399411488599023,
+            "imbalance_W": 0.0,
+            "gain_W": 2.191770696101838
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 2.0636910835919167e-14,
+              "max_heat": 5.244218072981033e-15,
+              "coupled_force": 3.20671142906626e-11,
+              "relative_mu": 1.4071965814821397e-11,
+              "raw_outside": 0,
+              "raw_excursion_K": 0.0,
+              "retries": 0,
+              "area": 0.0,
+              "volume_flow": 0.0
+            },
+            "solves": 9,
+            "corrected_calls": 0,
+            "bulk_error_K": -0.03553993228553054,
+            "inner_error_W": -0.011908758790426521,
+            "outer_error_W": -0.002946932905244945,
+            "drop_relative": 0.014020718949015132,
+            "imbalance_W": -8.881784197001252e-16,
+            "gain_W": 2.2141267771527318
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.5,
+              0.5
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 4.7393457799791807e-14,
+              "max_heat": 7.23281220183473e-16,
+              "coupled_force": 1.0364890150699228e-10,
+              "relative_mu": 4.236233586141225e-11,
+              "raw_outside": 0,
+              "raw_excursion_K": 0.0,
+              "retries": 0,
+              "area": 0.0,
+              "volume_flow": 0.0
+            },
+            "solves": 8,
+            "corrected_calls": 0,
+            "bulk_error_K": -0.019168612623616355,
+            "inner_error_W": -0.005112476718475811,
+            "outer_error_W": -0.0029000033585651957,
+            "drop_relative": 0.013910284075357104,
+            "imbalance_W": 4.440892098500626e-16,
+            "gain_W": 2.220969988771363
+          }
+        ]
+      },
+      "full": {
+        "reference": {
+          "steps": 16,
+          "rings": 512,
+          "frozen": false,
+          "gain_W": 9.846183305679522,
+          "bulk_K": 326.70546245377875,
+          "imbalance_W": -2.646771690706373e-13,
+          "inner_W": 14.549281495434117,
+          "outer_W": -4.70309818975433,
+          "max_local_W": 1.1246559239452836e-12,
+          "drop_Pa": 152.66667099475694,
+          "right_Pa": 150.53193918867765,
+          "end_gradient_Pa": 143.89515196287252
+        },
+        "finer_reference": {
+          "steps": 16,
+          "rings": 1024,
+          "frozen": false,
+          "gain_W": 9.846158295518988,
+          "bulk_K": 326.7054026208588,
+          "imbalance_W": 8.86224427176785e-12,
+          "inner_W": 14.549038465391018,
+          "outer_W": -4.702880169880893,
+          "max_local_W": 4.459682623192407e-12,
+          "drop_Pa": 152.6668932816766,
+          "right_Pa": 150.53216401045333,
+          "end_gradient_Pa": 143.89523307824058
+        },
+        "cut": [
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": false,
+            "peak": {
+              "interface_W": 3.552713678800501e-15,
+              "max_mass": 1.1643368899421559e-14,
+              "max_heat": 2.625853521923167e-15,
+              "coupled_force": 7.371049441659284e-11,
+              "relative_mu": 9.727352257016264e-11,
+              "raw_outside": 33,
+              "raw_excursion_K": 0.5335825681614779,
+              "retries": 1,
+              "area": 0.19976188938595743,
+              "volume_flow": 0.2128279339768053
+            },
+            "solves": 161,
+            "corrected_calls": 10,
+            "bulk_error_K": -0.9518809829891097,
+            "inner_error_W": -0.2849588785723913,
+            "outer_error_W": -0.11292737231730765,
+            "drop_relative": 0.06295373365708068,
+            "imbalance_W": -5.329070518200751e-15,
+            "gain_W": 9.448297054790084
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": false,
+            "peak": {
+              "interface_W": 3.552713678800501e-15,
+              "max_mass": 8.808704577391862e-14,
+              "max_heat": 5.244218072981033e-15,
+              "coupled_force": 1.4458650033899985e-10,
+              "relative_mu": 8.76130279436893e-11,
+              "raw_outside": 0,
+              "raw_excursion_K": 0.0,
+              "retries": 0,
+              "area": 0.0,
+              "volume_flow": 0.0
+            },
+            "solves": 140,
+            "corrected_calls": 0,
+            "bulk_error_K": -0.2550551070754068,
+            "inner_error_W": -0.06558536792490699,
+            "outer_error_W": -0.04102766683292103,
+            "drop_relative": 0.008066805551817824,
+            "imbalance_W": 0.0,
+            "gain_W": 9.73957027092196
+          }
+        ]
+      }
+    },
+    {
+      "ratio": 0.8,
+      "kind": "ramp",
+      "steps": 16,
+      "first_dx_m": 0.000625,
+      "first_inner_K": 309.4,
+      "entrance": {
+        "reference": {
+          "steps": 1,
+          "rings": 512,
+          "frozen": false,
+          "gain_W": 0.2667640258813833,
+          "bulk_K": 303.788191449477,
+          "imbalance_W": -3.097522238704187e-14,
+          "inner_W": 0.26798982831052426,
+          "outer_W": -0.001225802429109953,
+          "max_local_W": 3.097522238704187e-14,
+          "drop_Pa": 13.032134387104847,
+          "right_Pa": 12.801358164371608,
+          "end_gradient_Pa": 12.801358164371608
+        },
+        "finer_reference": {
+          "steps": 1,
+          "rings": 1024,
+          "frozen": false,
+          "gain_W": 0.2667573580511762,
+          "bulk_K": 303.78817549773004,
+          "imbalance_W": -1.021405182655144e-14,
+          "inner_W": 0.267982793114331,
+          "outer_W": -0.0012254350631446084,
+          "max_local_W": 1.021405182655144e-14,
+          "drop_Pa": 13.032131235171166,
+          "right_Pa": 12.80135186050573,
+          "end_gradient_Pa": 12.80135186050573
+        },
+        "cut": [
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.0,
+              0.0
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 1.307628982633144e-14,
+              "max_heat": 3.3208870032585835e-16,
+              "coupled_force": 3.68803767635589e-13,
+              "relative_mu": 9.78550573904613e-13,
+              "raw_outside": 24,
+              "raw_excursion_K": 0.06388057553175486,
+              "retries": 1,
+              "area": 0.17795131697903555,
+              "volume_flow": 0.19533541844115074
+            },
+            "solves": 6,
+            "corrected_calls": 6,
+            "bulk_error_K": -0.027158924725483757,
+            "inner_error_W": -0.010212595693037618,
+            "outer_error_W": -0.0011398348422254519,
+            "drop_relative": 0.062391092862663866,
+            "imbalance_W": 0.0,
+            "gain_W": 0.2554115953461512
+          },
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 8.511771393690515e-15,
+              "max_heat": 1.963176354151286e-15,
+              "coupled_force": 4.471453298631785e-12,
+              "relative_mu": 5.6740168119517875e-12,
+              "raw_outside": 33,
+              "raw_excursion_K": 0.06669782102017052,
+              "retries": 1,
+              "area": 0.19976188938595743,
+              "volume_flow": 0.2128279339768053
+            },
+            "solves": 6,
+            "corrected_calls": 6,
+            "bulk_error_K": -0.054340904533887624,
+            "inner_error_W": -0.021321524201750153,
+            "outer_error_W": -0.0013929738934223093,
+            "drop_relative": 0.046057066419042725,
+            "imbalance_W": 7.216449660063518e-16,
+            "gain_W": 0.24404952778624256
+          },
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.5,
+              0.5
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 3.782166611953782e-15,
+              "max_heat": 6.468934943987448e-16,
+              "coupled_force": 4.829976506632169e-13,
+              "relative_mu": 1.1377565556358604e-12,
+              "raw_outside": 28,
+              "raw_excursion_K": 0.045947041994509163,
+              "retries": 1,
+              "area": 0.17763535179799855,
+              "volume_flow": 0.18206955994843663
+            },
+            "solves": 6,
+            "corrected_calls": 6,
+            "bulk_error_K": -0.0650465681062542,
+            "inner_error_W": -0.025886749309746798,
+            "outer_error_W": -0.001302716158701098,
+            "drop_relative": 0.05069087235831704,
+            "imbalance_W": -4.440892098500626e-16,
+            "gain_W": 0.23957456041296596
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.0,
+              0.0
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 1.2134510084429857e-13,
+              "max_heat": 8.738404557821546e-16,
+              "coupled_force": 1.632165280228347e-10,
+              "relative_mu": 5.65381075290361e-11,
+              "raw_outside": 0,
+              "raw_excursion_K": 0.0,
+              "retries": 0,
+              "area": 0.0,
+              "volume_flow": 0.0
+            },
+            "solves": 5,
+            "corrected_calls": 0,
+            "bulk_error_K": -0.008351478832139492,
+            "inner_error_W": -0.0033367282569353174,
+            "outer_error_W": -0.0001541898949428246,
+            "drop_relative": 0.0018709566562491453,
+            "imbalance_W": 3.885780586188048e-16,
+            "gain_W": 0.26327310772953655
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 4.0259932249611326e-14,
+              "max_heat": 3.280276938241447e-15,
+              "coupled_force": 1.6205972380717043e-11,
+              "relative_mu": 1.0304868069965778e-11,
+              "raw_outside": 0,
+              "raw_excursion_K": 0.0,
+              "retries": 0,
+              "area": 0.0,
+              "volume_flow": 0.0
+            },
+            "solves": 6,
+            "corrected_calls": 0,
+            "bulk_error_K": -0.0030587418054892623,
+            "inner_error_W": -0.001119253024303768,
+            "outer_error_W": -0.0001593010504017155,
+            "drop_relative": 0.0018334401820636614,
+            "imbalance_W": 2.220446049250313e-16,
+            "gain_W": 0.26548547180670906
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.5,
+              0.5
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 6.021259337389896e-14,
+              "max_heat": 6.492712080305396e-16,
+              "coupled_force": 1.301510628848793e-12,
+              "relative_mu": 4.403144515663371e-13,
+              "raw_outside": 0,
+              "raw_excursion_K": 0.0,
+              "retries": 0,
+              "area": 0.0,
+              "volume_flow": 0.0
+            },
+            "solves": 6,
+            "corrected_calls": 0,
+            "bulk_error_K": -0.000523089631599305,
+            "inner_error_W": -5.6861056263290966e-05,
+            "outer_error_W": -0.00016179040974072289,
+            "drop_relative": 0.0017662931939042004,
+            "imbalance_W": 0.0,
+            "gain_W": 0.2665453744154103
+          }
+        ]
+      },
+      "full": {
+        "reference": {
+          "steps": 16,
+          "rings": 512,
+          "frozen": false,
+          "gain_W": 9.590902922550836,
+          "bulk_K": 326.09474383385367,
+          "imbalance_W": 1.2256862191861728e-12,
+          "inner_W": 13.339537131789372,
+          "outer_W": -3.7486342092397615,
+          "max_local_W": 7.179257188738575e-13,
+          "drop_Pa": 160.43573184794693,
+          "right_Pa": 158.3226202888842,
+          "end_gradient_Pa": 144.5869998674027
+        },
+        "finer_reference": {
+          "steps": 16,
+          "rings": 1024,
+          "frozen": false,
+          "gain_W": 9.590884779722057,
+          "bulk_K": 326.0947004299571,
+          "imbalance_W": 2.000177801164682e-12,
+          "inner_W": 13.339368985721906,
+          "outer_W": -3.7484842060018506,
+          "max_local_W": 1.9856338795420925e-12,
+          "drop_Pa": 160.43578806600905,
+          "right_Pa": 158.32267830243748,
+          "end_gradient_Pa": 144.58705732309528
+        },
+        "cut": [
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": false,
+            "peak": {
+              "interface_W": 3.552713678800501e-15,
+              "max_mass": 1.361809439023312e-14,
+              "max_heat": 2.516847190575305e-15,
+              "coupled_force": 6.453959308804038e-11,
+              "relative_mu": 9.087042229793951e-11,
+              "raw_outside": 33,
+              "raw_excursion_K": 0.09814517359308184,
+              "retries": 1,
+              "area": 0.19976188938595743,
+              "volume_flow": 0.2128279339768053
+            },
+            "solves": 155,
+            "corrected_calls": 14,
+            "bulk_error_K": -0.960384211758992,
+            "inner_error_W": -0.3122230253142817,
+            "outer_error_W": -0.08921757519975326,
+            "drop_relative": 0.06308384216779683,
+            "imbalance_W": 0.0,
+            "gain_W": 9.189462322035576
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": false,
+            "peak": {
+              "interface_W": 2.6645352591003757e-15,
+              "max_mass": 9.549885279724767e-14,
+              "max_heat": 3.280276938241447e-15,
+              "coupled_force": 1.0470987489394488e-10,
+              "relative_mu": 9.057510297338922e-11,
+              "raw_outside": 0,
+              "raw_excursion_K": 0.0,
+              "retries": 0,
+              "area": 0.0,
+              "volume_flow": 0.0
+            },
+            "solves": 137,
+            "corrected_calls": 0,
+            "bulk_error_K": -0.24617156903445903,
+            "inner_error_W": -0.07000407243639195,
+            "outer_error_W": -0.032895643418823894,
+            "drop_relative": 0.008203102305502252,
+            "imbalance_W": -1.7763568394002505e-15,
+            "gain_W": 9.488003206694392
+          }
+        ]
+      }
+    },
+    {
+      "ratio": 0.8,
+      "kind": "split",
+      "steps": 17,
+      "first_dx_m": 0.0003125,
+      "first_inner_K": 306.275,
+      "entrance": {
+        "reference": {
+          "steps": 1,
+          "rings": 512,
+          "frozen": false,
+          "gain_W": 0.08472864501829802,
+          "bulk_K": 303.35270010769926,
+          "imbalance_W": 1.211530875622202e-14,
+          "inner_W": 0.084761441283025,
+          "outer_W": -3.279626473910014e-05,
+          "max_local_W": 1.211530875622202e-14,
+          "drop_Pa": 6.579947870100639,
+          "right_Pa": 6.528440435282235,
+          "end_gradient_Pa": 6.528440435282235
+        },
+        "finer_reference": {
+          "steps": 1,
+          "rings": 1024,
+          "frozen": false,
+          "gain_W": 0.08472669483117919,
+          "bulk_K": 303.3526954421798,
+          "imbalance_W": -1.4113710200547303e-14,
+          "inner_W": 0.08475947662191514,
+          "outer_W": -3.278179072184634e-05,
+          "max_local_W": 1.4113710200547303e-14,
+          "drop_Pa": 6.57994689152263,
+          "right_Pa": 6.528438478126958,
+          "end_gradient_Pa": 6.528438478126958
+        },
+        "cut": [
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.0,
+              0.0
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 9.079047619061649e-15,
+              "max_heat": 5.080705050785239e-16,
+              "coupled_force": 1.828703014535456e-12,
+              "relative_mu": 3.968714246127547e-12,
+              "raw_outside": 60,
+              "raw_excursion_K": 0.03483764721448779,
+              "retries": 2,
+              "area": 0.49196165352587584,
+              "volume_flow": 0.5385301775104575
+            },
+            "solves": 5,
+            "corrected_calls": 5,
+            "bulk_error_K": -0.01573790107016748,
+            "inner_error_W": -0.006457482285140093,
+            "outer_error_W": -0.00012096036218494475,
+            "drop_relative": 0.05980849095231444,
+            "imbalance_W": -1.249000902703301e-16,
+            "gain_W": 0.07815020237096074
+          },
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 5.871887548582288e-15,
+              "max_heat": 2.6303273348346023e-15,
+              "coupled_force": 7.779275541444394e-13,
+              "relative_mu": 9.694467451026867e-13,
+              "raw_outside": 54,
+              "raw_excursion_K": 0.03810150437965376,
+              "retries": 2,
+              "area": 0.3691110326134221,
+              "volume_flow": 0.3993179638633505
+            },
+            "solves": 6,
+            "corrected_calls": 6,
+            "bulk_error_K": -0.02488276317723148,
+            "inner_error_W": -0.01026978863981981,
+            "outer_error_W": -0.00013120636824969975,
+            "drop_relative": 0.043514424268737084,
+            "imbalance_W": 1.2212453270876722e-15,
+            "gain_W": 0.07432765001021761
+          },
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.5,
+              0.5
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 4.466562550292847e-15,
+              "max_heat": 6.700605231345174e-16,
+              "coupled_force": 2.0133314094435704e-11,
+              "relative_mu": 2.391897790943176e-11,
+              "raw_outside": 48,
+              "raw_excursion_K": 0.03738796097707109,
+              "retries": 2,
+              "area": 0.35704495212866216,
+              "volume_flow": 0.38203555444682025
+            },
+            "solves": 5,
+            "corrected_calls": 5,
+            "bulk_error_K": -0.030654695553835154,
+            "inner_error_W": -0.012663871983695563,
+            "outer_error_W": -0.00014979075778668162,
+            "drop_relative": 0.04768265474343103,
+            "imbalance_W": 1.0269562977782698e-15,
+            "gain_W": 0.07191498227680468
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.0,
+              0.0
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 1.2016924108599668e-13,
+              "max_heat": 1.0253491642351265e-15,
+              "coupled_force": 1.811176845311913e-11,
+              "relative_mu": 5.938582958719962e-12,
+              "raw_outside": 36,
+              "raw_excursion_K": 0.000479723723628922,
+              "retries": 1,
+              "area": 0.08377468139182627,
+              "volume_flow": 0.08908224956863976
+            },
+            "solves": 5,
+            "corrected_calls": 5,
+            "bulk_error_K": -0.005360737511011848,
+            "inner_error_W": -0.0022148911481690015,
+            "outer_error_W": -2.5897131423098274e-05,
+            "drop_relative": 0.0007990696513628937,
+            "imbalance_W": 2.914335439641036e-16,
+            "gain_W": 0.08248785673869409
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 4.855715675990385e-14,
+              "max_heat": 2.4980979348798617e-15,
+              "coupled_force": 2.8891663784168953e-10,
+              "relative_mu": 8.053713251854333e-11,
+              "raw_outside": 42,
+              "raw_excursion_K": 0.0004601187695243425,
+              "retries": 2,
+              "area": 0.09196786562278056,
+              "volume_flow": 0.0951722618845017
+            },
+            "solves": 5,
+            "corrected_calls": 5,
+            "bulk_error_K": -0.002441972065241771,
+            "inner_error_W": -0.0009946354283633663,
+            "outer_error_W": -2.61088949056522e-05,
+            "drop_relative": 0.0008384663090150735,
+            "imbalance_W": 1.3877787807814457e-17,
+            "gain_W": 0.08370790069501689
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.5,
+              0.5
+            ],
+            "first_only": true,
+            "peak": {
+              "interface_W": 0.0,
+              "max_mass": 3.235920737258614e-14,
+              "max_heat": 8.691354792381998e-16,
+              "coupled_force": 6.534456672433244e-11,
+              "relative_mu": 2.2854274028816235e-11,
+              "raw_outside": 40,
+              "raw_excursion_K": 0.0005737487576311651,
+              "retries": 1,
+              "area": 0.08914688188199452,
+              "volume_flow": 0.09045434847877772
+            },
+            "solves": 5,
+            "corrected_calls": 5,
+            "bulk_error_K": -0.001136768481103445,
+            "inner_error_W": -0.0004496019621659658,
+            "outer_error_W": -2.5567262949662825e-05,
+            "drop_relative": 0.0008115825130445842,
+            "imbalance_W": 6.106226635438361e-16,
+            "gain_W": 0.08425347579317088
+          }
+        ]
+      },
+      "full": {
+        "reference": {
+          "steps": 17,
+          "rings": 512,
+          "frozen": false,
+          "gain_W": 9.59194604928147,
+          "bulk_K": 326.09723935234797,
+          "imbalance_W": 1.1581846592889633e-12,
+          "inner_W": 13.341408190399033,
+          "outer_W": -3.7494621411187214,
+          "max_local_W": 8.903988657493755e-13,
+          "drop_Pa": 160.29266698691842,
+          "right_Pa": 158.33778299366068,
+          "end_gradient_Pa": 144.58416188240727
+        },
+        "finer_reference": {
+          "steps": 17,
+          "rings": 1024,
+          "frozen": false,
+          "gain_W": 9.591928353840919,
+          "bulk_K": 326.09719701875815,
+          "imbalance_W": -1.900701818158268e-13,
+          "inner_W": 13.341243413615373,
+          "outer_W": -3.7493150597742653,
+          "max_local_W": 2.5786317525700042e-12,
+          "drop_Pa": 160.29271667009016,
+          "right_Pa": 158.33783748768298,
+          "end_gradient_Pa": 144.5842181408653
+        },
+        "cut": [
+          {
+            "diameter_cells": 16.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": false,
+            "peak": {
+              "interface_W": 3.552713678800501e-15,
+              "max_mass": 9.845963484286351e-15,
+              "max_heat": 2.722439324819431e-15,
+              "coupled_force": 6.446119684853027e-11,
+              "relative_mu": 9.174949688883771e-11,
+              "raw_outside": 54,
+              "raw_excursion_K": 0.1255040300002861,
+              "retries": 2,
+              "area": 0.3691110326134221,
+              "volume_flow": 0.3993179638633505
+            },
+            "solves": 163,
+            "corrected_calls": 22,
+            "bulk_error_K": -0.9608722490756918,
+            "inner_error_W": -0.31315865939325604,
+            "outer_error_W": -0.08848594071927263,
+            "drop_relative": 0.06349347847844533,
+            "imbalance_W": -1.7763568394002505e-15,
+            "gain_W": 9.190301449167782
+          },
+          {
+            "diameter_cells": 32.37,
+            "shift": [
+              0.21,
+              0.37
+            ],
+            "first_only": false,
+            "peak": {
+              "interface_W": 1.7763568394002505e-15,
+              "max_mass": 7.984380217645251e-14,
+              "max_heat": 4.1333786812652765e-15,
+              "coupled_force": 2.8891663784168953e-10,
+              "relative_mu": 9.035527881451344e-11,
+              "raw_outside": 42,
+              "raw_excursion_K": 0.0004601187695243425,
+              "retries": 2,
+              "area": 0.09196786562278056,
+              "volume_flow": 0.0951722618845017
+            },
+            "solves": 144,
+            "corrected_calls": 5,
+            "bulk_error_K": -0.2464354063831138,
+            "inner_error_W": -0.0707571251593766,
+            "outer_error_W": -0.03225287470763716,
+            "drop_relative": 0.008381762283561356,
+            "imbalance_W": -3.552713678800501e-15,
+            "gain_W": 9.488936049413294
+          }
+        ]
+      }
+    }
+  ]
+}

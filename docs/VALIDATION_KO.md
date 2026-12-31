@@ -16,6 +16,7 @@
 
 | 기능과 코드 | 비교 기준과 예제 | 아직 별도로 확인할 사항 |
 |---|---|---|
+| 입구 벽 온도 분포와 첫 구간 길이 · water_crossramp water_crossbound water_crossmarch | [구간 적분과 환상 유로 검증](WATER_CROSSRAMP.md) · [독립 반경 계산과 48개 비교](../evidence/water_crossramp.json) | 고정 밀도와 질량유량에서 벽 온도 분포와 첫 구간 길이의 영향을 분리했다. 입구 온도 이탈이 줄어도 출구 온도와 압손 오차는 남는다. 같은 축 분할의 수치 기준과 비교한 결과로, 다중 재료 접촉과 3차원 압력 보정은 별도 검증이 필요하다. |
 | 가열 입구의 온도 범위와 공유 면 열량 · water_crossbound water_crossmarch | [전도 행렬의 벽 온도 응답과 국소 저항 적용](WATER_CROSSBOUND.md) · [기존 거절 사례 재검사와 반경 기준](../evidence/water_crossbound.json) | 체적 열원이 없는 후방 차분에서 온도 범위를 벗어나면 해당 삼각형과 주변의 전도 저항을 바꿔 다시 푼다. 비직교 단면에서 열량 정확도를 보장하지 않는다. 온도 의존 열전도율, 다중 재료와 3차원 운동량은 별도 검증 대상이다. |
 | 환상 유로의 누적 압손과 열량 · water_crossmarch water_crossmu | [여러 구간의 유량과 엔탈피 전달](WATER_CROSSMARCH.md) · [축방향 분할, 반경 기준과 입구 온도 이탈](../evidence/water_crossmarch.json) | 고정 질량유량에서 국소 압력구배를 적분하고 양 벽 열량을 검산한다. 온도 범위를 벗어난 해는 거절한다. 단면 형상이 일정한 층류 모델로 한정하며 3차원 압력 보정과 실제 열교환기의 압손 검증은 남아 있다. |
 | 계산 온도와 국소 점도의 되먹임 · water_crossmu water_crossheat | [고정 질량유량에서 환상 유로 한 구간](WATER_CROSSMU.md) · [점도 고정 대조군과 독립 반경 계산](../evidence/water_crossmu.json) | 삼각형 온도를 축방향 운동량에 반영하고 횡방향 면 유량과 열량을 반복 갱신한다. 단면 해를 같은 축방향 이산화에서 비교했다. 다구간 비교는 위의 별도 예제를 참조한다. 횡방향 운동량과 가변 밀도는 미검증이다. |
